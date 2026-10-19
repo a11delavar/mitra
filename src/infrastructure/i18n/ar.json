@@ -477,6 +477,7 @@
 	"Test task": "مهمة تجريبية",
 	"Stop notifying this device": "إيقاف الإشعارات على هذا الجهاز",
 	"Rename this device": "إعادة تسمية هذا الجهاز",
+	"Last delivery failed: ${error}": "فشل آخر تسليم: ${error}",
 	"Sent a test event reminder to your devices.": "أُرسل تذكير حدث تجريبي إلى أجهزتك.",
 	"Sent a test task reminder to your devices.": "أُرسل تذكير مهمة تجريبي إلى أجهزتك.",
 	"No device is registered for reminders yet.": "لم يُسجَّل أي جهاز لتلقي التذكيرات بعد.",

@@ -338,6 +338,7 @@
 	"Test task": "テストタスク",
 	"Stop notifying this device": "このデバイスへの通知を停止",
 	"Rename this device": "このデバイスの名前を変更",
+	"Last delivery failed: ${error}": "前回の配信に失敗しました: ${error}",
 	"Sent a test event reminder to your devices.": "テスト予定のリマインダーをデバイスに送信しました。",
 	"Sent a test task reminder to your devices.": "テストタスクのリマインダーをデバイスに送信しました。",
 	"No device is registered for reminders yet.": "リマインダーを受け取るデバイスがまだ登録されていません。",

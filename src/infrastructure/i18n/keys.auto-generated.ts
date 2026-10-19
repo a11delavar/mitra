@@ -387,6 +387,7 @@ declare global {
 		"Keyboard Shortcuts": unknown
 		"KeyboardShortcuts.Keywords": unknown
 		"Language": unknown
+		"Last delivery failed: ${error}": unknown
 		"last seen ${when}": unknown
 		"last used ${date}": unknown
 		"Latest": unknown
@@ -507,6 +508,7 @@ declare global {
 		"Only the organizer can change participants": unknown
 		"Only this entry": unknown
 		"Only this one": unknown
+		"Open": unknown
 		"Open in ${provider}": unknown
 		"Open in Google Maps": unknown
 		"Open link": unknown

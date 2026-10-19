@@ -56,6 +56,16 @@ describe('WebPushSubscription', () => {
 		assert.equal(rotated.locale, 'de')
 	})
 
+	it('notes why the last delivery failed, keeping when the one before arrived', () => {
+		const device = subscription()
+		device.delivered(undefined, new Date('2026-10-01T08:00:00Z'))
+		device.delivered('HTTP 410')
+		assert.equal(device.lastError, 'HTTP 410')
+		assert.deepEqual(device.lastDeliveredAt, new Date('2026-10-01T08:00:00Z'))
+		device.delivered()
+		assert.equal(device.lastError, undefined)
+	})
+
 	it('falls back to the reported name when renamed to nothing', () => {
 		const renamed = subscription()
 		renamed.rename(undefined)

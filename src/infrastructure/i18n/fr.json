@@ -289,6 +289,7 @@
 	"Test task": "Tâche test",
 	"Stop notifying this device": "Ne plus notifier cet appareil",
 	"Rename this device": "Renommer cet appareil",
+	"Last delivery failed: ${error}": "Échec de la dernière livraison : ${error}",
 	"Sent a test event reminder to your devices.": "Rappel d'événement test envoyé à vos appareils.",
 	"Sent a test task reminder to your devices.": "Rappel de tâche test envoyé à vos appareils.",
 	"No device is registered for reminders yet.": "Aucun appareil n'est encore enregistré pour les rappels.",

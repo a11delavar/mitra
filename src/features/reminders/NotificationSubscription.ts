@@ -34,6 +34,11 @@ export abstract class NotificationSubscription {
 	@converter(instant)
 	@property({ type: 'Date', nullable: true }) lastSeenAt?: Date
 
+	/** When a notification last arrived, and why the last attempt did not, if it did not. */
+	@converter(instant)
+	@property({ type: 'Date', nullable: true }) lastDeliveredAt?: Date
+	@property({ type: 'string', nullable: true }) lastError?: string
+
 	constructor(init?: Partial<NotificationSubscription>) {
 		Object.assign(this, init)
 	}
@@ -41,6 +46,14 @@ export abstract class NotificationSubscription {
 	/** What a device reports, as it is kept: trimmed, at most `max` characters, none when blank. */
 	protected static textOf(value: string | undefined, max: number) {
 		return value?.trim().slice(0, max) || undefined
+	}
+
+	/** Notes how the last delivery went, keeping the time of the last one that arrived. */
+	delivered(error?: string, now = new Date()) {
+		this.lastError = error?.slice(0, 240) || undefined
+		if (!error) {
+			this.lastDeliveredAt = now
+		}
 	}
 
 	/** A tag every Intl formatter takes: one they refuse would throw at each of its reminders. */

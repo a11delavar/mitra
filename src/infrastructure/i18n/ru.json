@@ -437,6 +437,7 @@
 	"Test task": "Тестовая задача",
 	"Stop notifying this device": "Больше не присылать уведомления на это устройство",
 	"Rename this device": "Переименовать устройство",
+	"Last delivery failed: ${error}": "Последняя доставка не удалась: ${error}",
 	"Sent a test event reminder to your devices.": "Тестовое напоминание о событии отправлено на ваши устройства.",
 	"Sent a test task reminder to your devices.": "Тестовое напоминание о задаче отправлено на ваши устройства.",
 	"No device is registered for reminders yet.": "Для напоминаний пока не зарегистрировано ни одного устройства.",

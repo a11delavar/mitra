@@ -55,12 +55,14 @@ export class Push {
 		await Promise.all(devices.map(async device => {
 			try {
 				await webpush.sendNotification({ endpoint: device.endpoint, keys: device.keys }, JSON.stringify(notification.for(device, now)), options)
+				device.delivered()
 			} catch (error) {
 				const status = (error as { statusCode?: number }).statusCode
 				if (status === 404 || status === 410) {
 					em.remove(device)
 					logger.info(`Pruned a gone push subscription for user ${user.id} (${device.endpoint.slice(0, 48)}…).`)
 				} else {
+					device.delivered(error instanceof Error ? error.message : String(error))
 					logger.warn(`Push to ${device.endpoint.slice(0, 48)}… failed:`, error instanceof Error ? error.message : error)
 				}
 			}

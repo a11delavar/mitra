@@ -338,6 +338,7 @@
 	"Test task": "测试任务",
 	"Stop notifying this device": "不再通知此设备",
 	"Rename this device": "重命名此设备",
+	"Last delivery failed: ${error}": "上次送达失败：${error}",
 	"Sent a test event reminder to your devices.": "已向你的设备发送一条测试日程提醒。",
 	"Sent a test task reminder to your devices.": "已向你的设备发送一条测试任务提醒。",
 	"No device is registered for reminders yet.": "还没有设备注册接收提醒。",

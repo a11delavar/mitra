@@ -289,6 +289,7 @@
 	"Test task": "Attività di prova",
 	"Stop notifying this device": "Non notificare più questo dispositivo",
 	"Rename this device": "Rinomina questo dispositivo",
+	"Last delivery failed: ${error}": "Ultima consegna non riuscita: ${error}",
 	"Sent a test event reminder to your devices.": "Promemoria di prova per un evento inviato ai tuoi dispositivi.",
 	"Sent a test task reminder to your devices.": "Promemoria di prova per un'attività inviato ai tuoi dispositivi.",
 	"No device is registered for reminders yet.": "Nessun dispositivo è ancora registrato per i promemoria.",

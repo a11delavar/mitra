@@ -337,6 +337,7 @@
 	"Test task": "Testtaak",
 	"Stop notifying this device": "Geen meldingen meer naar dit apparaat sturen",
 	"Rename this device": "Naam van dit apparaat wijzigen",
+	"Last delivery failed: ${error}": "Laatste bezorging mislukt: ${error}",
 	"Sent a test event reminder to your devices.": "Testherinnering voor een afspraak naar je apparaten gestuurd.",
 	"Sent a test task reminder to your devices.": "Testherinnering voor een taak naar je apparaten gestuurd.",
 	"No device is registered for reminders yet.": "Er is nog geen apparaat aangemeld voor herinneringen.",

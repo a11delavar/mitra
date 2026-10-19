@@ -338,6 +338,7 @@
 	"Test task": "작업 테스트",
 	"Stop notifying this device": "이 기기에 알림 중지",
 	"Rename this device": "이 기기 이름 변경",
+	"Last delivery failed: ${error}": "마지막 전달 실패: ${error}",
 	"Sent a test event reminder to your devices.": "기기에 일정 알림 테스트를 보냈습니다.",
 	"Sent a test task reminder to your devices.": "기기에 작업 알림 테스트를 보냈습니다.",
 	"No device is registered for reminders yet.": "알림을 받을 기기가 아직 등록되지 않았습니다.",

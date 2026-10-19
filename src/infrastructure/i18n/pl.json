@@ -337,6 +337,7 @@
 	"Test task": "Zadanie testowe",
 	"Stop notifying this device": "Nie powiadamiaj już tego urządzenia",
 	"Rename this device": "Zmień nazwę tego urządzenia",
+	"Last delivery failed: ${error}": "Ostatnie doręczenie nie powiodło się: ${error}",
 	"Sent a test event reminder to your devices.": "Wysłano na twoje urządzenia testowe przypomnienie o wydarzeniu.",
 	"Sent a test task reminder to your devices.": "Wysłano na twoje urządzenia testowe przypomnienie o zadaniu.",
 	"No device is registered for reminders yet.": "Żadne urządzenie nie jest jeszcze zarejestrowane do przypomnień.",

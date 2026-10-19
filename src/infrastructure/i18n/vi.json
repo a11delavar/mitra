@@ -338,6 +338,7 @@
 	"Test task": "Công việc thử",
 	"Stop notifying this device": "Ngừng thông báo cho thiết bị này",
 	"Rename this device": "Đổi tên thiết bị này",
+	"Last delivery failed: ${error}": "Lần gửi gần nhất thất bại: ${error}",
 	"Sent a test event reminder to your devices.": "Đã gửi lời nhắc sự kiện thử đến các thiết bị của bạn.",
 	"Sent a test task reminder to your devices.": "Đã gửi lời nhắc công việc thử đến các thiết bị của bạn.",
 	"No device is registered for reminders yet.": "Chưa có thiết bị nào đăng ký nhận lời nhắc.",

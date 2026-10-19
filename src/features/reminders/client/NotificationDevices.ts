@@ -89,14 +89,22 @@ export class NotificationDevices extends Component {
 
 	static override get styles() {
 		return css`
-			/* Exactly the label it replaces, without a ring: the caret alone says it is being renamed. */
-			mitra-notification-devices mitra-text-field {
-				--control-height: 1lh;
-				--mitra-field-padding: 0;
-				--mitra-field-ring: transparent;
-				margin-inline-start: -1px;
-				font-size: 0.875rem;
-				font-weight: 500;
+			mitra-notification-devices {
+				/* Exactly the label it replaces, without a ring: the caret alone says it is being renamed. */
+				mitra-text-field {
+					--control-height: 1lh;
+					--mitra-field-padding: 0;
+					--mitra-field-ring: transparent;
+					margin-inline-start: -1px;
+					font-size: 0.875rem;
+					font-weight: 500;
+				}
+
+				.hint {
+					&[data-failed] {
+						color: var(--color-error);
+					}
+				}
 			}
 		`
 	}
@@ -127,6 +135,7 @@ export class NotificationDevices extends Component {
 					<span class="hint">
 						${[device.name ? this.reportedName(device) : undefined, device.timeZone || undefined, t('last seen ${when}', { when: seen })].filter(Boolean).join(' · ')}
 					</span>
+					${!device.lastError ? html.nothing : html`<span class="hint" data-failed>${t('Last delivery failed: ${error}', { error: device.lastError })}</span>`}
 				</span>
 				<span class="end">
 					${device.endpoint !== endpoint ? html.nothing : html`<span class="chip">${t('this device')}</span>`}
