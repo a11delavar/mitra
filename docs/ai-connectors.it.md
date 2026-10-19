@@ -20,7 +20,7 @@ Dove si [accede con un account](sso.md), uno strumento ha bisogno di un token di
 2. Dagli il nome di ciò a cui serve, come il portatile o Claude, e scegli **Sola lettura** o **Lettura e scrittura**.
 3. Copia il token. Mitra ne conserva solo un'impronta, quindi viene mostrato solo questa volta.
 
-Un token agisce a tuo nome finché non lo revochi nella stessa lista, che mostra anche quando ciascuno è stato usato l'ultima volta. Un token di sola lettura offre allo strumento solo ciò che legge.
+Un token agisce a tuo nome finché non lo revochi nella stessa lista, che mostra anche quando ciascuno è stato usato l'ultima volta. Un token di sola lettura offre allo strumento solo ciò che legge. Lo stesso token funziona anche per script e automazioni che chiamano direttamente l'API di Mitra, inviato come `Authorization: Bearer mitra_…`; uno di sola lettura anche lì può solo leggere.
 
 Senza accesso con account, Mitra è per una sola persona e non chiede alcun token: basta l'indirizzo. Chiunque possa raggiungere quell'indirizzo può allora usarlo, quindi tieni privato un server del genere.
 

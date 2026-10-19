@@ -20,7 +20,7 @@ Tam, gdzie użytkownicy [się logują](sso.md), narzędzie potrzebuje tokenu dos
 2. Nadaj mu nazwę mówiącą, do czego służy, na przykład „Laptop” albo „Claude”, i wybierz **Tylko odczyt** lub **Odczyt i zapis**.
 3. Skopiuj token. Mitra przechowuje tylko jego odcisk, więc token jest pokazywany tylko ten jeden raz.
 
-Token działa w twoim imieniu, dopóki nie unieważnisz go na tej samej liście, która pokazuje też, kiedy każdy z tokenów był ostatnio użyty. Token tylko do odczytu udostępnia narzędziu wyłącznie to, co służy do odczytu.
+Token działa w twoim imieniu, dopóki nie unieważnisz go na tej samej liście, która pokazuje też, kiedy każdy z tokenów był ostatnio użyty. Token tylko do odczytu udostępnia narzędziu wyłącznie to, co służy do odczytu. Ten sam token działa też w skryptach i automatyzacjach, które wywołują API Mitry bezpośrednio, wysłany jako `Authorization: Bearer mitra_…`; token tylko do odczytu również tam może tylko odczytywać.
 
 Bez logowania Mitra służy jednej osobie i nie wymaga tokenu: wystarczy sam adres. Wtedy jednak może z niego skorzystać każdy, kto ma do niego dostęp, więc nie udostępniaj takiego serwera publicznie.
 

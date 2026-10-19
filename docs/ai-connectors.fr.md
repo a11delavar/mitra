@@ -20,7 +20,7 @@ Là où l'on [se connecte](sso.md), un outil a besoin d'un jeton d'accès :
 2. Nommez-le d'après son usage, comme l'ordinateur portable ou Claude, et choisissez **Lecture seule** ou **Lecture et écriture**.
 3. Copiez le jeton. Mitra n'en garde qu'une empreinte, il n'est donc affiché que cette fois.
 
-Un jeton agit en votre nom jusqu'à ce que vous le révoquiez dans la même liste, qui indique aussi quand chacun a servi pour la dernière fois. Un jeton en lecture seule n'offre à l'outil que ce qui lit.
+Un jeton agit en votre nom jusqu'à ce que vous le révoquiez dans la même liste, qui indique aussi quand chacun a servi pour la dernière fois. Un jeton en lecture seule n'offre à l'outil que ce qui lit. Le même jeton fonctionne aussi pour les scripts et automatisations qui appellent directement l'API de Mitra, envoyé comme `Authorization: Bearer mitra_…` ; un jeton en lecture seule ne peut là aussi que lire.
 
 Sans connexion, Mitra est pour une seule personne et ne demande aucun jeton : l'adresse suffit. Toute personne qui peut atteindre cette adresse peut alors s'en servir, gardez donc un tel serveur privé.
 

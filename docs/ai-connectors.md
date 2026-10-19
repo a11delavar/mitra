@@ -20,7 +20,7 @@ Where people [sign in](sso.md), a tool needs an access token:
 2. Name it after what it is for, such as the laptop or Claude, and choose **Read only** or **Read and write**.
 3. Copy the token. Mitra keeps only a fingerprint of it, so it is shown this once.
 
-A token stands for you until you revoke it in the same list, which also shows when each was last used. A read-only token offers the tool only what reads.
+A token stands for you until you revoke it in the same list, which also shows when each was last used. A read-only token offers the tool only what reads. The same token works for scripts and automations that call Mitra's API directly, sent as `Authorization: Bearer mitra_…`; a read-only one can only read there too.
 
 Without sign-in, Mitra is for one person and asks for no token: the address is enough. Anyone who can reach that address can then use it, so keep such a server private.
 

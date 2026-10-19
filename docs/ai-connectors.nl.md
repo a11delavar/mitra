@@ -20,7 +20,7 @@ Waar mensen [inloggen](sso.md), heeft een tool een toegangstoken nodig:
 2. Geef het een naam naar waarvoor het dient, zoals je laptop of Claude, en kies **Alleen lezen** of **Lezen en schrijven**.
 3. Kopieer het token. Mitra bewaart er alleen een vingerafdruk van, dus je ziet het maar deze ene keer.
 
-Een token treedt namens jou op tot je het intrekt in dezelfde lijst, die ook laat zien wanneer elk token voor het laatst is gebruikt. Met een token dat alleen mag lezen, krijgt de tool alleen de functies die iets lezen.
+Een token treedt namens jou op tot je het intrekt in dezelfde lijst, die ook laat zien wanneer elk token voor het laatst is gebruikt. Met een token dat alleen mag lezen, krijgt de tool alleen de functies die iets lezen. Hetzelfde token werkt ook voor scripts en automatiseringen die de API van Mitra rechtstreeks aanroepen, verstuurd als `Authorization: Bearer mitra_…`; een token dat alleen mag lezen, kan ook daar alleen lezen.
 
 Zonder inloggen is Mitra voor één persoon en vraagt het om geen token: het adres is genoeg. Iedereen die dat adres kan bereiken, kan het dan gebruiken, dus houd zo'n server privé.
 

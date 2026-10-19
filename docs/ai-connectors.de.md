@@ -20,7 +20,7 @@ Wo man sich [anmeldet](sso.md), braucht ein Werkzeug ein Zugriffstoken:
 2. Benenne es nach seinem Zweck, etwa nach dem Laptop oder nach Claude, und wähl **Nur lesen** oder **Lesen und schreiben**.
 3. Kopiere das Token. Mitra behält davon nur einen Fingerabdruck, deshalb wird es nur dieses eine Mal angezeigt.
 
-Ein Token steht für dich, bis du es in derselben Liste widerrufst, die auch zeigt, wann jedes zuletzt benutzt wurde. Ein Token, das nur lesen darf, bietet dem Werkzeug nur an, was liest.
+Ein Token steht für dich, bis du es in derselben Liste widerrufst, die auch zeigt, wann jedes zuletzt benutzt wurde. Ein Token, das nur lesen darf, bietet dem Werkzeug nur an, was liest. Dasselbe Token funktioniert auch für Skripte und Automatisierungen, die Mitras API direkt aufrufen, gesendet als `Authorization: Bearer mitra_…`; ein Token nur zum Lesen kann auch dort nur lesen.
 
 Ohne Anmeldung ist Mitra für eine Person gedacht und fragt nach keinem Token: Die Adresse genügt. Dann kann aber jeder, der diese Adresse erreicht, sie benutzen, halte einen solchen Server also privat.
 

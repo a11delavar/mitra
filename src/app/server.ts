@@ -80,8 +80,8 @@ if (router) {
 
 // Unauthenticated health check endpoint for orchestrators.
 app.use('/api/health', healthRouter)
-// Agents sign in by their access token, and only to their endpoint.
-app.use('/api/mcp', accessTokenMiddleware)
+// Agents and automations sign in by their access token.
+app.use('/api', accessTokenMiddleware)
 app.use(authentication.middleware)
 
 app.use('/api/events', eventsRouter)

@@ -20,7 +20,7 @@ Khi mọi người [đăng nhập](sso.md), một công cụ cần có mã truy 
 2. Đặt tên theo mục đích sử dụng, chẳng hạn laptop hoặc Claude, và chọn **Chỉ đọc** hoặc **Đọc và ghi**.
 3. Sao chép mã. Mitra chỉ giữ dấu vân tay của mã, nên mã chỉ hiện một lần này.
 
-Một mã đại diện cho bạn cho đến khi bạn thu hồi nó trong cùng danh sách, nơi cũng cho biết lần dùng gần nhất của từng mã. Mã chỉ đọc chỉ cho công cụ những gì thuộc về đọc.
+Một mã đại diện cho bạn cho đến khi bạn thu hồi nó trong cùng danh sách, nơi cũng cho biết lần dùng gần nhất của từng mã. Mã chỉ đọc chỉ cho công cụ những gì thuộc về đọc. Cùng một mã cũng dùng được cho các script và tác vụ tự động gọi thẳng API của Mitra, gửi dưới dạng `Authorization: Bearer mitra_…`; mã chỉ đọc ở đó cũng chỉ đọc được.
 
 Khi không đăng nhập, Mitra dành cho một người và không đòi mã: chỉ cần địa chỉ. Khi đó bất kỳ ai truy cập được địa chỉ đó đều dùng được, nên hãy giữ máy chủ như vậy ở chế độ riêng tư.
 
