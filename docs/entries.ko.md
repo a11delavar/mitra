@@ -46,7 +46,7 @@ description: "항목 편집기를 열고 일정이나 작업에 담을 수 있�
 
 **삭제**는 항목을 지웁니다. 편집기가 열려 있을 때는 입력란에 입력하는 중이 아니라면 <kbd>Delete</kbd>나 <kbd>Backspace</kbd>로도 지울 수 있습니다. 항목이 반복되거나 하위 작업이 있으면 Mitra가 어느 것을 지울지 묻습니다.
 
-Notion, Todoist, Tempo에서 온 항목에는 **Notion에서 열기**, **Todoist에서 열기**, **Jira에서 열기**도 있어서 항목을 원래 있던 곳에서 열 수 있습니다.
+Notion, Todoist, TickTick, Tempo에서 온 항목에는 **Notion에서 열기**, **Todoist에서 열기**, **TickTick에서 열기**, **Jira에서 열기**도 있어서 항목을 원래 있던 곳에서 열 수 있습니다.
 
 ## 제목과 시간
 

@@ -18,7 +18,7 @@ description: "위치 필드가 장소를 제안하는 방식, 무엇을 어디�
 
 Photon은 Mitra가 영어, 독일어, 프랑스어 중 하나로 설정되어 있으면 그 언어로, 그 밖에는 현지 언어로 장소 이름을 표시합니다.
 
-[Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [Tempo](integrations/tempo.md) 캘린더에는 위치가 없으므로, 그 항목에는 위치 필드가 없습니다.
+[Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md), [Tempo](integrations/tempo.md) 캘린더에는 위치가 없으므로, 그 항목에는 위치 필드가 없습니다.
 
 ## 개인정보 보호
 

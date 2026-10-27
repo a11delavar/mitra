@@ -18,7 +18,7 @@ description: "كيف يقترح حقل الموقع أماكن، وما الذي
 
 يسمّي Photon الأماكن بالإنجليزية أو الألمانية أو الفرنسية عندما تكون لغة Mitra إحداها، وباللغة المحلية في غير ذلك.
 
-لا تحتوي تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[Tempo](integrations/tempo.md) على موقع، لذا لا يوجد حقل موقع في عناصرها.
+لا تحتوي تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[TickTick](integrations/ticktick.md) و[Tempo](integrations/tempo.md) على موقع، لذا لا يوجد حقل موقع في عناصرها.
 
 ## الخصوصية
 

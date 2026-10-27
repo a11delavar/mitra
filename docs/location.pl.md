@@ -18,7 +18,7 @@ W podpowiedziach pierwszeństwo mają miejsca w pobliżu. Gdy po raz pierwszy kl
 
 Photon podaje nazwy miejsc po angielsku, niemiecku lub francusku, gdy aplikacja Mitra używa jednego z tych języków, a w pozostałych przypadkach w języku lokalnym.
 
-Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) i [Tempo](integrations/tempo.md) nie przechowują lokalizacji, więc ich wpisy nie mają pola lokalizacji.
+Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) i [Tempo](integrations/tempo.md) nie przechowują lokalizacji, więc ich wpisy nie mają pola lokalizacji.
 
 ## Prywatność
 

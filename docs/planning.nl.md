@@ -131,3 +131,4 @@ Elke wijziging wordt direct opgeslagen in de agenda waar de taak bij hoort.
 - **[Agendaservers](integrations/caldav.md)** ondersteunen ook alles. Andere apps die dezelfde agenda gebruiken, zien het begin en de vervaldatum van de taak.
 - **[Notion](integrations/notion.md)** ondersteunt tijdvakken, maar geen randvoorwaarden, omdat een Notion-database per taak maar één datum bijhoudt.
 - **[Todoist](integrations/todoist.md)** ondersteunt alles: de datum van een taak is het tijdvak, de duur de geschatte duur en de deadline de vervaldatum. Todoist bewaart deadlines alleen in de abonnementen Pro en Business, en dan alleen de dag.
+- **[TickTick](integrations/ticktick.md)** ondersteunt tijdvakken, maar geen randvoorwaarden, omdat een TickTick-taak maar één datum bijhoudt.

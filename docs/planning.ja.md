@@ -131,3 +131,4 @@ Mitra は丸ごとの日で数えるので、今朝が期日のタスクが期�
 - [**カレンダーサーバー**](integrations/caldav.md)もすべてに対応します。同じカレンダーを使う他のアプリにもタスクの開始と期日が見えます。
 - [**Notion**](integrations/notion.md)はスケジュールに対応しますが、制約には対応しません。Notion のデータベースはタスクごとに 1 つの日付しか持たないためです。
 - [**Todoist**](integrations/todoist.md)はすべてに対応します。タスクの日付がスケジュール、所要時間が見積もり、締め切りが期日です。Todoist が締め切りを保持するのは Pro と Business プランだけで、日単位のみです。
+- [**TickTick**](integrations/ticktick.md)はスケジュールに対応しますが、制約には対応しません。TickTick のタスクは 1 つの日付しか持たないためです。

@@ -24,7 +24,7 @@ docker compose up -d
 
 ## Máy chủ cần thiết lập gì
 
-Gần như không có gì. Mọi người tự thêm [lịch Mitra](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Lịch Apple](integrations/apple.md), [lịch đăng ký](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) và [Tempo](integrations/tempo.md) ngay trong ứng dụng.
+Gần như không có gì. Mọi người tự thêm [lịch Mitra](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Lịch Apple](integrations/apple.md), [lịch đăng ký](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) và [Tempo](integrations/tempo.md) ngay trong ứng dụng.
 
 Hai thứ cần thông tin xác thực mà bạn phải đăng ký với bên khác trước: [Google Lịch](integrations/google.md) (`MITRA_GOOGLE_*`) và [đăng nhập](sso.md) (`MITRA_OIDC_*`).
 

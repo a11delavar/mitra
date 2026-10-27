@@ -43,7 +43,7 @@ Een afspraak kan de taken bevatten die ernaartoe leiden, zoals een reis met de b
 
 Een taak zonder subtaken en zonder checklist kan een voortgang hebben die je zelf instelt. Klik met de rechtermuisknop op het selectievakje, of <kbd>Alt</kbd>-klik erop, en sleep **Voortgang** in stappen van 5%. Bij 100% wordt de taak **Klaar**. Onder de 100% gaat een taak die klaar is terug naar **Bezig**, of naar **Te doen** bij 0%. Met het **✕** naast de waarde wis je die.
 
-De agenda moet voortgang kunnen opslaan: [agendaservers](integrations/caldav.md), [Apple Agenda](integrations/apple.md) en [Mitra-agenda's](integrations/mitra.md) kunnen dat. Google Agenda, Notion, Todoist en Tempo kunnen dat niet, dus hun taken hebben geen schuifregelaar **Voortgang**.
+De agenda moet voortgang kunnen opslaan: [agendaservers](integrations/caldav.md), [Apple Agenda](integrations/apple.md) en [Mitra-agenda's](integrations/mitra.md) kunnen dat. Google Agenda, Notion, Todoist, TickTick en Tempo kunnen dat niet, dus hun taken hebben geen schuifregelaar **Voortgang**.
 
 ## Een boom van taken afronden
 
@@ -64,5 +64,6 @@ Een koppeling wordt bij de subtaak opgeslagen, in de agenda van dat item zelf. [
 
 - In [Notion](integrations/notion.md) komt een koppeling naar een taak in dezelfde database in de bijbehorende relatie-eigenschap terecht, zoals ‘Parent task’. Koppelingen naar al het andere bewaart Mitra zelf.
 - In [Todoist](integrations/todoist.md) wordt een bovenliggende taak die een taak van hetzelfde Todoist-account is, ook in Todoist opgeslagen, en daarmee verhuist de subtaak naar het project van die bovenliggende taak. Koppelingen naar al het andere bewaart Mitra zelf.
+- In [TickTick](integrations/ticktick.md) wordt een bovenliggende taak die een taak van hetzelfde TickTick-account is, ook in TickTick opgeslagen. Koppelingen naar al het andere bewaart Mitra zelf.
 - [Google Agenda](integrations/google.md) laat koppelingen weg, dus een item in een Google-agenda kan geen bovenliggende taak krijgen. Items in andere agenda's kunnen er wel naar koppelen.
 - [Agenda-abonnementen](integrations/subscriptions.md) zijn alleen-lezen, en [Tempo](integrations/tempo.md) heeft geen koppelingen.

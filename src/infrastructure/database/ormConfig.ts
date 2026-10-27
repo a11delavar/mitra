@@ -11,7 +11,7 @@ import { File } from '#features/files/File.js'
 import { Routine } from '#features/routines/Routine.js'
 import { RoutineSubscriber } from '#features/routines/server/RoutineSubscriber.js'
 import { Integration } from '#integrations'
-import { MitraCalendar, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, Tempo } from '#integrations/registerIntegrations.js'
+import { MitraCalendar, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, TickTick, Tempo } from '#integrations/registerIntegrations.js'
 import { Demo } from '#integrations/demo/Demo.js'
 import { children } from '#infrastructure/model'
 import { State } from './State.js'
@@ -20,7 +20,7 @@ import { migrations, nameOf } from './migrations/index.js'
 /** ORM configuration shared between runtime (orm.ts) and migration CLI. */
 export function ormConfig(dbName: string) {
 	return defineConfig({
-		entities: [User, Identity, Integration, MitraCalendar, Demo, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, Tempo, SourceGroup, Source, Entry, EntryRelation, NotificationSubscription, WebPushSubscription, Session, AccessToken, File, EntryFile, Routine, State],
+		entities: [User, Identity, Integration, MitraCalendar, Demo, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, TickTick, Tempo, SourceGroup, Source, Entry, EntryRelation, NotificationSubscription, WebPushSubscription, Session, AccessToken, File, EntryFile, Routine, State],
 		subscribers: [children.subscriber, RoutineSubscriber],
 		dbName,
 		extensions: [Migrator],

@@ -24,7 +24,7 @@ docker compose up -d
 
 ## Co trzeba skonfigurować na serwerze
 
-Prawie nic. [Kalendarze Mitra](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Kalendarz Apple](integrations/apple.md), [subskrypcje kalendarzy](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) i [Tempo](integrations/tempo.md) użytkownicy dodają sami, w aplikacji.
+Prawie nic. [Kalendarze Mitra](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Kalendarz Apple](integrations/apple.md), [subskrypcje kalendarzy](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) i [Tempo](integrations/tempo.md) użytkownicy dodają sami, w aplikacji.
 
 Dwie rzeczy wymagają danych uwierzytelniających, które trzeba najpierw zarejestrować u kogoś innego: [Kalendarz Google](integrations/google.md) (`MITRA_GOOGLE_*`) i [logowanie](sso.md) (`MITRA_OIDC_*`).
 

@@ -39,7 +39,7 @@ Załączniki przechowują kalendarze z [serwera CalDAV](integrations/caldav.md) 
 
 Plik może też pojawić się w opisie: przycisk obrazu lub linku w jego wierszu dodaje go na końcu tekstu: obraz jako grafikę, a każdy inny plik jako link. Usunięcie załącznika usuwa go także z opisu.
 
-W [kalendarzu Google](integrations/google.md) załącznikami są pliki z Dysku Google dołączone w aplikacji Kalendarz Google: Mitra je pokazuje, ale nie może ich dodawać ani usuwać. Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) i [Tempo](integrations/tempo.md) nie mają wiersza załączników. Przeniesienie wpisu z załącznikami do któregoś z nich usuwa jego pliki, a Mitra uprzedza cię o tym, zanim cokolwiek zostanie przeniesione.
+W [kalendarzu Google](integrations/google.md) załącznikami są pliki z Dysku Google dołączone w aplikacji Kalendarz Google: Mitra je pokazuje, ale nie może ich dodawać ani usuwać. Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) i [Tempo](integrations/tempo.md) nie mają wiersza załączników. Przeniesienie wpisu z załącznikami do któregoś z nich usuwa jego pliki, a Mitra uprzedza cię o tym, zanim cokolwiek zostanie przeniesione.
 
 > [!NOTE]
 > Załączniki dodane przez inne aplikacje również pojawiają się w aplikacji Mitra, w tym pliki, które przechowuje sam twój serwer kalendarza i które otwierają się pod jego własnym adresem. Mitra zostawia załączniki, których nie rozpoznaje, dokładnie takimi, jakie są, więc edycja wpisu w aplikacji Mitra nigdy nie zmienia załączników innej aplikacji.

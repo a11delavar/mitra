@@ -18,7 +18,7 @@ Staat het item in een agenda van een [agendaserver](integrations/caldav.md), [Go
 
 In een [Mitra-agenda](integrations/mitra.md) zit geen server achter de agenda, dus de lijst houdt alleen bij wie erbij betrokken is. Niemand wordt uitgenodigd en er komen geen antwoorden binnen.
 
-Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) en [Tempo](integrations/tempo.md) kunnen geen deelnemers bevatten, dus hun items hebben geen rij voor deelnemers. In een [agenda-abonnement](integrations/subscriptions.md) kun je de deelnemers wel zien, maar niet wijzigen, omdat de agenda alleen-lezen is.
+Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) en [Tempo](integrations/tempo.md) kunnen geen deelnemers bevatten, dus hun items hebben geen rij voor deelnemers. In een [agenda-abonnement](integrations/subscriptions.md) kun je de deelnemers wel zien, maar niet wijzigen, omdat de agenda alleen-lezen is.
 
 ## Mensen toevoegen
 
@@ -59,5 +59,5 @@ Bij een item dat iemand anders organiseert, kun je geen mensen toevoegen, verwij
 - Blijft iedereen in afwachting en is er geen uitnodiging aangekomen, dan staat het item in een Mitra-agenda, of verstuurt de agendaserver geen uitnodigingen. Controleer de server door dezelfde mensen uit te nodigen vanuit de eigen app van de aanbieder.
 - Is er een antwoord binnengekomen maar is de badge niet veranderd, wacht dan op de volgende synchronisatie van Mitra, want antwoorden komen via de agendaserver binnen.
 - Kun je nergens mensen toevoegen, dan organiseert iemand anders het item, of is de agenda alleen-lezen.
-- Heeft het item geen rij voor deelnemers, dan kan de agenda geen deelnemers bevatten, zoals bij Notion, Todoist en Tempo.
+- Heeft het item geen rij voor deelnemers, dan kan de agenda geen deelnemers bevatten, zoals bij Notion, Todoist, TickTick en Tempo.
 - Ontbreekt een vergaderruimte in de lijst, dan is dat bewust: ruimtes en apparatuur zijn geen mensen, dus Mitra laat ze weg.

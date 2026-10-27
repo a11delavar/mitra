@@ -67,8 +67,8 @@ To, co powtarza się często, na przykład codzienny trening, w widokach miesią
 
 ## Które kalendarze obsługują powtarzanie
 
-[Kalendarze przechowywane w aplikacji Mitra](integrations/mitra.md) i [serwery kalendarzy](integrations/caldav.md), w tym Google i Apple, obsługują wpisy cykliczne. Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) i [Tempo](integrations/tempo.md) ich nie obsługują, więc ich edytor nie ma wiersza **Powtarzanie**, a edytor serii nie proponuje ich jako kalendarza. Zadanie cykliczne z Todoist pojawia się pod swoją najbliższą datą: gdy je ukończysz, przesuwa się na kolejną, tak jak w Todoist, a jego regułę zmienia się tylko w Todoist.
+[Kalendarze przechowywane w aplikacji Mitra](integrations/mitra.md) i [serwery kalendarzy](integrations/caldav.md), w tym Google i Apple, obsługują wpisy cykliczne. Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) i [Tempo](integrations/tempo.md) ich nie obsługują, więc ich edytor nie ma wiersza **Powtarzanie**, a edytor serii nie proponuje ich jako kalendarza. Zadanie cykliczne z Todoist lub TickTick pojawia się pod swoją najbliższą datą: gdy je ukończysz, przesuwa się na kolejną, tak jak w Todoist i TickTick, a jego regułę zmienia się tylko tam.
 
 Gdy [przenosisz wszystkie wpisy kalendarza](calendars.md#move-or-copy-every-entry-to-another-calendar) do takiego, który nie obsługuje powtarzania, Mitra pyta, co zrobić z wpisami cyklicznymi. **Zostaw je tutaj** zostawia je tam, gdzie są. **Rozbij na pojedyncze wpisy** zapisuje każde wystąpienie z nadchodzącego roku jako osobny wpis, który już się nie powtarza.
 
-[Dostępność](availability.md) również jest wpisem cyklicznym i na początku powtarza się co tydzień. Z tego samego powodu nie może istnieć w kalendarzach Notion, Todoist ani Tempo.
+[Dostępność](availability.md) również jest wpisem cyklicznym i na początku powtarza się co tydzień. Z tego samego powodu nie może istnieć w kalendarzach Notion, Todoist, TickTick ani Tempo.

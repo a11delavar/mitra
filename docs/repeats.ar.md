@@ -67,8 +67,8 @@ description: "اجعل عنصرًا يتكرر، وغيّر تكرارًا وا�
 
 ## التقويمات التي تدعم التكرار
 
-[التقويمات المحفوظة في Mitra](integrations/mitra.md) و[خوادم التقويم](integrations/caldav.md)، ومنها Google وApple، تحفظ العناصر المتكررة. أما تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[Tempo](integrations/tempo.md) فلا تستطيع ذلك، لذا ليس في محررها صف **التكرار**، ولا يعرضها محرر السلسلة تقويمًا لها. وتظهر المهمة المتكررة في Todoist في تاريخها القادم: إكمالها ينقلها إلى التاريخ الذي يليه، كما يفعل Todoist، ولا تُغيَّر قاعدة تكرارها إلا في Todoist.
+[التقويمات المحفوظة في Mitra](integrations/mitra.md) و[خوادم التقويم](integrations/caldav.md)، ومنها Google وApple، تحفظ العناصر المتكررة. أما تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[TickTick](integrations/ticktick.md) و[Tempo](integrations/tempo.md) فلا تستطيع ذلك، لذا ليس في محررها صف **التكرار**، ولا يعرضها محرر السلسلة تقويمًا لها. وتظهر المهمة المتكررة في Todoist أو TickTick في تاريخها القادم: إكمالها ينقلها إلى التاريخ الذي يليه، كما يفعل Todoist وTickTick، ولا تُغيَّر قاعدة تكرارها إلا فيهما.
 
 حين [تنقل كل عناصر تقويم](calendars.md#move-or-copy-every-entry-to-another-calendar) إلى تقويم لا يدعم التكرار، يسألك Mitra عما يفعله بالعناصر المتكررة. **إبقاؤها هنا** يتركها حيث هي. و**تفكيك إلى عناصر منفردة** يكتب كل تكرار في السنة القادمة عنصرًا منفصلًا لا يتكرر.
 
-[التوفر](availability.md) عنصر متكرر أيضًا، ويبدأ أسبوعيًا. ولهذا السبب نفسه، لا يمكن أن يكون في تقويمات Notion أو Todoist أو Tempo.
+[التوفر](availability.md) عنصر متكرر أيضًا، ويبدأ أسبوعيًا. ولهذا السبب نفسه، لا يمكن أن يكون في تقويمات Notion أو Todoist أو TickTick أو Tempo.

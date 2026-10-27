@@ -41,6 +41,7 @@ Kies je een tijdzone voor zo'n item, dan krijgt het die tijdzone en behoudt het 
 - **Agenda's die in Mitra zijn opgeslagen**, [agendaservers](integrations/caldav.md) en [Google Agenda](integrations/google.md) bewaren de tijdzone van elk item, en andere apps zien die ook. Mitra en agendaservers bewaren ook tijden die overal hetzelfde zijn. Google Agenda kent die niet, dus verplaats je zo'n item daarheen, dan krijgt het een vaste tijdzone.
 - **[Notion](integrations/notion.md)** kent geen tijdzones. De tijden worden in jouw tijdzone getoond, en de editor heeft geen tijdzoneregel.
 - **[Todoist](integrations/todoist.md)** bewaart de tijdzone van elke taak, of [overal dezelfde tijd](#same-time-everywhere) voor wat Todoist een zwevende tijd noemt.
+- **[TickTick](integrations/ticktick.md)** bewaart de tijdzone van elke taak, of [overal dezelfde tijd](#same-time-everywhere) voor wat TickTick een zwevende tijd noemt.
 - **[Tempo](integrations/tempo.md)** leest worklogs in de tijdzone van je Jira-profiel, en ook hier heeft de editor geen tijdzoneregel.
 - **[Abonnementen](integrations/subscriptions.md)** zijn alleen-lezen: je ziet de tijdzone van een item en kunt tussen de twee tijden wisselen, maar je kunt de tijdzone niet wijzigen.
 

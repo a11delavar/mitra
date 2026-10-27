@@ -49,7 +49,7 @@ description: 仕事や勉強などのために確保している時間をカレ�
 
 項目を追加できるカレンダーなら、[Mitra](integrations/mitra.md) カレンダーを含め、対応可能時間を置けます。次は例外です:
 
-- [Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[Tempo](integrations/tempo.md) のカレンダー。項目を繰り返せないため。
+- [Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[TickTick](integrations/ticktick.md)、[Tempo](integrations/tempo.md) のカレンダー。項目を繰り返せないため。
 - [カレンダー購読](integrations/subscriptions.md)のような読み取り専用カレンダー。
 
 対応可能時間はカレンダーと運命を共にします。カレンダーを削除したり、所属するアカウントとの接続を切ったりすると、その対応可能時間も削除されます。

@@ -39,7 +39,7 @@ description: 给日程或任务添加文件。Mitra 把文件保存在你的服�
 
 文件也可以出现在描述中：点击附件那一行上的图片或链接按钮，就会把它添加到文本末尾，图片以图片形式插入，其他文件则以链接形式插入。移除附件时，描述中的这些内容也会一并移除。
 
-在 [Google 日历](integrations/google.md)中，附件是在 Google 日历中附加的 Google 云端硬盘文件：Mitra 会显示它们，但无法添加或移除。[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md) 和 [Tempo](integrations/tempo.md) 日历没有附件这一行。把带附件的条目移动到这些日历中会丢失它的文件，Mitra 会在移动之前提醒你。
+在 [Google 日历](integrations/google.md)中，附件是在 Google 日历中附加的 Google 云端硬盘文件：Mitra 会显示它们，但无法添加或移除。[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[TickTick](integrations/ticktick.md) 和 [Tempo](integrations/tempo.md) 日历没有附件这一行。把带附件的条目移动到这些日历中会丢失它的文件，Mitra 会在移动之前提醒你。
 
 > [!NOTE]
 > 其他应用添加的附件也会显示在 Mitra 中，包括日历服务器自己存储的文件，这些文件通过该服务器自己的地址打开。Mitra 会原样保留它无法识别的附件，因此在 Mitra 中编辑条目永远不会改动其他应用的附件。

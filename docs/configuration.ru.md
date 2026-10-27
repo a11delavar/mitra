@@ -24,7 +24,7 @@ docker compose up -d
 
 ## Что нужно настроить на сервере
 
-Почти ничего. [Календари Mitra](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Календарь Apple](integrations/apple.md), [подписки на календари](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) и [Tempo](integrations/tempo.md) пользователи добавляют сами, прямо в приложении.
+Почти ничего. [Календари Mitra](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Календарь Apple](integrations/apple.md), [подписки на календари](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) и [Tempo](integrations/tempo.md) пользователи добавляют сами, прямо в приложении.
 
 Только для двух вещей нужны учётные данные, которые сначала нужно зарегистрировать у стороннего сервиса: для [Google Календаря](integrations/google.md) (`MITRA_GOOGLE_*`) и для [входа в систему](sso.md) (`MITRA_OIDC_*`).
 

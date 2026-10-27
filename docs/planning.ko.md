@@ -131,3 +131,4 @@ Mitra는 하루 단위로 세므로, 오늘 아침이 마감인 작업은 내일
 - [**캘린더 서버**](integrations/caldav.md) 역시 모든 기능을 지원합니다. 같은 캘린더를 쓰는 다른 앱에서도 작업의 시작과 마감일이 보입니다.
 - [**Notion**](integrations/notion.md) 캘린더는 일정은 지원하지만 제약 조건은 지원하지 않습니다. Notion 데이터베이스는 작업마다 날짜를 하나만 담기 때문입니다.
 - [**Todoist**](integrations/todoist.md) 캘린더는 모든 기능을 지원합니다. 작업의 날짜가 일정이 되고, 소요 시간이 예상 시간, 기한이 마감일이 됩니다. Todoist는 Pro와 Business 요금제에서만 기한을 보관하며, 날짜만 보관합니다.
+- [**TickTick**](integrations/ticktick.md) 캘린더는 일정은 지원하지만 제약 조건은 지원하지 않습니다. TickTick 작업은 날짜를 하나만 담기 때문입니다.

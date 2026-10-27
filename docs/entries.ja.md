@@ -46,7 +46,7 @@ description: "項目エディターを開き、予定やタスクが持てるす
 
 **削除**は項目を削除します。エディターが開いている間は、フィールドに入力中でなければ <kbd>Delete</kbd> または <kbd>Backspace</kbd> でも削除できます。項目が繰り返しだったりサブタスクを持っていたりする場合は、どれを指すか Mitra が尋ねます。
 
-Notion、Todoist、Tempo 由来の項目には、それぞれ **Notionで開く**、**Todoistで開く**、**Jiraで開く**もあり、元のアプリで開けます。
+Notion、Todoist、TickTick、Tempo 由来の項目には、それぞれ **Notionで開く**、**Todoistで開く**、**TickTickで開く**、**Jiraで開く**もあり、元のアプリで開けます。
 
 ## タイトルと時刻
 

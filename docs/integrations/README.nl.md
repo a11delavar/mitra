@@ -1,6 +1,6 @@
 ---
 title: Integraties
-description: Bewaar agenda's in Mitra zelf, of verbind CalDAV, Google Agenda, Apple Agenda, agenda-abonnementen, Notion, Todoist en Tempo, en lees hoe synchroniseren werkt.
+description: Bewaar agenda's in Mitra zelf, of verbind CalDAV, Google Agenda, Apple Agenda, agenda-abonnementen, Notion, Todoist, TickTick en Tempo, en lees hoe synchroniseren werkt.
 sidebar:
   label: Overzicht
 ---
@@ -25,6 +25,7 @@ Voor allebei kies je **Integratie toevoegen** onderaan de zijbalk.
 | [Agenda-abonnementen](subscriptions.md) | Een gepubliceerde `webcal://`- of `.ics`-feed, alleen-lezen | Niet nodig |
 | [Notion](notion.md) | Taken uit weergaven van Notion-databases | Niet nodig |
 | [Todoist](todoist.md) | De taken van je Todoist-projecten | Niet nodig |
+| [TickTick](ticktick.md) | De taken van je TickTick-lijsten | Niet nodig |
 | [Tempo](tempo.md) | De uren die je op Jira-issues boekt | Niet nodig |
 
 Elke aanbieder slaat andere dingen op. Taken in Notion kunnen bijvoorbeeld niet terugkeren, en een worklog in Tempo heeft geen locatie. Mitra verbergt de velden die een agenda niet kan opslaan, zodat niets wat je typt bij de volgende synchronisatie verdwijnt.
@@ -38,11 +39,11 @@ Daarna synchroniseert de server zelfstandig op de achtergrond. Zolang iemand Mit
 | | Zolang Mitra open is | Zolang niemand het open heeft |
 | --- | --- | --- |
 | CalDAV en Apple Agenda | elke 10 seconden | elke 5 minuten |
-| Google Agenda, Notion, Todoist en Tempo | ongeveer eens per minuut | elke 5 minuten |
+| Google Agenda, Notion, Todoist, TickTick en Tempo | ongeveer eens per minuut | elke 5 minuten |
 | Agenda-abonnementen | elke 15 minuten | elke 15 minuten |
 | Mitra-agenda's | niets te synchroniseren | niets te synchroniseren |
 
-Google, Notion, Todoist en Tempo beperken hoe vaak apps ze mogen aanroepen, daarom zijn die trager. Open je Mitra, dan synchroniseert elk account dat aan de beurt is meteen, dus er is geen vernieuwknop om op te drukken.
+Google, Notion, Todoist en Tempo beperken hoe vaak apps ze mogen aanroepen, en TickTick vertelt apps niet wat er is veranderd, daarom zijn die trager. Open je Mitra, dan synchroniseert elk account dat aan de beurt is meteen, dus er is geen vernieuwknop om op te drukken.
 
 Wijzigingen gaan beide kanten op. Als je een item maakt, bewerkt, verplaatst of verwijdert, schrijft Mitra dat terug naar de agenda waar het bij hoort. Als één account een fout geeft, houdt dat de andere niet op: Mitra probeert het een minuut later opnieuw.
 

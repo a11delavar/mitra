@@ -55,6 +55,6 @@ Khi một mục di chuyển như một phần của chuỗi, các công việc c
 Một liên kết được lưu cùng mục phải chờ, trong chính lịch của mục đó. [Máy chủ lịch](integrations/caldav.md), [Lịch Apple](integrations/apple.md) và [lịch Mitra](integrations/mitra.md) chứa được mọi liên kết, và trên máy chủ lịch, liên kết được ghi theo định dạng lịch chuẩn, nên các ứng dụng khác dùng cùng lịch đọc được.
 
 - Trong [Notion](integrations/notion.md), liên kết đến một công việc trong cùng cơ sở dữ liệu được ghi vào thuộc tính quan hệ tương ứng, chẳng hạn “Blocked by”. Mitra tự giữ các liên kết đến bất cứ thứ gì khác.
-- [Todoist](integrations/todoist.md) không có phụ thuộc, nên Mitra tự giữ chúng. Chúng sẽ mất nếu bạn ngắt kết nối tài khoản.
+- [Todoist](integrations/todoist.md) và [TickTick](integrations/ticktick.md) không có phụ thuộc, nên Mitra tự giữ chúng. Chúng sẽ mất nếu bạn ngắt kết nối tài khoản.
 - [Google Lịch](integrations/google.md) loại bỏ liên kết, nên một mục trong lịch Google không thể được gán thứ gì để chờ. Các mục ở lịch khác vẫn liên kết đến nó được.
 - [Lịch đăng ký](integrations/subscriptions.md) là chỉ đọc, và [Tempo](integrations/tempo.md) không có liên kết.

@@ -1,6 +1,6 @@
 ---
 title: 連携
-description: カレンダーを Mitra 自体に保存するか、CalDAV、Google カレンダー、Apple カレンダー、カレンダー購読、Notion、Todoist、Tempo を接続し、同期の仕組みを確認します。
+description: カレンダーを Mitra 自体に保存するか、CalDAV、Google カレンダー、Apple カレンダー、カレンダー購読、Notion、Todoist、TickTick、Tempo を接続し、同期の仕組みを確認します。
 sidebar:
   label: 概要
 ---
@@ -25,6 +25,7 @@ Mitra でカレンダーを管理する方法は2つあります。アカウン�
 | [カレンダー購読](subscriptions.md) | 公開された `webcal://` または `.ics` フィード。読み取り専用 | なし |
 | [Notion](notion.md) | Notion データベースビューのタスク | なし |
 | [Todoist](todoist.md) | Todoist プロジェクトのタスク | なし |
+| [TickTick](ticktick.md) | TickTick リストのタスク | なし |
 | [Tempo](tempo.md) | Jira課題に計上する作業時間 | なし |
 
 プロバイダーごとに保存できるものは異なります。たとえば Notion のタスクは繰り返せず、Tempo の作業記録には場所がありません。Mitra はカレンダーが保存できないフィールドを隠すので、入力した内容が次の同期で消えることはありません。
@@ -38,11 +39,11 @@ Mitra でカレンダーを管理する方法は2つあります。アカウン�
 | | Mitra を開いている間 | 誰も開いていない間 |
 | --- | --- | --- |
 | CalDAV と Apple カレンダー | 10秒ごと | 5分ごと |
-| Google カレンダー、Notion、Todoist、Tempo | 約1分ごと | 5分ごと |
+| Google カレンダー、Notion、Todoist、TickTick、Tempo | 約1分ごと | 5分ごと |
 | カレンダー購読 | 15分ごと | 15分ごと |
 | Mitra カレンダー | 同期不要 | 同期不要 |
 
-Google、Notion、Todoist、Tempo はアプリが呼び出せる頻度を制限しているため、同期が遅くなります。Mitra を開くと、同期の時期が来ているアカウントはすべてすぐに同期するので、更新ボタンを押す必要はありません。
+Google、Notion、Todoist、Tempo はアプリが呼び出せる頻度を制限しており、TickTick は何が変わったかをアプリに伝えないため、同期が遅くなります。Mitra を開くと、同期の時期が来ているアカウントはすべてすぐに同期するので、更新ボタンを押す必要はありません。
 
 変更は双方向に反映されます。項目を作成、編集、移動、削除すると、Mitra は所属先のカレンダーに書き戻します。1つのアカウントが失敗しても他を待たせることはなく、Mitra は1分後に再試行します。
 

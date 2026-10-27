@@ -49,7 +49,7 @@ Biểu tượng con mắt của một lịch trên thanh bên ẩn thời gian k
 
 Bất kỳ lịch nào bạn thêm được mục đều chứa được thời gian khả dụng, kể cả lịch [Mitra](integrations/mitra.md). Những lịch sau thì không:
 
-- Lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) và [Tempo](integrations/tempo.md), vì các mục của chúng không lặp lại được.
+- Lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) và [Tempo](integrations/tempo.md), vì các mục của chúng không lặp lại được.
 - Lịch chỉ đọc, như [lịch đăng ký](integrations/subscriptions.md).
 
 Thời gian khả dụng ở lại với lịch của nó. Xóa lịch, hoặc ngắt kết nối tài khoản chứa nó, cũng xóa thời gian khả dụng của lịch đó.

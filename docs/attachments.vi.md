@@ -39,7 +39,7 @@ Các lịch từ [máy chủ CalDAV](integrations/caldav.md) và [Lịch Apple](
 
 Một tệp cũng có thể xuất hiện trong phần mô tả: nút ảnh hoặc liên kết trên hàng của nó thêm tệp vào cuối văn bản, dưới dạng hình ảnh với ảnh và liên kết với các loại còn lại. Gỡ tệp đính kèm cũng gỡ luôn phần đó.
 
-Trong [lịch Google](integrations/google.md), tệp đính kèm là các tệp Google Drive được đính kèm trong Google Lịch: Mitra hiển thị chúng nhưng không thể thêm hay gỡ tệp nào. Các lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) và [Tempo](integrations/tempo.md) không có hàng tệp đính kèm. Chuyển một mục có tệp đính kèm vào bất kỳ lịch nào trong số này sẽ làm mất các tệp của nó, và Mitra sẽ báo cho bạn trước khi di chuyển.
+Trong [lịch Google](integrations/google.md), tệp đính kèm là các tệp Google Drive được đính kèm trong Google Lịch: Mitra hiển thị chúng nhưng không thể thêm hay gỡ tệp nào. Các lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) và [Tempo](integrations/tempo.md) không có hàng tệp đính kèm. Chuyển một mục có tệp đính kèm vào bất kỳ lịch nào trong số này sẽ làm mất các tệp của nó, và Mitra sẽ báo cho bạn trước khi di chuyển.
 
 > [!NOTE]
 > Tệp đính kèm do các ứng dụng khác thêm cũng hiện trong Mitra, kể cả các tệp mà chính máy chủ lịch của bạn lưu, những tệp này mở bằng địa chỉ riêng của máy chủ đó. Mitra giữ nguyên các tệp đính kèm mà nó không nhận ra, nên sửa một mục trong Mitra không bao giờ làm thay đổi tệp đính kèm của ứng dụng khác.

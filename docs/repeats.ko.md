@@ -67,8 +67,8 @@ description: "항목을 반복하게 만들고, 회차 하나나 시리즈 전�
 
 ## 반복을 지원하는 캘린더
 
-[Mitra에 저장되는 캘린더](integrations/mitra.md)와 Google, Apple을 포함한 [캘린더 서버](integrations/caldav.md)는 반복 항목을 담을 수 있습니다. [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [Tempo](integrations/tempo.md) 캘린더는 담을 수 없으므로 편집기에 **반복** 행이 없고, 시리즈의 편집기에서도 이 캘린더들을 고를 수 없습니다. Todoist에서 반복하는 작업은 다음 날짜에 표시됩니다. 완료하면 Todoist에서처럼 그다음 날짜로 넘어가며, 규칙은 계속 Todoist에서 바꿉니다.
+[Mitra에 저장되는 캘린더](integrations/mitra.md)와 Google, Apple을 포함한 [캘린더 서버](integrations/caldav.md)는 반복 항목을 담을 수 있습니다. [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md), [Tempo](integrations/tempo.md) 캘린더는 담을 수 없으므로 편집기에 **반복** 행이 없고, 시리즈의 편집기에서도 이 캘린더들을 고를 수 없습니다. Todoist나 TickTick에서 반복하는 작업은 다음 날짜에 표시됩니다. 완료하면 Todoist와 TickTick에서처럼 그다음 날짜로 넘어가며, 규칙은 계속 그쪽에서 바꿉니다.
 
 [캘린더의 모든 항목을](calendars.md#move-or-copy-every-entry-to-another-calendar) 반복을 지원하지 않는 캘린더로 옮기면 Mitra가 반복 항목을 어떻게 할지 묻습니다. **여기에 두기**는 그 항목들을 그대로 둡니다. **개별 항목으로 펼치기**는 앞으로 1년 동안의 모든 회차를 더 이상 반복하지 않는 별도의 항목으로 만듭니다.
 
-[가용 시간](availability.md)도 반복 항목이며 처음에는 매주 반복합니다. 같은 이유로 Notion, Todoist, Tempo 캘린더에는 둘 수 없습니다.
+[가용 시간](availability.md)도 반복 항목이며 처음에는 매주 반복합니다. 같은 이유로 Notion, Todoist, TickTick, Tempo 캘린더에는 둘 수 없습니다.

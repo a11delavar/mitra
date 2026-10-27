@@ -49,7 +49,7 @@ description: حدد الوقت الذي تخصصه للعمل أو الدراس�
 
 يمكن لأي تقويم تستطيع إضافة عناصر إليه أن يحتوي على توفر، ومنها تقويمات [Mitra](integrations/mitra.md). أما هذه فلا يمكنها:
 
-- تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[Tempo](integrations/tempo.md)، لأن عناصرها لا يمكن أن تتكرر.
+- تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[TickTick](integrations/ticktick.md) و[Tempo](integrations/tempo.md)، لأن عناصرها لا يمكن أن تتكرر.
 - التقويمات للقراءة فقط، مثل [الاشتراكات في التقويمات](integrations/subscriptions.md).
 
 يبقى التوفر مع تقويمه. فحذف التقويم، أو إلغاء ربط الحساب الذي ينتمي إليه، يحذف توفره أيضًا.

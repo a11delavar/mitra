@@ -24,7 +24,7 @@ docker compose up -d
 
 ## サーバーで必要な設定
 
-ほとんど何もありません。[Mitra カレンダー](integrations/mitra.md)、[CalDAV](integrations/caldav.md)、[Apple カレンダー](integrations/apple.md)、[カレンダー購読](integrations/subscriptions.md)、[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[Tempo](integrations/tempo.md) は、利用者がアプリ内で自分で追加します。
+ほとんど何もありません。[Mitra カレンダー](integrations/mitra.md)、[CalDAV](integrations/caldav.md)、[Apple カレンダー](integrations/apple.md)、[カレンダー購読](integrations/subscriptions.md)、[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[TickTick](integrations/ticktick.md)、[Tempo](integrations/tempo.md) は、利用者がアプリ内で自分で追加します。
 
 外部に登録する認証情報が必要なのは2つだけです: [Google カレンダー](integrations/google.md)(`MITRA_GOOGLE_*`)と[サインイン](sso.md)(`MITRA_OIDC_*`)。
 

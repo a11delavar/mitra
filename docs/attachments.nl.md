@@ -39,7 +39,7 @@ Agenda's van een [CalDAV-server](integrations/caldav.md) en van [Apple Agenda](i
 
 Een bestand kan ook in de beschrijving verschijnen: de knop voor een afbeelding of link in de rij van het bestand voegt het toe aan het einde van de tekst, als afbeelding bij afbeeldingen en als link bij de rest. Verwijder je de bijlage, dan verdwijnt dat ook.
 
-In een [Google-agenda](integrations/google.md) zijn de bijlagen de Google Drive-bestanden die in Google Agenda zijn toegevoegd: Mitra toont ze, maar kan er geen toevoegen of verwijderen. Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) en [Tempo](integrations/tempo.md) hebben geen rij voor bijlagen. Verplaats je een item met bijlagen naar een van deze agenda's, dan vervallen de bestanden, en Mitra laat je dat weten voordat er iets wordt verplaatst.
+In een [Google-agenda](integrations/google.md) zijn de bijlagen de Google Drive-bestanden die in Google Agenda zijn toegevoegd: Mitra toont ze, maar kan er geen toevoegen of verwijderen. Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) en [Tempo](integrations/tempo.md) hebben geen rij voor bijlagen. Verplaats je een item met bijlagen naar een van deze agenda's, dan vervallen de bestanden, en Mitra laat je dat weten voordat er iets wordt verplaatst.
 
 > [!NOTE]
 > Bijlagen die andere apps hebben toegevoegd, verschijnen ook in Mitra, ook bestanden die je agendaserver zelf bewaart en die met het eigen adres van die server worden geopend. Bijlagen die Mitra niet herkent, laat het precies zoals ze zijn, zodat het bewerken van een item in Mitra nooit de bijlagen van een andere app wijzigt.

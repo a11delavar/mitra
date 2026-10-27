@@ -24,7 +24,7 @@ docker compose up -d
 
 ## ما يلزم إعداده على الخادم
 
-لا شيء تقريبًا. يضيف المستخدمون بأنفسهم، داخل التطبيق، [تقويمات Mitra](integrations/mitra.md) و[CalDAV](integrations/caldav.md) و[تقويم Apple](integrations/apple.md) و[الاشتراكات في التقويمات](integrations/subscriptions.md) و[Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[Tempo](integrations/tempo.md).
+لا شيء تقريبًا. يضيف المستخدمون بأنفسهم، داخل التطبيق، [تقويمات Mitra](integrations/mitra.md) و[CalDAV](integrations/caldav.md) و[تقويم Apple](integrations/apple.md) و[الاشتراكات في التقويمات](integrations/subscriptions.md) و[Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[TickTick](integrations/ticktick.md) و[Tempo](integrations/tempo.md).
 
 أمران فقط يحتاجان إلى بيانات اعتماد تسجلها أولًا لدى جهة أخرى: [تقويم Google](integrations/google.md) (`MITRA_GOOGLE_*`) و[تسجيل الدخول](sso.md) (`MITRA_OIDC_*`).
 

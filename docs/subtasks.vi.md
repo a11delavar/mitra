@@ -43,7 +43,7 @@ Một sự kiện có thể chứa các công việc dẫn tới nó, như một
 
 Một công việc không có công việc con và không có danh sách kiểm tra có thể mang một tiến độ do bạn tự đặt. Nhấp chuột phải vào ô đánh dấu của nó, hoặc <kbd>Alt</kbd>-nhấp, rồi kéo **Tiến độ** theo bước 5%. Ở 100%, công việc chuyển thành **Xong**. Dưới 100%, một công việc đã xong quay lại **Đang làm**, hoặc **Cần làm** ở mức 0%. Nút **✕** bên cạnh giá trị sẽ xóa nó.
 
-Lịch phải lưu trữ được tiến độ: [máy chủ lịch](integrations/caldav.md), [Lịch Apple](integrations/apple.md) và [lịch Mitra](integrations/mitra.md) làm được. Google Lịch, Notion, Todoist và Tempo thì không, nên công việc của chúng không có thanh trượt **Tiến độ**.
+Lịch phải lưu trữ được tiến độ: [máy chủ lịch](integrations/caldav.md), [Lịch Apple](integrations/apple.md) và [lịch Mitra](integrations/mitra.md) làm được. Google Lịch, Notion, Todoist, TickTick và Tempo thì không, nên công việc của chúng không có thanh trượt **Tiến độ**.
 
 ## Hoàn thành một cây công việc
 
@@ -64,5 +64,6 @@ Một liên kết được lưu cùng công việc con, trong lịch riêng củ
 
 - Trong [Notion](integrations/notion.md), một liên kết đến công việc trong cùng cơ sở dữ liệu được ghi vào thuộc tính quan hệ tương ứng, như “Parent task”. Mitra tự giữ các liên kết đến mọi thứ khác.
 - Trong [Todoist](integrations/todoist.md), một công việc cha thuộc cùng tài khoản Todoist cũng được lưu trong Todoist, điều này chuyển công việc con vào dự án của công việc cha. Mitra tự giữ các liên kết đến mọi thứ khác.
+- Trong [TickTick](integrations/ticktick.md), một công việc cha thuộc cùng tài khoản TickTick cũng được lưu trong TickTick. Mitra tự giữ các liên kết đến mọi thứ khác.
 - [Google Lịch](integrations/google.md) bỏ các liên kết, nên một mục trong lịch Google không thể có mục cha. Các mục trong lịch khác vẫn có thể liên kết đến nó.
 - [Lịch đăng ký](integrations/subscriptions.md) chỉ đọc, và [Tempo](integrations/tempo.md) không có liên kết.

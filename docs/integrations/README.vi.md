@@ -1,6 +1,6 @@
 ---
 title: Tích hợp
-description: Giữ lịch ngay trong Mitra, hoặc kết nối CalDAV, Google Lịch, Lịch Apple, lịch đăng ký, Notion, Todoist và Tempo, và tìm hiểu cách đồng bộ hoạt động.
+description: Giữ lịch ngay trong Mitra, hoặc kết nối CalDAV, Google Lịch, Lịch Apple, lịch đăng ký, Notion, Todoist, TickTick và Tempo, và tìm hiểu cách đồng bộ hoạt động.
 sidebar:
   label: Tổng quan
 ---
@@ -25,6 +25,7 @@ Có hai cách để giữ một lịch trong Mitra. Bạn có thể lưu nó nga
 | [Lịch đăng ký](subscriptions.md) | Một nguồn cấp `webcal://` hoặc `.ics` đã công bố, chỉ đọc | Không cần |
 | [Notion](notion.md) | Công việc từ các chế độ xem cơ sở dữ liệu của Notion | Không cần |
 | [Todoist](todoist.md) | Công việc trong các dự án Todoist của bạn | Không cần |
+| [TickTick](ticktick.md) | Công việc trong các danh sách TickTick của bạn | Không cần |
 | [Tempo](tempo.md) | Số giờ bạn ghi trên các issue Jira | Không cần |
 
 Mỗi nhà cung cấp lưu những thứ khác nhau. Chẳng hạn, công việc trên Notion không thể lặp lại, và một worklog của Tempo không có địa điểm. Mitra ẩn các trường mà một lịch không lưu được, nên không có gì bạn nhập bị mất ở lần đồng bộ tiếp theo.
@@ -38,11 +39,11 @@ Sau đó, máy chủ tự đồng bộ ở chế độ nền. Nó kiểm tra th�
 | | Khi Mitra đang mở | Khi không ai mở |
 | --- | --- | --- |
 | CalDAV và Lịch Apple | mỗi 10 giây | mỗi 5 phút |
-| Google Lịch, Notion, Todoist và Tempo | khoảng một lần mỗi phút | mỗi 5 phút |
+| Google Lịch, Notion, Todoist, TickTick và Tempo | khoảng một lần mỗi phút | mỗi 5 phút |
 | Lịch đăng ký | mỗi 15 phút | mỗi 15 phút |
 | Lịch Mitra | không có gì để đồng bộ | không có gì để đồng bộ |
 
-Google, Notion, Todoist và Tempo giới hạn tần suất các ứng dụng được gọi đến, đó là lý do chúng chậm hơn. Khi bạn mở Mitra, mọi tài khoản đến hạn sẽ đồng bộ ngay, nên không có nút làm mới nào để nhấn.
+Google, Notion, Todoist và Tempo giới hạn tần suất các ứng dụng được gọi đến, còn TickTick không cho ứng dụng biết những gì đã thay đổi, đó là lý do chúng chậm hơn. Khi bạn mở Mitra, mọi tài khoản đến hạn sẽ đồng bộ ngay, nên không có nút làm mới nào để nhấn.
 
 Thay đổi đi theo cả hai chiều. Khi bạn tạo, sửa, di chuyển hoặc xóa một mục, Mitra ghi lại vào lịch mà mục đó thuộc về. Một tài khoản bị lỗi không làm chậm các tài khoản khác: Mitra thử lại nó sau một phút.
 

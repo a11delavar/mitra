@@ -182,6 +182,7 @@ const sections = [
 			{ slug: 'integrations/apple' },
 			{ slug: 'integrations/subscriptions' },
 			{ slug: 'integrations/notion' },
+			{ slug: 'integrations/ticktick' },
 			{ slug: 'integrations/tempo' },
 		],
 	},

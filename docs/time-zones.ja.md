@@ -41,6 +41,7 @@ Mitra は、あなたのタイムゾーン、つまりデバイスに設定さ�
 - **Mitra に保存されるカレンダー**、[カレンダーサーバー](integrations/caldav.md)、[Google カレンダー](integrations/google.md)は各項目のタイムゾーンを保ち、他のアプリにも見えます。Mitra とカレンダーサーバーは、どこでも同じ時刻も保てます。Google カレンダーにはそれがないので、そのような項目をそこへ移すとタイムゾーンに固定されます。
 - **[Notion](integrations/notion.md)** にはタイムゾーンがありません。時刻はあなたのタイムゾーンで表示され、エディターにタイムゾーンの行もありません。
 - **[Todoist](integrations/todoist.md)** は各タスクのタイムゾーンを保つか、Todoist がフローティング時刻と呼ぶ[どこでも同じ時刻](#same-time-everywhere)になります。
+- **[TickTick](integrations/ticktick.md)** は各タスクのタイムゾーンを保つか、TickTick がフローティング時刻と呼ぶ[どこでも同じ時刻](#same-time-everywhere)になります。
 - **[Tempo](integrations/tempo.md)** は、Jira プロフィールのタイムゾーンで作業ログを読みます。エディターにもタイムゾーンの行はありません。
 - **[購読](integrations/subscriptions.md)** は読み取り専用です。項目のタイムゾーンを見て 2 つの時刻を切り替えることはできますが、変更はできません。
 

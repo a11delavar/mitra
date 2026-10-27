@@ -39,7 +39,7 @@ description: "أضف ملفات إلى حدث أو مهمة. يخزّنها Mitr
 
 ويمكن أن يظهر الملف في الوصف أيضًا: يضيفه زر الصورة أو الرابط في صفه إلى نهاية النص، كصورة إن كان صورة وكرابط في غير ذلك. وعند إزالة المرفق يُزال ذلك أيضًا.
 
-في [تقويم Google](integrations/google.md)، المرفقات هي ملفات Google Drive المرفقة في تقويم Google: يعرضها Mitra لكنه لا يستطيع إضافة أي ملف أو إزالته. وليس في تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[Tempo](integrations/tempo.md) صف للمرفقات. ونقل عنصر يحمل مرفقات إلى أي منها يُسقط ملفاته، ويخبرك Mitra بذلك قبل نقل أي شيء.
+في [تقويم Google](integrations/google.md)، المرفقات هي ملفات Google Drive المرفقة في تقويم Google: يعرضها Mitra لكنه لا يستطيع إضافة أي ملف أو إزالته. وليس في تقويمات [Notion](integrations/notion.md) و[Todoist](integrations/todoist.md) و[TickTick](integrations/ticktick.md) و[Tempo](integrations/tempo.md) صف للمرفقات. ونقل عنصر يحمل مرفقات إلى أي منها يُسقط ملفاته، ويخبرك Mitra بذلك قبل نقل أي شيء.
 
 > [!NOTE]
 > تظهر في Mitra أيضًا المرفقات التي أضافتها تطبيقات أخرى، بما فيها الملفات التي يخزنها خادم التقويم نفسه، والتي تُفتح بعنوان ذلك الخادم. ويترك Mitra المرفقات التي لا يتعرف عليها كما هي تمامًا، لذا لا يغيّر تعديل عنصر في Mitra مرفقات أي تطبيق آخر أبدًا.
