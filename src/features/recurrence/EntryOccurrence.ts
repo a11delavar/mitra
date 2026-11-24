@@ -113,10 +113,10 @@ export class EntryOccurrence {
 		return !this.start && !!this.reminderAnchor
 	}
 
-	/** Floating times resolve in the observer's `zone`. */
+	/** A floating time, and an all-day date's midnight, resolve in the observer's `zone`: both are stored as if in UTC. */
 	reminderAnchorInstant(zone?: TimeZone) {
 		const anchor = this.reminderAnchor
-		return !anchor || !this.entry.floating || !zone ? anchor?.getTime() : zone.atWallClockOf(anchor, TimeZone.UTC).getTime()
+		return !anchor || !(this.entry.floating || this.entry.allDay) || !zone ? anchor?.getTime() : zone.atWallClockOf(anchor, TimeZone.UTC).getTime()
 	}
 
 	/** Compared by day. A recurring task is never behind: its next occurrence settles a missed one. */

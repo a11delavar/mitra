@@ -121,10 +121,25 @@ describe('Reminders', () => {
 			it('falls back to the stored instant when no zone is known', () => {
 				assert.equal(DueReminder.within([floating()], watermark, now).length, 1)
 			})
+		})
 
-			it('leaves an all-day span alone, since those are floating DAYS, not wall clocks', () => {
-				const allDay = entry({ start: D('2026-07-06T09:31:00Z'), reminders: EntryReminders.normalize([30]), timeZone: EntryTimeZone.floating, allDay: true })
-				assert.equal(DueReminder.within([allDay], watermark, now, TimeZone.of('Europe/Berlin')).length, 1)
+		describe('all-day entries', () => {
+			/** July 7 as the server stores it, its UTC midnight, with a reminder 15 hours before: 09:00 the day before. */
+			const allDay = () => entry({ start: D('2026-07-07T00:00:00Z'), end: D('2026-07-08T00:00:00Z'), allDay: true, reminders: EntryReminders.normalize([15 * 60]) })
+			const firing = (zone: TimeZone | undefined, at: string) => DueReminder.within([allDay()], new Date(Date.parse(at) - 60_000), new Date(at), zone).map(due => due.fireAt)
+
+			it('counts back from the day\'s midnight where its observer is, wherever that is', () => {
+				assert.deepEqual(firing(TimeZone.of('Europe/Berlin'), '2026-07-06T07:00:00Z'), [Date.parse('2026-07-06T07:00:00Z')])
+				assert.deepEqual(firing(TimeZone.of('America/New_York'), '2026-07-06T13:00:00Z'), [Date.parse('2026-07-06T13:00:00Z')])
+				assert.deepEqual(firing(TimeZone.of('Pacific/Kiritimati'), '2026-07-05T19:00:00Z'), [Date.parse('2026-07-05T19:00:00Z')])
+			})
+
+			it('fires not at the hour UTC\'s midnight would give', () => {
+				assert.deepEqual(firing(TimeZone.of('Europe/Berlin'), '2026-07-06T09:00:00Z'), [])
+			})
+
+			it('falls back to UTC\'s midnight where no zone is known', () => {
+				assert.deepEqual(firing(undefined, '2026-07-06T09:00:00Z'), [Date.parse('2026-07-06T09:00:00Z')])
 			})
 		})
 	})

@@ -12,7 +12,7 @@ import { ReminderNotification } from './ReminderNotification.js'
 const MINUTE = 60_000
 
 export class DueReminder {
-	/** How far a stored floating time, its wall clock as if in UTC, may lie from its instant. */
+	/** How far a stored floating time or all-day date, its wall clock as if in UTC, may lie from its instant. */
 	private static readonly floatingSlack = 14 * 60 * MINUTE
 
 	/**
@@ -27,7 +27,7 @@ export class DueReminder {
 		const reach = Math.max(0, ...recurring.map(entry => entry.reminders?.earliest ?? 0)) * MINUTE
 		const occurrences = [
 			...once.map(entry => entry.occurrences.single),
-			...EntryOccurrences.within(recurring, new DateTimeRange(watermark, new Date(until.getTime() + reach))),
+			...EntryOccurrences.within(recurring, new DateTimeRange(after, new Date(until.getTime() + reach + DueReminder.floatingSlack))),
 		]
 		return DueReminder.within(occurrences, watermark, until, zone)
 	}
