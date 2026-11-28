@@ -13,7 +13,7 @@ import { CreateEntry } from '#features/entries/client/commands.js'
 import { EntryEditorIntent } from '#features/entries/client/EntryEditorIntent.js'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { DialogSettings, type SettingsParameters } from '#features/settings/client/DialogSettings.js'
-import { deviceStorage, type SettingsPageId } from '#features/settings/client/Setting.js'
+import { deviceStorage, Setting, type SettingsPageId } from '#features/settings/client/Setting.js'
 import { KeyPress } from '#features/commands/KeyPress.js'
 import { UrlSyncController } from '#infrastructure/routing/UrlSyncController.js'
 import { commandInstances, sourceCommands, settingCommands } from '#app/commands.js'
@@ -136,6 +136,11 @@ export class PageCalendar extends PageComponent<CalendarParameters> {
 		if (location.settings && !this.settingsPage) {
 			void this.openSettings({ page: location.settings })
 		}
+	}
+
+	protected override connected() {
+		super.connected()
+		Setting.revealWith(focus => this.openSettings({ focus }))
 	}
 
 	async openSettings(parameters: SettingsParameters = {}) {

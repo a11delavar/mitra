@@ -44,7 +44,7 @@ class RevealSetting extends Command {
 
 	override get listedWithoutQuery() { return false }
 
-	override execute() { return this.calendar.openSettings({ focus: this.setting }) }
+	override execute() { return this.setting.reveal() }
 }
 
 /** Builds command palette actions for all applicable settings. */

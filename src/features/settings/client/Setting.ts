@@ -129,6 +129,14 @@ export abstract class Setting<T> {
 	/** Which page of the dialog renders it. */
 	abstract readonly page: SettingsPageId
 
+	/** The subsection of its page it sits in (a calendar view's name), under the page's own rows; none for those. */
+	readonly section?: string
+
+	/** Its heading where its section is not in sight (the command palette): `Week · Connector lines`. */
+	get qualifiedHeading() {
+		return this.section ? `${this.section} · ${this.heading}` : this.heading
+	}
+
 	/** The value in force when the user has never chosen: the code's own default, never stored. */
 	abstract readonly fallback: T
 
@@ -136,6 +144,9 @@ export abstract class Setting<T> {
 
 	/** Muted secondary description below label. */
 	get hint(): string | undefined { return undefined }
+
+	/** A sentence after the hint on what the value means here and now; its `<b>` is in the text's own colour. */
+	get note(): HTMLTemplateResult | undefined { return undefined }
 
 	/** What is in force right now. `undefined` from storage delegates to fallback. */
 	get value(): T {
@@ -153,7 +164,7 @@ export abstract class Setting<T> {
 
 	/** Matches query against heading, hint, keywords, and page title using termsMatch. */
 	matches(query: string) {
-		return termsMatch(query, `${settingsPage(this.page).title} ${this.heading} ${this.hint ?? ''} ${this.keywords ?? ''}`)
+		return termsMatch(query, `${settingsPage(this.page).title} ${this.section ?? ''} ${this.heading} ${this.hint ?? ''} ${this.keywords ?? ''}`)
 	}
 
 	async set(value: T) {
@@ -163,6 +174,18 @@ export abstract class Setting<T> {
 			console.error(`Saving the "${this.heading}" setting failed:`, error)
 		}
 		PageState.changed()
+	}
+
+	private static revealer?: (setting: Setting<unknown>) => unknown
+
+	/** The page that can open the settings dialog on one setting registers how. */
+	static revealWith(revealer: (setting: Setting<unknown>) => unknown) {
+		Setting.revealer = revealer
+	}
+
+	/** Opens the settings dialog on this setting, highlighted. */
+	reveal() {
+		return Setting.revealer?.(registry.all.find(setting => setting.constructor === this.constructor) ?? this)
 	}
 
 	/** Verbs contributed by this setting to the command palette. */
@@ -184,7 +207,7 @@ export abstract class Setting<T> {
 export abstract class ToggleSetting extends Setting<boolean> {
 	override get verbs() {
 		return [{
-			heading: String(t('${setting}: ${value}', { setting: this.heading, value: this.value ? t('Toggle.Off') : t('Toggle.On') })),
+			heading: String(t('${setting}: ${value}', { setting: this.qualifiedHeading, value: this.value ? t('Toggle.Off') : t('Toggle.On') })),
 			apply: () => this.set(!this.value),
 		}]
 	}
@@ -204,7 +227,7 @@ export abstract class ChoiceSetting<T> extends Setting<T> {
 	override get verbs() {
 		return this.options
 			.filter(option => !Object.is(option.value, this.value))
-			.map(option => ({ heading: String(t('${setting}: ${value}', { setting: this.heading, value: option.label })), apply: () => this.set(option.value) }))
+			.map(option => ({ heading: String(t('${setting}: ${value}', { setting: this.qualifiedHeading, value: option.label })), apply: () => this.set(option.value) }))
 	}
 
 	override get control() {

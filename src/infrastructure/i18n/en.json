@@ -102,6 +102,7 @@
 	"DefaultTaskReminderSetting.Keywords": "reminder notification task default due time alarm when",
 	"DefaultSourceSetting.Keywords": "default calendar source target new entries created",
 	"DefaultViewSetting.Keywords": "view start startup default week month year timeline opens table",
+	"DayWidthSetting.Keywords": "day width wide narrow zoom columns how many days visible week",
 	"HideDoneTasksSetting.Keywords": "hide done completed closed tasks finished declutter",
 	"HideCancelledSetting.Keywords": "hide cancelled called off tasks events declutter",
 	"LocaleSetting.Keywords": "language translation locale region english german french format country date time clock 24-hour 12-hour week start first day",

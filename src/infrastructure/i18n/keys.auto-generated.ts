@@ -195,9 +195,7 @@ declare global {
 		"Connect": unknown
 		"Connect an account": unknown
 		"Connecting…": unknown
-		"Connector lines in the month view": unknown
-		"Connector lines in the timeline": unknown
-		"Connector lines in the week view": unknown
+		"Connector lines": unknown
 		"ConnectorLines.Keywords": unknown
 		"Continue with Google": unknown
 		"Contributors": unknown
@@ -238,7 +236,10 @@ declare global {
 		"CustomCssSetting.Keywords": unknown
 		"Dark": unknown
 		"Date": unknown
+		"Day width": unknown
 		"days": unknown
+		"DayWidthSetting.Keywords": unknown
+		"Default": unknown
 		"Default Calendar": unknown
 		"Default Duration": unknown
 		"Default event reminder": unknown
@@ -425,6 +426,7 @@ declare global {
 		"Moving ${count:pluralityNumber} entries…": unknown
 		"Name": unknown
 		"Name after its entries": unknown
+		"Narrower days show more of the week.": unknown
 		"navigate": unknown
 		"Navigation": unknown
 		"never": unknown
@@ -468,6 +470,7 @@ declare global {
 		"NotificationsSetting.Keywords": unknown
 		"Notion": unknown
 		"Notion.TokenHint": unknown
+		"Number of days shown": unknown
 		"Numbers": unknown
 		"Occurrences": unknown
 		"of event at ${time}": unknown
@@ -657,6 +660,7 @@ declare global {
 		"This file could not be uploaded": unknown
 		"This relationship could not be saved": unknown
 		"This relationship is not possible": unknown
+		"This window has room for ${days}.": unknown
 		"Time": unknown
 		"Time zone": unknown
 		"Time zone names": unknown

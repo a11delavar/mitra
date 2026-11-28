@@ -16,6 +16,7 @@ export class HideAvailabilitySetting extends ToggleSetting {
 	readonly icon = 'eye-off'
 	readonly keywords = t('HideAvailabilitySetting.Keywords')
 	readonly page = 'calendar'
+	override readonly section = t('Week')
 	readonly fallback = HideAvailabilitySetting.default
 
 	override get hint() {

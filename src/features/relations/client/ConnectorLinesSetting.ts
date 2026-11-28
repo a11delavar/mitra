@@ -41,17 +41,20 @@ export abstract class ConnectorLinesSetting extends ToggleSetting {
 @setting()
 export class WeekConnectorLinesSetting extends ConnectorLinesSetting {
 	constructor() { super('week') }
-	readonly heading = t('Connector lines in the week view')
+	readonly heading = t('Connector lines')
+	override readonly section = t('Week')
 }
 
 @setting()
 export class MonthConnectorLinesSetting extends ConnectorLinesSetting {
 	constructor() { super('month') }
-	readonly heading = t('Connector lines in the month view')
+	readonly heading = t('Connector lines')
+	override readonly section = t('Month')
 }
 
 @setting()
 export class TimelineConnectorLinesSetting extends ConnectorLinesSetting {
 	constructor() { super('timeline') }
-	readonly heading = t('Connector lines in the timeline')
+	readonly heading = t('Connector lines')
+	override readonly section = t('Timeline')
 }

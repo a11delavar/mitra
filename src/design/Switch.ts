@@ -39,33 +39,28 @@ export class Switch extends Control {
 				block-size: var(--switch-block-size);
 				border: 1px solid transparent;
 				border-radius: 1rem;
-				background: color-mix(in srgb, currentColor 20%, transparent);
+				/* The thumb is a layer of the track's own background, not a box of its own: at a half-pixel position the two
+				   boxes rounded apart, and the thumb sat off-centre. */
+				--_thumb: currentColor;
+				background:
+					radial-gradient(closest-side, var(--_thumb) calc(100% - 0.75px), transparent 100%) no-repeat
+					left 1px center / calc(var(--switch-block-size) - 4px) calc(var(--switch-block-size) - 4px),
+					color-mix(in srgb, currentColor 20%, transparent);
 				cursor: pointer;
-				transition: background 0.15s ease;
+				transition: background-position 0.15s ease, background-color 0.15s ease;
 
-				&::before {
-					content: "";
-					position: absolute;
-					inset-block-start: 1px;
-					inset-inline-start: 1px;
-					inline-size: calc(var(--switch-block-size) - 4px);
-					block-size: calc(var(--switch-block-size) - 4px);
-					border-radius: 50%;
-					background: currentColor;
-					transition: translate 0.15s ease;
+				&:dir(rtl) {
+					background-position: right 1px center;
 				}
 
 				&[aria-checked=true] {
-					background: var(--color-accent);
-
-					&::before {
-						translate: calc(var(--switch-block-size) * 0.75) 0;
-						background: var(--color-accent-text);
-					}
+					--_thumb: var(--color-accent-text);
+					background-color: var(--color-accent);
+					background-position: right 1px center;
 				}
 
-				&:dir(rtl)[aria-checked=true]::before {
-					translate: calc(var(--switch-block-size) * -0.75) 0;
+				&:dir(rtl)[aria-checked=true] {
+					background-position: left 1px center;
 				}
 
 				&:disabled {

@@ -26,6 +26,10 @@ export class Slider extends Control {
 	@property({ type: Number }) max = 100
 	@property({ type: Number }) step = 1
 	@property() label?: string
+	/** A value marked beneath the track, such as the default. */
+	@property({ type: Number }) mark?: number
+	/** The mark's name, in small type beneath it. */
+	@property() markLabel?: string
 
 	private get percent() {
 		return this.max === this.min ? 0 : (this.value - this.min) / (this.max - this.min) * 100
@@ -35,6 +39,31 @@ export class Slider extends Control {
 		return css`
 			:host {
 				display: block;
+				position: relative;
+			}
+
+			/* Placed along the thumb's travel, which stops half a thumb short of either end. */
+			.mark {
+				position: absolute;
+				inset-inline-start: calc(0.4375rem + (100% - 0.875rem) * var(--_at));
+				inset-block-start: calc(50% + 0.375rem);
+				inline-size: 1px;
+				block-size: 0.25rem;
+				translate: -50% 0;
+				background: color-mix(in srgb, var(--color-text) 40%, transparent);
+				pointer-events: none;
+			}
+
+			.mark-label {
+				position: absolute;
+				inset-inline-start: calc(0.4375rem + (100% - 0.875rem) * var(--_at));
+				inset-block-start: calc(50% + 0.8125rem);
+				translate: -50% 0;
+				font-size: 0.6875rem;
+				line-height: 1;
+				white-space: nowrap;
+				color: var(--color-text-muted);
+				pointer-events: none;
 			}
 
 			input {
@@ -100,6 +129,10 @@ export class Slider extends Control {
 				@input=${(e: Event) => this.value = Number((e.target as HTMLInputElement).value)}
 				@change=${() => this.change.dispatch(this.value)}
 			>
+			${this.mark === undefined || this.max === this.min ? html.nothing : html`
+				<span class="mark" style="--_at: ${(this.mark - this.min) / (this.max - this.min)}"></span>
+				${!this.markLabel ? html.nothing : html`<span class="mark-label" style="--_at: ${(this.mark - this.min) / (this.max - this.min)}">${this.markLabel}</span>`}
+			`}
 		`
 	}
 }

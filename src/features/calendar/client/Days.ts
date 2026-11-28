@@ -17,6 +17,8 @@ import { TimeZones } from '#features/time/client/TimeZones.js'
 import { CalendarDatesController } from './CalendarDatesController.js'
 import { CalendarScrollController } from './CalendarScrollController.js'
 import { DayDensityController } from './DayDensityController.js'
+import { DayWidthSetting } from './DayWidthSetting.js'
+import { PageState } from '#infrastructure/http/PageState.js'
 import { DueMark } from './DueMark.js'
 
 @component('mitra-days')
@@ -73,6 +75,9 @@ export class Days extends Component {
 
 	protected readonly entryGestures = new EntryGestureController(this)
 	protected readonly density = new DayDensityController(this)
+	/** Redraws on a new day width (`DayWidthSetting`). */
+	protected readonly pageState = new PageState(this)
+
 	protected readonly zoneLane: TimeZoneLaneController = new TimeZoneLaneController(this, settled => void this.scrolling.anchor().then(() => settled && this.updateLaneHeight()))
 	private get segments() { return EntrySegments.of(Availability.outside(this.occurrences), this.dates.window.days) }
 
@@ -179,6 +184,11 @@ export class Days extends Component {
 		if (props.has('hideTime')) {
 			void this.scrolling.anchor()
 		}
+		const dayWidth = `${DayWidthSetting.current}rem`
+		if (this.style.getPropertyValue('--_ideal-day-width') !== dayWidth) {
+			this.style.setProperty('--_ideal-day-width', dayWidth)
+			void this.scrolling.anchor()
+		}
 		this.style.setProperty('--_days-length', this.days.length.toString())
 		this.style.setProperty('--_tz-count', this.timeZoneColumns.length.toString())
 		this.toggleAttribute('data-alternative-zones', this.timeZoneColumns.length > 1)
@@ -222,6 +232,8 @@ export class Days extends Component {
 		return css`
 			@property --_days-strip-width { syntax: '<length>'; inherits: false; initial-value: 0px; }
 			@property --time-axis-width { syntax: '<length>'; inherits: true; initial-value: 0px; }
+			/* Registered so the count CSS settles on can be read back for the Day width setting, not worked out twice. */
+			@property --_visible-days { syntax: '<number>'; inherits: false; initial-value: 1; }
 			@property --_ideal-day-width { syntax: '<length>'; inherits: false; initial-value: 160px; }
 			@property --_all-day-lane-height { syntax: '<length>'; inherits: true; initial-value: 22px; }
 			@property --zone-width { syntax: '<length>'; inherits: true; initial-value: 0px; }
@@ -243,7 +255,6 @@ export class Days extends Component {
 				grid-template-rows: auto var(--_all-day-lane-height) max(0px, calc(var(--_week-zoom) * (100% - var(--header-height, 2.75rem) - var(--_all-day-lane-height) - 2px)));
 				align-content: start;
 				--_days-strip-width: 100cqi;
-				--_ideal-day-width: 10rem;
 				--_visible-days: max(1, round(down, tan(atan2(var(--_days-strip-width) - var(--time-axis-width), var(--_ideal-day-width))), 1));
 				--_day-width: max(4rem, calc((var(--_days-strip-width) - var(--time-axis-width) + 1px) / var(--_visible-days) - 1px));
 				grid-template-columns: auto repeat(var(--_tz-count, 1), auto) repeat(var(--_days-length, 1), var(--_day-width));
@@ -306,6 +317,18 @@ export class Days extends Component {
 					}
 					& > .header { background-color: var(--color-background); }
 					& > .header :is(.day, .month) { color: var(--color-text-muted); }
+				}
+
+				/* Spans the days, so its sticky end keeps it at the end of the days in view. */
+				> .configure {
+					grid-row: 1;
+					grid-column: calc(-1 * var(--_days-length) - 1) / -1;
+					justify-self: end;
+					align-self: center;
+					position: sticky;
+					inset-inline-end: 0.25rem;
+					z-index: 150;
+					color: var(--color-text-muted);
 				}
 
 				.all-day-corner {
@@ -519,6 +542,7 @@ export class Days extends Component {
 		return html`
 			${this.timeTemplate}
 			<div class="all-day-corner" data-chrome></div>
+			<mitra-icon-button class="configure" size="small" icon="diff" label=${t('Number of days shown')} @click=${() => void new DayWidthSetting().reveal()}></mitra-icon-button>
 			<div class="canvas" ${observeResize(this.updateScrollRange)}>
 				${this.allDayTemplate}
 				${this.dateTemplate}
@@ -534,6 +558,8 @@ export class Days extends Component {
 
 	private lastScrollRange = -1
 	private readonly updateScrollRange = () => {
+		// The days resize exactly when their count can change (a new width, a resized window), and layout is fresh here.
+		DayWidthSetting.measured(Number(getComputedStyle(this).getPropertyValue('--_visible-days')))
 		const range = Math.max(0, this.scrollHeight - this.clientHeight)
 		if (range !== this.lastScrollRange) {
 			this.lastScrollRange = range

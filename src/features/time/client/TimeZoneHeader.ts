@@ -97,14 +97,18 @@ export class TimeZoneHeader extends Component {
 					align-items: center;
 					color: var(--color-text-muted);
 
+					/* Revealed on hover where there is one; a touch screen shows it always. */
 					> .add {
-						opacity: 0;
 						transition: opacity 0.15s ease;
+
+						@media (hover: hover) {
+							opacity: 0;
+						}
 					}
 
-					/* Its block padding keeps it flush with the "+", so moving down to it never ends the hover that reveals it
-					   (touch has none: there the rail drag is the affordance). pointer-events follow the reveal, or the hidden
-					   toggle would swallow clicks aimed at the grid. */
+					/* Its block padding keeps it flush with the "+", so moving down to it never ends the hover that reveals it.
+					   Hovering it reveals it too, as it lies over the empty all-day corner. Touch has none: there the rail drag
+					   is the affordance. */
 					> .fold {
 						position: absolute;
 						inset-inline: 0;
@@ -112,8 +116,11 @@ export class TimeZoneHeader extends Component {
 						justify-content: center;
 						padding-block-start: 0.5rem;
 						opacity: 0;
-						pointer-events: none;
 						transition: opacity 0.15s ease;
+
+						@media not (hover: hover) {
+							display: none;
+						}
 
 						&::part(icon) {
 							transition: rotate 0.24s cubic-bezier(0.2, 0, 0, 1);
@@ -129,7 +136,6 @@ export class TimeZoneHeader extends Component {
 				&:hover > .actions > .fold,
 				&:focus-within > .actions > .fold {
 					opacity: 1;
-					pointer-events: auto;
 				}
 
 				&:dir(rtl) > .actions > .fold::part(icon) {

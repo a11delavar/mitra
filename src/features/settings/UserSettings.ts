@@ -12,6 +12,8 @@ export class UserSettings {
 	defaultDurationMinutes?: number
 	/** Grid snap granularity in minutes for time edits and gestures. */
 	snapMinutes?: number
+	/** How wide, in rem, the week view wants a day: each screen shows as many whole days as fit (at least one). */
+	dayWidth?: number
 	/** Lead time in minutes before an event's start for its default reminder (null = none). */
 	defaultReminderMinutes?: number | null
 	/** Lead time in minutes before a task's anchor for its default reminder (0 = at the time, null = none). */
@@ -47,6 +49,9 @@ export class UserSettings {
 		}
 		if (minutes(incoming.snapMinutes, 60)) {
 			settings.snapMinutes = incoming.snapMinutes as number
+		}
+		if (typeof incoming.dayWidth === 'number' && Number.isFinite(incoming.dayWidth) && incoming.dayWidth > 0) {
+			settings.dayWidth = incoming.dayWidth
 		}
 		const reminderMinutes = (value: unknown) =>
 			value === null || (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 28 * 24 * 60)

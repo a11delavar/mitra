@@ -305,8 +305,19 @@ export class DialogSettings extends DialogComponent<SettingsParameters> {
 					@click=${() => this.drilled = false}></mitra-icon-button>
 				<h3>${settingsPage(this.page).title}</h3>
 			</header>
-			${this.rowsTemplate(this.settingsOf(this.page))}
+			${this.sectionsOf(this.settingsOf(this.page)).map(({ section, settings }) => html`
+				${!section ? html.nothing : html`<div class="group">${section}</div>`}
+				${this.rowsTemplate(settings)}
+			`)}
 		`
+	}
+
+	/** The page's own rows first, then each subsection in the order its first setting registered. */
+	private sectionsOf(settings: ReadonlyArray<Setting<unknown>>) {
+		const sections = [undefined, ...new Set(settings.map(setting => setting.section).filter(Boolean))]
+		return sections
+			.map(section => ({ section, settings: settings.filter(setting => setting.section === section) }))
+			.filter(group => group.settings.length)
 	}
 
 	private get resultsTemplate() {
@@ -318,8 +329,10 @@ export class DialogSettings extends DialogComponent<SettingsParameters> {
 				<h3>${t('Settings')}</h3>
 			</header>
 			${!results.length ? html`<div class="empty">${t('No matches')}</div>` : results.map(group => html`
-				<div class="group">${settingsPage(group.page).title}</div>
-				${this.rowsTemplate(group.settings)}
+				${this.sectionsOf(group.settings).map(({ section, settings }) => html`
+					<div class="group">${!section ? settingsPage(group.page).title : `${settingsPage(group.page).title} · ${section}`}</div>
+					${this.rowsTemplate(settings)}
+				`)}
 			`)}
 		`
 	}

@@ -58,6 +58,11 @@ export class SettingRow extends Component {
 						font-size: 0.75rem;
 						color: var(--color-text-muted);
 						text-wrap: pretty;
+
+						b {
+							font-weight: inherit;
+							color: var(--color-text);
+						}
 					}
 				}
 
@@ -74,6 +79,23 @@ export class SettingRow extends Component {
 						min-inline-size: 7rem;
 						max-inline-size: 100%;
 						font-weight: 400;
+					}
+
+					mitra-slider {
+						inline-size: 9rem;
+					}
+
+					/* Its readings share one cell; a hidden sizer keeps the longest one's width, so the control beside it holds still. */
+					.value {
+						display: grid;
+						justify-items: end;
+						font-size: 0.8125rem;
+						color: var(--color-text-muted);
+						font-variant-numeric: tabular-nums;
+						white-space: nowrap;
+
+						> * { grid-area: 1 / 1; }
+						> [data-sizer] { visibility: hidden; }
 					}
 
 					mitra-switch {
@@ -207,7 +229,9 @@ export class SettingRow extends Component {
 			${this.setting.glyph}
 			<div class="text">
 				<span class="label">${this.setting.heading}</span>
-				${!this.setting.hint ? html.nothing : html`<span class="hint">${this.setting.hint}</span>`}
+				${!this.setting.hint && !this.setting.note ? html.nothing : html`
+					<span class="hint">${this.setting.hint}${this.setting.hint && this.setting.note ? ' ' : ''}${this.setting.note ?? html.nothing}</span>
+				`}
 			</div>
 			<div class="control">${this.setting.control}</div>
 			${this.setting.details === undefined ? html.nothing : html`<div class="details">${this.setting.details}</div>`}
