@@ -323,6 +323,38 @@ describe('migrate', () => {
 		}
 	})
 
+	it('places each calendar among all its user\'s, integration by integration as they were shown', async () => {
+		const orm = await inMemoryOrm()
+		try {
+			const connection = orm.em.getConnection()
+			await orm.migrator.up({ to: 'Migration20261115000828_SourceRoutinesDisabled' })
+			await connection.execute('insert into `user` (`id`, `username`) values (\'u\', \'one\'), (\'v\', \'other\')')
+			const integration = (id: string, user: string, order: number | null) =>
+				connection.execute('insert into `integration` (`id`, `user_id`, `uri`, `type`, `credentials`, `order`) values (?, ?, ?, \'mitra\', \'{}\', ?)', [id, user, `mitra://${id}`, order])
+			const source = (id: string, integration: string, order: number | null) =>
+				connection.execute('insert into `source` (`id`, `integration_id`, `uri`, `entry_types`, `name`, `enabled`, `hidden`, `routines_disabled`, `order`) values (?, ?, ?, \'["event"]\', ?, 1, 0, 0, ?)', [id, integration, id, id, order])
+			await integration('late', 'u', 1)
+			await integration('early', 'u', 0)
+			await integration('unplaced', 'u', null)
+			await integration('theirs', 'v', 0)
+			await source('late-b', 'late', 1)
+			await source('late-a', 'late', 0)
+			await source('late-new', 'late', null)
+			await source('early-a', 'early', 0)
+			await source('unplaced-a', 'unplaced', null)
+			await source('theirs-b', 'theirs', 1)
+			await source('theirs-a', 'theirs', 0)
+
+			await orm.migrator.up()
+
+			const placed = await connection.execute<Array<{ id: string }>>('select s.`id` from `source` s join `integration` i on i.`id` = s.`integration_id` order by i.`user_id`, s.`order`')
+			assert.deepEqual(placed.map(({ id }) => id), ['early-a', 'late-a', 'late-b', 'late-new', 'unplaced-a', 'theirs-a', 'theirs-b'])
+			assert.deepEqual(await connection.execute('select `order` from `source` where `id` in (\'early-a\', \'theirs-a\')'), [{ order: 0 }, { order: 0 }])
+		} finally {
+			await orm.close()
+		}
+	})
+
 	it('makes the first account that signs in the administrator, else the local one, never a sandbox', async () => {
 		const roles = async (...users: Array<[username: string, issuer?: string]>) => {
 			const orm = await inMemoryOrm()

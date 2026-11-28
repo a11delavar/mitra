@@ -1,5 +1,6 @@
 import { Component, component, html, css, repeat, unsafeCSS, eventListener } from '@a11d/lit'
 import { ReorderabilityController, ReorderabilityState } from '@3mo/reorderability'
+import { reorderGlide } from '#design'
 import { EntryType, Entry, EntryRank } from '#features/entries'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { EntryStore } from '#features/entries/client/EntryStore.js'
@@ -222,9 +223,7 @@ export class Planning extends Component {
 					}
 				}
 
-				&[data-reordering] > .unscheduled > .entries > ul > li:not([data-reorderability=${unsafeCSS(ReorderabilityState.Dragging)}]) {
-					transition: transform 0.15s ease;
-				}
+				${reorderGlide('> .unscheduled > .entries > ul > li')};
 
 				> section > .empty {
 					flex: 1;

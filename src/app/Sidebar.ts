@@ -1,21 +1,20 @@
-import { Component, component, html, css, property, state, event, eventListener, unsafeCSS, ifDefined } from '@a11d/lit'
-import { ReorderabilityController, ReorderabilityState } from '@3mo/reorderability'
+import { Component, component, html, css, property, state, event, eventListener, ifDefined } from '@a11d/lit'
 import { MediaQueryController } from '@3mo/media-query-observer'
-import { RenameSource, RecolorSource, SetSourceRoutines, CreateSource, SetDefaultCalendar, DisconnectIntegration, RenameIntegration } from '#operations'
-import { focusRing, windowDragHandle, scrollbar } from '#design'
-import { Calendars } from '#features/sources/client/Calendars.js'
+import { ReorderabilityController } from '@3mo/reorderability'
+import { focusRing, windowDragHandle, scrollbar, reorderGlide } from '#design'
 import { DialogAbout } from '#features/about/client/DialogAbout.js'
-import { DialogSourceMigration } from '#features/migration/client/DialogSourceMigration.js'
-import { DialogSourceDeletion } from '#features/sources/client/DialogSourceDeletion.js'
-import { type Source, Color } from '#features/sources'
 import { EntryStore } from '#features/entries/client/EntryStore.js'
 import type { Entry } from '#features/entries'
 import { Planning } from '#features/planning/client/Planning.js'
 import { RoutineStore } from '#features/routines/client/RoutineStore.js'
 import '#features/routines/client/RoutinesTab.js'
 import { deviceStorage } from '#features/settings/client/Setting.js'
+import { CalendarGrouping } from '#features/sources/client/CalendarGrouping.js'
+import { CalendarGroupingSetting } from '#features/sources/client/CalendarGroupingSetting.js'
+// The groupings, in the order they are offered.
+import '#integrations/client/IntegrationGrouping.js'
+import '#features/sources/client/CustomGrouping.js'
 import { DialogIntegration } from '#integrations/client/DialogIntegration.js'
-import type { Integration } from '#integrations'
 import { session } from '#infrastructure/http/PageSession.js'
 import { PageState } from '#infrastructure/http/PageState.js'
 import { canInstall, promptInstall, onInstallAvailabilityChange } from './pwa.js'
@@ -25,7 +24,6 @@ type SidebarTab = 'calendars' | 'planning' | 'routines'
 @component('mitra-sidebar')
 export class Sidebar extends Component {
 	@event() readonly openChange!: EventDispatcher<boolean>
-	@event() readonly sourcesChange!: EventDispatcher
 	/** The calendar page owns opening it, so the URL can carry the page it lands on. */
 	@event({ bubbles: true, composed: true }) readonly settingsClick!: EventDispatcher
 	@property({ type: Boolean, reflect: true }) open = false
@@ -37,6 +35,16 @@ export class Sidebar extends Component {
 	readonly store = new EntryStore(this, { shows: () => this.planningCount })
 	readonly routines = new RoutineStore(this)
 	readonly pageState = new PageState(this)
+
+	/** Drags the groups by their titles; each group drags its own calendars. */
+	private readonly groupsReorder = new ReorderabilityController(this, {
+		handleReorder: (from, to) => CalendarGroupingSetting.current.move(from, to),
+	})
+
+	/** Drags a calendar into another group where the grouping's groups take each other's: over every heading and calendar, the headings staying put. */
+	private readonly regrouping = new ReorderabilityController(this, {
+		handleReorder: (from, to) => CalendarGroupingSetting.current.drop(from, to),
+	})
 
 	private get planningCount() {
 		return Planning.pending
@@ -65,51 +73,6 @@ export class Sidebar extends Component {
 		this.setTab('planning')
 		await this.updateComplete
 		await this.querySelector('mitra-planning')?.reveal(entry)
-	}
-
-	/** Drag-to-reorder controller for top-level integrations. */
-	private readonly integrationsReorder = new ReorderabilityController(this, {
-		handleReorder: (source, destination) => {
-			const ids = Calendars.integrations.map(integration => integration.id)
-			this.commitOrder(ids, source, destination, () => Calendars.reorderIntegrations(ids))
-		},
-	})
-
-	/** Per-integration drag-to-reorder controllers for child sources. */
-	private readonly sourcesReorder = new Map<string, ReorderabilityController>()
-
-	private sourcesReorderOf(integration: Integration) {
-		let controller = this.sourcesReorder.get(integration.id)
-		if (!controller) {
-			const id = integration.id
-			controller = new ReorderabilityController(this, {
-				// Looked up per drag: the controller outlives the integration object every refetch replaces.
-				handleReorder: (source, destination) => {
-					const current = Calendars.integrations.find(integration => integration.id === id)
-					if (!current) {
-						return
-					}
-					const ids = current.enabledSources.map(source => source.id)
-					this.commitOrder(ids, source, destination, () => Calendars.reorderSources(current, ids))
-				},
-			})
-			this.sourcesReorder.set(integration.id, controller)
-		}
-		return controller
-	}
-
-	/** Move items optimistically and persist the new order to the backend. */
-	private commitOrder(ids: Array<string>, from: number, to: number, commit: () => Promise<unknown>) {
-		if (from === to || from < 0 || to < 0 || to >= ids.length) {
-			return
-		}
-		ids.splice(to, 0, ...ids.splice(from, 1))
-		const request = commit()
-		this.requestUpdate()
-		request.catch(async () => {
-			await Calendars.fetch()
-			this.requestUpdate()
-		})
 	}
 
 	private unsubscribeInstallAvailability?: () => void
@@ -151,12 +114,15 @@ export class Sidebar extends Component {
 
 			mitra-sidebar {
 				/* Only the three lengths that two distant rules must agree on live here. The source list's
-				   columns are laid out by ONE grid the rows subscribe to (see .integrations), not by an
+				   columns are laid out by ONE grid the rows subscribe to (see .groups), not by an
 				   arithmetic of per-element paddings. */
 				--sidebar-width: 16rem;
 				--sidebar-inset: 0.5rem;
 				/* Source list column gap and row content inset, aligning headings across tabs. */
 				--sidebar-gap: 0.5rem;
+				/* The gaps of the source list: between its groups, and between any two rows of it, headings included. */
+				--sidebar-group-gap: 0.625rem;
+				--sidebar-row-gap: 0.125rem;
 
 				--mitra-modal-sheet-size: var(--sidebar-width);
 
@@ -432,7 +398,7 @@ export class Sidebar extends Component {
 					padding-inline-end: var(--sidebar-inset);
 				}
 
-				mitra-tab-panel > .integrations,
+				mitra-tab-panel > .groups,
 				mitra-tab-panel > mitra-planning,
 				mitra-tab-panel > mitra-routines {
 					flex: 1;
@@ -459,7 +425,7 @@ export class Sidebar extends Component {
 					margin-block-start: 0.5rem;
 				}
 
-				.integrations {
+				.groups {
 					flex: 1;
 					min-height: 0;
 					overflow-y: auto;
@@ -467,7 +433,7 @@ export class Sidebar extends Component {
 					grid-template-columns: 0 auto 1fr auto 0;
 					align-content: start;
 					column-gap: var(--sidebar-gap);
-					row-gap: 1.5rem;
+					row-gap: var(--sidebar-group-gap);
 					margin-inline-end: calc(-1 * var(--sidebar-inset));
 					${scrollbar};
 					padding-inline-end: calc(var(--sidebar-inset) - var(--scrollbar-width));
@@ -480,172 +446,65 @@ export class Sidebar extends Component {
 					animation-range: calc(100% - 1.25rem) 100%;
 				}
 
-				/* Each level down to the row hands the same columns on, unchanged. Rows are matched as children of
-				   their list: the Planning tab hosts entry editors, whose calendar field is a .source too. */
-				.integration, .integration > header, .sources, .sources > .source {
+				/* What the whole list offers, in one row after it: where the person makes groups, a new one after the last, and in
+				   the column every row keeps its actions in, the choice of a grouping. Both wait until the list is reached for, as
+				   a row's actions do, or hold focus or an open menu; on touch they always show. */
+				.list-options {
 					grid-column: 1 / -1;
 					display: grid;
 					grid-template-columns: subgrid;
 					align-items: center;
-				}
+					min-block-size: 1.75rem;
+					/* Where it always shows (touch), it keeps clear of the tab's action below it. */
+					margin-block-end: 0.75rem;
 
-				.integration { row-gap: 0.5rem; }
-				.sources { row-gap: 0.125rem; }
-
-				/* Reordering (@3mo/reorderability): while a drag is in flight THIS element carries
-				   [data-reordering] and the grabbed item [data-reorderability=dragging]. The siblings
-				   glide aside, the grabbed one rides the pointer raw (its transform is driven per frame).
-				   Everything is transforms only, so the subgrid tracks the alignment rests on are never
-				   touched; the attributes and transforms clear together on release, and the store's
-				   re-sorted render lands in the same task, so the settled order paints exactly once,
-				   transition-free, which is why this transition is scoped to the attribute. */
-				&[data-reordering] {
-					.sources > .source:not([data-reorderability=${unsafeCSS(ReorderabilityState.Dragging)}]),
-					.integration:not([data-reorderability=${unsafeCSS(ReorderabilityState.Dragging)}]) {
-						transition: transform 0.15s ease;
-					}
-				}
-
-				/* The account a group of sources came from. Its title is the block's drag handle, hence
-				   the grab cursor and no text selection there (the ⋯ beside it stays a plain button). */
-				.integration > header {
-					font-size: 0.75rem;
-					font-weight: 600;
-					color: var(--color-text-muted);
-
-					.title {
-						grid-column: 2 / 4;
-						min-width: 0;
-						white-space: nowrap;
-						overflow: hidden;
-						text-overflow: ellipsis;
-						cursor: grab;
-						user-select: none;
-					}
-
-					/* The same bargain as a source row's: both actions wait for the heading to be reached for,
-					   and the eye, last, stays while every calendar under it is hidden. */
-					.actions {
-						grid-column: 4;
-						display: flex;
-						align-items: center;
-						gap: 0.125rem;
-
-						mitra-icon-button {
-							color: var(--color-text-muted);
-							transition: opacity 0.15s ease;
-
-							@media (hover: hover) {
-								opacity: 0;
-							}
-						}
-					}
-
-					&:hover, &:focus-within, &:has(mitra-menu:popover-open) {
-						.actions mitra-icon-button { opacity: 1; }
-					}
-
-					&[data-hidden] .actions .eye-icon { opacity: 1; }
-				}
-
-				.sources > .source {
-					min-height: 1.75rem;
-					border-radius: calc(var(--border-radius) * 1.5);
-					/* The whole row is its own drag handle: a mouse drag must never start a text
-					   selection, and the grab cursor is the affordance; the row's own controls keep their
-					   pointer cursors, and the rename field restores text behaviour below. */
-					cursor: grab;
-					user-select: none;
-
-					&:hover {
-						background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
-						.actions mitra-icon-button { opacity: 1; }
-					}
-
-					/* Keep the actions visible while this row's menu popover is open, so the 3-dot doesn't
-					   fade out from under its own menu when the pointer leaves the row. Ditto while anything
-					   in the row holds focus, since tabbing into a transparent button used to park the focus ring
-					   on something invisible. */
-					&:focus-within .actions mitra-icon-button,
-					&:has(mitra-menu:popover-open) .actions mitra-icon-button {
-						opacity: 1;
-					}
-
-					/* A hidden source recedes, and keeps its eye showing so it can be brought back. The eye is
-					   the LAST action for exactly that reason: being the only one left on an unhovered row,
-					   anywhere else would leave it floating short of the trailing edge. */
-					&[data-hidden] {
-						.marker { opacity: 0.4; }
-						.name { color: var(--color-text-muted); }
-						.actions .eye-icon { opacity: 1; }
-					}
-
-					/* The leading marker is the shared source icon (see SourceIcon). The glyph, the colour, the
-					   filled state and its geometry all belong to it. This is only what makes it clickable:
-					   clicking toggles whether the source is the default for new entries. */
-					.marker {
-						/* The all: unset comes first: it resets grid-column too, so placing the marker above
-						   it would put the icon back in the edge track. */
+					.new-group {
 						all: unset;
-						grid-column: 2;
-						display: inline-flex;
-						border-radius: calc(var(--border-radius) * 1.5);
-						cursor: pointer;
-						${focusRing};
-					}
-
-					.name {
-						grid-column: 3;
-						min-width: 0;
-						white-space: nowrap;
-						overflow: hidden;
-						text-overflow: ellipsis;
-						font-size: 0.8125rem;
-						color: var(--color-text);
-					}
-
-					.actions {
-						grid-column: 4;
+						grid-column: 2 / 4;
 						display: flex;
 						align-items: center;
-						gap: 0.125rem;
+						gap: 0.25rem;
+						justify-self: start;
+						font-size: 0.75rem;
+						font-weight: 600;
+						color: var(--color-text-muted);
+						cursor: pointer;
+						border-radius: var(--border-radius);
+						${focusRing};
 
-						mitra-icon-button {
-							color: var(--color-text-muted);
-							transition: opacity 0.15s ease;
+						&:hover {
+							color: var(--color-text);
+						}
+					}
 
-							@media (hover: hover) {
-								opacity: 0;
+					/* The container lays out as its contents, so the button itself takes the actions column. */
+					mitra-icon-button {
+						grid-column: 4;
+						justify-self: end;
+						color: var(--color-text-muted);
+						margin-inline-end: calc(-1 * var(--mitra-glyph-inset));
+					}
+
+					:is(.new-group, mitra-icon-button) {
+						transition: opacity 0.15s ease, color 0.15s ease;
+
+						@media (hover: hover) {
+							opacity: 0;
+
+							.groups:is(:hover, :focus-within, :has(mitra-menu:popover-open)) & {
+								opacity: 1;
 							}
 						}
 					}
 				}
 
-				/* Inline rename of a calendar or an integration: the same label becomes an editable field in place.
-				   Let it scroll rather than ellipsis-clip while typing, and give it a field-like outline. */
-				:is(.name, .title)[data-rename-id][contenteditable=plaintext-only] {
-					cursor: text;
-					user-select: text;
-					-webkit-user-select: text;
-					text-overflow: clip;
-					outline: 1px solid var(--color-accent, var(--color-text-muted));
-					outline-offset: 2px;
-					border-radius: 2px;
-				}
-
-				/* The grabbed row/block lifts above its gliding siblings on an opaque backing, after the
-				   hover rule, so the lift's backing wins over the row's own hover chip while it's carried. */
-				.sources > .source[data-reorderability=${unsafeCSS(ReorderabilityState.Dragging)}], .integration[data-reorderability=${unsafeCSS(ReorderabilityState.Dragging)}] {
-					z-index: 5;
-					background-color: var(--color-background);
-					border-radius: calc(var(--border-radius) * 1.5);
-					box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.25);
-					cursor: grabbing;
-				}
+				${reorderGlide('.groups > mitra-sidebar-group')};
+				/* Between groups, the headings give way as the rows do. */
+				${reorderGlide('.groups :is(mitra-sidebar-source, mitra-sidebar-group > header)')};
 
 				/* The trailing icon buttons bleed their glyph inset back out, so it is the GLYPHS that land on the
 				   trailing edge. Aligning the boxes instead leaves every icon a few pixels short of the text above. */
-				.integration > header > .actions > mitra-popover-container:last-child > mitra-icon-button, :is(.integrations, .account) .actions > mitra-icon-button:last-child, .account > mitra-icon-button:last-child {
+				.account .actions > mitra-icon-button:last-child, .account > mitra-icon-button:last-child {
 					margin-inline-end: calc(-1 * var(--mitra-glyph-inset));
 				}
 
@@ -672,35 +531,14 @@ export class Sidebar extends Component {
 					color: var(--color-text);
 				}
 
-				/* A 280px column has no room to drop a menu below its trigger, so they open off its inline end.
-				   Only the sidebar's own: an entry editor opened from the Planning tab carries its menu in here. */
-				:is(.integrations, .account) mitra-menu {
+				/* A 280px column has no room to drop a menu below its trigger, so they open off its inline end; a menu
+				   inside one opens beside its item as anywhere. Only the sidebar's own: an entry editor opened from the Planning tab carries its menu in here. */
+				:is(.groups, .account) mitra-menu:not([slot=submenu]) {
 					margin: 0;
 					/* The menu sits inside its row in the DOM, so the row's grab cursor reached its gaps. */
 					cursor: auto;
 					position-area: inline-end span-block-end;
 					position-try-fallbacks: flip-block;
-
-					.color-row {
-						display: flex;
-						align-items: center;
-						gap: 0.5rem;
-						padding: 0.25rem 0.625rem;
-
-						> mitra-icon {
-							font-size: 1rem;
-						}
-					}
-				}
-
-				/* A source's menu opens past its whole cluster of actions rather than over its eye. */
-				.sources > .source .actions {
-					anchor-name: --source-actions;
-					anchor-scope: --source-actions;
-
-					mitra-menu {
-						position-anchor: --source-actions;
-					}
 				}
 			}
 
@@ -708,174 +546,6 @@ export class Sidebar extends Component {
 	}
 
 	protected override createRenderRoot() { return this }
-
-	private async toggleRoutines(source: Source) {
-		await SetSourceRoutines.call({ id: source.id, disabled: !source.routinesDisabled })
-		source.routinesDisabled = !source.routinesDisabled
-		PageState.changed()
-	}
-
-	private async setSourceColor(source: Source, color: Color | undefined, popover: HTMLElement) {
-		if (color) {
-			await RecolorSource.call({ id: source.id, color })
-			source.color = color
-			this.requestUpdate()
-		}
-		popover.hidePopover()
-	}
-
-	private async toggleVisibility(source: Source) {
-		await Calendars.setHidden(source, !source.hidden)
-		this.visibilityChanged()
-	}
-
-	/** Whether every calendar of the integration is hidden, which turns its eye into the way back. */
-	private hidesEvery(integration: Integration) {
-		const sources = integration.enabledSources
-		return sources.length > 0 && sources.every(source => source.hidden)
-	}
-
-	private async toggleIntegrationVisibility(integration: Integration) {
-		await Calendars.setAllHidden(integration.enabledSources, !this.hidesEvery(integration))
-		this.visibilityChanged()
-	}
-
-	/** Toggle solo visibility for the given source. */
-	private async toggleSolo(source: Source) {
-		await (Calendars.canRestoreVisibility ? Calendars.restoreVisibility() : Calendars.solo(source.id))
-		this.visibilityChanged()
-	}
-
-	private visibilityChanged() {
-		this.requestUpdate()
-		this.sourcesChange.dispatch()
-	}
-
-	private isOnlyVisible(source: Source) {
-		const visible = Calendars.visible
-		return visible.length === 1 && visible[0]?.id === source.id
-	}
-
-	@state() private renamingId?: string
-
-	/** Enters the inline rename of the calendar or integration with this id. */
-	private async startRename(id: string) {
-		this.renamingId = id
-		await this.updateComplete
-		const el = this.querySelector<HTMLElement>(`[data-rename-id="${id}"]`)
-		if (!el) {
-			return
-		}
-		el.focus()
-		getSelection()?.selectAllChildren(el)
-	}
-
-	private handleRenameKeydown(e: KeyboardEvent, text: string) {
-		if (e.key === 'Enter') {
-			e.preventDefault();
-			(e.target as HTMLElement).blur()
-		} else if (e.key === 'Escape') {
-			e.preventDefault()
-			this.renamingId = undefined;
-			(e.target as HTMLElement).textContent = text
-		}
-	}
-
-	/** Persists the edited name on blur; `rename` answers whether it took it, else the label goes back to `text`. */
-	private async commitRename(id: string, el: HTMLElement, text: string, rename: (name: string) => Promise<boolean>) {
-		if (this.renamingId !== id) {
-			return
-		}
-		this.renamingId = undefined
-		const name = (el.textContent ?? '').trim()
-		if (name === text || !await rename(name)) {
-			el.textContent = text
-		}
-		this.requestUpdate()
-	}
-
-	private async renameSource(source: Source, name: string) {
-		if (!name) {
-			return false
-		}
-		await RenameSource.call({ id: source.id, name })
-		source.name = name
-		return true
-	}
-
-	/** A blank name gives the integration back its account's. */
-	private async renameIntegration(integration: Integration, name: string) {
-		if (!name && !integration.name) {
-			return false
-		}
-		integration.name = (await RenameIntegration.call({ id: integration.id, name })).name
-		return true
-	}
-
-	/** Check whether the source is the default target for new entries. */
-	private isDefault(source: Source) {
-		return Calendars.getPrimary()?.id === source.id
-	}
-
-	/** Tooltip hint for source default marker. */
-	private defaultHint(source: Source) {
-		if (source.importing) {
-			return t('Importing entries…')
-		}
-		if (!this.isDefault(source)) {
-			return t('Set as the default for new entries')
-		}
-		return Calendars.defaultId === source.id
-			? t('Default for new entries. Click to unset')
-			: t('Default for new entries, as the first one shown')
-	}
-
-	/** Set or toggle custom default source. */
-	private async toggleDefault(source: Source) {
-		const stored = Calendars.defaultId === source.id
-		if (this.isDefault(source) && !stored) {
-			return
-		}
-		await session.keepUser(SetDefaultCalendar.call({ sourceId: stored ? null : source.id }))
-		this.requestUpdate()
-	}
-
-	private async openDialog(id?: string) {
-		await new DialogIntegration({ id }).confirm()
-		this.requestUpdate()
-	}
-
-	private async removeIntegration(id: string) {
-		await DisconnectIntegration.call({ id })
-		await Calendars.fetch()
-		this.requestUpdate()
-	}
-
-	private async addSource(integration: Integration) {
-		const source = await CreateSource.call({ id: integration.id, name: String(t('Calendar')) })
-		await Calendars.fetch()
-		this.sourcesChange.dispatch()
-		await this.startRename(source.id)
-	}
-
-	private async removeSource(source: Source) {
-		if (await DialogSourceDeletion.confirmAndDelete(source)) {
-			this.requestUpdate()
-			this.sourcesChange.dispatch()
-		}
-	}
-
-	private moveSource(integration: Integration, source: Source, delta: number) {
-		const ids = integration.enabledSources.map(source => source.id)
-		const index = ids.indexOf(source.id)
-		this.commitOrder(ids, index, index + delta, () => Calendars.reorderSources(integration, ids))
-	}
-
-	private moveIntegration(id: string, delta: number) {
-		const ids = Calendars.integrations.map(integration => integration.id)
-		const index = ids.indexOf(id)
-		this.commitOrder(ids, index, index + delta, () => Calendars.reorderIntegrations(ids))
-	}
 
 	/** Formatted build version label. */
 	private get versionLabel() {
@@ -892,58 +562,49 @@ export class Sidebar extends Component {
 	}
 
 	private get calendarsTemplate() {
+		const grouping = CalendarGroupingSetting.current
+		const movable = grouping.groups.filter(group => group.movable)
+		const rows = grouping.rows
 		return html`
-			<div class="integrations">
-				${Calendars.integrations.map((i, index, integrations) => html`
-					<div class="integration" ${this.integrationsReorder.item({ index, handle: '.title', disabled: this.renamingId === i.id })}>
-						<header ?data-hidden=${this.hidesEvery(i)}>
-							${this.renamableTemplate('title', i.id, i.title, name => this.renameIntegration(i, name))}
-							<span class="actions">
-								<mitra-popover-container>
-									<mitra-icon-button size="small" icon="more-horizontal" label=${t('Integration options')}></mitra-icon-button>
-									<mitra-menu slot="popover">
-										${!i.capabilities.sources.create ? html.nothing : html`
-											<mitra-menu-item icon="plus" @click=${() => void this.addSource(i)}>${t('New calendar')}</mitra-menu-item>
-										`}
-										<mitra-menu-item icon="text-cursor-input" @click=${() => this.startRename(i.id)}>${t('Rename')}</mitra-menu-item>
-										<mitra-menu-item icon="pencil" @click=${() => this.openDialog(i.id)}>${t('Edit')}</mitra-menu-item>
-										<mitra-menu-item icon="arrow-up" ?disabled=${index === 0} @click=${() => this.moveIntegration(i.id, -1)}>${t('Move up')}</mitra-menu-item>
-										<mitra-menu-item icon="arrow-down" ?disabled=${index === integrations.length - 1} @click=${() => this.moveIntegration(i.id, 1)}>${t('Move down')}</mitra-menu-item>
-										<mitra-menu-item icon="trash-2" variant="danger" @click=${() => this.removeIntegration(i.id)}>${t('Delete')}</mitra-menu-item>
-									</mitra-menu>
-								</mitra-popover-container>
-								${!i.enabledSources.length ? html.nothing : html`
-									<mitra-icon-button size="small"
-										class="eye-icon"
-										icon=${this.hidesEvery(i) ? 'eye-off' : 'eye'}
-										label=${this.hidesEvery(i) ? t('Show all calendars') : t('Hide all calendars')}
-										@click=${() => this.toggleIntegrationVisibility(i)}
-									></mitra-icon-button>
-								`}
-							</span>
-						</header>
-						<div class="sources">
-							${i.enabledSources.map((source, sourceIndex, sources) => html`
-								<div class="source" ${this.sourcesReorderOf(i).item({ index: sourceIndex })} ?data-hidden=${source.hidden}>
-									<button class="marker"
-										@click=${() => this.toggleDefault(source)}
-										title=${this.defaultHint(source)}>
-										<mitra-source-icon .source=${source} ?selected=${this.isDefault(source)}></mitra-source-icon>
-									</button>
-									${this.renamableTemplate('name', source.id, source.name, name => this.renameSource(source, name))}
-									${this.getActionsTemplate(i, source, sourceIndex, sources.length)}
-								</div>
-						`)}
-						</div>
-					</div>
-			`)}
+			<div class="groups">
+				${grouping.groups.map(group => html`
+					<mitra-sidebar-group .group=${group} ?first=${group === movable[0]} ?last=${group === movable.at(-1)}
+						.regrouping=${this.regrouping} .rows=${rows}
+						@move=${(e: CustomEvent<-1 | 1>) => grouping.move(movable.indexOf(group), movable.indexOf(group) + e.detail)}
+						${!group.movable ? html.nothing : this.groupsReorder.item({ index: movable.indexOf(group), handle: '.title', excluded: '[contenteditable]' })}
+					></mitra-sidebar-group>
+				`)}
+				<div class="list-options">
+					${!grouping.create ? html.nothing : html`
+						<button class="new-group" @click=${() => grouping.create!()}>
+							<mitra-icon icon="plus"></mitra-icon>
+							${t('New group')}
+						</button>
+					`}
+					${this.groupingTemplate}
+				</div>
 			</div>
 			${session.instance.demo ? html.nothing : html`
-				<mitra-button class="action" @click=${() => this.openDialog()}>
+				<mitra-button class="action" @click=${() => new DialogIntegration({}).confirm()}>
 					<mitra-icon icon="plus"></mitra-icon>
 					${t('Add Integration')}
 				</mitra-button>
 			`}
+		`
+	}
+
+	/** The choice of a grouping. */
+	private get groupingTemplate() {
+		const setting = new CalendarGroupingSetting()
+		return html`
+			<mitra-popover-container>
+				<mitra-icon-button size="small" icon=${setting.icon} label=${setting.heading}></mitra-icon-button>
+				<mitra-menu slot="popover" label=${t('Group by')}>
+					${CalendarGrouping.all.map(grouping => html`
+						<mitra-menu-item type="radio" icon=${grouping.icon} ?selected=${grouping === setting.value} @click=${() => setting.set(grouping)}>${grouping.label}</mitra-menu-item>
+					`)}
+				</mitra-menu>
+			</mitra-popover-container>
 		`
 	}
 
@@ -1035,66 +696,6 @@ export class Sidebar extends Component {
 					</mitra-popover-container>
 				</span>
 				<mitra-icon-button icon="settings" label=${t('Settings')} @click=${() => this.settingsClick.dispatch()}></mitra-icon-button>
-			</div>
-		`
-	}
-
-	/**
-	 * A label renamed in place. Its text is a property, never a child part: typing into the editable label
-	 * deleted the markers lit keeps around a child part, and every later render or rename of it went nowhere.
-	 */
-	private renamableTemplate(className: string, id: string, text: string, rename: (name: string) => Promise<boolean>) {
-		return html`
-			<span
-				class=${className}
-				data-rename-id=${id}
-				title=${`${text}\n${t('Double-click to rename')}`}
-				contenteditable=${this.renamingId === id ? 'plaintext-only' : 'false'}
-				.textContent=${text}
-				@dblclick=${() => this.startRename(id)}
-				@keydown=${(e: KeyboardEvent) => this.handleRenameKeydown(e, text)}
-				@blur=${(e: Event) => this.commitRename(id, e.target as HTMLElement, text, rename)}
-			></span>
-		`
-	}
-
-	private getActionsTemplate(integration: Integration, source: Source, index: number, count: number) {
-		return html`
-			<div class="actions">
-				<mitra-popover-container>
-					<mitra-icon-button size="small" icon="more-horizontal" label=${t('Calendar options')}></mitra-icon-button>
-					<mitra-menu slot="popover">
-						<mitra-menu-item icon="pencil" @click=${() => this.startRename(source.id)}>${t('Rename')}</mitra-menu-item>
-						<div class="color-row">
-							<mitra-icon icon="palette"></mitra-icon>
-							<mitra-color-picker .palette=${Color.palette.map(String)} .value=${source.color?.value} @change=${(e: CustomEvent<string | undefined>) => this.setSourceColor(source, Color.parse(e.detail), (e.currentTarget as HTMLElement).closest('mitra-menu')!)}></mitra-color-picker>
-						</div>
-						${Calendars.canRestoreVisibility ? html`
-							<mitra-menu-item icon="eye" @click=${() => this.toggleSolo(source)}>${t('Show previously visible calendars')}</mitra-menu-item>
-						` : html`
-							<mitra-menu-item icon="scan-eye" ?disabled=${this.isOnlyVisible(source)} @click=${() => this.toggleSolo(source)}>${t('Only show this calendar')}</mitra-menu-item>
-						`}
-						<mitra-menu-item icon="activity" @click=${() => this.toggleRoutines(source)}>${source.routinesDisabled ? t('Show its routines') : t('Hide its routines')}</mitra-menu-item>
-						<mitra-menu-item icon="arrow-up" ?disabled=${index === 0} @click=${() => this.moveSource(integration, source, -1)}>${t('Move up')}</mitra-menu-item>
-						<mitra-menu-item icon="arrow-down" ?disabled=${index === count - 1} @click=${() => this.moveSource(integration, source, 1)}>${t('Move down')}</mitra-menu-item>
-						${!Calendars.canCopyEntriesOut(source) ? html.nothing : html`
-							<mitra-menu-item icon="folder-input"
-								title=${Calendars.canMoveEntriesOut(source) ? t('Move or copy every entry into another calendar') : t('Copy every entry into another calendar')}
-								@click=${() => new DialogSourceMigration({ source }).confirm()}
-							>${Calendars.canMoveEntriesOut(source) ? t('Move entries to…') : t('Copy entries to…')}</mitra-menu-item>
-						`}
-						${!source.capabilities.sources.delete ? html.nothing : html`
-							<mitra-menu-item icon="trash-2" variant="danger" title=${t('Delete this calendar and every entry in it')}
-								@click=${() => void this.removeSource(source)}>${t('Delete calendar')}</mitra-menu-item>
-						`}
-					</mitra-menu>
-				</mitra-popover-container>
-				<mitra-icon-button size="small"
-					class="eye-icon"
-					icon=${source.hidden ? 'eye-off' : 'eye'}
-					label=${`${source.hidden ? t('Show calendar') : t('Hide calendar')}\n${Calendars.canRestoreVisibility ? t('Alt+click to show the previously visible ones') : t('Alt+click to show only this one')}`}
-					@click=${(e: MouseEvent) => e.altKey ? this.toggleSolo(source) : this.toggleVisibility(source)}
-				></mitra-icon-button>
 			</div>
 		`
 	}

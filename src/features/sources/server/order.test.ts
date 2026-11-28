@@ -10,7 +10,7 @@ import { GoogleCalendar } from '#integrations/google/GoogleCalendar.js'
 import { CalDAV } from '#integrations/caldav/CalDAV.js'
 import { AppleCalendar } from '#integrations/apple/AppleCalendar.js'
 import { MitraCalendar } from '#integrations/mitra/MitraCalendar.js'
-import { applyOrder, byOrder, children } from '#infrastructure/model'
+import { byOrder, reorder, children } from '#infrastructure/model'
 import { Source } from '../Source.js'
 
 async function inMemoryOrm() {
@@ -59,48 +59,35 @@ describe('sidebar manual order', () => {
 		assert.deepEqual(rows.map(source => source.id), sources.map(source => source.id))
 	})
 
-	it('listed rows take their index, the null rest appends in insertion order', async () => {
+	it('the rows listed take the places they hold among the others, which keep theirs', async () => {
 		const em = orm.em.fork()
-		const { integration, sources: [a, b, c, d] } = await seedUser(em, 'partial', ['a', 'b', 'c', 'd'])
-		applyOrder(await em.find(Source, { integrationId: integration.id }), [c!.id, a!.id])
+		const { integration, sources: [a, , c] } = await seedUser(em, 'partial', ['a', 'b', 'c', 'd'])
+		reorder(await em.find(Source, { integrationId: integration.id }), [c!.id, a!.id])
 		await em.flush()
 		const rows = await displayed(em, integration.id)
-		assert.deepEqual(rows.map(source => source.name), ['c', 'a', 'b', 'd'])
-		assert.equal(b!.order, null)
-		assert.equal(d!.order, null)
-	})
-
-	it('a later wholesale write resets every unlisted sibling, so stale numbers never interleave', async () => {
-		const em = orm.em.fork()
-		const { integration, sources: [a, b, c, d] } = await seedUser(em, 'reset', ['a', 'b', 'c', 'd'])
-		const siblings = await em.find(Source, { integrationId: integration.id })
-		applyOrder(siblings, [d!.id, c!.id, b!.id, a!.id])
-		await em.flush()
-		applyOrder(siblings, [b!.id])
-		await em.flush()
-		const rows = await displayed(em, integration.id)
-		assert.deepEqual(rows.map(source => source.name), ['b', 'a', 'c', 'd'])
+		assert.deepEqual(rows.map(source => source.name), ['c', 'b', 'a', 'd'])
+		assert.deepEqual(rows.map(source => source.order), [0, 1, 2, 3])
 	})
 
 	it('a reorder round-trips losslessly: writing what is displayed reads back identically', async () => {
 		const em = orm.em.fork()
 		const { integration } = await seedUser(em, 'mirror', ['a', 'b', 'c', 'd'])
 		const siblings = await em.find(Source, { integrationId: integration.id })
-		applyOrder(siblings, [siblings[3]!.id, siblings[1]!.id])
+		reorder(siblings, [siblings[3]!.id, siblings[1]!.id])
 		await em.flush()
 		const shown = await displayed(em, integration.id)
-		applyOrder(siblings, shown.map(source => source.id))
+		reorder(siblings, shown.map(source => source.id))
 		await em.flush()
 		assert.deepEqual((await displayed(em, integration.id)).map(source => source.id), shown.map(source => source.id))
 	})
 
-	it('integrations sort the same way: placed ones first, connection order for the rest', async () => {
+	it('integrations order the same way', async () => {
 		const em = orm.em.fork()
 		const user = new User({ username: 'accounts' })
 		const integrations = ['one', 'two', 'three'].map(name => new MitraCalendar({ userId: user.id, uri: `dev://accounts/${name}` }))
 		em.persist([user, ...integrations])
 		await em.flush()
-		applyOrder(integrations, [integrations[2]!.id])
+		reorder(integrations, [integrations[2]!.id, integrations[0]!.id, integrations[1]!.id])
 		await em.flush()
 		const rows = (await em.find(Integration, { userId: user.id })).sort(byOrder)
 		assert.deepEqual(rows.map(integration => integration.uri), ['dev://accounts/three', 'dev://accounts/one', 'dev://accounts/two'])

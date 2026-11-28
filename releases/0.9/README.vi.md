@@ -15,7 +15,12 @@ Mô tả của một mục giờ là một trình soạn thảo duy nhất: tiê
 Các công việc con của một mục dùng chung một làn trong chế độ xem tháng và năm, nên một dự án hiện ra như một đường, với các công việc con ngắn được gộp vào. Bảng lồng các công việc con dưới công việc cha, và chế độ xem năm có thể ẩn chúng. Tiến độ của một công việc tính từng công việc con theo kích thước của nó, nên một việc dài có trọng số lớn hơn một việc nhanh, và một sự kiện cho thấy tiến độ của các công việc bên dưới nó. Một công việc con không có hạn riêng sẽ lấy hạn của công việc cha.
 
 ## Nhóm lịch tùy chỉnh
-Nhóm các lịch trên thanh bên theo cách của riêng bạn, bên cạnh cách nhóm theo tài khoản, và ẩn hoặc hiện cả một nhóm cùng lúc.
+Nhóm các lịch trên thanh bên theo cách của riêng bạn, bên cạnh cách nhóm theo tích hợp, và ẩn hoặc hiện cả một nhóm cùng lúc. Kéo lịch từ bất kỳ tích hợp nào vào một nhóm, và chúng giữ nguyên thứ tự dù bạn nhóm theo cách nào.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="Thanh bên với Personal và Hobbies ở trên, rồi nhóm Career và nhóm Family gom Partner và School từ một tài khoản dùng chung cùng Upkeep, cuối danh sách là Nhóm mới và nút nhóm, menu của nút đang mở ở Tùy chỉnh">
+</picture>
 
 ## Trình dựng vùng nâng cao
 Chọn nhiều hơn một ngôn ngữ và khu vực: loại lịch dùng để viết ngày tháng, chữ số, ngày đầu tuần và đồng hồ. Một lịch thứ hai, như lịch Ba Tư, có thể hiện bên cạnh ngày tháng của bạn, và bạn có thể tự đặt múi giờ hiện tại.

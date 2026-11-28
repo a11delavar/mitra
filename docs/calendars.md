@@ -3,7 +3,7 @@ title: Calendars
 description: Choose which calendars Mitra imports, rename, recolor, reorder and hide them, pick where new entries go, and move entries between calendars.
 ---
 
-Every row in the sidebar's **Calendars** tab is a calendar. Some are [stored in Mitra](integrations/mitra.md), and some come from an account you connected. They sit under the heading of the integration they belong to, and everything on this page works the same for all of them, unless it says otherwise.
+Every row in the sidebar's **Calendars** tab is a calendar. Some are [stored in Mitra](integrations/mitra.md), and some come from an account you connected. They sit under the heading of the integration they belong to, and everything on this page works the same for all of them, unless it says otherwise. You can also [group them your own way](#group-your-calendars), across accounts.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/calendars-detail-dark.webp">
@@ -22,7 +22,7 @@ A calendar from a connected account is created and deleted at the provider, and 
 
 ## Hide a calendar
 
-The eye at the end of a row hides that calendar's entries. Hiding is only about what you see: the calendar keeps syncing, and its entries come straight back when you show it again. Search still finds them, dimmed.
+The eye at the end of a row hides that calendar's entries. Hiding is only about what you see: the calendar keeps syncing, and its entries come straight back when you show it again. Search still finds them, dimmed. The eye on a heading hides or shows every calendar under it at once.
 
 Hiding doesn't mute a calendar, so its [reminders](reminders.md) still go off. To stop a calendar entirely, turn it off under its account's **⋯ → Edit**.
 
@@ -42,13 +42,24 @@ Pick a color in the calendar's **⋯** menu. Until you do, a calendar uses the c
 
 ## Reorder
 
-Calendars start in the order Mitra found them, and accounts in the order you connected them. To arrange them yourself, drag a calendar up or down within its account, or drag an account by its heading to move it with all its calendars. On a touch screen, press and hold for a moment before you drag, since a plain swipe scrolls the list. **Move up** and **Move down** in the **⋯** menu do the same without dragging.
+Calendars start in the order Mitra found them, and accounts in the order you connected them. To arrange them yourself, drag a calendar up or down, or drag a group by its heading to move it with all its calendars. On a touch screen, press and hold for a moment before you drag, since a plain swipe scrolls the list. **Move up** and **Move down** in the **⋯** menu do the same without dragging.
 
-A calendar only moves within its own account. A calendar you turn on later joins the end of its account, so it doesn't disturb the order you set.
+All your calendars share one order, so they keep their places relative to each other whichever way you group them. Grouped by integration, a calendar only moves within its own account. A calendar you turn on later joins the end, so it doesn't disturb the order you set.
+
+## Group your calendars
+
+The sidebar groups calendars by the account they come from until you choose otherwise. Hover the calendar list and press the grouping button at its end, in line with the eyes, to choose:
+
+- **Integration**: one heading per account.
+- **Custom**: groups you make yourself, each holding calendars from any account.
+
+In **Custom**, **New group** at the end of the list adds a group and lets you name it straight away. Drag a calendar into a group, or choose **Move to group** in its **⋯** menu. Calendars in no group sit at the top of the list, without a heading: drag one above the first group to take it out of its group. Rename, move or delete a group from its heading's **⋯** menu. Deleting a group keeps its calendars, which go back to the top. A calendar is in one group at most.
+
+On a touch screen the grouping button and **New group** always show. The same choice is under **Settings → Calendar**, and your groups follow you to every device.
 
 ## Where new entries land
 
-The calendar with the filled icon is your default: new entries go there unless you pick another. Click a calendar's icon to make it the default, and click the default's icon again to clear it. Without a default, or while yours is hidden, new entries go to the first calendar that's showing, and the filled icon moves there, so moving a calendar to the top also makes it the default. The same choice is under **Settings → Entries**.
+The calendar with the filled icon is your default: new entries go there unless you pick another. Click a calendar's icon to make it the default, and click the default's icon again to clear it. Without a default, or while yours is hidden, new entries go to the first calendar that's showing, and the filled icon moves there, so moving a calendar to the top also makes it the default. The same choice is under **Settings → Entries**. A read-only calendar can't be the default.
 
 New entries are events, unless the calendar can only hold tasks, as a Notion view can. While an entry is new, its editor has an **Event** / **Task** switch. Once it's saved, change it with **Type** in the editor, as long as its calendar can hold the other kind. A repeating entry keeps its type.
 

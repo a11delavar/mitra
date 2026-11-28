@@ -15,7 +15,12 @@ De beschrijving van een item is nu één editor: koppen, lijsten, links, kaders 
 De subtaken van een item delen in de maand- en jaarweergave één rij, zodat een project als één lijn te lezen is, met de korte subtaken erin opgenomen. De tabel toont subtaken onder hun bovenliggende taak, en de jaarweergave kan ze verbergen. De voortgang van een taak houdt rekening met hoe groot elke subtaak is, zodat een lange klus zwaarder weegt dan een snelle, en een afspraak toont de voortgang van de taken eronder. Een subtaak zonder eigen vervaldatum neemt die van de bovenliggende taak over.
 
 ## Eigen agendagroepen
-Groepeer de agenda's in de zijbalk op je eigen manier, naast groeperen per account, en verberg of toon een hele groep in één keer.
+Groepeer de agenda's in de zijbalk op je eigen manier, naast groeperen per integratie, en verberg of toon een hele groep in één keer. Sleep agenda's uit elke integratie in een groep; ze houden hun volgorde, hoe je ook groepeert.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="De zijbalk met Personal en Hobbies bovenaan, dan een groep Career en een groep Family die Partner en School uit een gedeeld account samenbrengt met Upkeep, en Nieuwe groep en de groeperingsknop aan het eind van de lijst, met zijn menu open op Aangepast">
+</picture>
 
 ## Uitgebreide landinstellingenbouwer
 Kies meer dan een taal en regio: de kalender waarin je datums geschreven worden, de cijfers, de eerste dag van de week en de klok. Een tweede kalender, zoals de Perzische, kan naast je datums staan, en je kunt je huidige tijdzone met de hand instellen.

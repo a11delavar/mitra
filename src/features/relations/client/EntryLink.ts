@@ -32,7 +32,7 @@ export class EntryLink extends Component {
 			this.navigate.dispatch(this.entry.start)
 		}
 		// Asked only once its calendar shows, or a fetch without it would settle the request away.
-		await Calendars.show(this.entry.sourceId)
+		await Calendars.show(this.entry.source)
 		EntryEditorIntent.requestOpen(this.entry.id!)
 	}
 

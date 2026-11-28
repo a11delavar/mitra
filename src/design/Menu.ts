@@ -14,11 +14,13 @@ import { disabled } from './disabled.css.js'
 
 /**
  * A popover of `mitra-menu-item`s, with the menu's keys and roles. Other children (a separator, a colour row)
- * sit between the items and take no part in the navigation.
+ * sit between the items and take no part in the navigation. A `label` says above them what they choose.
  */
 @component('mitra-menu')
 export class Menu extends Popover {
-	readonly controller = new MenuController(this, element => {
+	@property() label?: string
+
+	readonly controller: MenuController = new MenuController(this, element => {
 		const host = element as Menu
 		return {
 			get items() { return host.items },
@@ -36,6 +38,9 @@ export class Menu extends Popover {
 		super.updated(changed)
 		if (changed.has('trigger')) {
 			this.controller.trigger.value = this.trigger
+		}
+		if (changed.has('label')) {
+			this.ariaLabel = this.label ?? null
 		}
 	}
 
@@ -79,11 +84,23 @@ export class Menu extends Popover {
 			::slotted(hr) {
 				${separator};
 			}
+
+			[part=label] {
+				padding: 0.25rem 0.625rem;
+				font-size: 0.75rem;
+				font-weight: 500;
+				color: var(--color-text-muted);
+				white-space: nowrap;
+				user-select: none;
+			}
 		`
 	}
 
 	protected override get template() {
-		return html`<slot @slotchange=${() => this.controller.handleItemsChange()}></slot>`
+		return html`
+			${!this.label ? html.nothing : html`<div part="label">${this.label}</div>`}
+			<slot @slotchange=${() => this.controller.handleItemsChange()}></slot>
+		`
 	}
 }
 

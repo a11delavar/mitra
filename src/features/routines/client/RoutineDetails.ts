@@ -153,7 +153,7 @@ export class RoutineDetails extends Component {
 		}
 		this.hide()
 		this.dispatchEvent(new CustomEvent('navigate', { detail: new DateTime(start.valueOf()), bubbles: true, composed: true }))
-		await Calendars.show(routine.sourceId)
+		await Calendars.show(Calendars.getSource(routine.sourceId))
 		EntryEditorIntent.requestOpen(date.key!)
 	}
 

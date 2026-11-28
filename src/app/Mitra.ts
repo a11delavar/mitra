@@ -38,6 +38,9 @@ import { DialogAccessToken } from '#features/agents/client/DialogAccessToken.js'
 import { offerToolsToBrowserAgents } from '#features/agents/client/webMcp.js'
 import { EntryStatusComponent } from '#features/entries/client/EntryStatus.js'
 import { SourceIcon } from '#features/sources/client/SourceIcon.js'
+import { SidebarName } from '#features/sources/client/SidebarName.js'
+import { SidebarSource } from '#features/sources/client/SidebarSource.js'
+import { SidebarGroup } from '#features/sources/client/SidebarGroup.js'
 import { RepeatField } from '#features/recurrence/client/RepeatField.js'
 import { LocationField } from '#features/locations/client/LocationField.js'
 import { RemindersField } from '#features/reminders/client/RemindersField.js'
@@ -262,6 +265,9 @@ export class Mitra extends Application {
 			${PageCalendar.styles}
 			${CommandPalette.styles}
 			${Sidebar.styles}
+			${SidebarGroup.styles}
+			${SidebarSource.styles}
+			${SidebarName.styles}
 			${Planning.styles}
 			${RoutinesTab.styles}
 			${RoutineRow.styles}

@@ -17,8 +17,7 @@ class ShowOnlySource extends Command {
 	override get listedWithoutQuery() { return false }
 
 	override async execute() {
-		await Calendars.solo(this.source.id)
-		this.calendar.sourcesChanged()
+		await Calendars.solo(this.source)
 	}
 }
 
@@ -54,7 +53,6 @@ class ShowPreviouslyVisibleSources extends Command {
 
 	override async execute() {
 		await Calendars.restoreVisibility()
-		this.calendar.sourcesChanged()
 	}
 }
 

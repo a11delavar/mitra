@@ -15,7 +15,12 @@ An entry's description is one editor now: headings, lists, links, callouts and t
 An entry's subtasks share a lane in the month and year views, so a project reads as one line, with its short subtasks folded into it. The table nests subtasks under their parent, and the year view can hide them. A task's progress weighs each subtask by its size, so a long piece of work counts for more than a quick one, and an event shows the progress of the tasks under it. A subtask without a due date of its own takes its parent's.
 
 ## Custom calendar grouping
-Group the calendars in the sidebar your own way, beside grouping them by account, and hide or show a whole group at once.
+Group the calendars in the sidebar your own way, beside grouping them by integration, and hide or show a whole group at once. Drag calendars from any integration into a group, and they keep their order whichever way you group them.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="The sidebar with Personal and Hobbies on top, then a Career group and a Family group that gathers a shared account's Partner and School calendars with Upkeep, and New group and the grouping button at the list's end, its Group by menu open on Custom">
+</picture>
 
 ## Advanced locale builder
 Choose more than a language and region: the calendar your dates are written in, the digits, the first day of the week and the clock. A second calendar, such as the Persian one, can show beside your dates, and you can set your current time zone by hand.

@@ -3,7 +3,7 @@ title: Kalender
 description: Wähle, welche Kalender Mitra importiert, benenne sie um, färbe sie ein, ordne sie neu und blende sie aus, bestimme, wohin neue Einträge kommen, und verschiebe Einträge zwischen Kalendern.
 ---
 
-Jede Zeile im Tab **Kalender** der Seitenleiste ist ein Kalender. Einige sind [in Mitra gespeichert](integrations/mitra.md), andere stammen aus einem Konto, das du verbunden hast. Sie stehen unter der Überschrift der Integration, zu der sie gehören, und alles auf dieser Seite funktioniert für alle gleich, sofern nichts anderes dasteht.
+Jede Zeile im Tab **Kalender** der Seitenleiste ist ein Kalender. Einige sind [in Mitra gespeichert](integrations/mitra.md), andere stammen aus einem Konto, das du verbunden hast. Sie stehen unter der Überschrift der Integration, zu der sie gehören, und alles auf dieser Seite funktioniert für alle gleich, sofern nichts anderes dasteht. Du kannst sie auch [nach eigenen Gruppen ordnen](#group-your-calendars), über Konten hinweg.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/calendars-detail-dark.webp">
@@ -22,7 +22,7 @@ Ein Kalender aus einem verbundenen Konto wird beim Anbieter angelegt und gelösc
 
 ## Einen Kalender ausblenden
 
-Das Auge am Ende einer Zeile blendet die Einträge dieses Kalenders aus. Ausblenden betrifft nur, was du siehst: Der Kalender wird weiter synchronisiert, und seine Einträge sind sofort wieder da, wenn du ihn einblendest. Die Suche findet sie weiterhin, abgeblendet.
+Das Auge am Ende einer Zeile blendet die Einträge dieses Kalenders aus. Ausblenden betrifft nur, was du siehst: Der Kalender wird weiter synchronisiert, und seine Einträge sind sofort wieder da, wenn du ihn einblendest. Die Suche findet sie weiterhin, abgeblendet. Das Auge an einer Überschrift blendet alle Kalender darunter auf einmal aus oder ein.
 
 Ausblenden schaltet einen Kalender nicht stumm, seine [Erinnerungen](reminders.md) gehen also weiter los. Um einen Kalender ganz anzuhalten, schalte ihn unter **⋯ → Bearbeiten** seines Kontos aus.
 
@@ -42,13 +42,24 @@ Wähle eine Farbe im Menü **⋯** des Kalenders. Bis dahin nutzt ein Kalender d
 
 ## Neu anordnen
 
-Kalender beginnen in der Reihenfolge, in der Mitra sie gefunden hat, und Konten in der Reihenfolge, in der du sie verbunden hast. Um sie selbst zu ordnen, zieh einen Kalender innerhalb seines Kontos nach oben oder unten, oder zieh ein Konto an seiner Überschrift, um es mit allen seinen Kalendern zu verschieben. Auf einem Touchscreen halte einen Moment gedrückt, bevor du ziehst, denn ein einfaches Wischen scrollt die Liste. **Nach oben** und **Nach unten** im Menü **⋯** tun dasselbe ohne Ziehen.
+Kalender beginnen in der Reihenfolge, in der Mitra sie gefunden hat, und Konten in der Reihenfolge, in der du sie verbunden hast. Um sie selbst zu ordnen, zieh einen Kalender nach oben oder unten, oder zieh eine Gruppe an ihrer Überschrift, um sie mit allen ihren Kalendern zu verschieben. Auf einem Touchscreen halte einen Moment gedrückt, bevor du ziehst, denn ein einfaches Wischen scrollt die Liste. **Nach oben** und **Nach unten** im Menü **⋯** tun dasselbe ohne Ziehen.
 
-Ein Kalender bewegt sich nur innerhalb seines eigenen Kontos. Ein Kalender, den du später einschaltest, reiht sich am Ende seines Kontos ein, sodass er die Reihenfolge, die du festgelegt hast, nicht durcheinanderbringt.
+Alle deine Kalender teilen sich eine Reihenfolge, sodass sie ihre Plätze zueinander behalten, wie auch immer du sie gruppierst. Nach Integration gruppiert, bewegt sich ein Kalender nur innerhalb seines eigenen Kontos. Ein Kalender, den du später einschaltest, reiht sich am Ende ein, sodass er die Reihenfolge, die du festgelegt hast, nicht durcheinanderbringt.
+
+## Kalender gruppieren
+
+Die Seitenleiste gruppiert Kalender nach dem Konto, aus dem sie kommen, bis du etwas anderes wählst. Fahr mit der Maus über die Kalenderliste und drück den Gruppierungsknopf an ihrem Ende, auf einer Linie mit den Augen, um zu wählen:
+
+- **Integration**: eine Überschrift pro Konto.
+- **Eigene Gruppen**: Gruppen, die du selbst anlegst, jede mit Kalendern aus beliebigen Konten.
+
+Bei **Eigene Gruppen** legt **Neue Gruppe** am Ende der Liste eine Gruppe an, die du gleich benennst. Zieh einen Kalender in eine Gruppe, oder wähl **In Gruppe verschieben** in seinem Menü **⋯**. Kalender ohne Gruppe stehen ohne Überschrift oben in der Liste: Zieh einen über die erste Gruppe, um ihn aus seiner Gruppe zu nehmen. Umbenennen, verschieben oder löschen kannst du eine Gruppe im Menü **⋯** ihrer Überschrift. Wird eine Gruppe gelöscht, bleiben ihre Kalender und wandern wieder nach oben. Ein Kalender ist in höchstens einer Gruppe.
+
+Auf einem Touchscreen sind der Gruppierungsknopf und **Neue Gruppe** immer zu sehen. Dieselbe Auswahl gibt es unter **Einstellungen → Kalender**, und deine Gruppen folgen dir auf jedes Gerät.
 
 ## Wohin neue Einträge kommen
 
-Der Kalender mit dem gefüllten Symbol ist dein Standard: Neue Einträge landen dort, sofern du keinen anderen wählst. Klick auf das Symbol eines Kalenders, um ihn zum Standard zu machen, und klick noch einmal auf das Symbol des Standards, um ihn zu löschen. Ohne Standard, oder solange er ausgeblendet ist, landen neue Einträge im ersten angezeigten Kalender, und das gefüllte Symbol wandert dorthin; wer einen Kalender nach oben schiebt, macht ihn also auch zum Standard. Dieselbe Auswahl gibt es unter **Einstellungen → Einträge**.
+Der Kalender mit dem gefüllten Symbol ist dein Standard: Neue Einträge landen dort, sofern du keinen anderen wählst. Klick auf das Symbol eines Kalenders, um ihn zum Standard zu machen, und klick noch einmal auf das Symbol des Standards, um ihn zu löschen. Ohne Standard, oder solange er ausgeblendet ist, landen neue Einträge im ersten angezeigten Kalender, und das gefüllte Symbol wandert dorthin; wer einen Kalender nach oben schiebt, macht ihn also auch zum Standard. Dieselbe Auswahl gibt es unter **Einstellungen → Einträge**. Ein schreibgeschützter Kalender kann nicht der Standard sein.
 
 Neue Einträge sind Termine, es sei denn, der Kalender kann nur Aufgaben aufnehmen, wie eine Notion-Ansicht. Solange ein Eintrag neu ist, hat sein Editor einen Schalter **Termin** / **Aufgabe**. Sobald er gespeichert ist, ändere ihn mit **Typ** im Editor, solange sein Kalender die andere Art aufnehmen kann. Ein wiederkehrender Eintrag behält seinen Typ.
 

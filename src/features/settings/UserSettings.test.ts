@@ -22,6 +22,12 @@ describe('UserSettings', () => {
 			assert.deepEqual(UserSettings.sanitize({ snapMinutes: 30, invented: 'nonsense' }), { snapMinutes: 30 })
 		})
 
+		it('keeps the key of a grouping of the calendars as it is, since the browser says which there are', () => {
+			assert.deepEqual(UserSettings.sanitize({ calendarGrouping: 'custom' }), { calendarGrouping: 'custom' })
+			assert.equal(UserSettings.sanitize({ calendarGrouping: 7 }), undefined)
+			assert.equal(UserSettings.sanitize({ calendarGrouping: 'x'.repeat(65) }), undefined)
+		})
+
 		it('drops a view no calendar has', () => {
 			assert.equal(UserSettings.sanitize({ defaultView: 'gantt' }), undefined)
 		})

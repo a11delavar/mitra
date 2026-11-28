@@ -15,7 +15,12 @@ Opis wpisu to teraz jeden edytor: nagłówki, listy, linki, ramki i tabele wygl�
 W widokach miesiąca i roku podzadania dzielą jeden pas ze swoim wpisem, więc projekt widać jako jedną linię, w którą wpisują się jego krótkie podzadania. Tabela zagnieżdża podzadania pod zadaniem nadrzędnym, a widok roku potrafi je ukryć. Postęp zadania uwzględnia wielkość każdego podzadania, więc długie podzadanie liczy się bardziej niż szybkie, a wydarzenie pokazuje postęp zadań pod nim. Podzadanie bez własnego terminu przejmuje termin zadania nadrzędnego.
 
 ## Własne grupowanie kalendarzy
-Grupuj kalendarze na pasku bocznym po swojemu, obok grupowania według konta, i ukrywaj lub pokazuj całą grupę naraz.
+Grupuj kalendarze na pasku bocznym po swojemu, obok grupowania według integracji, i ukrywaj lub pokazuj całą grupę naraz. Przeciągaj do grupy kalendarze z dowolnych integracji, a zachowają swoją kolejność bez względu na sposób grupowania.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="Pasek boczny z kalendarzami Personal i Hobbies na górze, potem grupa Career i grupa Family, która łączy Partner i School ze wspólnego konta z Upkeep, a na końcu listy Nowa grupa i przycisk grupowania, z otwartym menu i wybraną opcją Własne">
+</picture>
 
 ## Zaawansowany kreator ustawień regionalnych
 Wybierz więcej niż język i region: kalendarz, w którym zapisywane są twoje daty, cyfry, pierwszy dzień tygodnia i zegar. Obok twoich dat może być widoczny drugi kalendarz, na przykład perski, a swoją bieżącą strefę czasową możesz ustawić ręcznie.

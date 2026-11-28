@@ -84,7 +84,7 @@ export class CommandPalette extends Component {
 		} else if (result.start) {
 			this.navigate.dispatch(result.start)
 			// Asked only once its calendar shows, or a fetch without it would settle the request away.
-			await Calendars.show(result.entry.sourceId)
+			await Calendars.show(result.entry.source)
 			if (result.key) {
 				EntryEditorIntent.requestOpen(result.key)
 			}

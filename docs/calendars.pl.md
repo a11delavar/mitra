@@ -3,7 +3,7 @@ title: Kalendarze
 description: Wybierz, które kalendarze Mitra importuje, zmieniaj ich nazwy, kolory i kolejność, ukrywaj je, decyduj, gdzie trafiają nowe wpisy, i przenoś wpisy między kalendarzami.
 ---
 
-Każdy wiersz na karcie **Kalendarze** w panelu bocznym to jeden kalendarz. Niektóre są [przechowywane w aplikacji Mitra](integrations/mitra.md), inne pochodzą z połączonych kont. Stoją pod nagłówkiem integracji, do której należą, a wszystko, co opisuje ta strona, działa tak samo dla każdego z nich, chyba że zaznaczono inaczej.
+Każdy wiersz na karcie **Kalendarze** w panelu bocznym to jeden kalendarz. Niektóre są [przechowywane w aplikacji Mitra](integrations/mitra.md), inne pochodzą z połączonych kont. Stoją pod nagłówkiem integracji, do której należą, a wszystko, co opisuje ta strona, działa tak samo dla każdego z nich, chyba że zaznaczono inaczej. Możesz też [pogrupować je po swojemu](#group-your-calendars), niezależnie od kont.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/calendars-detail-dark.webp">
@@ -22,7 +22,7 @@ Kalendarz z połączonego konta tworzy się i usuwa u dostawcy, a Mitra zauważa
 
 ## Ukryj kalendarz
 
-Oko na końcu wiersza ukrywa wpisy tego kalendarza. Ukrycie dotyczy tylko tego, co widzisz: kalendarz nadal się synchronizuje, a jego wpisy wracają od razu, gdy znów go pokażesz. Wyszukiwanie nadal je znajduje, przyciemnione.
+Oko na końcu wiersza ukrywa wpisy tego kalendarza. Ukrycie dotyczy tylko tego, co widzisz: kalendarz nadal się synchronizuje, a jego wpisy wracają od razu, gdy znów go pokażesz. Wyszukiwanie nadal je znajduje, przyciemnione. Oko przy nagłówku ukrywa lub pokazuje naraz wszystkie kalendarze pod nim.
 
 Ukrycie nie wycisza kalendarza, więc jego [przypomnienia](reminders.md) nadal działają. Aby całkowicie wyłączyć kalendarz, odznacz go w menu konta **⋯ → Edytuj**.
 
@@ -42,13 +42,24 @@ Wybierz kolor w menu **⋯** kalendarza. Dopóki tego nie zrobisz, kalendarz ma 
 
 ## Zmień kolejność
 
-Kalendarze są początkowo ułożone w kolejności, w jakiej je wykryto, a konta w kolejności połączenia. Aby ułożyć je po swojemu, przeciągnij kalendarz w górę lub w dół w obrębie konta albo przeciągnij konto za nagłówek, aby przenieść je razem ze wszystkimi kalendarzami. Na ekranie dotykowym przed przeciągnięciem przytrzymaj palec przez chwilę, bo zwykłe przesunięcie przewija listę. Polecenia **Przenieś wyżej** i **Przenieś niżej** w menu **⋯** robią to samo bez przeciągania.
+Kalendarze są początkowo ułożone w kolejności, w jakiej je wykryto, a konta w kolejności połączenia. Aby ułożyć je po swojemu, przeciągnij kalendarz w górę lub w dół albo przeciągnij grupę za nagłówek, aby przenieść ją razem ze wszystkimi kalendarzami. Na ekranie dotykowym przed przeciągnięciem przytrzymaj palec przez chwilę, bo zwykłe przesunięcie przewija listę. Polecenia **Przenieś wyżej** i **Przenieś niżej** w menu **⋯** robią to samo bez przeciągania.
 
-Kalendarz można przesuwać tylko w obrębie jego konta. Kalendarz włączony później trafia na koniec listy swojego konta, więc nie burzy ustalonej przez ciebie kolejności.
+Wszystkie twoje kalendarze mają jedną wspólną kolejność, więc zachowują swoje miejsca względem siebie bez względu na to, jak je pogrupujesz. Przy grupowaniu według integracji kalendarz można przesuwać tylko w obrębie jego konta. Kalendarz włączony później trafia na koniec, więc nie burzy ustalonej przez ciebie kolejności.
+
+## Grupuj kalendarze
+
+Pasek boczny grupuje kalendarze według konta, z którego pochodzą, dopóki nie wybierzesz inaczej. Najedź na listę kalendarzy i naciśnij przycisk grupowania na jej końcu, w jednej linii z oczami, aby wybrać:
+
+- **Integracja**: jeden nagłówek na konto.
+- **Własne**: grupy, które tworzysz sam, a każda może zawierać kalendarze z dowolnych kont.
+
+W trybie **Własne** polecenie **Nowa grupa** na końcu listy dodaje grupę i od razu pozwala nadać jej nazwę. Przeciągnij kalendarz do grupy albo wybierz **Przenieś do grupy** w jego menu **⋯**. Kalendarze bez grupy są na górze listy, bez nagłówka: przeciągnij któryś nad pierwszą grupę, aby wyjąć go z grupy. Zmienisz nazwę grupy, przeniesiesz ją lub usuniesz w menu **⋯** jej nagłówka. Usunięcie grupy zachowuje jej kalendarze, które wracają na górę. Kalendarz należy najwyżej do jednej grupy.
+
+Na ekranie dotykowym przycisk grupowania i **Nowa grupa** są zawsze widoczne. To samo ustawienie znajdziesz w **Ustawienia → Kalendarz**, a twoje grupy są na każdym twoim urządzeniu.
 
 ## Gdzie trafiają nowe wpisy
 
-Kalendarz z wypełnioną ikoną jest domyślny: trafiają do niego nowe wpisy, chyba że wybierzesz inny. Kliknij ikonę kalendarza, aby ustawić go jako domyślny, a ponowne kliknięcie ikony domyślnego kalendarza tę opcję wyłącza. Bez domyślnego kalendarza, albo gdy jest ukryty, nowe wpisy trafiają do pierwszego widocznego kalendarza i to on dostaje wypełnioną ikonę, więc przeniesienie kalendarza na górę również czyni go domyślnym. To samo ustawienie znajdziesz w **Ustawienia → Wpisy**.
+Kalendarz z wypełnioną ikoną jest domyślny: trafiają do niego nowe wpisy, chyba że wybierzesz inny. Kliknij ikonę kalendarza, aby ustawić go jako domyślny, a ponowne kliknięcie ikony domyślnego kalendarza tę opcję wyłącza. Bez domyślnego kalendarza, albo gdy jest ukryty, nowe wpisy trafiają do pierwszego widocznego kalendarza i to on dostaje wypełnioną ikonę, więc przeniesienie kalendarza na górę również czyni go domyślnym. To samo ustawienie znajdziesz w **Ustawienia → Wpisy**. Kalendarz tylko do odczytu nie może być domyślny.
 
 Nowe wpisy są wydarzeniami, chyba że kalendarz obsługuje tylko zadania, jak widok Notion. Dopóki wpis jest nowy, w edytorze jest przełącznik **Wydarzenie** / **Zadanie**. Po zapisaniu typ zmienisz polem **Typ** w edytorze, o ile kalendarz obsługuje też drugi rodzaj wpisów. Wpis cykliczny zachowuje swój typ.
 

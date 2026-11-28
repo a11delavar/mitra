@@ -15,7 +15,12 @@ Die Beschreibung eines Eintrags ist jetzt ein einziger Editor: Überschriften, L
 Die Teilaufgaben eines Eintrags teilen sich in der Monats- und Jahresansicht eine Spur, sodass sich ein Vorhaben als eine Linie liest, in die seine kurzen Teilaufgaben eingeklappt sind. Die Tabelle ordnet Teilaufgaben unter ihrem übergeordneten Eintrag ein, und die Jahresansicht kann sie ausblenden. Der Fortschritt einer Aufgabe gewichtet jede Teilaufgabe nach ihrem Umfang, sodass ein großes Stück Arbeit mehr zählt als ein schnelles, und ein Termin zeigt den Fortschritt der Aufgaben unter ihm. Eine Teilaufgabe ohne eigenes Fälligkeitsdatum übernimmt das ihres übergeordneten Eintrags.
 
 ## Eigene Kalendergruppen
-Gruppiere die Kalender in der Seitenleiste auf deine eigene Weise, neben der Gruppierung nach Konto, und blende eine ganze Gruppe auf einmal aus oder ein.
+Gruppiere die Kalender in der Seitenleiste auf deine eigene Weise, neben der Gruppierung nach Integration, und blende eine ganze Gruppe auf einmal aus oder ein. Zieh Kalender aus beliebigen Integrationen in eine Gruppe, und sie behalten ihre Reihenfolge, wie auch immer du gruppierst.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="Die Seitenleiste mit Personal und Hobbies oben, darunter die Gruppe Career und die Gruppe Family, die Partner und School aus einem geteilten Konto mit Upkeep vereint, am Ende der Liste Neue Gruppe und der Gruppierungsknopf, sein Menü offen mit Eigene Gruppen gewählt">
+</picture>
 
 ## Erweiterter Gebietsschema-Baukasten
 Wähle mehr als Sprache und Region: den Kalender, in dem deine Daten geschrieben werden, die Ziffern, den ersten Tag der Woche und die Uhr. Ein zweiter Kalender, etwa der persische, kann neben deinen Daten erscheinen, und du kannst deine aktuelle Zeitzone von Hand festlegen.

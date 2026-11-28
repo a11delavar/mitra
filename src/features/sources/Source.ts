@@ -4,6 +4,7 @@ import { ReminderDefaults } from '#features/reminders/ReminderDefaults.js'
 import { Integration } from '#integrations'
 import { model, Entity, identity, equality, entity, primaryKey, property, manyToOne, include, instant } from '#infrastructure/model'
 import { Color } from './Color.js'
+import { SourceGroup } from './SourceGroup.js'
 
 @model('Source')
 @entity()
@@ -89,7 +90,7 @@ export class Source extends Entity {
 	@equality()
 	@property({ type: 'boolean' }) enabled = false
 
-	/** Manual sidebar display order among the integration's sources (sorted asc nulls last). */
+	/** Its place among all the person's calendars, which every grouping of them shows it by (sorted asc nulls last). */
 	@equality()
 	@property({ type: 'number', nullable: true }) order?: number
 
@@ -125,6 +126,10 @@ export class Source extends Entity {
 	/** Whether the Routines tab leaves out what this calendar keeps doing: a work calendar's meetings are no routine of the person's. */
 	@equality()
 	@property({ type: 'boolean', fieldName: 'routines_disabled' }) routinesDisabled = false
+
+	/** The group of the person's own it is in, if any. */
+	@equality()
+	@manyToOne(() => SourceGroup, { mapToPk: true, nullable: true, deleteRule: 'set null' }) groupId?: string
 
 	/**
 	 * Whether entries of `type` can live here. The provider's list decides for events and tasks. Availability

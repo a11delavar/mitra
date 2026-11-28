@@ -1964,6 +1964,23 @@
           "enumItems": [],
           "mappedType": "json"
         },
+        "group_id": {
+          "name": "group_id",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "text"
+        },
         "hidden": {
           "name": "hidden",
           "type": "integer",
@@ -2165,6 +2182,16 @@
         },
         {
           "columnNames": [
+            "group_id"
+          ],
+          "composite": false,
+          "constraint": false,
+          "keyName": "source_group_id_index",
+          "primary": false,
+          "unique": false
+        },
+        {
+          "columnNames": [
             "integration_id"
           ],
           "composite": false,
@@ -2177,6 +2204,18 @@
       "checks": [],
       "triggers": [],
       "foreignKeys": {
+        "source_group_id_foreign": {
+          "columnNames": [
+            "group_id"
+          ],
+          "constraintName": "source_group_id_foreign",
+          "localTableName": "source",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "referencedTableName": "source_group",
+          "deleteRule": "set null"
+        },
         "source_integration_id_foreign": {
           "columnNames": [
             "integration_id"
@@ -2187,6 +2226,118 @@
             "id"
           ],
           "referencedTableName": "integration",
+          "deleteRule": "cascade"
+        }
+      },
+      "comment": null
+    },
+    {
+      "name": "source_group",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": true,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "text"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "text"
+        },
+        "order": {
+          "name": "order",
+          "type": "integer",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "text"
+        }
+      },
+      "indexes": [
+        {
+          "columnNames": [
+            "id"
+          ],
+          "composite": false,
+          "constraint": true,
+          "keyName": "primary",
+          "primary": true,
+          "unique": true
+        },
+        {
+          "columnNames": [
+            "user_id"
+          ],
+          "composite": false,
+          "constraint": false,
+          "keyName": "source_group_user_id_index",
+          "primary": false,
+          "unique": false
+        }
+      ],
+      "checks": [],
+      "triggers": [],
+      "foreignKeys": {
+        "source_group_user_id_foreign": {
+          "columnNames": [
+            "user_id"
+          ],
+          "constraintName": "source_group_user_id_foreign",
+          "localTableName": "source_group",
+          "referencedColumnNames": [
+            "id"
+          ],
+          "referencedTableName": "user",
           "deleteRule": "cascade"
         }
       },

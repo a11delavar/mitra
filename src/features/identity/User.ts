@@ -1,7 +1,7 @@
 import { converter } from '@a11d/converter'
 import type { DateTimeRange } from '@3mo/date-time'
 import { NotFoundError, type EntityManager, type FilterQuery } from '@mikro-orm/core'
-import { Source } from '#features/sources'
+import { Source, SourceGroup } from '#features/sources'
 import { Entry, EntryType, EntryStatus } from '#features/entries'
 import { EntryRelation, EntryRelations, RelationGraph } from '#features/relations'
 import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
@@ -134,6 +134,15 @@ export class User {
 		const source = await em.findOneOrFail(Source, { id })
 		await this.getIntegration(em, source.integrationId)
 		return source
+	}
+
+	/** The groups of the user's own for their calendars. */
+	getSourceGroups(em: EntityManager): Promise<Array<SourceGroup>> {
+		return em.find(SourceGroup, { userId: this.id })
+	}
+
+	getSourceGroup(em: EntityManager, id: string): Promise<SourceGroup> {
+		return em.findOneOrFail(SourceGroup, { id, userId: this.id })
 	}
 
 	/** Where a new entry of `type` goes when none is named: the default calendar, else the first that takes it. */

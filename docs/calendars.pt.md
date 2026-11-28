@@ -3,7 +3,7 @@ title: Calendários
 description: Escolha que calendários o Mitra importa, renomeie, altere a cor, reordene e oculte-os, defina para onde vão as novas entradas e mova entradas entre calendários.
 ---
 
-Cada linha da aba **Calendários** da barra lateral é um calendário. Alguns estão [guardados no Mitra](integrations/mitra.md), e outros vêm de uma conta que você conectou. Ficam sob o título da integração a que pertencem, e tudo nesta página funciona da mesma forma para todos eles, salvo indicação em contrário.
+Cada linha da aba **Calendários** da barra lateral é um calendário. Alguns estão [guardados no Mitra](integrations/mitra.md), e outros vêm de uma conta que você conectou. Ficam sob o título da integração a que pertencem, e tudo nesta página funciona da mesma forma para todos eles, salvo indicação em contrário. Você também pode [agrupá-los do seu jeito](#group-your-calendars), misturando contas.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/calendars-detail-dark.webp">
@@ -22,7 +22,7 @@ Um calendário de uma conta conectada é criado e excluído no provedor, e o Mit
 
 ## Ocultar um calendário
 
-O olho no fim de uma linha oculta as entradas desse calendário. Ocultar diz respeito apenas ao que você vê: o calendário continua sincronizando, e as suas entradas voltam logo que você o mostra de novo. A pesquisa continua a encontrá-las, esmaecidas.
+O olho no fim de uma linha oculta as entradas desse calendário. Ocultar diz respeito apenas ao que você vê: o calendário continua sincronizando, e as suas entradas voltam logo que você o mostra de novo. A pesquisa continua a encontrá-las, esmaecidas. O olho de um título oculta ou mostra de uma vez todos os calendários abaixo dele.
 
 Ocultar não silencia um calendário, por isso os seus [lembretes](reminders.md) continuam disparando. Para parar um calendário por completo, desative-o em **⋯ → Editar** da sua conta.
 
@@ -42,13 +42,24 @@ Escolha uma cor no menu **⋯** do calendário. Até você fazê-lo, um calendá
 
 ## Reordenar
 
-Os calendários começam na ordem em que o Mitra os encontrou, e as contas na ordem em que você as conectou. Para organizá-los você mesmo, arraste um calendário para cima ou para baixo dentro da sua conta, ou arraste uma conta pelo título para movê-la com todos os seus calendários. Em uma tela sensível ao toque, mantenha pressionado por um instante antes de arrastar, pois um simples deslizar rola a lista. **Mover para cima** e **Mover para baixo** no menu **⋯** fazem o mesmo sem arrastar.
+Os calendários começam na ordem em que o Mitra os encontrou, e as contas na ordem em que você as conectou. Para organizá-los você mesmo, arraste um calendário para cima ou para baixo, ou arraste um grupo pelo título para movê-lo com todos os seus calendários. Em uma tela sensível ao toque, mantenha pressionado por um instante antes de arrastar, pois um simples deslizar rola a lista. **Mover para cima** e **Mover para baixo** no menu **⋯** fazem o mesmo sem arrastar.
 
-Um calendário só se move dentro da sua própria conta. Um calendário que você ativa depois entra no fim da sua conta, de modo que não perturba a ordem que você definiu.
+Todos os seus calendários compartilham uma única ordem, então mantêm suas posições entre si, seja qual for o agrupamento. Agrupado por integração, um calendário só se move dentro da sua própria conta. Um calendário que você ativa depois entra no fim, de modo que não perturba a ordem que você definiu.
+
+## Agrupar seus calendários
+
+A barra lateral agrupa os calendários pela conta de onde vêm, até você escolher outra coisa. Passe o ponteiro sobre a lista de calendários e pressione o botão de agrupamento no fim dela, alinhado com os olhos, para escolher:
+
+- **Integração**: um título por conta.
+- **Personalizado**: grupos que você mesmo cria, cada um com calendários de qualquer conta.
+
+Em **Personalizado**, **Novo grupo** no fim da lista adiciona um grupo e já deixa você dar um nome a ele. Arraste um calendário para um grupo, ou escolha **Mover para o grupo** no menu **⋯** dele. Os calendários sem grupo ficam no topo da lista, sem título: arraste um para cima do primeiro grupo para tirá-lo do grupo. Renomeie, mova ou exclua um grupo pelo menu **⋯** do título. Excluir um grupo mantém os calendários dele, que voltam para o topo. Um calendário fica em no máximo um grupo.
+
+Em uma tela sensível ao toque, o botão de agrupamento e **Novo grupo** aparecem sempre. A mesma escolha está em **Configurações → Calendário**, e seus grupos acompanham você em todos os dispositivos.
 
 ## Onde caem as novas entradas
 
-O calendário com o ícone preenchido é o seu padrão: as novas entradas vão para lá, a menos que você escolha outro. Clique no ícone de um calendário para torná-lo o padrão, e clique de novo no ícone do padrão para limpá-lo. Sem um padrão, ou enquanto ele está oculto, as novas entradas vão para o primeiro calendário que está aparecendo, e o ícone preenchido passa para ele, por isso mover um calendário para o topo também o torna o padrão. A mesma escolha está em **Configurações → Entradas**.
+O calendário com o ícone preenchido é o seu padrão: as novas entradas vão para lá, a menos que você escolha outro. Clique no ícone de um calendário para torná-lo o padrão, e clique de novo no ícone do padrão para limpá-lo. Sem um padrão, ou enquanto ele está oculto, as novas entradas vão para o primeiro calendário que está aparecendo, e o ícone preenchido passa para ele, por isso mover um calendário para o topo também o torna o padrão. A mesma escolha está em **Configurações → Entradas**. Um calendário somente leitura não pode ser o padrão.
 
 As novas entradas são eventos, a menos que o calendário só possa guardar tarefas, como uma vista do Notion. Enquanto uma entrada é nova, o seu editor tem um seletor **Evento** / **Tarefa**. Depois de salva, altere-a com **Tipo** no editor, desde que o seu calendário possa guardar o outro tipo. Uma entrada recorrente mantém o seu tipo.
 

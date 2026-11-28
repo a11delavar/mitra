@@ -3,7 +3,7 @@ title: Lịch
 description: Chọn lịch nào Mitra sẽ nhập, đổi tên, đổi màu, sắp xếp lại và ẩn chúng, chọn nơi các mục mới được lưu, và di chuyển mục giữa các lịch.
 ---
 
-Mỗi dòng trong tab **Lịch** của thanh bên là một lịch. Một số được [lưu trong Mitra](integrations/mitra.md), số khác đến từ một tài khoản bạn đã kết nối. Chúng nằm dưới tiêu đề của tích hợp mà chúng thuộc về, và mọi thứ trên trang này hoạt động giống nhau cho tất cả, trừ khi có ghi chú khác.
+Mỗi dòng trong tab **Lịch** của thanh bên là một lịch. Một số được [lưu trong Mitra](integrations/mitra.md), số khác đến từ một tài khoản bạn đã kết nối. Chúng nằm dưới tiêu đề của tích hợp mà chúng thuộc về, và mọi thứ trên trang này hoạt động giống nhau cho tất cả, trừ khi có ghi chú khác. Bạn cũng có thể [nhóm chúng theo cách của mình](#group-your-calendars), bất kể tài khoản.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/calendars-detail-dark.webp">
@@ -22,7 +22,7 @@ Một lịch từ tài khoản đã kết nối được tạo và xóa tại nh
 
 ## Ẩn một lịch
 
-Biểu tượng con mắt ở cuối dòng sẽ ẩn các mục của lịch đó. Ẩn chỉ ảnh hưởng đến những gì bạn nhìn thấy: lịch vẫn tiếp tục đồng bộ, và các mục của nó hiện lại ngay khi bạn hiện lịch trở lại. Tìm kiếm vẫn thấy chúng, ở dạng mờ.
+Biểu tượng con mắt ở cuối dòng sẽ ẩn các mục của lịch đó. Ẩn chỉ ảnh hưởng đến những gì bạn nhìn thấy: lịch vẫn tiếp tục đồng bộ, và các mục của nó hiện lại ngay khi bạn hiện lịch trở lại. Tìm kiếm vẫn thấy chúng, ở dạng mờ. Con mắt trên một tiêu đề ẩn hoặc hiện cùng lúc mọi lịch bên dưới nó.
 
 Ẩn không tắt tiếng một lịch, nên [lời nhắc](reminders.md) của nó vẫn kêu. Để dừng hẳn một lịch, hãy tắt nó trong **⋯ → Sửa** của tài khoản.
 
@@ -42,13 +42,24 @@ Chọn một màu trong menu **⋯** của lịch. Cho đến khi bạn chọn, 
 
 ## Sắp xếp lại
 
-Các lịch bắt đầu theo thứ tự Mitra tìm thấy chúng, và các tài khoản theo thứ tự bạn kết nối. Để tự sắp xếp, hãy kéo một lịch lên hoặc xuống trong tài khoản của nó, hoặc kéo một tài khoản bằng tiêu đề để di chuyển nó cùng tất cả lịch của nó. Trên màn hình cảm ứng, hãy nhấn và giữ một lúc trước khi kéo, vì vuốt thông thường sẽ cuộn danh sách. **Lên trên** và **Xuống dưới** trong menu **⋯** làm việc tương tự mà không cần kéo.
+Các lịch bắt đầu theo thứ tự Mitra tìm thấy chúng, và các tài khoản theo thứ tự bạn kết nối. Để tự sắp xếp, hãy kéo một lịch lên hoặc xuống, hoặc kéo một nhóm bằng tiêu đề để di chuyển nó cùng tất cả lịch của nó. Trên màn hình cảm ứng, hãy nhấn và giữ một lúc trước khi kéo, vì vuốt thông thường sẽ cuộn danh sách. **Lên trên** và **Xuống dưới** trong menu **⋯** làm việc tương tự mà không cần kéo.
 
-Một lịch chỉ di chuyển trong tài khoản của nó. Một lịch bạn bật sau đó sẽ nằm ở cuối tài khoản của nó, nên không làm rối thứ tự bạn đã đặt.
+Mọi lịch của bạn dùng chung một thứ tự, nên chúng giữ vị trí với nhau dù bạn nhóm theo cách nào. Khi nhóm theo tích hợp, một lịch chỉ di chuyển trong tài khoản của nó. Một lịch bạn bật sau đó sẽ nằm ở cuối, nên không làm rối thứ tự bạn đã đặt.
+
+## Nhóm các lịch
+
+Thanh bên nhóm các lịch theo tài khoản chúng đến từ, cho đến khi bạn chọn cách khác. Di chuột lên danh sách lịch và nhấn nút nhóm ở cuối danh sách, thẳng hàng với các con mắt, để chọn:
+
+- **Tích hợp**: mỗi tài khoản một tiêu đề.
+- **Tùy chỉnh**: các nhóm do bạn tự tạo, mỗi nhóm chứa lịch từ bất kỳ tài khoản nào.
+
+Ở chế độ **Tùy chỉnh**, **Nhóm mới** ở cuối danh sách thêm một nhóm và cho bạn đặt tên ngay. Kéo một lịch vào một nhóm, hoặc chọn **Chuyển vào nhóm** trong menu **⋯** của lịch. Các lịch không thuộc nhóm nào nằm ở đầu danh sách, không có tiêu đề: kéo một lịch lên trên nhóm đầu tiên để đưa nó ra khỏi nhóm. Đổi tên, di chuyển hoặc xóa một nhóm từ menu **⋯** trên tiêu đề của nhóm. Xóa một nhóm vẫn giữ các lịch của nó, chúng trở về đầu danh sách. Mỗi lịch thuộc tối đa một nhóm.
+
+Trên màn hình cảm ứng, nút nhóm và **Nhóm mới** luôn hiện. Lựa chọn này cũng có trong **Cài đặt → Lịch**, và các nhóm của bạn theo bạn trên mọi thiết bị.
 
 ## Nơi các mục mới được lưu
 
-Lịch có biểu tượng được tô đầy là lịch mặc định của bạn: các mục mới được lưu vào đó trừ khi bạn chọn lịch khác. Nhấp vào biểu tượng của một lịch để đặt nó làm mặc định, và nhấp lại vào biểu tượng của lịch mặc định để bỏ. Khi không có lịch mặc định, hoặc khi lịch mặc định của bạn đang ẩn, các mục mới được lưu vào lịch đầu tiên đang hiện, và biểu tượng tô đầy chuyển sang đó, nên đưa một lịch lên đầu cũng biến nó thành lịch mặc định. Lựa chọn này cũng có trong **Cài đặt → Mục**.
+Lịch có biểu tượng được tô đầy là lịch mặc định của bạn: các mục mới được lưu vào đó trừ khi bạn chọn lịch khác. Nhấp vào biểu tượng của một lịch để đặt nó làm mặc định, và nhấp lại vào biểu tượng của lịch mặc định để bỏ. Khi không có lịch mặc định, hoặc khi lịch mặc định của bạn đang ẩn, các mục mới được lưu vào lịch đầu tiên đang hiện, và biểu tượng tô đầy chuyển sang đó, nên đưa một lịch lên đầu cũng biến nó thành lịch mặc định. Lựa chọn này cũng có trong **Cài đặt → Mục**. Lịch chỉ đọc không thể là lịch mặc định.
 
 Các mục mới là sự kiện, trừ khi lịch chỉ chứa được công việc, như một chế độ xem Notion. Khi một mục còn mới, trình chỉnh sửa của nó có công tắc **Sự kiện** / **Công việc**. Sau khi đã lưu, hãy đổi bằng **Loại** trong trình chỉnh sửa, miễn là lịch của nó chứa được loại còn lại. Một mục lặp lại giữ nguyên loại của nó.
 

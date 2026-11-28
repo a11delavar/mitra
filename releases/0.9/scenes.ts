@@ -1,4 +1,4 @@
-import { aroundEditorWith, chipOf, click, openChip, scrollToMorning, show } from '../../scripts/capture.ts'
+import { aroundEditorWith, chipOf, click, details, openChip, scrollToMorning, show, waitFor } from '../../scripts/capture.ts'
 import { still } from '../../scripts/scenes.ts'
 
 // The captures only 0.9's notes show, shot on the build in development.
@@ -39,4 +39,47 @@ still('markdown-description', async ({ browser, open, origin, text }) => {
 	await openChip(browser, heading)
 	await click(browser, `[...document.querySelectorAll('mitra-markdown-editor .cm-line')].find(line => line.textContent.includes('Outline'))`)
 	return aroundEditorWith(browser, chipOf(heading), 28)
+})
+
+/**
+ * The sidebar grouped the user's own way: their own calendars loose on top, Career, and Family, which gathers the
+ * calendars a family shares from a second account with the household's, to hide in one click. The list's foot is shown
+ * as a hover shows it.
+ */
+still('calendar-groups', async ({ browser, open, origin }) => {
+	const api = async <T>(route: string, method = 'GET', body?: unknown) => {
+		const response = await fetch(`${origin}api/${route}`, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
+		return (response.status === 204 ? undefined : await response.json()) as T
+	}
+	type Integration = { id: string, type: string, sources: Array<{ id: string, name: string }> }
+	// Both themes are shot on one server, so the second finds the first's account and groups and keeps them.
+	const mitra = (await api<Array<Integration>>('integrations')).find(integration => integration.type === 'mitra')
+		?? await api<Integration>('integrations', 'POST', { type: 'mitra', sources: [] })
+	for (const [name, color] of [['Partner', '#e887b6'], ['School', '#e9967a']]) {
+		if (!mitra.sources.some(source => source.name === name)) {
+			await api(`integrations/${mitra.id}/sources`, 'POST', { name, color })
+		}
+	}
+	const sources = (await api<Array<Integration>>('integrations')).flatMap(integration => integration.sources)
+	const id = (name: string) => sources.find(source => source.name === name)!.id
+	const groups = await api<Array<{ id: string, name: string }>>('source-groups')
+	for (const [name, members] of [['Career', ['Work', 'University']], ['Family', ['Partner', 'School', 'Upkeep']]] as const) {
+		const group = groups.find(group => group.name === name) ?? await api<{ id: string }>('source-groups', 'POST', { name })
+		for (const member of members) {
+			await api(`sources/${id(member)}/group`, 'PUT', { groupId: group.id })
+		}
+	}
+	await open()
+	await scrollToMorning(browser)
+	// Custom grouping chosen as a reader would: the button at the list's end, then its menu's second choice.
+	if (!await browser.evaluate<boolean>('return !!document.querySelector("mitra-sidebar .new-group")')) {
+		await click(browser, `document.querySelector('mitra-sidebar .list-options mitra-icon-button')`)
+		await click(browser, `document.querySelectorAll('mitra-sidebar .list-options mitra-menu-item')[1]`)
+	}
+	await waitFor(() => browser.evaluate<boolean>('return !!document.querySelector("mitra-sidebar .new-group")'), 'the custom groups')
+	// The grouping menu open on its button, which keeps the list's foot out as a hover would; the crop reaches down to the menu.
+	await click(browser, `document.querySelector('mitra-sidebar .list-options mitra-icon-button')`)
+	await waitFor(() => browser.evaluate<boolean>('return !!document.querySelector("mitra-sidebar .list-options mitra-menu:popover-open")'), 'the grouping menu')
+	const bottom = await browser.evaluate<number>('return document.querySelector("mitra-sidebar .list-options mitra-menu").getBoundingClientRect().bottom')
+	return { x: 0, y: 0, width: details.sidebar.width, height: Math.round(Math.max(details.sidebar.height, bottom + 16)) }
 })

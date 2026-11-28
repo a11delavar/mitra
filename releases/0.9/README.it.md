@@ -15,7 +15,12 @@ La descrizione di una voce ora è un unico editor: titoli, elenchi, link, riquad
 Le attività secondarie di una voce condividono una corsia nelle viste mese e anno, così un progetto si legge come una sola linea, con le sue attività secondarie brevi raccolte al suo interno. La tabella annida le attività secondarie sotto la loro voce principale, e la vista anno può nasconderle. L'avanzamento di un'attività pesa ogni attività secondaria in base alla sua dimensione, così un lavoro lungo conta più di uno rapido, e un evento mostra l'avanzamento delle attività che contiene. Un'attività secondaria senza una data di scadenza propria prende quella della sua voce principale.
 
 ## Raggruppamento personalizzato dei calendari
-Raggruppa i calendari nella barra laterale a modo tuo, accanto al raggruppamento per account, e nascondi o mostra un intero gruppo in una volta.
+Raggruppa i calendari nella barra laterale a modo tuo, accanto al raggruppamento per integrazione, e nascondi o mostra un intero gruppo in una volta. Trascina in un gruppo calendari di qualsiasi integrazione: mantengono il loro ordine comunque li raggruppi.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="La barra laterale con Personal e Hobbies in cima, poi un gruppo Career e un gruppo Family che riunisce Partner e School, da un account condiviso, con Upkeep, e Nuovo gruppo e il pulsante di raggruppamento in fondo all'elenco, con il suo menu aperto su Personalizzato">
+</picture>
 
 ## Configuratore avanzato delle impostazioni locali
 Scegli più di una lingua e una regione: il calendario in cui sono scritte le tue date, le cifre, il primo giorno della settimana e l'orologio. Un secondo calendario, come quello persiano, può comparire accanto alle tue date, e puoi impostare a mano il tuo fuso orario attuale.

@@ -3,7 +3,7 @@ title: Agendas
 description: Choisissez les agendas que Mitra importe, renommez, recolorez, réorganisez et masquez-les, choisissez où vont les nouvelles entrées, et déplacez des entrées d'un agenda à l'autre.
 ---
 
-Chaque ligne de l'onglet **Agendas** de la barre latérale est un agenda. Certains sont [stockés dans Mitra](integrations/mitra.md), et d'autres viennent d'un compte que vous avez connecté. Ils se trouvent sous le titre de l'intégration à laquelle ils appartiennent, et tout ce qui figure sur cette page fonctionne de la même façon pour tous, sauf mention contraire.
+Chaque ligne de l'onglet **Agendas** de la barre latérale est un agenda. Certains sont [stockés dans Mitra](integrations/mitra.md), et d'autres viennent d'un compte que vous avez connecté. Ils se trouvent sous le titre de l'intégration à laquelle ils appartiennent, et tout ce qui figure sur cette page fonctionne de la même façon pour tous, sauf mention contraire. Vous pouvez aussi [les grouper à votre façon](#group-your-calendars), par-delà les comptes.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/calendars-detail-dark.webp">
@@ -22,7 +22,7 @@ Un agenda d'un compte connecté est créé et supprimé chez le fournisseur, et 
 
 ## Masquer un agenda
 
-L'œil au bout d'une ligne masque les entrées de cet agenda. Masquer ne concerne que ce que vous voyez : l'agenda continue de se synchroniser, et ses entrées reviennent aussitôt quand vous l'affichez à nouveau. La recherche les trouve toujours, estompées.
+L'œil au bout d'une ligne masque les entrées de cet agenda. Masquer ne concerne que ce que vous voyez : l'agenda continue de se synchroniser, et ses entrées reviennent aussitôt quand vous l'affichez à nouveau. La recherche les trouve toujours, estompées. L'œil d'un titre masque ou affiche d'un coup tous les agendas qui se trouvent dessous.
 
 Masquer ne rend pas un agenda muet, donc ses [rappels](reminders.md) se déclenchent toujours. Pour arrêter complètement un agenda, désactivez-le sous **⋯ → Modifier** de son compte.
 
@@ -42,13 +42,24 @@ Choisissez une couleur dans le menu **⋯** de l'agenda. Tant que vous ne le fai
 
 ## Réorganiser
 
-Les agendas commencent dans l'ordre où Mitra les a trouvés, et les comptes dans l'ordre où vous les avez connectés. Pour les organiser vous-même, faites glisser un agenda vers le haut ou le bas au sein de son compte, ou faites glisser un compte par son titre pour le déplacer avec tous ses agendas. Sur un écran tactile, appuyez longuement un instant avant de faire glisser, car un simple balayage fait défiler la liste. **Déplacer vers le haut** et **Déplacer vers le bas** dans le menu **⋯** font de même sans glisser.
+Les agendas commencent dans l'ordre où Mitra les a trouvés, et les comptes dans l'ordre où vous les avez connectés. Pour les organiser vous-même, faites glisser un agenda vers le haut ou le bas, ou faites glisser un groupe par son titre pour le déplacer avec tous ses agendas. Sur un écran tactile, appuyez longuement un instant avant de faire glisser, car un simple balayage fait défiler la liste. **Déplacer vers le haut** et **Déplacer vers le bas** dans le menu **⋯** font de même sans glisser.
 
-Un agenda ne se déplace qu'au sein de son propre compte. Un agenda que vous activez plus tard rejoint la fin de son compte, donc il ne perturbe pas l'ordre que vous avez défini.
+Tous vos agendas partagent un seul ordre, si bien qu'ils gardent leur place les uns par rapport aux autres, quelle que soit la façon dont vous les groupez. Groupé par intégration, un agenda ne se déplace qu'au sein de son propre compte. Un agenda que vous activez plus tard rejoint la fin, donc il ne perturbe pas l'ordre que vous avez défini.
+
+## Grouper vos agendas
+
+La barre latérale groupe les agendas par compte d'origine, jusqu'à ce que vous choisissiez autre chose. Survolez la liste des agendas et appuyez sur le bouton de regroupement à sa fin, aligné sur les yeux, pour choisir :
+
+- **Intégration** : un titre par compte.
+- **Personnalisé** : des groupes que vous créez vous-même, chacun pouvant contenir des agendas de n'importe quel compte.
+
+En mode **Personnalisé**, **Nouveau groupe** à la fin de la liste ajoute un groupe et vous laisse le nommer aussitôt. Faites glisser un agenda dans un groupe, ou choisissez **Déplacer vers le groupe** dans son menu **⋯**. Les agendas sans groupe se trouvent en haut de la liste, sans titre : faites-en glisser un au-dessus du premier groupe pour le sortir de son groupe. Renommez, déplacez ou supprimez un groupe depuis le menu **⋯** de son titre. Supprimer un groupe conserve ses agendas, qui reviennent en haut. Un agenda appartient à un groupe au plus.
+
+Sur un écran tactile, le bouton de regroupement et **Nouveau groupe** restent toujours visibles. Le même choix se trouve sous **Paramètres → Agenda**, et vos groupes vous suivent sur tous vos appareils.
 
 ## Où arrivent les nouvelles entrées
 
-L'agenda avec l'icône pleine est votre agenda par défaut : les nouvelles entrées y vont, sauf si vous en choisissez un autre. Cliquez sur l'icône d'un agenda pour en faire l'agenda par défaut, et cliquez à nouveau sur l'icône de celui par défaut pour l'effacer. Sans agenda par défaut, ou tant qu'il est masqué, les nouvelles entrées vont au premier agenda affiché, et l'icône pleine passe sur lui, donc déplacer un agenda en haut en fait aussi l'agenda par défaut. Le même choix se trouve sous **Paramètres → Entrées**.
+L'agenda avec l'icône pleine est votre agenda par défaut : les nouvelles entrées y vont, sauf si vous en choisissez un autre. Cliquez sur l'icône d'un agenda pour en faire l'agenda par défaut, et cliquez à nouveau sur l'icône de celui par défaut pour l'effacer. Sans agenda par défaut, ou tant qu'il est masqué, les nouvelles entrées vont au premier agenda affiché, et l'icône pleine passe sur lui, donc déplacer un agenda en haut en fait aussi l'agenda par défaut. Le même choix se trouve sous **Paramètres → Entrées**. Un agenda en lecture seule ne peut pas être l'agenda par défaut.
 
 Les nouvelles entrées sont des événements, sauf si l'agenda ne peut contenir que des tâches, comme une vue Notion. Tant qu'une entrée est nouvelle, son éditeur a un sélecteur **Événement** / **Tâche**. Une fois enregistrée, changez-la avec **Type** dans l'éditeur, tant que son agenda peut contenir l'autre genre. Une entrée récurrente garde son type.
 

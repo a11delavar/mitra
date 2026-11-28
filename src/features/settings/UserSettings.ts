@@ -24,6 +24,8 @@ export class UserSettings {
 	hideCancelled?: boolean
 	/** Whether availability is hidden from the week view. */
 	hideAvailability?: boolean
+	/** The key of the grouping the sidebar lists the calendars by. Which keys there are is the browser's to say: the groupings are registered there (`CalendarGrouping.of`). */
+	calendarGrouping?: string
 	/** The language the app is shown in and the region it is written in (a BCP 47 tag: `fa`, `en-GB`), on every device. */
 	locale?: string
 	/** The account's own stylesheet over Mitra's, without `@import`. */
@@ -69,6 +71,9 @@ export class UserSettings {
 		}
 		if (typeof incoming.hideAvailability === 'boolean') {
 			settings.hideAvailability = incoming.hideAvailability
+		}
+		if (typeof incoming.calendarGrouping === 'string' && incoming.calendarGrouping.length <= 64) {
+			settings.calendarGrouping = incoming.calendarGrouping
 		}
 		if (typeof incoming.locale === 'string' && incoming.locale.length <= 64) {
 			try {

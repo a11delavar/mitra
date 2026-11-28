@@ -3,7 +3,7 @@ title: Agenda's
 description: "Kies welke agenda's Mitra importeert, geef ze een andere naam, kleur of volgorde, verberg ze, bepaal waar nieuwe items terechtkomen en verplaats items tussen agenda's."
 ---
 
-Elke regel in het tabblad **Agenda's** van de zijbalk is een agenda. Sommige zijn [in Mitra opgeslagen](integrations/mitra.md), andere komen uit een account dat je hebt verbonden. Ze staan onder de kop van de integratie waar ze bij horen, en alles op deze pagina werkt voor al die agenda's hetzelfde, tenzij er iets anders staat.
+Elke regel in het tabblad **Agenda's** van de zijbalk is een agenda. Sommige zijn [in Mitra opgeslagen](integrations/mitra.md), andere komen uit een account dat je hebt verbonden. Ze staan onder de kop van de integratie waar ze bij horen, en alles op deze pagina werkt voor al die agenda's hetzelfde, tenzij er iets anders staat. Je kunt ze ook [op je eigen manier groeperen](#group-your-calendars), over accounts heen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/calendars-detail-dark.webp">
@@ -22,7 +22,7 @@ Een agenda uit een verbonden account maak en verwijder je bij de aanbieder, en M
 
 ## Een agenda verbergen
 
-Met het oog aan het eind van een regel verberg je de items van die agenda. Verbergen gaat alleen over wat je ziet: de agenda blijft synchroniseren, en de items zijn meteen terug zodra je hem weer weergeeft. Zoeken vindt ze nog steeds, gedimd.
+Met het oog aan het eind van een regel verberg je de items van die agenda. Verbergen gaat alleen over wat je ziet: de agenda blijft synchroniseren, en de items zijn meteen terug zodra je hem weer weergeeft. Zoeken vindt ze nog steeds, gedimd. Het oog bij een kop verbergt of toont alle agenda's eronder in één keer.
 
 Verbergen zet een agenda niet op stil, dus de [herinneringen](reminders.md) ervan gaan gewoon af. Wil je een agenda helemaal stopzetten, schakel hem dan uit via **⋯ → Bewerken** bij zijn account.
 
@@ -42,13 +42,24 @@ Kies een kleur in het **⋯**-menu van de agenda. Tot je dat doet, gebruikt een 
 
 ## Volgorde wijzigen
 
-Agenda's staan eerst in de volgorde waarin Mitra ze vond, en accounts in de volgorde waarin je ze hebt verbonden. Wil je ze zelf ordenen, sleep dan een agenda omhoog of omlaag binnen zijn account, of sleep een account aan zijn kop om het met al zijn agenda's te verplaatsen. Houd op een touchscreen even ingedrukt voordat je sleept, want gewoon vegen scrolt door de lijst. **Omhoog** en **Omlaag** in het **⋯**-menu doen hetzelfde zonder slepen.
+Agenda's staan eerst in de volgorde waarin Mitra ze vond, en accounts in de volgorde waarin je ze hebt verbonden. Wil je ze zelf ordenen, sleep dan een agenda omhoog of omlaag, of sleep een groep aan zijn kop om hem met al zijn agenda's te verplaatsen. Houd op een touchscreen even ingedrukt voordat je sleept, want gewoon vegen scrolt door de lijst. **Omhoog** en **Omlaag** in het **⋯**-menu doen hetzelfde zonder slepen.
 
-Een agenda verschuift alleen binnen zijn eigen account. Een agenda die je later inschakelt, komt achteraan in zijn account, zodat de volgorde die je hebt ingesteld intact blijft.
+Al je agenda's delen één volgorde, zodat ze hun plek ten opzichte van elkaar houden, hoe je ze ook groepeert. Gegroepeerd op integratie verschuift een agenda alleen binnen zijn eigen account. Een agenda die je later inschakelt, komt achteraan, zodat de volgorde die je hebt ingesteld intact blijft.
+
+## Agenda's groeperen
+
+De zijbalk groepeert agenda's op het account waar ze vandaan komen, tot je iets anders kiest. Beweeg de muis over de agendalijst en druk op de groeperingsknop aan het eind ervan, op één lijn met de ogen, om te kiezen:
+
+- **Integratie**: één kop per account.
+- **Aangepast**: groepen die je zelf maakt, elk met agenda's uit elk account.
+
+Bij **Aangepast** voegt **Nieuwe groep** aan het eind van de lijst een groep toe, die je meteen een naam geeft. Sleep een agenda in een groep, of kies **Verplaatsen naar groep** in zijn **⋯**-menu. Agenda's zonder groep staan bovenaan de lijst, zonder kop: sleep er een boven de eerste groep om hem uit zijn groep te halen. Een groep geef je een andere naam, verplaats je of verwijder je via het **⋯**-menu van zijn kop. Verwijder je een groep, dan blijven zijn agenda's en gaan ze terug naar boven. Een agenda zit in hoogstens één groep.
+
+Op een touchscreen zijn de groeperingsknop en **Nieuwe groep** altijd zichtbaar. Dezelfde keuze vind je onder **Instellingen → Agenda**, en je groepen gaan mee naar elk apparaat.
 
 ## Waar nieuwe items terechtkomen
 
-De agenda met het gevulde pictogram is je standaardagenda: nieuwe items komen daarin, tenzij je een andere kiest. Klik op het pictogram van een agenda om hem standaard te maken, en klik nog eens op het pictogram van de standaardagenda om dat weer op te heffen. Zonder standaardagenda, of zolang die verborgen is, komen nieuwe items in de eerste agenda die zichtbaar is, en het gevulde pictogram gaat mee, dus als je een agenda bovenaan zet, wordt hij ook de standaard. Dezelfde keuze vind je onder **Instellingen → Items**.
+De agenda met het gevulde pictogram is je standaardagenda: nieuwe items komen daarin, tenzij je een andere kiest. Klik op het pictogram van een agenda om hem standaard te maken, en klik nog eens op het pictogram van de standaardagenda om dat weer op te heffen. Zonder standaardagenda, of zolang die verborgen is, komen nieuwe items in de eerste agenda die zichtbaar is, en het gevulde pictogram gaat mee, dus als je een agenda bovenaan zet, wordt hij ook de standaard. Dezelfde keuze vind je onder **Instellingen → Items**. Een alleen-lezen agenda kan niet de standaard zijn.
 
 Nieuwe items zijn afspraken, tenzij de agenda alleen taken kan bevatten, zoals een Notion-weergave. Zolang een item nieuw is, heeft de editor een schakelaar **Afspraak** / **Taak**. Na het opslaan verander je het met **Type** in de editor, als de agenda ook het andere soort item kan bevatten. Een terugkerend item houdt zijn type.
 

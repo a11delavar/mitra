@@ -2,7 +2,7 @@ import { NotFoundError } from '@mikro-orm/sqlite'
 import { description, label } from '@a11d/metadata'
 import { z } from 'zod'
 import { validation } from '#infrastructure/validation'
-import { applyOrder } from '#infrastructure/model'
+import { reorder } from '#infrastructure/model'
 import { updates } from '#infrastructure/realtime/Updates.js'
 import { http, operation, Operation, type OperationContext } from '#infrastructure/operations/Operation.js'
 
@@ -25,7 +25,7 @@ export class ReorderIntegrations extends Operation<Parameters, void> {
 		if (ids.some(id => !owned.has(id))) {
 			throw new NotFoundError('Unknown integration')
 		}
-		applyOrder(integrations, ids)
+		reorder(integrations, ids)
 		await em.flush()
 		this.logger.debug(`Reordered ${ids.length} integration(s)`)
 	}

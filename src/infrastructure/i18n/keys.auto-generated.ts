@@ -162,6 +162,7 @@ declare global {
 		"Calendar options": unknown
 		"Calendar Subscription": unknown
 		"Calendar URL": unknown
+		"CalendarGroupingSetting.Keywords": unknown
 		"Calendars": unknown
 		"Calendars stored in Mitra itself, no account needed": unknown
 		"Cancel or delete?": unknown
@@ -227,6 +228,7 @@ declare global {
 		"Ctrl": unknown
 		"Current time zone": unknown
 		"Current time zone. Switch to ${city} time to change the zone": unknown
+		"Custom": unknown
 		"Custom color": unknown
 		"Custom CSS": unknown
 		"Custom CSS for everyone": unknown
@@ -259,6 +261,7 @@ declare global {
 		"Delete ${count:pluralityNumber} entries?": unknown
 		"Delete calendar": unknown
 		"Delete entry": unknown
+		"Delete group": unknown
 		"Delete just this entry of a series": unknown
 		"Delete repeating entry": unknown
 		"Delete subtasks too?": unknown
@@ -335,6 +338,10 @@ declare global {
 		"Google.SharedCalendarsHint": unknown
 		"GoToDate.Keywords": unknown
 		"GoToToday.Keywords": unknown
+		"Group": unknown
+		"Group by": unknown
+		"Group Calendars By": unknown
+		"Group options": unknown
 		"Guide": unknown
 		"Has attachments": unknown
 		"Hide all calendars": unknown
@@ -361,9 +368,11 @@ declare global {
 		"Install as an App": unknown
 		"Install mitra as an app. It gets its own window, and notifications appear under its own name and icon": unknown
 		"InstanceCssSetting.Keywords": unknown
+		"Integration": unknown
 		"Integration options": unknown
 		"Integration Token": unknown
 		"Interval": unknown
+		"Its calendars stay, in no group": unknown
 		"Its routine counts it as not kept": unknown
 		"Join ${service}": unknown
 		"Keep": unknown
@@ -419,6 +428,7 @@ declare global {
 		"Move subtasks too?": unknown
 		"Move them all by the same amount": unknown
 		"Move to ${name}": unknown
+		"Move to group": unknown
 		"Move to…": unknown
 		"Move up": unknown
 		"Moved to ${name}": unknown
@@ -434,6 +444,7 @@ declare global {
 		"never used": unknown
 		"New calendar": unknown
 		"New dev build: ${count:pluralityNumber} commits ahead": unknown
+		"New group": unknown
 		"New routine": unknown
 		"New task": unknown
 		"New token": unknown
@@ -451,6 +462,7 @@ declare global {
 		"No device is registered for reminders yet.": unknown
 		"No entries in this period": unknown
 		"No entries match the filters": unknown
+		"No group": unknown
 		"No matches": unknown
 		"No matching entries": unknown
 		"No release notes available": unknown
@@ -636,6 +648,7 @@ declare global {
 		"The calendars of your Google account": unknown
 		"The calendars of your iCloud account": unknown
 		"The file stays exactly as it is": unknown
+		"The headings the sidebar lists your calendars under": unknown
 		"The hours you book on Jira issues": unknown
 		"the last ${weekday}": unknown
 		"The originals stay exactly where they are": unknown

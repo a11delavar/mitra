@@ -15,7 +15,12 @@ La descripción de una entrada es ahora un solo editor: los títulos, las listas
 Las subtareas de una entrada comparten un carril en las vistas de mes y año, así que un proyecto se lee como una sola línea, con sus subtareas cortas plegadas dentro. La tabla anida las subtareas bajo su entrada principal, y la vista de año puede ocultarlas. El progreso de una tarea pondera cada subtarea según su tamaño, así que un trabajo largo cuenta más que uno rápido, y un evento muestra el progreso de las tareas que tiene debajo. Una subtarea sin fecha de vencimiento propia toma la de su entrada principal.
 
 ## Agrupación propia de calendarios
-Agrupa los calendarios de la barra lateral a tu manera, junto a la agrupación por cuenta, y oculta o muestra un grupo entero de una vez.
+Agrupa los calendarios de la barra lateral a tu manera, junto a la agrupación por integración, y oculta o muestra un grupo entero de una vez. Arrastra calendarios de cualquier integración a un grupo, y conservan su orden los agrupes como los agrupes.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="La barra lateral con Personal y Hobbies arriba, luego un grupo Career y un grupo Family que reúne Partner y School, de una cuenta compartida, con Upkeep, y Nuevo grupo y el botón de agrupación al final de la lista, con su menú abierto en Personalizado">
+</picture>
 
 ## Configurador avanzado de configuración regional
 Elige algo más que un idioma y una región: el calendario en el que se escriben tus fechas, los dígitos, el primer día de la semana y el reloj. Un segundo calendario, como el persa, puede mostrarse junto a tus fechas, y puedes fijar a mano tu zona horaria actual.

@@ -44,7 +44,8 @@ export abstract class DragGesture {
 	readonly pointerId: number
 	readonly surface: HTMLElement
 	readonly origin: Pointer
-	readonly cells: DayCells
+	/** Where the days lie, read again whenever they scroll under the pointer. */
+	cells: DayCells
 	readonly laneBottom?: number
 	private readonly unscheduledBox?: DOMRect
 	private readonly gridBox?: DOMRect
@@ -68,7 +69,7 @@ export abstract class DragGesture {
 		this.armed = start.armed
 	}
 
-	/** Whether it listens to the window too, for keys and scrolls. */
+	/** Whether it listens to the window too, for keys. */
 	get watchesWindow() { return false }
 
 	/** Where it would land the entry with the pointer at `point`, or nowhere. */
@@ -107,8 +108,8 @@ export abstract class DragGesture {
 	/** Escape pressed while it listens to the window; answers whether it took the key. */
 	escape() { return false }
 
-	/** Whether a scroll needs a frame. */
-	scrolled() { return false }
+	/** Whether a scroll needs a frame: the days moved under a pointer that stayed. */
+	scrolled() { return this.moved }
 
 	/** The day and minute of `cells` at `x`, `y`, snapped to the nearest line where the mode places times. */
 	static pointIn(cells: DayCells, x: number, y: number, mode: DragMode): DragPoint | undefined {

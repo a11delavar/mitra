@@ -15,7 +15,12 @@ La description d'une entrée est désormais un seul éditeur : les titres, les l
 Les sous-tâches d'une entrée partagent une même ligne dans les vues mois et année, si bien qu'un projet se lit comme un seul trait, ses courtes sous-tâches repliées dedans. Le tableau range les sous-tâches sous leur parent, et la vue année peut les masquer. La progression d'une tâche pondère chaque sous-tâche selon sa taille, si bien qu'un long travail compte davantage qu'un travail rapide, et un événement affiche la progression des tâches qui en dépendent. Une sous-tâche sans date d'échéance propre prend celle de son parent.
 
 ## Regroupement personnalisé des calendriers
-Regroupez les calendriers de la barre latérale à votre façon, en plus du regroupement par compte, et masquez ou affichez tout un groupe d'un coup.
+Regroupez les calendriers de la barre latérale à votre façon, en plus du regroupement par intégration, et masquez ou affichez tout un groupe d'un coup. Faites glisser des calendriers de n'importe quelle intégration dans un groupe ; ils gardent leur ordre, quel que soit le regroupement.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="calendar-groups-dark.webp">
+	<img src="calendar-groups-light.webp" alt="La barre latérale avec Personal et Hobbies en haut, puis un groupe Career et un groupe Family qui réunit Partner et School, d'un compte partagé, avec Upkeep, et Nouveau groupe et le bouton de regroupement en fin de liste, son menu ouvert sur Personnalisé">
+</picture>
 
 ## Configurateur avancé des paramètres régionaux
 Choisissez plus qu'une langue et une région : le calendrier dans lequel vos dates sont écrites, les chiffres, le premier jour de la semaine et l'horloge. Un second calendrier, comme le calendrier persan, peut s'afficher à côté de vos dates, et vous pouvez régler à la main votre fuseau horaire actuel.

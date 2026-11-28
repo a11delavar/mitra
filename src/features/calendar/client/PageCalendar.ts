@@ -16,6 +16,7 @@ import { DialogSettings, type SettingsParameters } from '#features/settings/clie
 import { deviceStorage, Setting, type SettingsPageId } from '#features/settings/client/Setting.js'
 import { KeyPress } from '#features/commands/KeyPress.js'
 import { UrlSyncController } from '#infrastructure/routing/UrlSyncController.js'
+import { PageState } from '#infrastructure/http/PageState.js'
 import { commandInstances, sourceCommands, settingCommands } from '#app/commands.js'
 import type { Sidebar } from '#app/Sidebar.js'
 import { transitionCalendar, type CalendarTransitionType } from './calendarTransition.js'
@@ -114,6 +115,10 @@ export class PageCalendar extends PageComponent<CalendarParameters> {
 	protected override updated(props: PropertyValues) {
 		super.updated(props)
 		this.stepping = false
+		if (this.fetchedFor !== Calendars.visibleKey) {
+			this.fetchedFor = Calendars.visibleKey
+			this.transition('source-toggle', () => this.fetcher.task.run())
+		}
 		if (props.has('parameters')) {
 			// Read from the address bar, not from `parameters`: the router hands on the path's parameters from when the
 			// page was navigated to (the view before an in-app switch), and only the query as it stands.
@@ -205,21 +210,10 @@ export class PageCalendar extends PageComponent<CalendarParameters> {
 
 	private readonly paletteCommands = () => [...sourceCommands(), ...this.commands, ...settingCommands()]
 
-	@eventListener({ target: Calendars.shown, type: 'show' })
-	protected handleCalendarShown() {
-		this.sourcesChanged()
-	}
+	readonly pageState = new PageState(this)
 
-	readonly sourcesChanged = () => {
-		this.sidebar?.requestUpdate()
-		this.transition('source-toggle', () => this.fetcher.task.run())
-	}
-
-	/** A change to sources' metadata or import state repaints without a transition. */
-	readonly sourcesRefreshed = () => {
-		this.sidebar?.requestUpdate()
-		this.requestUpdate()
-	}
+	/** The calendars the entries on show were fetched for: once others show, they are fetched again. */
+	private fetchedFor = Calendars.visibleKey
 
 	/** One period on or back: the days move, and the time in view stays. */
 	step(direction: 1 | -1) {
@@ -562,7 +556,7 @@ export class PageCalendar extends PageComponent<CalendarParameters> {
 	protected override get template() {
 		return html`
 			<lit-page>
-				<mitra-sidebar ?open=${bind(this, 'sidebarOpen')} @sourcesChange=${this.sourcesChanged}
+				<mitra-sidebar ?open=${bind(this, 'sidebarOpen')}
 					@navigate=${(e: CustomEvent<DateTime>) => this.navigatingDate = e.detail}
 					@settingsClick=${() => void this.openSettings().catch(() => undefined)}
 				></mitra-sidebar>

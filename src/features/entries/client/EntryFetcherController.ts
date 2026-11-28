@@ -84,7 +84,6 @@ export class EntryFetcherController extends Controller {
 			// Sources change triggers full integration refresh to sync import states, renames, and colors.
 			if (event.data === 'sources') {
 				await Calendars.fetch().catch(() => undefined)
-				this.host.sourcesRefreshed()
 			}
 			void this.task.run()
 		}

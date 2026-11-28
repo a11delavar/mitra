@@ -141,9 +141,9 @@ export class EntryGestureController extends Controller {
 		gesture.surface.addEventListener('pointerup', this.onPointerUp)
 		gesture.surface.addEventListener('pointercancel', this.onPointerCancel)
 		gesture.surface.addEventListener('touchmove', this.onTouchMove, { passive: false })
+		window.addEventListener('scroll', this.onScroll, { capture: true, passive: true })
 		if (gesture.watchesWindow) {
 			window.addEventListener('keydown', this.onKeyDown)
-			window.addEventListener('scroll', this.onScroll, { capture: true, passive: true })
 		}
 		if (gesture.armed) {
 			gesture.holdTimer = setTimeout(() => this.activate(true), TOUCH_HOLD_MS)
@@ -299,6 +299,7 @@ export class EntryGestureController extends Controller {
 	private readonly onScroll = () => {
 		const gesture = this.gesture
 		if (gesture?.scrolled()) {
+			gesture.cells = this.snapshotCells()
 			gesture.frame ??= requestAnimationFrame(this.processFrame)
 		}
 	}
