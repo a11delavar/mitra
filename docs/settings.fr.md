@@ -3,7 +3,7 @@ title: Paramètres
 description: "Choisissez le thème, la langue et la vue par défaut de Mitra, ainsi que le point de départ des nouvelles entrées. La recherche trouve n'importe quel paramètre, et la palette de commandes en modifie la plupart directement."
 ---
 
-Mitra range ses paramètres dans une seule boîte de dialogue. Ouvrez-la avec **Paramètres** en bas de la barre latérale, avec <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> sur un Mac) depuis n'importe où, ou depuis la [palette de commandes](shortcuts.md). Quand vous vous connectez avec un compte, **Paramètres** est l'engrenage de la carte de votre compte en bas de la barre latérale, et le **⋯** à côté contient **Se déconnecter**.
+Mitra range ses paramètres dans une seule boîte de dialogue. Ouvrez-la avec **Paramètres** en bas de la barre latérale, avec <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> sur un Mac) depuis n'importe où, ou depuis la [palette de commandes](shortcuts.md). Quand vous vous connectez avec un compte, **Paramètres** est l'engrenage à côté de votre nom en bas de la barre latérale, et le **⋯** à côté contient **Se déconnecter**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

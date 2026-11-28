@@ -3,7 +3,7 @@ title: Cài đặt
 description: "Chọn giao diện, ngôn ngữ và chế độ xem mặc định của Mitra, cùng cách các mục mới bắt đầu. Tìm kiếm thấy mọi cài đặt, và bảng lệnh thay đổi hầu hết chúng trực tiếp."
 ---
 
-Mitra giữ các cài đặt của nó trong một hộp thoại. Mở nó bằng **Cài đặt** ở cuối thanh bên, bằng <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> trên máy Mac) từ bất cứ đâu, hoặc từ [bảng lệnh](shortcuts.md). Khi bạn đăng nhập bằng một tài khoản, **Cài đặt** là biểu tượng bánh răng trên thẻ tài khoản của bạn ở cuối thanh bên, và **⋯** bên cạnh chứa **Đăng xuất**.
+Mitra giữ các cài đặt của nó trong một hộp thoại. Mở nó bằng **Cài đặt** ở cuối thanh bên, bằng <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> trên máy Mac) từ bất cứ đâu, hoặc từ [bảng lệnh](shortcuts.md). Khi bạn đăng nhập bằng một tài khoản, **Cài đặt** là biểu tượng bánh răng bên cạnh tên của bạn ở cuối thanh bên, và **⋯** bên cạnh chứa **Đăng xuất**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

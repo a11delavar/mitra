@@ -3,7 +3,7 @@ title: Ustawienia
 description: "Wybierz motyw, język i domyślny widok aplikacji Mitra oraz to, jak zaczynają się nowe wpisy. Wyszukiwarka znajdzie każde ustawienie, a paleta poleceń zmieni większość z nich od razu."
 ---
 
-Mitra zbiera wszystkie ustawienia w jednym oknie. Otworzysz je przyciskiem **Ustawienia** u dołu panelu bocznego, skrótem <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> na Macu) z dowolnego miejsca albo z [palety poleceń](shortcuts.md). Gdy logujesz się na konto, **Ustawienia** to ikona koła zębatego na karcie konta u dołu panelu bocznego, a w menu **⋯** obok niej znajdziesz **Wyloguj się**.
+Mitra zbiera wszystkie ustawienia w jednym oknie. Otworzysz je przyciskiem **Ustawienia** u dołu panelu bocznego, skrótem <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> na Macu) z dowolnego miejsca albo z [palety poleceń](shortcuts.md). Gdy logujesz się na konto, **Ustawienia** to ikona koła zębatego obok twojej nazwy u dołu panelu bocznego, a w menu **⋯** obok niej znajdziesz **Wyloguj się**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

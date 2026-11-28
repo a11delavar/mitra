@@ -3,7 +3,7 @@ title: Instellingen
 description: "Kies het thema, de taal en de standaardweergave van Mitra, en hoe nieuwe items beginnen. Zoeken vindt elke instelling, en het opdrachtenpalet wijzigt de meeste direct."
 ---
 
-Mitra heeft al zijn instellingen in één venster. Open het met **Instellingen** onder in de zijbalk, overal met <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> op een Mac), of via het [opdrachtenpalet](shortcuts.md). Log je in met een account, dan is **Instellingen** het tandwiel op je accountkaart onder in de zijbalk, en vind je **Uitloggen** onder de **⋯** ernaast.
+Mitra heeft al zijn instellingen in één venster. Open het met **Instellingen** onder in de zijbalk, overal met <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> op een Mac), of via het [opdrachtenpalet](shortcuts.md). Log je in met een account, dan is **Instellingen** het tandwiel naast je naam onder in de zijbalk, en vind je **Uitloggen** onder de **⋯** ernaast.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

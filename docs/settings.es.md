@@ -3,7 +3,7 @@ title: Ajustes
 description: "Elige el tema, el idioma y la vista predeterminada de Mitra, y cómo empiezan las entradas nuevas. La búsqueda encuentra cualquier ajuste y la paleta de comandos cambia la mayoría directamente."
 ---
 
-Mitra guarda sus ajustes en un único cuadro de diálogo. Ábrelo con **Ajustes** al final de la barra lateral, con <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> en un Mac) desde cualquier lugar, o desde la [paleta de comandos](shortcuts.md). Cuando inicias sesión con una cuenta, **Ajustes** es el engranaje de la tarjeta de tu cuenta al final de la barra lateral, y el **⋯** junto a él contiene **Cerrar sesión**.
+Mitra guarda sus ajustes en un único cuadro de diálogo. Ábrelo con **Ajustes** al final de la barra lateral, con <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> en un Mac) desde cualquier lugar, o desde la [paleta de comandos](shortcuts.md). Cuando inicias sesión con una cuenta, **Ajustes** es el engranaje junto a tu nombre al final de la barra lateral, y el **⋯** junto a él contiene **Cerrar sesión**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

@@ -15,7 +15,7 @@ L'app installata si chiama sempre Mitra e ha l'icona di Mitra, anche quando il t
 
 ## Su un computer
 
-In Chrome, Edge e altri browser basati su Chromium, apri Mitra e clicca l'icona di installazione in fondo alla barra degli indirizzi. Quando il browser offre di installare Mitra, la barra laterale mostra anche un pulsante **Installa come app** in fondo. Puoi anche passare dal menu del browser: in Chrome, **Trasmetti, salva e condividi → Installa pagina come app**, e in Edge, **App → Installa questo sito come app**.
+In Chrome, Edge e altri browser basati su Chromium, apri Mitra e clicca l'icona di installazione in fondo alla barra degli indirizzi. Quando il browser offre di installare Mitra, la barra laterale mostra anche un'icona di installazione in fondo, accanto a **Impostazioni**. Quando accedi con un account, **Installa come app** si trova nella **⋯** accanto al tuo nome. Puoi anche passare dal menu del browser: in Chrome, **Trasmetti, salva e condividi → Installa pagina come app**, e in Edge, **App → Installa questo sito come app**.
 
 In Safari su un Mac, scegli **File → Aggiungi al Dock**.
 

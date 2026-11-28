@@ -3,7 +3,7 @@ title: 설정
 description: "Mitra의 테마, 언어, 기본 보기와 새 항목의 초기값을 정하세요. 검색으로 어떤 설정이든 찾을 수 있고, 대부분의 설정은 명령 팔레트에서 바로 바꿀 수 있습니다."
 ---
 
-Mitra의 설정은 하나의 대화 상자에 모여 있습니다. 사이드바 아래쪽의 **설정**을 누르거나, 어디서든 <kbd>Ctrl</kbd>+<kbd>,</kbd>(Mac에서는 <kbd>⌘</kbd>+<kbd>,</kbd>)를 누르거나, [명령 팔레트](shortcuts.md)에서 여세요. 계정으로 로그인한 경우 **설정**은 사이드바 아래쪽 계정 카드의 톱니바퀴이고, 그 옆의 **⋯** 메뉴에 **로그아웃**이 있습니다.
+Mitra의 설정은 하나의 대화 상자에 모여 있습니다. 사이드바 아래쪽의 **설정**을 누르거나, 어디서든 <kbd>Ctrl</kbd>+<kbd>,</kbd>(Mac에서는 <kbd>⌘</kbd>+<kbd>,</kbd>)를 누르거나, [명령 팔레트](shortcuts.md)에서 여세요. 계정으로 로그인한 경우 **설정**은 사이드바 아래쪽 이름 옆의 톱니바퀴이고, 그 옆의 **⋯** 메뉴에 **로그아웃**이 있습니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

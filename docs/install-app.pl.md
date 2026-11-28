@@ -15,7 +15,7 @@ Zainstalowana aplikacja zawsze nazywa się Mitra i ma ikonę aplikacji Mitra, na
 
 ## Na komputerze
 
-W Chrome, Edge i innych przeglądarkach opartych na Chromium otwórz aplikację Mitra i kliknij ikonę instalacji na końcu paska adresu. Gdy przeglądarka proponuje instalację, na dole panelu bocznego pojawia się też przycisk **Zainstaluj jako aplikację**. Możesz też skorzystać z menu przeglądarki: w Chrome wybierz **Przesyłanie, zapisywanie i udostępnianie → Zainstaluj stronę jako aplikację**, a w Edge **Aplikacje → Zainstaluj tę witrynę jako aplikację**.
+W Chrome, Edge i innych przeglądarkach opartych na Chromium otwórz aplikację Mitra i kliknij ikonę instalacji na końcu paska adresu. Gdy przeglądarka proponuje instalację, na dole panelu bocznego pojawia się też ikona instalacji obok przycisku **Ustawienia**. Gdy logujesz się na konto, **Zainstaluj jako aplikację** znajdziesz w menu **⋯** obok twojej nazwy. Możesz też skorzystać z menu przeglądarki: w Chrome wybierz **Przesyłanie, zapisywanie i udostępnianie → Zainstaluj stronę jako aplikację**, a w Edge **Aplikacje → Zainstaluj tę witrynę jako aplikację**.
 
 W Safari na Macu wybierz **Plik → Dodaj do Docka**.
 

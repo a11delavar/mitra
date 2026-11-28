@@ -3,7 +3,7 @@ title: 設定
 description: "Mitra のテーマ・言語・デフォルトのビューと、新しい項目の初期状態を選びます。検索すればどの設定でも見つかり、コマンドパレットからはほとんどを直接変更できます。"
 ---
 
-Mitra の設定は 1 つのダイアログにまとまっています。サイドバー下部の **設定** から、どこにいても <kbd>Ctrl</kbd>+<kbd>,</kbd>（Mac では <kbd>⌘</kbd>+<kbd>,</kbd>）で、または[コマンドパレット](shortcuts.md)から開きます。アカウントでサインインしている場合、**設定** はサイドバー下部のアカウントカードにある歯車になり、隣の **⋯** に **サインアウト** があります。
+Mitra の設定は 1 つのダイアログにまとまっています。サイドバー下部の **設定** から、どこにいても <kbd>Ctrl</kbd>+<kbd>,</kbd>（Mac では <kbd>⌘</kbd>+<kbd>,</kbd>）で、または[コマンドパレット](shortcuts.md)から開きます。アカウントでサインインしている場合、**設定** はサイドバー下部の名前の横にある歯車になり、隣の **⋯** に **サインアウト** があります。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

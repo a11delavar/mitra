@@ -3,7 +3,7 @@ title: Einstellungen
 description: "Wähle Mitras Erscheinungsbild, Sprache und Standardansicht und lege fest, wie neue Einträge beginnen. Die Suche findet jede Einstellung, und die Befehlspalette ändert die meisten direkt."
 ---
 
-Mitra hat alle Einstellungen in einem Dialog. Öffne ihn mit **Einstellungen** unten in der Seitenleiste, mit <kbd>Ctrl</kbd>+<kbd>,</kbd> (auf dem Mac <kbd>⌘</kbd>+<kbd>,</kbd>) von überall aus oder über die [Befehlspalette](shortcuts.md). Wenn du dich mit einem Konto anmeldest, sind **Einstellungen** das Zahnrad auf deiner Kontokarte unten in der Seitenleiste, und das **⋯** daneben enthält **Abmelden**.
+Mitra hat alle Einstellungen in einem Dialog. Öffne ihn mit **Einstellungen** unten in der Seitenleiste, mit <kbd>Ctrl</kbd>+<kbd>,</kbd> (auf dem Mac <kbd>⌘</kbd>+<kbd>,</kbd>) von überall aus oder über die [Befehlspalette](shortcuts.md). Wenn du dich mit einem Konto anmeldest, sind **Einstellungen** das Zahnrad neben deinem Namen unten in der Seitenleiste, und das **⋯** daneben enthält **Abmelden**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

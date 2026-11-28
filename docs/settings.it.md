@@ -3,7 +3,7 @@ title: Impostazioni
 description: "Scegli il tema, la lingua e la vista predefinita di Mitra, e come partono le nuove voci. La ricerca trova qualsiasi impostazione, e la tavolozza dei comandi ne cambia la maggior parte direttamente."
 ---
 
-Mitra tiene le sue impostazioni in un'unica finestra. Aprila con **Impostazioni** in fondo alla barra laterale, con <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> su un Mac) da qualsiasi punto, oppure dalla [tavolozza dei comandi](shortcuts.md). Quando accedi con un account, **Impostazioni** è l'ingranaggio sulla scheda del tuo account in fondo alla barra laterale, e la **⋯** accanto contiene **Esci**.
+Mitra tiene le sue impostazioni in un'unica finestra. Aprila con **Impostazioni** in fondo alla barra laterale, con <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> su un Mac) da qualsiasi punto, oppure dalla [tavolozza dei comandi](shortcuts.md). Quando accedi con un account, **Impostazioni** è l'ingranaggio accanto al tuo nome in fondo alla barra laterale, e la **⋯** accanto contiene **Esci**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

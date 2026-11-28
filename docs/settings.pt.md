@@ -3,7 +3,7 @@ title: Configurações
 description: "Escolha o tema, o idioma e a vista padrão do Mitra e como as novas entradas começam. A pesquisa encontra qualquer configuração, e a paleta de comandos altera a maioria delas diretamente."
 ---
 
-O Mitra guarda suas configurações em um único diálogo. Abra-o com **Configurações** na parte de baixo da barra lateral, com <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> em um Mac) de qualquer lugar, ou pela [paleta de comandos](shortcuts.md). Quando você entra com uma conta, **Configurações** é a engrenagem no cartão da sua conta na parte de baixo da barra lateral, e o **⋯** ao lado dela tem **Sair**.
+O Mitra guarda suas configurações em um único diálogo. Abra-o com **Configurações** na parte de baixo da barra lateral, com <kbd>Ctrl</kbd>+<kbd>,</kbd> (<kbd>⌘</kbd>+<kbd>,</kbd> em um Mac) de qualquer lugar, ou pela [paleta de comandos](shortcuts.md). Quando você entra com uma conta, **Configurações** é a engrenagem ao lado do seu nome na parte de baixo da barra lateral, e o **⋯** ao lado dela tem **Sair**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

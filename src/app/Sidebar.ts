@@ -222,22 +222,23 @@ export class Sidebar extends Component {
 					}
 				}
 
-				/* User account card footer in multi-user mode. */
+				/* The footer's one row: the person, then the icon buttons, which keep to the trailing end when nobody
+				   signs in. Inset like the list above it, so the avatar and the last glyph keep its edges. */
 				.account {
 					display: flex;
 					align-items: center;
 					gap: 0.5rem;
-					margin-block-start: 0.5rem;
-					padding: 0.5rem 0.5rem 0.5rem 0.4375rem;
-					background: var(--color-surface);
-					border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
-					border-radius: calc(var(--border-radius) * 2);
+					padding-inline: var(--sidebar-gap);
 
 					mitra-avatar {
 						--mitra-avatar-size: 2rem;
 					}
 
-					> mitra-icon-button {
+					> mitra-icon-button:first-of-type {
+						margin-inline-start: auto;
+					}
+
+					mitra-icon-button {
 						color: var(--color-text-muted);
 					}
 
@@ -648,23 +649,27 @@ export class Sidebar extends Component {
 					margin-inline-end: calc(-1 * var(--mitra-glyph-inset));
 				}
 
-				/* Pinned below the scroll region, always visible, however long the source list grows. */
+				/* Pinned below the scroll region, always visible, however long the source list grows. One quiet row:
+				   the person and their buttons under a line the column's full width, or, where nobody signs in, the
+				   buttons alone, with nothing to set apart from the list above. */
 				.footer {
 					flex-shrink: 0;
-					display: flex;
-					flex-direction: column;
-					gap: 0.375rem;
+					display: grid;
+					align-items: center;
+					margin-inline: calc(-1 * var(--sidebar-inset));
+					/* 0.75rem below the row, the nav's own inset included. */
+					padding: 0 var(--sidebar-inset) calc(0.75rem - var(--sidebar-inset));
+
+					&:has(mitra-avatar) {
+						min-block-size: 2.25rem;
+						padding-block-start: 0.75rem;
+						border-block-start: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+					}
 				}
 
-				/* Sized to a source row rather than to its own padding, which is where the footer's height
-				   went: two of these plus a 1rem gap used to cost as much as three source rows. */
-				/* Outlined: the sidebar's own surface shows through until a hover fills them. */
+				/* A tab's own action, worn like the toolbar's buttons: the one thing in the column asking to be pressed. */
 				.action {
-					color: var(--color-text-muted);
-
-					&::part(button):not(:hover, :active) {
-						background: transparent;
-					}
+					color: var(--color-text);
 				}
 
 				/* A 280px column has no room to drop a menu below its trigger, so they open off its inline end.
@@ -991,30 +996,27 @@ export class Sidebar extends Component {
 					</mitra-tab-panel>
 				</mitra-tabs>
 				<div class="footer">
-					${session.user?.identity ? html.nothing : html`
-						<mitra-button class="action" title=${t('Settings')} @click=${() => this.settingsClick.dispatch()}>
-							<mitra-icon icon="settings"></mitra-icon>
-							${t('Settings')}
-						</mitra-button>
-					`}
-					${!canInstall() ? html.nothing : html`
-						<mitra-button class="action"
-							title=${t('Install mitra as an app. It gets its own window, and notifications appear under its own name and icon')}
-							@click=${() => promptInstall()}>
-							<mitra-icon icon="monitor-down"></mitra-icon>
-							${t('Install as an App')}
-						</mitra-button>
-					`}
-					${this.accountTemplate}
+					${this.footerTemplate}
 				</div>
 			</nav>
 		`
 	}
 
-	/** User account footer for multi-user mode. */
-	private get accountTemplate() {
+	private static get installHint() {
+		return t('Install mitra as an app. It gets its own window, and notifications appear under its own name and icon')
+	}
+
+	/** The footer's row: the signed-in account, else only its buttons, Settings last either way. */
+	private get footerTemplate() {
 		const identity = session.user?.identity
-		return !identity ? html.nothing : html`
+		return !identity ? html`
+			<div class="account">
+				${!canInstall() ? html.nothing : html`
+					<mitra-icon-button icon="monitor-down" label=${t('Install as an App')} title=${Sidebar.installHint} @click=${() => promptInstall()}></mitra-icon-button>
+				`}
+				<mitra-icon-button icon="settings" label=${t('Settings')} @click=${() => this.settingsClick.dispatch()}></mitra-icon-button>
+			</div>
+		` : html`
 			<div class="account">
 				<mitra-avatar src=${ifDefined(identity.picture ?? undefined)}></mitra-avatar>
 				<div class="who">
@@ -1025,6 +1027,9 @@ export class Sidebar extends Component {
 					<mitra-popover-container>
 						<mitra-icon-button icon="more-horizontal" label=${t('Account options')}></mitra-icon-button>
 						<mitra-menu slot="popover">
+							${!canInstall() ? html.nothing : html`
+								<mitra-menu-item icon="monitor-down" title=${Sidebar.installHint} @click=${() => promptInstall()}>${t('Install as an App')}</mitra-menu-item>
+							`}
 							<mitra-menu-item icon="log-out" @click=${() => location.assign('/auth/logout')}>${t('Sign out')}</mitra-menu-item>
 						</mitra-menu>
 					</mitra-popover-container>

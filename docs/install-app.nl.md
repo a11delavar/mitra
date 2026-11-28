@@ -15,7 +15,7 @@ De geïnstalleerde app heet altijd Mitra en heeft altijd het pictogram van Mitra
 
 ## Op een computer
 
-Open Mitra in Chrome, Edge of een andere op Chromium gebaseerde browser en klik op het installatiepictogram aan het einde van de adresbalk. Zodra de browser aanbiedt Mitra te installeren, staat er onderaan de zijbalk ook een knop **Als app installeren**. Je kunt ook via het menu van de browser gaan: in Chrome **Casten, opslaan en delen → Pagina installeren als app**, en in Edge **Apps → Deze site als app installeren**.
+Open Mitra in Chrome, Edge of een andere op Chromium gebaseerde browser en klik op het installatiepictogram aan het einde van de adresbalk. Zodra de browser aanbiedt Mitra te installeren, staat er onderaan de zijbalk ook een installatiepictogram, naast **Instellingen**. Log je in met een account, dan vind je **Als app installeren** onder de **⋯** naast je naam. Je kunt ook via het menu van de browser gaan: in Chrome **Casten, opslaan en delen → Pagina installeren als app**, en in Edge **Apps → Deze site als app installeren**.
 
 Kies in Safari op een Mac **Archief → Voeg toe aan Dock**.
 

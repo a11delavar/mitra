@@ -3,7 +3,7 @@ title: 设置
 description: 选择 Mitra 的外观、语言和默认视图，并设定新条目的初始状态。搜索能找到任何一项设置，大多数设置还可以直接在命令面板中更改。
 ---
 
-Mitra 的所有设置都在一个对话框里。你可以点击侧边栏底部的**设置**打开它，也可以在任何地方按 <kbd>Ctrl</kbd>+<kbd>,</kbd>（Mac 上按 <kbd>⌘</kbd>+<kbd>,</kbd>），或者通过[命令面板](shortcuts.md)打开。如果你是用账号登录的，**设置**就是侧边栏底部账号卡片上的齿轮图标，旁边的 **⋯** 菜单里有**退出登录**。
+Mitra 的所有设置都在一个对话框里。你可以点击侧边栏底部的**设置**打开它，也可以在任何地方按 <kbd>Ctrl</kbd>+<kbd>,</kbd>（Mac 上按 <kbd>⌘</kbd>+<kbd>,</kbd>），或者通过[命令面板](shortcuts.md)打开。如果你是用账号登录的，**设置**就是侧边栏底部你名字旁边的齿轮图标，旁边的 **⋯** 菜单里有**退出登录**。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/screenshots/settings-detail-dark.webp">

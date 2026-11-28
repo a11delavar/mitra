@@ -15,7 +15,7 @@ Cài đặt đáng làm vì ba lý do:
 
 ## Trên máy tính
 
-Trong Chrome, Edge và các trình duyệt dựa trên Chromium khác, mở Mitra và nhấp vào biểu tượng cài đặt ở cuối thanh địa chỉ. Khi trình duyệt đề nghị cài đặt Mitra, thanh bên cũng hiện nút **Cài thành ứng dụng** ở dưới cùng. Bạn cũng có thể đi qua menu của trình duyệt: trong Chrome, **Cast, save, and share → Install page as app**, và trong Edge, **Apps → Install this site as an app**.
+Trong Chrome, Edge và các trình duyệt dựa trên Chromium khác, mở Mitra và nhấp vào biểu tượng cài đặt ở cuối thanh địa chỉ. Khi trình duyệt đề nghị cài đặt Mitra, thanh bên cũng hiện biểu tượng cài đặt ở dưới cùng, bên cạnh **Cài đặt**. Khi bạn đăng nhập bằng một tài khoản, **Cài thành ứng dụng** nằm trong **⋯** bên cạnh tên của bạn. Bạn cũng có thể đi qua menu của trình duyệt: trong Chrome, **Cast, save, and share → Install page as app**, và trong Edge, **Apps → Install this site as an app**.
 
 Trong Safari trên máy Mac, chọn **File → Add to Dock**.
 
