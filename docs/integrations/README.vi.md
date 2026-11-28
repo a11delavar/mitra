@@ -48,9 +48,6 @@ Thay đổi đi theo cả hai chiều. Khi bạn tạo, sửa, di chuyển hoặ
 
 Một số lịch không thể thay đổi từ Mitra, chẳng hạn lịch đăng ký và các lịch được chia sẻ với bạn chỉ để xem. Bạn vẫn có thể đổi tên, đổi màu và ẩn chúng; xem [Lịch chỉ đọc](../calendars.md#read-only-calendars).
 
-> [!NOTE]
-> Đồng bộ chỉ lấy những gì đã thay đổi. Nếu một lịch trông có vẻ sai, **Nhập lại các mục** trong menu **⋯** của lịch sẽ bỏ bản sao của Mitra và nhập lại từ nhà cung cấp; xem [Nhập lại một lịch](../calendars.md#re-import-a-calendar). Dù làm cách nào, không có gì thay đổi ở phía nhà cung cấp.
-
 ## Thay đổi một tài khoản
 
 Mỗi tài khoản chỉ được kết nối một lần. Để đổi mật khẩu của nó, hoặc đổi các lịch mà Mitra hiển thị, hãy chọn **Sửa** trong menu **⋯** của nó thay vì thêm lại. Google Lịch là ngoại lệ: kết nối lại cùng một tài khoản Google sẽ gia hạn quyền truy cập của Mitra vào tài khoản đó.

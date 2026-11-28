@@ -45,7 +45,7 @@ Une tâche récurrente dans Todoist apparaît à sa prochaine date, comme Todois
 
 ## Ce qui reste dans Mitra
 
-Todoist n'a pas de dépendances : les [dépendances](../dependencies.md) entre tâches Todoist ne sont gardées que dans Mitra. Elles sont perdues si vous déconnectez le compte ou [réimportez un calendrier](../calendars.md#re-import-a-calendar). La tâche parente d'une sous-tâche est gardée des deux côtés, tant qu'elle est une tâche du même compte Todoist. Todoist déplace alors la sous-tâche dans le projet de sa tâche parente.
+Todoist n'a pas de dépendances : les [dépendances](../dependencies.md) entre tâches Todoist ne sont gardées que dans Mitra. Elles sont perdues si vous déconnectez le compte. La tâche parente d'une sous-tâche est gardée des deux côtés, tant qu'elle est une tâche du même compte Todoist. Todoist déplace alors la sous-tâche dans le projet de sa tâche parente.
 
 ## Ce que Todoist ne peut pas contenir
 

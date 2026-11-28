@@ -521,12 +521,9 @@ declare global {
 		"Private": unknown
 		"Progress": unknown
 		"Public": unknown
-		"Re-import entries": unknown
 		"Read and write": unknown
-		"Read every enabled calendar of this account again from the start": unknown
 		"Read on mitracal.com": unknown
 		"Read only": unknown
-		"Read this calendar again from the start": unknown
 		"read-only": unknown
 		"Refactors": unknown
 		"Refresh": unknown

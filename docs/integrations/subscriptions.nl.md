@@ -46,8 +46,6 @@ Mitra synchroniseert elk abonnement elke 15 minuten, of iemand Mitra nu open hee
 
 De agenda volgt de feed precies. Items die aan de feed worden toegevoegd, verschijnen in Mitra, en items die eruit worden verwijderd, verdwijnen.
 
-Ziet de agenda er ooit verkeerd uit, dan leest **Items opnieuw importeren** in het **⋯**-menu de feed opnieuw vanaf het begin in. Aan de feed zelf verandert niets. Zie [Een agenda opnieuw importeren](../calendars.md#re-import-a-calendar).
-
 ## Probleemoplossing
 
 - Meldt Mitra ‘The calendar requires a username and password’, dan is de feed beveiligd. Vul de gebruikersnaam en het wachtwoord in die nodig zijn.

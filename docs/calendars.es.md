@@ -83,7 +83,3 @@ Para mover una entrada, ábrela y elige otro calendario en su editor. Para una e
 Algunos calendarios no se pueden cambiar desde Mitra: las [suscripciones a calendarios](integrations/subscriptions.md), y los calendarios que alguien compartió contigo solo para verlos. Mitra lo detecta por sí mismo y los marca como de solo lectura.
 
 Puedes abrir sus entradas y leer, seleccionar y copiar todo lo que contienen, pero no puedes crear, cambiar, mover ni eliminar entradas allí, y no se puede mover una entrada a uno de ellos. Renombrar, cambiar el color, reordenar y ocultar siguen funcionando, ya que son tu propia vista del calendario. Si el propietario te permite más adelante hacer cambios, Mitra lo detecta en la siguiente sincronización.
-
-## Re-importar un calendario
-
-**Re-importar entradas**, en el menú **⋯** de un calendario o de una cuenta entera, descarta la copia de Mitra de las entradas y las importa de nuevo desde el proveedor. No cambia nada en el proveedor. No deberías necesitarlo a diario, ya que la [sincronización](integrations/README.md#how-syncing-works) se ocupa de sí misma; está para cuando un calendario se ve mal o desactualizado tras una actualización. Los calendarios de Mitra no lo ofrecen, ya que no hay proveedor desde el que importar.

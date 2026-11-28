@@ -45,7 +45,7 @@ Todoist 限制了应用调用它的频率，所以 Mitra 大约每分钟同步�
 
 ## 只留在 Mitra 中的内容
 
-Todoist 没有依赖关系，所以 Todoist 任务之间的[依赖关系](../dependencies.md)只保存在 Mitra 中。如果你断开账号或[重新导入日历](../calendars.md#re-import-a-calendar)，它们就会丢失。子任务的父任务会同时保存在两边，前提是父任务属于同一个 Todoist 账号。这时 Todoist 会把子任务移到其父任务所在的项目。
+Todoist 没有依赖关系，所以 Todoist 任务之间的[依赖关系](../dependencies.md)只保存在 Mitra 中。如果你断开账号，它们就会丢失。子任务的父任务会同时保存在两边，前提是父任务属于同一个 Todoist 账号。这时 Todoist 会把子任务移到其父任务所在的项目。
 
 ## Todoist 无法保存的内容
 

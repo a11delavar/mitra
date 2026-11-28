@@ -46,8 +46,6 @@ description: 订阅公开发布的日历链接（例如 webcal:// 地址或 .ics
 
 日历与订阅源保持一致。订阅源中新增的条目会出现在 Mitra 中，被移除的条目也会随之消失。
 
-如果日历看起来不对，可以在它的 **⋯** 菜单中选择**重新导入条目**，从头重新读取订阅源。订阅源本身不会受到任何影响。参见[重新导入日历](../calendars.md#re-import-a-calendar)。
-
 ## 故障排除
 
 - 如果 Mitra 提示“The calendar requires a username and password”，说明订阅源受到保护。请填写它所需的用户名和密码。

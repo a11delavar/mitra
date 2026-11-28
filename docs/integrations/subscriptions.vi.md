@@ -46,8 +46,6 @@ Mitra đồng bộ mỗi lịch đăng ký 15 phút một lần, dù có ai mở
 
 Lịch phản chiếu nguồn cấp. Các mục thêm vào nguồn cấp sẽ xuất hiện trong Mitra, và các mục bị xóa khỏi đó sẽ biến mất.
 
-Nếu lịch trông có vẻ sai, **Nhập lại các mục** trong menu **⋯** của nó sẽ đọc lại nguồn cấp từ đầu. Bản thân nguồn cấp không bao giờ bị động đến. Xem [Nhập lại một lịch](../calendars.md#re-import-a-calendar).
-
 ## Khắc phục sự cố
 
 - Nếu Mitra báo “The calendar requires a username and password”, nguồn cấp được bảo vệ. Hãy nhập tên người dùng và mật khẩu cần thiết.

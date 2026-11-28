@@ -76,5 +76,5 @@ Un worklog es un tramo de tiempo en un día, registrado en una incidencia. Así 
 
 - Si Mitra dice «Tempo rejected the API token», crea un token de API de Tempo nuevo e introdúcelo en **⋯ → Editar** de la cuenta.
 - Si Mitra dice «Jira rejected the e-mail and API token», comprueba que la dirección de correo pertenece a la cuenta de Atlassian que creó el token de API.
-- Si los worklogs aparecen a una hora del día equivocada, revisa la zona horaria de tu perfil de Jira (**Account settings** → **Time zone**). Tras cambiarla, usa **Re-importar entradas** en el menú **⋯** de **My worklogs**, para que también se muevan los worklogs que ya tienes.
+- Si los worklogs aparecen a una hora del día equivocada, revisa la zona horaria de tu perfil de Jira (**Account settings** → **Time zone**). Tras cambiarla, la siguiente sincronización mueve también los worklogs que ya tienes.
 - Si los worklogs se apilan a la misma hora cada día, tu sitio de Tempo ha desactivado las horas de inicio. Las horas siguen siendo correctas.

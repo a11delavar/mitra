@@ -83,7 +83,3 @@ Um einen Eintrag zu verschieben, öffne ihn und wähle in seinem Editor einen an
 Manche Kalender lassen sich in Mitra nicht ändern: [Kalenderabonnements](integrations/subscriptions.md) und Kalender, die jemand nur zum Ansehen mit dir geteilt hat. Mitra bemerkt das von selbst und markiert sie als schreibgeschützt.
 
 Du kannst ihre Einträge öffnen und alles darin lesen, auswählen und kopieren, aber du kannst dort keine Einträge erstellen, ändern, verschieben oder löschen, und ein Eintrag lässt sich nicht in einen hinein verschieben. Umbenennen, Umfärben, Neuanordnen und Ausblenden funktionieren weiterhin, denn das ist deine eigene Sicht auf den Kalender. Erlaubt dir der Besitzer später Änderungen, bemerkt Mitra das bei der nächsten Synchronisierung.
-
-## Einen Kalender erneut importieren
-
-**Einträge neu importieren** im Menü **⋯** eines Kalenders oder eines ganzen Kontos verwirft Mitras Kopie der Einträge und importiert sie noch einmal vom Anbieter. Beim Anbieter ändert sich nichts. Du solltest es im Alltag nicht brauchen, denn die [Synchronisierung](integrations/README.md#how-syncing-works) erledigt sich von selbst. Es ist für den Fall da, dass ein Kalender nach einem Update falsch oder veraltet aussieht. Mitra-Kalender bieten es nicht an, da es keinen Anbieter gibt, von dem importiert werden könnte.

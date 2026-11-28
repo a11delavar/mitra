@@ -36,4 +36,3 @@ Se você pretende ativar o [login](../sso.md) mais tarde, saiba que ele começa 
 
 - Os participantes são guardados como um registro de quem está envolvido, mas ninguém recebe convite e nenhuma resposta chega, porque não há servidor de calendário para enviá-los. Se você mover uma reunião de um calendário CalDAV para cá, o original é excluído lá, e alguns servidores então avisam os participantes de que ela foi cancelada. Copie-a em vez disso se eles não devem ficar sabendo.
 - Outros aplicativos não os enxergam. O Mitra não publica seus calendários por CalDAV, então use um servidor [CalDAV](caldav.md) para os calendários que você também quer no aplicativo de calendário do celular.
-- Não há nada para reimportar, então **Reimportar entradas** não é oferecido.

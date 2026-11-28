@@ -83,7 +83,3 @@ To move one entry, open it and pick another calendar in its editor. For a repeat
 Some calendars can't be changed from Mitra: [calendar subscriptions](integrations/subscriptions.md), and calendars someone shared with you to view only. Mitra notices this on its own and marks them read-only.
 
 You can open their entries and read, select and copy everything in them, but you can't create, change, move or delete entries there, and an entry can't be moved into one. Renaming, recoloring, reordering and hiding still work, since those are your own view of the calendar. If the owner later lets you make changes, Mitra notices on the next sync.
-
-## Re-import a calendar
-
-**Re-import entries**, in the **⋯** menu of a calendar or of a whole account, throws away Mitra's copy of the entries and imports them again from the provider. Nothing at the provider changes. You shouldn't need it day to day, since [syncing](integrations/README.md#how-syncing-works) takes care of itself; it's there for when a calendar looks wrong or out of date after an update. Mitra calendars don't offer it, as there's no provider to import from.

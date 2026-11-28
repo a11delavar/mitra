@@ -31,7 +31,7 @@ export class TempoSyncEngine implements SourceSyncEngine {
 
 	// --- Discovery --------------------------------------------------------------------------------
 
-	async fetchSources(integration: Integration): Promise<Array<Source>> {
+	async fetchSources(integration: Integration, existing?: ReadonlyArray<Source>): Promise<Array<Source>> {
 		const tempo = integration as Tempo
 		await this.tempo(tempo).globalConfiguration().catch(error => {
 			throw new Error(`Tempo rejected the API token: ${error instanceof Error ? error.message : error}`)
@@ -41,10 +41,15 @@ export class TempoSyncEngine implements SourceSyncEngine {
 		})
 
 		tempo.uri = `${Tempo.uriPrefix}${me.accountId}`
+		// Every sync discovers first: a new zone in Jira moves every worklog's wall clock, so the sync reads them all again.
+		const zone = me.timeZone || 'UTC'
+		if (tempo.credentials.timeZone && tempo.credentials.timeZone !== zone) {
+			existing?.forEach(source => source.syncState = { ...source.syncState as TempoSyncState, updatedFrom: undefined })
+		}
 		tempo.credentials = {
 			...tempo.credentials,
 			username: me.emailAddress || tempo.credentials.jiraEmail || me.displayName || 'Tempo',
-			timeZone: me.timeZone || 'UTC',
+			timeZone: zone,
 		}
 
 		const uri = Tempo.sourceUri(me.accountId)
@@ -182,7 +187,7 @@ export class TempoSyncEngine implements SourceSyncEngine {
 		const source = await em.findOneOrFail(Source, { id: existing.sourceId })
 		const stored = Tempo.storedWorklogOf(existing)
 		if (!stored) {
-			throw new Error('This worklog has not been synced yet. Re-import the source and try again')
+			throw new Error('This worklog has not been synced yet. Try again after the next sync')
 		}
 		const issue = ((source.syncState ?? {}) as TempoSyncState).issues?.[String(stored.issue.id)]
 

@@ -36,4 +36,3 @@ Jeśli planujesz później włączyć [logowanie](../sso.md), pamiętaj, że ka�
 
 - Uczestnicy są zapisywani jako informacja o tym, kto bierze udział, ale nikt nie dostaje zaproszenia i nie przychodzą żadne odpowiedzi, bo nie ma serwera kalendarza, który mógłby je wysłać. Jeśli przeniesiesz tu spotkanie z kalendarza CalDAV, oryginał zostanie tam usunięty, a niektóre serwery powiadomią wtedy uczestników, że spotkanie odwołano. Jeśli nie powinni się o tym dowiedzieć, skopiuj spotkanie zamiast je przenosić.
 - Inne aplikacje ich nie widzą. Mitra nie udostępnia swoich kalendarzy przez CalDAV, więc kalendarze, które chcesz mieć też w aplikacji kalendarza na telefonie, trzymaj na serwerze [CalDAV](caldav.md).
-- Nie ma czego importować ponownie, więc polecenie **Importuj wpisy ponownie** jest niedostępne.

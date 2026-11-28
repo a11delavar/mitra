@@ -76,5 +76,5 @@ Mitra 会在你能看到的 Jira 项目中核对这个键。如果标题里没�
 
 - 如果 Mitra 提示“Tempo rejected the API token”，请新建一个 Tempo API 令牌，并在该账号的 **⋯ → 编辑**中填入。
 - 如果 Mitra 提示“Jira rejected the e-mail and API token”，请确认这个邮箱地址属于创建该 API 令牌的 Atlassian 账号。
-- 如果工时记录显示的时间不对，请检查 Jira 个人资料中的时区（**Account settings** → **Time zone**）。修改之后，在 **My worklogs** 的 **⋯** 菜单中使用**重新导入条目**，让已有的工时记录也一起调整过来。
+- 如果工时记录显示的时间不对，请检查 Jira 个人资料中的时区（**Account settings** → **Time zone**）。修改之后，下一次同步会把已有的工时记录也一起调整过来。
 - 如果每天的工时记录都叠在同一时间，说明你的 Tempo 站点关闭了开始时间。工时本身仍然是准确的。

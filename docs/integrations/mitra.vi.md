@@ -36,4 +36,3 @@ Nếu bạn định bật [đăng nhập](../sso.md) sau này, hãy biết rằn
 
 - Người tham gia được giữ như một bản ghi về những ai có liên quan, nhưng không ai nhận được lời mời và không có phản hồi nào gửi về, vì không có máy chủ lịch để gửi chúng. Nếu bạn chuyển một cuộc họp vào đây từ một lịch CalDAV, bản gốc bị xóa ở đó, và một số máy chủ sẽ báo cho người tham gia rằng nó đã bị hủy. Hãy sao chép thay vì chuyển nếu họ không nên biết.
 - Các ứng dụng khác không thấy được chúng. Mitra không công bố các lịch của mình qua CalDAV, nên hãy dùng máy chủ [CalDAV](caldav.md) cho những lịch bạn cũng muốn có trong ứng dụng lịch trên điện thoại.
-- Không có gì để nhập lại, nên **Nhập lại các mục** không được cung cấp.

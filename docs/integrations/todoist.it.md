@@ -45,7 +45,7 @@ Un'attività che si ripete in Todoist appare alla sua prossima data, come la tie
 
 ## Cosa resta in Mitra
 
-Todoist non ha dipendenze, quindi le [dipendenze](../dependencies.md) tra attività Todoist restano solo in Mitra. Si perdono se scolleghi l'account o [reimporti un calendario](../calendars.md#re-import-a-calendar). L'attività principale di un'attività secondaria resta in entrambi, purché sia un'attività dello stesso account Todoist. Todoist sposta allora l'attività secondaria nel progetto della sua attività principale.
+Todoist non ha dipendenze, quindi le [dipendenze](../dependencies.md) tra attività Todoist restano solo in Mitra. Si perdono se scolleghi l'account. L'attività principale di un'attività secondaria resta in entrambi, purché sia un'attività dello stesso account Todoist. Todoist sposta allora l'attività secondaria nel progetto della sua attività principale.
 
 ## Cosa Todoist non può contenere
 

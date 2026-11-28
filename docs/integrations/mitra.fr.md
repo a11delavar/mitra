@@ -36,4 +36,3 @@ Si vous prévoyez d'activer plus tard la [connexion](../sso.md), sachez qu'elle 
 
 - Les participants sont conservés comme simple trace des personnes concernées, mais personne ne reçoit d'invitation et aucune réponse n'arrive, faute de serveur de calendrier pour les envoyer. Si vous déplacez ici une réunion depuis un calendrier CalDAV, l'original y est supprimé, et certains serveurs préviennent alors ses participants qu'elle est annulée. Copiez-la plutôt si ces personnes ne doivent pas en être informées.
 - Les autres applications ne les voient pas. Mitra ne publie pas ses calendriers via CalDAV : utilisez donc un serveur [CalDAV](caldav.md) pour les calendriers que vous voulez aussi dans l'application de calendrier de votre téléphone.
-- Il n'y a rien à réimporter, donc **Réimporter les entrées** n'est pas proposé.

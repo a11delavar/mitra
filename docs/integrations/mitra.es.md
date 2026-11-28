@@ -36,4 +36,3 @@ Si piensas activar el [inicio de sesión](../sso.md) más adelante, ten en cuent
 
 - Los participantes se guardan como registro de quién está implicado, pero nadie recibe una invitación ni llegan respuestas, porque no hay un servidor de calendario que las envíe. Si mueves aquí una reunión desde un calendario de CalDAV, el original se elimina allí, y algunos servidores avisan entonces a sus participantes de que se canceló. Cópiala en su lugar si no deben enterarse.
 - Otras aplicaciones no pueden verlos. Mitra no publica sus calendarios por CalDAV, así que usa un servidor [CalDAV](caldav.md) para los calendarios que también quieras en la aplicación de calendario de tu teléfono.
-- No hay nada que re-importar, así que **Re-importar entradas** no se ofrece.

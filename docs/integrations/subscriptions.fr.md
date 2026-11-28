@@ -46,8 +46,6 @@ Mitra synchronise chaque abonnement toutes les 15 minutes, que quelqu'un ait ou 
 
 Le calendrier reflète le flux. Les entrées ajoutées au flux apparaissent dans Mitra, et celles qui en sont retirées disparaissent.
 
-Si le calendrier semble faux, **Réimporter les entrées** dans son menu **⋯** relit le flux depuis le début. Le flux lui-même n'est jamais touché. Voir [Réimporter un calendrier](../calendars.md#re-import-a-calendar).
-
 ## Dépannage
 
 - Si Mitra affiche « The calendar requires a username and password », le flux est protégé. Saisissez le nom d'utilisateur et le mot de passe requis.

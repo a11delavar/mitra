@@ -48,9 +48,6 @@ Changes go both ways. When you create, edit, move or delete an entry, Mitra writ
 
 Some calendars can't be changed from Mitra, such as subscriptions and calendars shared with you to view only. You can still rename, recolor and hide them; see [Read-only calendars](../calendars.md#read-only-calendars).
 
-> [!NOTE]
-> Syncing only fetches what changed. If a calendar ever looks wrong, **Re-import entries** in its **⋯** menu throws away Mitra's copy and imports it again from the provider; see [Re-import a calendar](../calendars.md#re-import-a-calendar). Nothing at the provider changes either way.
-
 ## Change an account
 
 Each account can be connected once. To change its password, or which of its calendars Mitra shows, choose **Edit** in its **⋯** menu instead of adding it again. Google Calendar is the exception: connecting the same Google account again renews Mitra's access to it.

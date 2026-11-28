@@ -45,7 +45,7 @@ A task that repeats in Todoist shows at its next date, as Todoist keeps it, with
 
 ## What stays in Mitra
 
-Todoist has no dependencies, so the [dependencies](../dependencies.md) between Todoist tasks are kept in Mitra only. They're lost if you disconnect the account or [re-import a calendar](../calendars.md#re-import-a-calendar). A subtask's parent is kept in both, as long as the parent is a task of the same Todoist account. Todoist then moves the subtask into its parent's project.
+Todoist has no dependencies, so the [dependencies](../dependencies.md) between Todoist tasks are kept in Mitra only. They're lost if you disconnect the account. A subtask's parent is kept in both, as long as the parent is a task of the same Todoist account. Todoist then moves the subtask into its parent's project.
 
 ## What Todoist can't hold
 

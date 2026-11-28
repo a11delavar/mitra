@@ -83,7 +83,3 @@ Para mover uma entrada, abra-a e escolha outro calendário no seu editor. Para u
 Alguns calendários não podem ser alterados a partir do Mitra: as [assinaturas de calendário](integrations/subscriptions.md) e os calendários que alguém compartilhou com você apenas para visualização. O Mitra percebe isso por conta própria e os marca como somente leitura.
 
 Você pode abrir as suas entradas e ler, selecionar e copiar tudo o que contêm, mas não pode criar, alterar, mover ou excluir entradas ali, e uma entrada não pode ser movida para um deles. Renomear, alterar a cor, reordenar e ocultar continuam funcionando, pois são a sua própria vista do calendário. Se o dono depois lhe permitir fazer alterações, o Mitra percebe na sincronização seguinte.
-
-## Reimportar um calendário
-
-**Reimportar entradas**, no menu **⋯** de um calendário ou de uma conta inteira, descarta a cópia que o Mitra tem das entradas e as importa de novo do provedor. Nada muda no provedor. Você não deve precisar disso no dia a dia, pois a [sincronização](integrations/README.md#how-syncing-works) cuida de si mesma; está ali para quando um calendário parece errado ou desatualizado depois de uma atualização. Os calendários do Mitra não o oferecem, pois não há provedor de onde importar.

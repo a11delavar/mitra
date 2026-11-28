@@ -45,7 +45,7 @@ Zadanie, które powtarza się w Todoist, pojawia się pod swoją najbliższą da
 
 ## Co zostaje w aplikacji Mitra
 
-Todoist nie obsługuje zależności, więc [zależności](../dependencies.md) między zadaniami z Todoist są przechowywane tylko w aplikacji Mitra. Przepadają, gdy odłączysz konto albo [ponownie zaimportujesz kalendarz](../calendars.md#re-import-a-calendar). Zadanie nadrzędne podzadania zapisuje się w obu miejscach, o ile jest zadaniem z tego samego konta Todoist. Todoist przenosi wtedy podzadanie do projektu jego zadania nadrzędnego.
+Todoist nie obsługuje zależności, więc [zależności](../dependencies.md) między zadaniami z Todoist są przechowywane tylko w aplikacji Mitra. Przepadają, gdy odłączysz konto. Zadanie nadrzędne podzadania zapisuje się w obu miejscach, o ile jest zadaniem z tego samego konta Todoist. Todoist przenosi wtedy podzadanie do projektu jego zadania nadrzędnego.
 
 ## Czego Todoist nie przechowuje
 

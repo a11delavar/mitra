@@ -45,7 +45,7 @@ Uma tarefa que se repete no Todoist aparece na sua próxima data, como o Todoist
 
 ## O que fica no Mitra
 
-O Todoist não tem dependências, então as [dependências](../dependencies.md) entre tarefas do Todoist ficam só no Mitra. Elas se perdem se você desconectar a conta ou [reimportar um calendário](../calendars.md#re-import-a-calendar). A tarefa principal de uma subtarefa fica nos dois, desde que seja uma tarefa da mesma conta do Todoist. O Todoist então move a subtarefa para o projeto da sua tarefa principal.
+O Todoist não tem dependências, então as [dependências](../dependencies.md) entre tarefas do Todoist ficam só no Mitra. Elas se perdem se você desconectar a conta. A tarefa principal de uma subtarefa fica nos dois, desde que seja uma tarefa da mesma conta do Todoist. O Todoist então move a subtarefa para o projeto da sua tarefa principal.
 
 ## O que o Todoist não consegue guardar
 

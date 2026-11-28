@@ -45,7 +45,7 @@ Een taak die in Todoist terugkeert, staat op zijn volgende datum, zoals Todoist 
 
 ## Wat in Mitra blijft
 
-Todoist kent geen afhankelijkheden, dus de [afhankelijkheden](../dependencies.md) tussen Todoist-taken worden alleen in Mitra bewaard. Ze gaan verloren als je de verbinding met het account verbreekt of [een agenda opnieuw importeert](../calendars.md#re-import-a-calendar). De bovenliggende taak van een subtaak wordt op beide plekken bewaard, zolang die een taak van hetzelfde Todoist-account is. Todoist verplaatst de subtaak dan naar het project van zijn bovenliggende taak.
+Todoist kent geen afhankelijkheden, dus de [afhankelijkheden](../dependencies.md) tussen Todoist-taken worden alleen in Mitra bewaard. Ze gaan verloren als je de verbinding met het account verbreekt. De bovenliggende taak van een subtaak wordt op beide plekken bewaard, zolang die een taak van hetzelfde Todoist-account is. Todoist verplaatst de subtaak dan naar het project van zijn bovenliggende taak.
 
 ## Wat Todoist niet kan bevatten
 

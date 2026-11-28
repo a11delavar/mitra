@@ -48,9 +48,6 @@ Wijzigingen gaan beide kanten op. Als je een item maakt, bewerkt, verplaatst of 
 
 Sommige agenda's kun je vanuit Mitra niet wijzigen, zoals abonnementen en agenda's die alleen ter inzage met je zijn gedeeld. Je kunt ze wel een andere naam of kleur geven en verbergen. Zie [Alleen-lezen agenda's](../calendars.md#read-only-calendars).
 
-> [!NOTE]
-> Bij het synchroniseren wordt alleen opgehaald wat is gewijzigd. Klopt er ooit iets niet aan een agenda, dan gooit **Items opnieuw importeren** in het **⋯**-menu van die agenda de kopie van Mitra weg en importeert de agenda opnieuw bij de aanbieder. Zie [Een agenda opnieuw importeren](../calendars.md#re-import-a-calendar). Bij de aanbieder verandert er in beide gevallen niets.
-
 ## Een account wijzigen
 
 Elk account kan maar één keer worden verbonden. Wil je het wachtwoord wijzigen, of kiezen welke agenda's Mitra ervan toont, kies dan **Bewerken** in het **⋯**-menu van het account in plaats van het opnieuw toe te voegen. Google Agenda is de uitzondering: als je hetzelfde Google-account opnieuw verbindt, vernieuw je de toegang van Mitra.

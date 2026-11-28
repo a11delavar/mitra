@@ -83,7 +83,3 @@ Per spostare una voce, aprila e scegli un altro calendario nel suo editor. Per u
 Alcuni calendari non si possono modificare da Mitra: gli [abbonamenti ai calendari](integrations/subscriptions.md) e i calendari che qualcuno ha condiviso con te solo in visualizzazione. Mitra se ne accorge da sola e li contrassegna come di sola lettura.
 
 Puoi aprire le loro voci e leggere, selezionare e copiare tutto ciò che contengono, ma non puoi creare, modificare, spostare o eliminare voci lì, e una voce non può essere spostata in uno di essi. Rinominare, ricolorare, riordinare e nascondere funzionano ancora, dato che sono la tua vista personale del calendario. Se il proprietario in seguito ti permette di apportare modifiche, Mitra se ne accorge alla sincronizzazione successiva.
-
-## Reimportare un calendario
-
-**Reimporta voci**, nel menu **⋯** di un calendario o di un intero account, scarta la copia delle voci di Mitra e le importa di nuovo dal provider. Presso il provider non cambia nulla. Non dovrebbe servirti nell'uso quotidiano, dato che la [sincronizzazione](integrations/README.md#how-syncing-works) si occupa di sé; c'è per quando un calendario appare sbagliato o non aggiornato dopo un aggiornamento. I calendari Mitra non la offrono, dato che non c'è alcun provider da cui importare.

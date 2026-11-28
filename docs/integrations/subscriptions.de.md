@@ -46,8 +46,6 @@ Mitra synchronisiert jedes Abonnement alle 15 Minuten, egal ob jemand Mitra geö
 
 Der Kalender spiegelt den Feed. Einträge, die zum Feed hinzukommen, erscheinen in Mitra, und Einträge, die daraus verschwinden, verschwinden auch dort.
 
-Wenn der Kalender einmal falsch aussieht, liest **Einträge neu importieren** in seinem **⋯**-Menü den Feed noch einmal von Anfang an. Der Feed selbst wird nie angetastet. Siehe [Einen Kalender neu importieren](../calendars.md#re-import-a-calendar).
-
 ## Fehlerbehebung
 
 - Wenn Mitra „The calendar requires a username and password“ meldet, ist der Feed geschützt. Gib den Benutzernamen und das Passwort ein, die er braucht.

@@ -45,7 +45,7 @@ Todoist에서 반복되는 작업은 Todoist가 보관하는 대로 다음 날�
 
 ## Mitra에만 남는 것
 
-Todoist에는 종속 관계가 없으므로, Todoist 작업 사이의 [종속 관계](../dependencies.md)는 Mitra에만 보관됩니다. 계정 연결을 끊거나 [캘린더를 다시 가져오면](../calendars.md#re-import-a-calendar) 사라집니다. 하위 작업의 상위 작업은 그 상위 작업이 같은 Todoist 계정의 작업이라면 양쪽에 보관됩니다. 그러면 Todoist가 하위 작업을 상위 작업의 프로젝트로 옮깁니다.
+Todoist에는 종속 관계가 없으므로, Todoist 작업 사이의 [종속 관계](../dependencies.md)는 Mitra에만 보관됩니다. 계정 연결을 끊으면 사라집니다. 하위 작업의 상위 작업은 그 상위 작업이 같은 Todoist 계정의 작업이라면 양쪽에 보관됩니다. 그러면 Todoist가 하위 작업을 상위 작업의 프로젝트로 옮깁니다.
 
 ## Todoist가 담지 못하는 것
 

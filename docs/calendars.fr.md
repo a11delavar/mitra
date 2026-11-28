@@ -83,7 +83,3 @@ Pour déplacer une entrée, ouvrez-la et choisissez un autre agenda dans son éd
 Certains agendas ne peuvent pas être modifiés depuis Mitra : les [abonnements à un calendrier](integrations/subscriptions.md), et les agendas que quelqu'un a partagés avec vous en consultation seule. Mitra le remarque de lui-même et les marque en lecture seule.
 
 Vous pouvez ouvrir leurs entrées et tout lire, sélectionner et copier, mais vous ne pouvez pas y créer, modifier, déplacer ou supprimer d'entrées, et une entrée ne peut pas y être déplacée. Renommer, recolorer, réorganiser et masquer fonctionnent toujours, puisque c'est votre propre vue de l'agenda. Si le propriétaire vous autorise plus tard à faire des modifications, Mitra le remarque à la synchronisation suivante.
-
-## Réimporter un agenda
-
-**Réimporter les entrées**, dans le menu **⋯** d'un agenda ou d'un compte entier, jette la copie des entrées de Mitra et les importe à nouveau depuis le fournisseur. Rien ne change chez le fournisseur. Vous ne devriez pas en avoir besoin au quotidien, puisque la [synchronisation](integrations/README.md#how-syncing-works) s'occupe d'elle-même ; elle est là pour quand un agenda semble faux ou obsolète après une mise à jour. Les calendriers Mitra ne la proposent pas, puisqu'il n'y a pas de fournisseur depuis lequel importer.

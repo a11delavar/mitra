@@ -76,5 +76,5 @@ A worklog is a stretch of time on one day, booked on one issue. So a Tempo calen
 
 - If Mitra says "Tempo rejected the API token", create a new Tempo API token and enter it under the account's **⋯ → Edit**.
 - If Mitra says "Jira rejected the e-mail and API token", check that the email address belongs to the Atlassian account that created the API token.
-- If worklogs show at the wrong time of day, check the time zone in your Jira profile (**Account settings** → **Time zone**). After changing it, use **Re-import entries** in the **⋯** menu of **My worklogs**, so the worklogs you already have move too.
+- If worklogs show at the wrong time of day, check the time zone in your Jira profile (**Account settings** → **Time zone**). After you change it, the next sync moves the worklogs you already have too.
 - If worklogs stack up at the same time each day, your Tempo site has turned off start times. The hours are still right.

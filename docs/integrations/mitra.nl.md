@@ -36,4 +36,3 @@ Ben je van plan om later [inloggen](../sso.md) in te schakelen, houd er dan reke
 
 - Deelnemers worden bijgehouden als overzicht van wie erbij betrokken is, maar niemand krijgt een uitnodiging en er komen geen antwoorden binnen, omdat er geen agendaserver is die ze kan versturen. Verplaats je een vergadering hierheen vanuit een CalDAV-agenda, dan wordt het origineel daar verwijderd, en sommige servers laten de deelnemers dan weten dat de vergadering is geannuleerd. Kopieer de vergadering in plaats daarvan als de deelnemers daar niets van mogen merken.
 - Andere apps kunnen ze niet zien. Mitra publiceert zijn agenda's niet via CalDAV, dus gebruik een [CalDAV](caldav.md)-server voor agenda's die je ook in de agenda-app op je telefoon wilt hebben.
-- Er valt niets opnieuw te importeren, dus **Items opnieuw importeren** wordt niet aangeboden.

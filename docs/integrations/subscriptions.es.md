@@ -46,8 +46,6 @@ Mitra sincroniza cada suscripción cada 15 minutos, tenga o no alguien Mitra abi
 
 El calendario refleja el feed. Las entradas añadidas al feed aparecen en Mitra, y las que se quitan de él desaparecen.
 
-Si alguna vez el calendario se ve mal, **Re-importar entradas** en su menú **⋯** vuelve a leer el feed desde el principio. El feed en sí nunca se toca. Consulta [Re-importar un calendario](../calendars.md#re-import-a-calendar).
-
 ## Solución de problemas
 
 - Si Mitra dice «The calendar requires a username and password», el feed está protegido. Introduce el nombre de usuario y la contraseña que necesita.

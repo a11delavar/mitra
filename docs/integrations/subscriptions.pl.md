@@ -46,8 +46,6 @@ Mitra synchronizuje każdą subskrypcję co 15 minut, niezależnie od tego, czy 
 
 Kalendarz jest lustrzanym odbiciem kanału. Wpisy dodane do kanału pojawiają się w aplikacji Mitra, a wpisy z niego usunięte znikają.
 
-Jeśli kalendarz zacznie kiedyś wyglądać nieprawidłowo, polecenie **Importuj wpisy ponownie** w jego menu **⋯** odczyta kanał ponownie od początku. Sam kanał pozostaje nietknięty. Zobacz [Zaimportuj kalendarz ponownie](../calendars.md#re-import-a-calendar).
-
 ## Rozwiązywanie problemów
 
 - Jeśli Mitra wyświetla komunikat „The calendar requires a username and password”, kanał jest chroniony. Wpisz wymaganą nazwę użytkownika i hasło.

@@ -63,8 +63,6 @@ export class MitraCalendar extends Integration {
 		return Promise.resolve(false)
 	}
 
-	override get reimportable() { return false }
-
 	override reimportSource(_em: EntityManager, _source: Source): Promise<void> {
 		return Promise.resolve()
 	}

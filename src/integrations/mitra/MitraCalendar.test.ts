@@ -83,7 +83,6 @@ describe('MitraCalendar', () => {
 			assert.equal(MitraCalendar.onePerUser, true)
 			assert.equal(MitraCalendar.discoversSources, false)
 			assert.equal(MitraCalendar.developmentOnly, false)
-			assert.equal(new MitraCalendar().reimportable, false)
 		})
 
 		it('every other integration keeps the defaults', () => {
@@ -308,7 +307,6 @@ describe('Demo', () => {
 		assert.equal(Demo.developmentOnly, true)
 		assert.equal(Demo.discoversSources, true)
 		assert.equal(Demo.onePerUser, true)
-		assert.equal(demo.reimportable, true)
 	})
 
 	it('offers the five sample calendars on a first reconcile', async () => {

@@ -176,6 +176,20 @@ describe('Tempo discovery', () => {
 		integration.jiraClient = { myself: () => Promise.reject(new Error('401 Unauthorized')) } as unknown as JiraClient
 		await assert.rejects(() => engine.fetchSources(integration), /Jira rejected/)
 	})
+
+	it('reads every worklog again once the Jira time zone changes, as their wall clocks move', async () => {
+		const em = orm.em.fork()
+		const { integration, source } = await seed(em, {})
+		source.syncState = { updatedFrom: '2026-08-04T11:00:00Z' }
+
+		await engine.fetchSources(integration, [source])
+		assert.equal(source.syncState.updatedFrom, '2026-08-04T11:00:00Z', 'the same zone keeps the watermark')
+
+		integration.credentials = { ...integration.credentials, timeZone: 'America/New_York' }
+		await engine.fetchSources(integration, [source])
+		assert.equal(source.syncState.updatedFrom, undefined)
+		assert.equal(integration.credentials.timeZone, BERLIN)
+	})
 })
 
 describe('Tempo sync', () => {

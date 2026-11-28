@@ -46,6 +46,6 @@ Mitra が尋ねるのは、選択肢によって結果が異なる場合だけ�
 リンクは待つ側の項目と一緒に、その項目のカレンダーに保存されます。[カレンダーサーバー](integrations/caldav.md)、[Apple カレンダー](integrations/apple.md)、[Mitra カレンダー](integrations/mitra.md)はどんなリンクでも保持でき、カレンダーサーバー上では標準のカレンダー形式で書き込まれるので、同じカレンダーを使う他のアプリからも読み取れます。
 
 - [Notion](integrations/notion.md)では、同じデータベース内のタスクへのリンクは、対応するリレーションプロパティ(「Blocked by」など)に書き込まれます。それ以外へのリンクは Mitra が自分で保持します。
-- [Todoist](integrations/todoist.md)には依存関係がないため、Mitra が自分で保持します。アカウントを切断したりカレンダーを再インポートしたりすると失われます。
+- [Todoist](integrations/todoist.md)には依存関係がないため、Mitra が自分で保持します。アカウントを切断すると失われます。
 - [Google カレンダー](integrations/google.md)はリンクを破棄するため、Google カレンダー内の項目には待つべき項目を設定できません。他のカレンダーの項目からはリンクできます。
 - [カレンダー購読](integrations/subscriptions.md)は読み取り専用で、[Tempo](integrations/tempo.md)にはリンクがありません。

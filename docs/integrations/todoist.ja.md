@@ -45,7 +45,7 @@ Todoist で繰り返すタスクは、Todoist が保持している次の日付�
 
 ## Mitra だけに残るもの
 
-Todoist には依存関係がないため、Todoist のタスク間の[依存関係](../dependencies.md)は Mitra だけに保持されます。アカウントの接続を解除するか[カレンダーを再インポート](../calendars.md#re-import-a-calendar)すると失われます。サブタスクの親は、親が同じ Todoist アカウントのタスクである限り、両方に保持されます。その場合、Todoist はサブタスクを親のプロジェクトに移動します。
+Todoist には依存関係がないため、Todoist のタスク間の[依存関係](../dependencies.md)は Mitra だけに保持されます。アカウントの接続を解除すると失われます。サブタスクの親は、親が同じ Todoist アカウントのタスクである限り、両方に保持されます。その場合、Todoist はサブタスクを親のプロジェクトに移動します。
 
 ## Todoist に保存できないもの
 

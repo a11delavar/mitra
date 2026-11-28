@@ -94,9 +94,6 @@ export class Demo extends MitraCalendar {
 		return await super.syncSourceEntries(em, source) || reseeded
 	}
 
-	/** Re-import rebuilds the sample data. */
-	override get reimportable() { return true }
-
 	/** Clears the day anchor and hands the source back to the importer, which reseeds. */
 	override async reimportSource(em: EntityManager, source: Source): Promise<void> {
 		this.credentials = { ...this.credentials, seededFor: undefined }

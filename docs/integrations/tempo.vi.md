@@ -76,5 +76,5 @@ Một worklog là một khoảng thời gian trong một ngày, được ghi và
 
 - Nếu Mitra báo “Tempo rejected the API token”, hãy tạo một mã API Tempo mới và nhập nó trong **⋯ → Sửa** của tài khoản.
 - Nếu Mitra báo “Jira rejected the e-mail and API token”, hãy kiểm tra địa chỉ email có thuộc về tài khoản Atlassian đã tạo mã API hay không.
-- Nếu worklog hiện sai giờ trong ngày, hãy kiểm tra múi giờ trong hồ sơ Jira của bạn (**Account settings** → **Time zone**). Sau khi đổi, hãy dùng **Nhập lại các mục** trong menu **⋯** của **My worklogs**, để các worklog bạn đã có cũng được dời theo.
+- Nếu worklog hiện sai giờ trong ngày, hãy kiểm tra múi giờ trong hồ sơ Jira của bạn (**Account settings** → **Time zone**). Sau khi đổi, lần đồng bộ tiếp theo cũng dời các worklog bạn đã có.
 - Nếu worklog chồng lên nhau cùng một giờ mỗi ngày, trang Tempo của bạn đã tắt giờ bắt đầu. Số giờ vẫn đúng.

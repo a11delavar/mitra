@@ -48,9 +48,6 @@ Google, Notion, Todoist und Tempo begrenzen, wie oft Apps sie aufrufen dürfen, 
 
 Manche Kalender lassen sich in Mitra nicht ändern, etwa Abonnements und Kalender, die nur zum Ansehen mit dir geteilt wurden. Du kannst sie trotzdem umbenennen, umfärben und ausblenden; siehe [Schreibgeschützte Kalender](../calendars.md#read-only-calendars).
 
-> [!NOTE]
-> Beim Synchronisieren wird nur geholt, was sich geändert hat. Wenn ein Kalender einmal falsch aussieht, verwirft **Einträge neu importieren** in seinem **⋯**-Menü Mitras Kopie und importiert ihn erneut vom Anbieter; siehe [Einen Kalender neu importieren](../calendars.md#re-import-a-calendar). Beim Anbieter ändert sich in beiden Fällen nichts.
-
 ## Ein Konto ändern
 
 Jedes Konto lässt sich nur einmal verbinden. Um sein Passwort zu ändern oder die Kalender, die Mitra anzeigt, wähle im **⋯**-Menü **Bearbeiten**, statt es erneut hinzuzufügen. Google Calendar ist die Ausnahme: Wenn du dasselbe Google-Konto erneut verbindest, wird Mitras Zugriff darauf erneuert.

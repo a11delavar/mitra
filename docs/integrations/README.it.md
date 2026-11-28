@@ -48,9 +48,6 @@ Le modifiche vanno in entrambe le direzioni. Quando crei, modifichi, sposti o el
 
 Alcuni calendari non si possono modificare da Mitra, come gli abbonamenti e i calendari condivisi con te in sola visualizzazione. Puoi comunque rinominarli, cambiarne il colore e nasconderli; vedi [Calendari in sola lettura](../calendars.md#read-only-calendars).
 
-> [!NOTE]
-> La sincronizzazione scarica solo ciò che è cambiato. Se un calendario ti sembra sbagliato, **Reimporta voci** nel suo menu **⋯** scarta la copia di Mitra e lo importa di nuovo dal provider; vedi [Reimportare un calendario](../calendars.md#re-import-a-calendar). In entrambi i casi nulla cambia presso il provider.
-
 ## Cambiare un account
 
 Ogni account si può collegare una sola volta. Per cambiarne la password, o quali dei suoi calendari Mitra mostra, scegli **Modifica** nel suo menu **⋯** invece di aggiungerlo di nuovo. Google Calendar fa eccezione: collegare di nuovo lo stesso account Google rinnova l'accesso di Mitra.

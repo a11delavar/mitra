@@ -125,9 +125,6 @@ export abstract class Integration<TCredentials extends Record<string, any> = any
 	/** Optional icon override for this integration's sources (e.g. 'rss' for subscriptions). */
 	get sourceIcon(): string | undefined { return undefined }
 
-	/** Whether re-import can rebuild the entries from somewhere. */
-	get reimportable() { return true }
-
 	static readonly onePerUser: boolean = false
 
 	/** Offered only on a development system (`MITRA_DEV`). */

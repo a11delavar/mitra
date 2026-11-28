@@ -76,5 +76,5 @@ Jira에서 이슈를 열려면 편집기 **⋯** 메뉴에서 **Jira에서 열�
 
 - Mitra가 "Tempo rejected the API token"이라고 하면 새 Tempo API 토큰을 만들어 계정의 **⋯ → 편집**에서 입력하세요.
 - Mitra가 "Jira rejected the e-mail and API token"이라고 하면 이메일 주소가 API 토큰을 만든 Atlassian 계정의 것인지 확인하세요.
-- 워크로그가 엉뚱한 시각에 표시되면 Jira 프로필의 시간대(**Account settings** → **Time zone**)를 확인하세요. 시간대를 바꾼 뒤에는 **My worklogs**의 **⋯** 메뉴에서 **항목 다시 가져오기**를 사용해 이미 있는 워크로그도 함께 옮기세요.
+- 워크로그가 엉뚱한 시각에 표시되면 Jira 프로필의 시간대(**Account settings** → **Time zone**)를 확인하세요. 시간대를 바꾸면 다음 동기화 때 이미 있는 워크로그도 함께 옮겨집니다.
 - 워크로그가 매일 같은 시각에 겹쳐 보이면 Tempo 사이트에서 시작 시각을 끈 것입니다. 시간은 여전히 정확합니다.

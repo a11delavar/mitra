@@ -48,9 +48,6 @@ Zmiany działają w obie strony. Gdy tworzysz, edytujesz, przenosisz lub usuwasz
 
 Niektórych kalendarzy nie można zmieniać z poziomu aplikacji Mitra, na przykład subskrypcji i kalendarzy udostępnionych ci tylko do wglądu. Nadal możesz zmieniać ich nazwy i kolory oraz je ukrywać; zobacz [Kalendarze tylko do odczytu](../calendars.md#read-only-calendars).
 
-> [!NOTE]
-> Synchronizacja pobiera tylko zmiany. Jeśli kalendarz kiedyś wygląda nieprawidłowo, polecenie **Importuj wpisy ponownie** w jego menu **⋯** odrzuca kopię przechowywaną w aplikacji Mitra i importuje kalendarz od dostawcy od nowa; zobacz [Ponowny import kalendarza](../calendars.md#re-import-a-calendar). U dostawcy nic się przy tym nie zmienia.
-
 ## Zmiana konta
 
 Każde konto można połączyć tylko raz. Aby zmienić jego hasło albo wybrać, które jego kalendarze pokazuje Mitra, wybierz **Edytuj** w jego menu **⋯**, zamiast dodawać je ponownie. Wyjątkiem jest Kalendarz Google: ponowne połączenie tego samego konta Google odnawia dostęp aplikacji Mitra do niego.

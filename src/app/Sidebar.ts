@@ -1,7 +1,7 @@
 import { Component, component, html, css, property, state, event, eventListener, unsafeCSS, ifDefined } from '@a11d/lit'
 import { ReorderabilityController, ReorderabilityState } from '@3mo/reorderability'
 import { MediaQueryController } from '@3mo/media-query-observer'
-import { RenameSource, RecolorSource, SetSourceRoutines, CreateSource, ReimportSource, SetDefaultCalendar, DisconnectIntegration, ReimportIntegration, RenameIntegration } from '#operations'
+import { RenameSource, RecolorSource, SetSourceRoutines, CreateSource, SetDefaultCalendar, DisconnectIntegration, RenameIntegration } from '#operations'
 import { focusRing, windowDragHandle, scrollbar } from '#design'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { DialogAbout } from '#features/about/client/DialogAbout.js'
@@ -904,10 +904,6 @@ export class Sidebar extends Component {
 										<mitra-menu-item icon="pencil" @click=${() => this.openDialog(i.id)}>${t('Edit')}</mitra-menu-item>
 										<mitra-menu-item icon="arrow-up" ?disabled=${index === 0} @click=${() => this.moveIntegration(i.id, -1)}>${t('Move up')}</mitra-menu-item>
 										<mitra-menu-item icon="arrow-down" ?disabled=${index === integrations.length - 1} @click=${() => this.moveIntegration(i.id, 1)}>${t('Move down')}</mitra-menu-item>
-										${!i.reimportable ? html.nothing : html`
-											<mitra-menu-item icon="hard-drive-download" title=${t('Read every enabled calendar of this account again from the start')}
-												@click=${() => void ReimportIntegration.call({ id: i.id }).catch(() => void 0)}>${t('Re-import entries')}</mitra-menu-item>
-										`}
 										<mitra-menu-item icon="trash-2" variant="danger" @click=${() => this.removeIntegration(i.id)}>${t('Delete')}</mitra-menu-item>
 									</mitra-menu>
 								</mitra-popover-container>
@@ -1081,10 +1077,6 @@ export class Sidebar extends Component {
 								title=${Calendars.canMoveEntriesOut(source) ? t('Move or copy every entry into another calendar') : t('Copy every entry into another calendar')}
 								@click=${() => new DialogSourceMigration({ source }).confirm()}
 							>${Calendars.canMoveEntriesOut(source) ? t('Move entries to…') : t('Copy entries to…')}</mitra-menu-item>
-						`}
-						${!integration.reimportable ? html.nothing : html`
-							<mitra-menu-item icon="hard-drive-download" title=${t('Read this calendar again from the start')}
-								@click=${() => void ReimportSource.call({ id: source.id }).catch(() => void 0)}>${t('Re-import entries')}</mitra-menu-item>
 						`}
 						${!source.capabilities.sources.delete ? html.nothing : html`
 							<mitra-menu-item icon="trash-2" variant="danger" title=${t('Delete this calendar and every entry in it')}

@@ -45,7 +45,7 @@ Eine Aufgabe, die sich in Todoist wiederholt, erscheint wie in Todoist an ihrem 
 
 ## Was in Mitra bleibt
 
-Todoist kennt keine Abhängigkeiten, deshalb bleiben die [Abhängigkeiten](../dependencies.md) zwischen Todoist-Aufgaben nur in Mitra. Sie gehen verloren, wenn du das Konto trennst oder [einen Kalender neu importierst](../calendars.md#re-import-a-calendar). Die übergeordnete Aufgabe einer Teilaufgabe steht in beiden, solange sie eine Aufgabe desselben Todoist-Kontos ist. Todoist verschiebt die Teilaufgabe dann in das Projekt ihrer übergeordneten Aufgabe.
+Todoist kennt keine Abhängigkeiten, deshalb bleiben die [Abhängigkeiten](../dependencies.md) zwischen Todoist-Aufgaben nur in Mitra. Sie gehen verloren, wenn du das Konto trennst. Die übergeordnete Aufgabe einer Teilaufgabe steht in beiden, solange sie eine Aufgabe desselben Todoist-Kontos ist. Todoist verschiebt die Teilaufgabe dann in das Projekt ihrer übergeordneten Aufgabe.
 
 ## Was Todoist nicht speichern kann
 

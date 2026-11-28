@@ -46,8 +46,6 @@ Mitra syncs each subscription every 15 minutes, whether or not anyone has Mitra 
 
 The calendar mirrors the feed. Entries added to the feed appear in Mitra, and entries removed from it disappear.
 
-If the calendar ever looks wrong, **Re-import entries** in its **⋯** menu reads the feed again from the start. The feed itself is never touched. See [Re-import a calendar](../calendars.md#re-import-a-calendar).
-
 ## Troubleshooting
 
 - If Mitra says "The calendar requires a username and password", the feed is protected. Enter the username and password it needs.

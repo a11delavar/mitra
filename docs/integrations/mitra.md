@@ -36,4 +36,3 @@ If you plan to turn on [sign-in](../sso.md) later, know that it starts everyone 
 
 - Participants are kept as a record of who is involved, but nobody gets an invitation and no replies come in, because there's no calendar server to send them. If you move a meeting here from a CalDAV calendar, the original is deleted there, and some servers then tell its participants it was cancelled. Copy it instead if they shouldn't hear about it.
 - Other apps can't see them. Mitra doesn't publish its calendars over CalDAV, so use a [CalDAV](caldav.md) server for calendars you also want on your phone's calendar app.
-- There's nothing to re-import, so **Re-import entries** isn't offered.

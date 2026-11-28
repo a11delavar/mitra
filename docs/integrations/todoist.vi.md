@@ -45,7 +45,7 @@ Một công việc lặp lại trong Todoist hiển thị ở ngày kế tiếp 
 
 ## Những gì chỉ ở trong Mitra
 
-Todoist không có phụ thuộc, nên các [phụ thuộc](../dependencies.md) giữa các công việc Todoist chỉ được giữ trong Mitra. Chúng sẽ mất nếu bạn ngắt kết nối tài khoản hoặc [nhập lại một lịch](../calendars.md#re-import-a-calendar). Công việc cha của một công việc con được giữ ở cả hai nơi, miễn là công việc cha là một công việc của cùng tài khoản Todoist. Khi đó Todoist chuyển công việc con vào dự án của công việc cha.
+Todoist không có phụ thuộc, nên các [phụ thuộc](../dependencies.md) giữa các công việc Todoist chỉ được giữ trong Mitra. Chúng sẽ mất nếu bạn ngắt kết nối tài khoản. Công việc cha của một công việc con được giữ ở cả hai nơi, miễn là công việc cha là một công việc của cùng tài khoản Todoist. Khi đó Todoist chuyển công việc con vào dự án của công việc cha.
 
 ## Những gì Todoist không lưu được
 

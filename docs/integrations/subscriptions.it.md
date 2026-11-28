@@ -46,8 +46,6 @@ Mitra sincronizza ogni abbonamento ogni 15 minuti, che qualcuno abbia Mitra aper
 
 Il calendario rispecchia il feed. Le voci aggiunte al feed compaiono in Mitra, e quelle rimosse spariscono.
 
-Se il calendario ti sembra sbagliato, **Reimporta voci** nel suo menu **⋯** rilegge il feed dall'inizio. Il feed stesso non viene mai toccato. Vedi [Reimportare un calendario](../calendars.md#re-import-a-calendar).
-
 ## Risoluzione dei problemi
 
 - Se Mitra dice «The calendar requires a username and password», il feed è protetto. Inserisci il nome utente e la password richiesti.

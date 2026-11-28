@@ -83,7 +83,3 @@ Aby przenieść jeden wpis, otwórz go i wybierz w edytorze inny kalendarz. W pr
 Niektórych kalendarzy nie można zmieniać z poziomu aplikacji Mitra: to [subskrypcje kalendarzy](integrations/subscriptions.md) i kalendarze udostępnione ci tylko do wglądu. Mitra sama to rozpoznaje i oznacza je jako tylko do odczytu.
 
 Możesz otwierać ich wpisy oraz czytać, zaznaczać i kopiować całą ich treść, ale nie możesz w nich tworzyć, zmieniać, przenosić ani usuwać wpisów, nie da się też przenieść do nich żadnego wpisu. Zmiana nazwy, koloru i kolejności oraz ukrywanie nadal działają, bo dotyczą tylko twojego widoku kalendarza. Jeśli właściciel pozwoli ci później wprowadzać zmiany, Mitra zauważy to przy następnej synchronizacji.
-
-## Zaimportuj kalendarz ponownie
-
-Polecenie **Importuj wpisy ponownie** w menu **⋯** kalendarza lub całego konta odrzuca kopię wpisów przechowywaną w aplikacji Mitra i importuje je od nowa od dostawcy. U dostawcy nic się nie zmienia. Na co dzień nie powinno być potrzebne, bo [synchronizacja](integrations/README.md#how-syncing-works) dba o wszystko sama. Przydaje się, gdy po aktualizacji kalendarz wygląda nieprawidłowo lub jest nieaktualny. Kalendarze Mitra go nie mają, bo nie ma dostawcy, od którego można by importować.

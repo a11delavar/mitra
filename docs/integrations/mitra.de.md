@@ -36,4 +36,3 @@ Wenn du später die [Anmeldung](../sso.md) einschalten willst, beachte, dass dan
 
 - Teilnehmende werden als Vermerk gespeichert, wer beteiligt ist, aber niemand bekommt eine Einladung und es kommen keine Antworten zurück, denn es gibt keinen Kalenderserver, der sie verschickt. Wenn du eine Besprechung aus einem CalDAV-Kalender hierher verschiebst, wird das Original dort gelöscht, und manche Server teilen den Teilnehmenden dann mit, dass sie abgesagt wurde. Kopiere sie stattdessen, wenn sie davon nichts mitbekommen sollen.
 - Andere Apps sehen sie nicht. Mitra veröffentlicht seine Kalender nicht über CalDAV. Nimm also einen [CalDAV](caldav.md)-Server für Kalender, die du auch in der Kalender-App deines Handys haben willst.
-- Es gibt nichts erneut zu importieren, deshalb wird **Einträge neu importieren** nicht angeboten.

@@ -83,7 +83,3 @@ Wil je één item verplaatsen, open het dan en kies in de editor een andere agen
 Sommige agenda's kun je niet vanuit Mitra wijzigen: [agenda-abonnementen](integrations/subscriptions.md), en agenda's die iemand alleen ter inzage met je heeft gedeeld. Mitra herkent dat zelf en markeert ze als alleen-lezen.
 
 Je kunt de items openen en alles erin lezen, selecteren en kopiëren, maar je kunt er geen items maken, wijzigen, verplaatsen of verwijderen, en je kunt er ook geen item naartoe verplaatsen. Naam, kleur, volgorde en verbergen kun je wel aanpassen, want dat is je eigen kijk op de agenda. Geeft de eigenaar je later toch bewerkrechten, dan merkt Mitra dat bij de volgende synchronisatie.
-
-## Een agenda opnieuw importeren
-
-**Items opnieuw importeren**, in het **⋯**-menu van een agenda of van een heel account, gooit Mitra's kopie van de items weg en importeert ze opnieuw bij de aanbieder. Bij de aanbieder verandert er niets. Normaal heb je dit niet nodig, want [synchroniseren](integrations/README.md#how-syncing-works) gaat vanzelf; het is er voor als een agenda er na een update verkeerd of verouderd uitziet. Mitra-agenda's bieden het niet aan, omdat er geen aanbieder is om uit te importeren.

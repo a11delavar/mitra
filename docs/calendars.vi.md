@@ -83,7 +83,3 @@ Nếu nơi đến không thể lặp lại các mục, Mitra hỏi bạn muốn 
 Một số lịch không thể thay đổi từ Mitra: [lịch đăng ký](integrations/subscriptions.md), và các lịch ai đó chia sẻ với bạn chỉ để xem. Mitra tự nhận ra điều này và đánh dấu chúng là chỉ đọc.
 
 Bạn có thể mở các mục của chúng và đọc, chọn, sao chép mọi thứ trong đó, nhưng không thể tạo, thay đổi, di chuyển hay xóa mục ở đó, và cũng không thể di chuyển một mục vào đó. Đổi tên, đổi màu, sắp xếp lại và ẩn vẫn dùng được, vì đó là cách nhìn của riêng bạn về lịch. Nếu sau này chủ sở hữu cho phép bạn thay đổi, Mitra sẽ nhận ra ở lần đồng bộ tiếp theo.
-
-## Nhập lại một lịch
-
-**Nhập lại các mục**, trong menu **⋯** của một lịch hoặc của cả một tài khoản, bỏ bản sao các mục của Mitra và nhập chúng lại từ nhà cung cấp. Không có gì thay đổi tại nhà cung cấp. Bạn không cần đến nó hằng ngày, vì [đồng bộ](integrations/README.md#how-syncing-works) tự lo liệu; nó có đó cho lúc một lịch trông sai hoặc lỗi thời sau một lần cập nhật. Lịch Mitra không có tùy chọn này, vì không có nhà cung cấp nào để nhập.
