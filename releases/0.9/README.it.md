@@ -29,7 +29,12 @@ Scegli più di una lingua e una regione: il calendario in cui sono scritte le tu
 Pianificazione elenca in una sezione a parte le attività aperte che nessun'altra attività aperta blocca, così è chiaro su cosa puoi lavorare subito.
 
 ## Avviso sulle attività bloccate
-Completare un'attività che un'altra attività aperta blocca ancora chiede prima conferma, così finire fuori ordine è una scelta e non un incidente.
+Spunta un'attività che aspetta ancora un'altra e Mitra prima te lo chiede. Hai finito anche l'altra e ti sei solo dimenticato di spuntarla? **Segna tutte come completate** le chiude insieme. Stai andando fuori ordine apposta? **Solo questa** completa soltanto questa attività. Mitra non ti blocca mai, si assicura solo che non sia stata una svista.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="La domanda Ancora bloccata sopra un'attività che ne aspetta un'altra, con Segna tutte come completate e Solo questa">
+</picture>
 
 ## Integrazione con TickTick
 Collega il tuo account TickTick e le sue liste arrivano in Mitra come calendari di attività, sincronizzati in entrambe le direzioni.

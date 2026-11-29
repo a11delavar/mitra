@@ -26,6 +26,15 @@ La vista de semana, la de mes y el cronograma dibujan una línea desde el final 
 
 Cuando una entrada empieza antes de que termine aquella a la que espera, la dependencia está rota. Su línea en el calendario se vuelve roja y, en las filas **Bloqueado por** y **Bloquea** del editor, la entrada del otro lado aparece nombrada en rojo. Vuelve a poner cualquiera de las dos entradas en orden y el aviso desaparece.
 
+## Completar una tarea bloqueada
+
+Mitra no te impide completar una tarea que aún espera a otra abierta, porque los planes no siempre van en orden, pero antes te pregunta. **Aún bloqueada** nombra las tareas abiertas a las que espera:
+
+- **Marcar todas como hechas** las completa junto con esta, por si también están terminadas.
+- **Solo esta** completa únicamente esta tarea.
+
+Cierra la pregunta para dejar la tarea abierta. Marcar varias tareas como hechas a la vez en la [tabla](views/table.md) pregunta una sola vez: **Marcarlas todas como hechas** u **Omitir las bloqueadas**. Cancelar una tarea nunca pregunta, y un evento, una tarea cancelada o una tarea que se repite nunca bloquean nada. Tampoco se detiene a un [asistente de IA](ai-connectors.md) que completa una tarea: Mitra le dice qué sigue abierto, para que pueda decírtelo.
+
 ## Mover una cadena
 
 Cuando arrastras una entrada, o uno de sus bordes, y otras entradas dependen de ella, Mitra pregunta **¿Mover también las entradas dependientes?**. Las opciones que mueven otras entradas indican cuántas son:

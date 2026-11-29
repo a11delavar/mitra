@@ -29,7 +29,12 @@ Wähle mehr als Sprache und Region: den Kalender, in dem deine Daten geschrieben
 Die Planung führt die offenen Aufgaben, die keine andere offene Aufgabe blockiert, in einem eigenen Abschnitt, sodass klar ist, woran du gerade arbeiten kannst.
 
 ## Warnung bei blockierten Aufgaben
-Wenn du eine Aufgabe erledigst, die eine andere offene Aufgabe noch blockiert, wird zuerst nachgefragt, sodass ein Abschluss außer der Reihe eine Entscheidung ist und kein Versehen.
+Hakst du eine Aufgabe ab, die noch auf eine andere wartet, fragt Mitra erst nach. Die andere ist auch fertig und du hast nur vergessen, sie abzuhaken? **Alle als erledigt markieren** schließt beide zusammen ab. Du machst es absichtlich in anderer Reihenfolge? **Nur diese** erledigt nur diese Aufgabe. Mitra stellt sich dir nie in den Weg, es sorgt nur dafür, dass es kein Versehen war.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="Die Frage Noch blockiert über einer Aufgabe, die auf eine andere wartet, mit Alle als erledigt markieren und Nur diese">
+</picture>
 
 ## TickTick-Integration
 Verbinde dein TickTick-Konto, und seine Listen kommen als Aufgabenkalender in Mitra, in beide Richtungen synchron gehalten.

@@ -276,9 +276,23 @@ export class EntryConnections extends Component {
 				} else {
 					pieces = EntryConnections.sCurve(...ports, down, start, end)
 				}
+			} else if (columnDelta === 0 && !flat && down && !EntryConnections.sharesLane(fromSeg, toSeg)) {
+				// Side by side among overlapping chips, nothing lies below the source to drop onto: curve across to the
+				// target's lane where the time between them leaves room, else loop round to its side.
+				const backward = EntryConnections.laneOf(toSeg)[0] < EntryConnections.laneOf(fromSeg)[0]
+				const [near, far] = backward ? [end, start] : [start, end]
+				pieces = !this.stacked(fromSeg, toSeg, down) ? EntryConnections.loopBelow(A, B, start, end, rtl) : [{
+					path: 'dependency:s-tall-down',
+					style: `top: anchor(${A} bottom); bottom: calc(anchor(${B} top) + ${HEAD_GAP}); ${near}: anchor(${A} 50%); ${far}: anchor(${B} 50%);`,
+					head: 'head-drop-end',
+					flip: backward,
+					gradient: GRADIENT_DIRECTIONS['dependency:s-tall-down'],
+				}]
 			} else if (columnDelta === 0 && !flat && down) {
+				// Through the middle of the width both share, which is the source's own unless overlapping chips narrowed either.
+				const x = `calc((max(anchor(${A} left), anchor(${B} left)) + min(anchor(${A} right), anchor(${B} right))) / 2 - ${w / 2}px)`
 				pieces = [{
-					style: `top: anchor(${A} bottom); bottom: calc(anchor(${B} top) + ${HEAD_GAP}); ${start}: calc(anchor(${A} 50%) - ${w / 2}px); inline-size: ${w}px;`,
+					style: `top: anchor(${A} bottom); bottom: calc(anchor(${B} top) + ${HEAD_GAP}); left: ${x}; inline-size: ${w}px;`,
 					ink: `padding-inline-start: ${w}px;`,
 					head: 'head-down',
 					gradient: 'to bottom',
@@ -294,7 +308,11 @@ export class EntryConnections extends Component {
 			// child starting inside its parent's run left the drop ending in empty space, a hairline stub
 			// connecting nothing (visible in the month view too, where the rows are close enough to read
 			// it as a speck).
-			const dropsOnChild = b.start <= a.start && b.end >= a.start
+			// Within a day, overlapping chips can also put the child in a lane beside the parent's edge.
+			const [parentEdge] = EntryConnections.laneOf(fromSeg)
+			const [childStart, childEnd] = EntryConnections.laneOf(toSeg)
+			const inLane = columnDelta !== 0 || (childStart <= parentEdge && childEnd > parentEdge)
+			const dropsOnChild = b.start <= a.start && b.end >= a.start && inLane
 			if (dropsOnChild) {
 				const vertical = down
 					? `top: anchor(${A} bottom); bottom: anchor(${B} top);`
@@ -304,7 +322,7 @@ export class EntryConnections extends Component {
 					ink: `padding-inline-start: ${w}px;`,
 				}]
 			} else {
-				const later = columnDelta > 0
+				const later = columnDelta > 0 || (columnDelta === 0 && childStart > parentEdge)
 				const vertical = down
 					? `top: anchor(${A} bottom); bottom: anchor(${B} 50%);`
 					: `top: anchor(${B} 50%); bottom: anchor(${A} top);`
@@ -321,6 +339,19 @@ export class EntryConnections extends Component {
 			key: `${kind}:${fromSeg.id}:${toSeg.id}`, kind, fromEntryId: from.id!, toEntryId: to.id!, pieces, violated, cross,
 			...(kind !== 'dependency' ? {} : { fromColor: EntryConnections.colorOf(from), toColor: EntryConnections.colorOf(to) }),
 		}
+	}
+
+	/** The share of its day's width a timed chip takes among those it overlaps, from its leading edge; the whole day elsewhere. */
+	private static laneOf(segment: EntrySegment): readonly [number, number] {
+		const overlap = segment.overlap
+		return !overlap ? [0, 1] : [overlap.slot / overlap.total, (overlap.slot + overlap.span) / overlap.total]
+	}
+
+	/** Whether two chips of one day share any of its width, so a line can drop from one onto the other. */
+	private static sharesLane(a: EntrySegment, b: EntrySegment) {
+		const [aStart, aEnd] = EntryConnections.laneOf(a)
+		const [bStart, bEnd] = EntryConnections.laneOf(b)
+		return Math.max(aStart, bStart) < Math.min(aEnd, bEnd)
 	}
 
 	/** Whether the target sits clear below (or above) the source, leaving a vertical S-curve room between them.

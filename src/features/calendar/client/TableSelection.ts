@@ -4,6 +4,7 @@ import type { Source } from '#features/sources'
 import { EntryStore } from '#features/entries/client/EntryStore.js'
 import { DialogDeleteEntries } from '#features/entries/client/DialogDeleteEntries.js'
 import { Calendars } from '#features/sources/client/Calendars.js'
+import { hierarchy } from '#features/relations/client/Hierarchy.js'
 import type { EntryOccurrenceChangeScope } from '#features/recurrence'
 import { type TableRow } from './TableRow.js'
 
@@ -49,9 +50,14 @@ export class TableSelection extends Component {
 		}))
 	}
 
-	private setStatus(status: EntryStatus) {
-		const rows = this.rows.filter(row => TableSelection.editable(row) && row.entry.status !== status)
-		void TableSelection.write(rows, entry => { entry.status = status }, entry => EntryStore.commit(entry))
+	/** Sets the rows' status; completing some still blocked asks first. */
+	private async setStatus(status: EntryStatus) {
+		let rows = this.rows.filter(row => TableSelection.editable(row) && row.entry.status !== status)
+		if (status === EntryStatus.Done) {
+			const completing = await hierarchy.completable(rows.map(row => row.entry))
+			rows = rows.filter(row => completing.includes(row.entry))
+		}
+		await TableSelection.write(rows, entry => { entry.status = status }, entry => EntryStore.commit(entry))
 	}
 
 	private moveTo(source: Source) {
@@ -138,7 +144,7 @@ export class TableSelection extends Component {
 		return html`
 			<span class="count">${t('${count:pluralityNumber} selected', { count: rows.length })}</span>
 			${!rows.some(TableSelection.editable) ? html.nothing : [EntryStatus.ToDo, EntryStatus.Done, EntryStatus.Cancelled].map(status => html`
-				<mitra-button @click=${() => this.setStatus(status)}>
+				<mitra-button @click=${() => void this.setStatus(status)}>
 					<mitra-icon icon=${status.iconFor(EntryType.Task)}></mitra-icon>
 					${status.format()}
 				</mitra-button>

@@ -47,7 +47,7 @@ Il calendario deve poter memorizzare l'avanzamento: i [server di calendario](int
 
 ## Concludere un albero di attività
 
-Quando spunti l'ultima attività secondaria aperta, Mitra chiede se segnare come completata anche l'attività più grande. Se questo conclude altre attività più in alto, offre di segnarle tutte come completate. Chiede solo quando anche l'elenco di controllo dell'attività più grande è spuntato per intero.
+Quando spunti l'ultima attività secondaria aperta, Mitra chiede se segnare come completata anche l'attività più grande. Se questo conclude altre attività più in alto, offre di segnarle tutte come completate. Chiede solo quando anche l'elenco di controllo dell'attività più grande è spuntato per intero. Scegli **Segna come completata** o **Lasciarla aperta**.
 
 Quando segni un'attività come completata o annullata mentre alcune sue attività secondarie sono ancora aperte, Mitra chiede cosa farne: **Segna come completata** o **Segna come annullata**. Chiudi la domanda per lasciarle aperte. Puoi tornarci più tardi: nel menu dello stato dell'attività, il conteggio delle attività secondarie porta alla stessa domanda.
 

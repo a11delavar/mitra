@@ -29,7 +29,12 @@ Escolha mais do que um idioma e uma região: o calendário em que as suas datas 
 Planeamento lista numa seção própria as tarefas abertas que nenhuma outra tarefa aberta bloqueia, então fica claro no que você pode trabalhar agora mesmo.
 
 ## Aviso em tarefas bloqueadas
-Concluir uma tarefa que outra tarefa aberta ainda bloqueia pede confirmação antes, então terminar fora de ordem é uma escolha e não um acidente.
+Marque uma tarefa que ainda aguarda outra e o Mitra pergunta antes. A outra também está pronta e você só esqueceu de marcá-la? **Marcar todas como concluídas** fecha as duas juntas. Está fazendo fora de ordem de propósito? **Só esta** conclui apenas esta tarefa. O Mitra nunca atrapalha, só garante que não foi um descuido.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="A pergunta Ainda bloqueada sobre uma tarefa que aguarda outra, com Marcar todas como concluídas e Só esta">
+</picture>
 
 ## Integração com o TickTick
 Conecte sua conta do TickTick, e as listas dela chegam ao Mitra como calendários de tarefas, sincronizados nos dois sentidos.

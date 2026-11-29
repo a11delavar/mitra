@@ -26,6 +26,15 @@ La vista settimana, la vista mese e la cronologia disegnano una linea dalla fine
 
 Quando una voce inizia prima che sia finita quella che attende, la dipendenza è interrotta. La sua linea sul calendario diventa rossa e, nelle righe **Bloccato da** e **Blocca** dell'editor, la voce sull'altro lato è scritta in rosso. Rimetti in ordine l'una o l'altra voce e l'avviso scompare.
 
+## Completare un'attività bloccata
+
+Mitra non ti impedisce di completare un'attività che attende ancora un'attività aperta, perché i piani non vanno sempre in ordine, ma prima chiede. **Ancora bloccata** nomina le attività aperte che attende:
+
+- **Segna tutte come completate** le completa insieme a questa, nel caso siano finite anche loro.
+- **Solo questa** completa soltanto questa attività.
+
+Chiudi la domanda per lasciare l'attività aperta. Segnare più attività come completate insieme nella [tabella](views/table.md) chiede una volta sola: **Segnarle tutte come completate** o **Salta quelle bloccate**. Annullare un'attività non chiede mai, e un evento, un'attività annullata o un'attività che si ripete non bloccano mai nulla. Nemmeno un [assistente IA](ai-connectors.md) che completa un'attività viene fermato: Mitra gli dice cosa è ancora aperto, così può dirtelo.
+
 ## Spostare una catena
 
 Quando trascini una voce, o uno dei suoi bordi, e altre voci dipendono da essa, Mitra chiede **Spostare anche le voci dipendenti?**. Le scelte che spostano altre voci dicono quante sono:

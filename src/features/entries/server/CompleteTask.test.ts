@@ -65,5 +65,17 @@ describe('CompleteTask', () => {
 			assert.notEqual(done.id, series.id)
 			assert.equal(done.status, 'done')
 		})
+
+		it('completes a task still blocked, its answer naming the predecessor still open', async () => {
+			type Related = Row & { readonly relations: Array<{ readonly type: string, readonly target?: { readonly heading: string, readonly status?: string } }> }
+			const draft = await server.tool<Row>('create_entry', { heading: 'Draft the letter', type: 'task' })
+			const send = await server.tool<Row>('create_entry', { heading: 'Send the letter', type: 'task' })
+			await server.tool('relate_entries', { id: send.id, type: 'FINISHTOSTART', target: draft.id })
+			const done = await server.tool<Related>('complete_task', { id: send.id })
+			assert.equal(done.status, 'done')
+			const waits = done.relations.find(relation => relation.type === 'FINISHTOSTART')
+			assert.equal(waits?.target?.heading, 'Draft the letter')
+			assert.notEqual(waits?.target?.status, 'done')
+		})
 	})
 })

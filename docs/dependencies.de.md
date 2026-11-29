@@ -26,6 +26,15 @@ Wochenansicht, Monatsansicht und Zeitleiste zeichnen vom Ende jedes Eintrags ein
 
 Wenn ein Eintrag beginnt, bevor der, auf den er wartet, fertig ist, ist die Abhängigkeit gebrochen. Ihre Linie im Kalender wird rot, und in den Zeilen **Blockiert von** und **Blockiert** des Editors wird der Eintrag auf der anderen Seite rot benannt. Bring einen der beiden Einträge wieder in die Reihenfolge, und die Warnung verschwindet.
 
+## Eine blockierte Aufgabe erledigen
+
+Mitra hindert dich nicht daran, eine Aufgabe zu erledigen, die noch auf eine offene wartet, denn Pläne laufen nicht immer in der Reihenfolge. Es fragt aber vorher. **Noch blockiert** nennt die offenen Aufgaben, auf die sie wartet:
+
+- **Alle als erledigt markieren** erledigt sie zusammen mit dieser, für den Fall, dass sie auch fertig sind.
+- **Nur diese** erledigt nur diese Aufgabe.
+
+Schließ die Frage, um die Aufgabe offen zu lassen. Wenn du in der [Tabelle](views/table.md) mehrere Aufgaben auf einmal erledigst, fragt Mitra einmal: **Alle als erledigt markieren** oder **Blockierte überspringen**. Eine Aufgabe abzubrechen fragt nie, und ein Termin, eine abgebrochene oder eine wiederkehrende Aufgabe blockiert nie etwas. Auch ein [KI-Assistent](ai-connectors.md), der eine Aufgabe erledigt, wird nicht aufgehalten: Mitra sagt ihm, was noch offen ist, damit er es dir sagen kann.
+
 ## Eine Kette verschieben
 
 Wenn du einen Eintrag oder einen seiner Ränder ziehst und andere Einträge von ihm abhängen, fragt Mitra **Abhängige Einträge mitverschieben?**. Die Auswahlmöglichkeiten, die andere Einträge verschieben, nennen ihre Anzahl:

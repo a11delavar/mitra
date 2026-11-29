@@ -47,7 +47,7 @@ Le calendrier doit pouvoir stocker la progression : c'est le cas des [serveurs 
 
 ## Terminer une arborescence de tâches
 
-Quand vous cochez la dernière sous-tâche ouverte, Mitra demande s'il faut aussi marquer la plus grande tâche comme terminée. Si cela termine d'autres tâches plus haut, il propose de toutes les marquer comme terminées. Il ne demande qu'une fois la liste de contrôle de la plus grande tâche entièrement cochée, elle aussi.
+Quand vous cochez la dernière sous-tâche ouverte, Mitra demande s'il faut aussi marquer la plus grande tâche comme terminée. Si cela termine d'autres tâches plus haut, il propose de toutes les marquer comme terminées. Il ne demande qu'une fois la liste de contrôle de la plus grande tâche entièrement cochée, elle aussi. Choisissez **Marquer comme terminée** ou **La laisser ouverte**.
 
 Quand vous marquez une tâche comme terminée ou annulée alors que certaines de ses sous-tâches sont encore ouvertes, Mitra demande quoi en faire : **Marquer comme terminée** ou **Marquer comme annulée**. Fermez la question pour les laisser ouvertes. Vous pouvez y revenir plus tard : dans le menu de statut de la tâche, le nombre de sous-tâches mène à la même question.
 

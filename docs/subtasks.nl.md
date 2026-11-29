@@ -47,7 +47,7 @@ De agenda moet voortgang kunnen opslaan: [agendaservers](integrations/caldav.md)
 
 ## Een boom van taken afronden
 
-Vink je de laatste openstaande subtaak af, dan vraagt Mitra of de grotere taak ook als klaar gemarkeerd moet worden. Rondt dat nog meer taken hogerop af, dan biedt Mitra aan ze allemaal als klaar te markeren. Mitra vraagt dit pas als ook de checklist van de grotere taak helemaal is afgevinkt.
+Vink je de laatste openstaande subtaak af, dan vraagt Mitra of de grotere taak ook als klaar gemarkeerd moet worden. Rondt dat nog meer taken hogerop af, dan biedt Mitra aan ze allemaal als klaar te markeren. Mitra vraagt dit pas als ook de checklist van de grotere taak helemaal is afgevinkt. Kies **Markeren als klaar** of **Open laten**.
 
 Markeer je een taak als klaar of geannuleerd terwijl sommige subtaken nog openstaan, dan vraagt Mitra wat het daarmee moet doen: **Markeren als klaar** of **Markeren als geannuleerd**. Sluit de vraag om ze open te laten. Je kunt er later op terugkomen: in het statusmenu van de taak leidt de telling van de subtaken naar dezelfde vraag.
 

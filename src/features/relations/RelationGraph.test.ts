@@ -2,6 +2,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { DateTime } from '@3mo/date-time'
 import { Entry, EntryStatus, EntryType } from '#features/entries'
+import { Recurrence, RecurrenceFrequency } from '#features/recurrence'
 import type { RelationInit } from './Relation.js'
 import { EntryRelations } from './EntryRelations.js'
 import { RelationGraph } from './RelationGraph.js'
@@ -453,6 +454,37 @@ describe('RelationGraph', () => {
 			assert.deepEqual(replaced.getParents('a'), [])
 			assert.deepEqual(uids(replaced.getChildren('a')), ['c'])
 			assert.deepEqual(uids(graph.getParents('a')), ['b'])
+		})
+	})
+
+	describe('getBlockers', () => {
+		const waitsFor = (uid: string) => ({ type: RelationType.FinishToStart, targetUid: uid })
+
+		it('reads the open tasks before an entry, nearest first, and stops at one already done', () => {
+			const graph = RelationGraph.of([
+				entry('first'),
+				entry('done', [waitsFor('first')], { status: EntryStatus.Done }),
+				entry('second', [waitsFor('done')]),
+				entry('third', [waitsFor('second')]),
+				entry('last', [waitsFor('third')]),
+			])
+			assert.deepEqual(graph.getBlockers('last').map(found => found.uid), ['third', 'second'])
+			assert.deepEqual(graph.getBlockers('first'), [])
+		})
+
+		it('lets nothing block that never closes as a whole: a cancelled task, an event, a repeating task', () => {
+			const graph = RelationGraph.of([
+				entry('cancelled', [], { status: EntryStatus.Cancelled }),
+				entry('event', [], { type: EntryType.Event, start: new DateTime() }),
+				entry('routine', [], { start: new DateTime(), recurrence: new Recurrence({ freq: RecurrenceFrequency.Daily }) }),
+				entry('task', [waitsFor('cancelled'), waitsFor('event'), waitsFor('routine')]),
+			])
+			assert.deepEqual(graph.getBlockers('task'), [])
+		})
+
+		it('terminates on a cycle', () => {
+			const graph = RelationGraph.of([entry('a', [waitsFor('b')]), entry('b', [waitsFor('a')])])
+			assert.deepEqual(graph.getBlockers('a').map(found => found.uid), ['b'])
 		})
 	})
 })

@@ -86,15 +86,17 @@ export class EntryStatusComponent extends Component {
 
 	@query('mitra-menu') private readonly menu?: Menu
 
-	/** Sets the status; an event's Confirmed is its none, as an event without STATUS takes place, so nothing is written for it. */
-	private commit(status: EntryStatus) {
+	/**
+	 * Sets the status; an event's Confirmed is its none, as an event without STATUS takes place, so nothing is written for it.
+	 * Completing a task still blocked asks first.
+	 */
+	private async commit(status: EntryStatus) {
 		const value = !this.task && status === EntryStatus.Confirmed ? undefined : status
-		if (this.entry.status === value) {
-			this.menu?.hide()
+		this.menu?.hide()
+		if (this.entry.status === value || (value === EntryStatus.Done && !await hierarchy.allowsCompletion(this.entry))) {
 			return
 		}
 		this.entry.status = value
-		this.menu?.hide()
 		this.requestUpdate()
 		this.change.dispatch()
 	}
@@ -127,7 +129,7 @@ export class EntryStatusComponent extends Component {
 			this.menu?.toggle(e.currentTarget as HTMLElement)
 			return
 		}
-		this.commit(this.entry.done ? EntryStatus.ToDo : EntryStatus.Done)
+		void this.commit(this.entry.done ? EntryStatus.ToDo : EntryStatus.Done)
 	}
 
 	private readonly onContextMenu = (e: MouseEvent) => {
@@ -138,7 +140,7 @@ export class EntryStatusComponent extends Component {
 
 	private readonly pick = (status: EntryStatus) => (e: Event) => {
 		e.stopPropagation()
-		this.commit(status)
+		void this.commit(status)
 	}
 
 	static override get styles() {

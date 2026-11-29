@@ -29,7 +29,12 @@ Kies meer dan een taal en regio: de kalender waarin je datums geschreven worden,
 Planning zet de open taken die door geen andere open taak geblokkeerd worden in een eigen sectie, zodat duidelijk is waar je nu aan kunt werken.
 
 ## Waarschuwing bij geblokkeerde taken
-Een taak afronden die een andere open taak nog blokkeert vraagt eerst om bevestiging, zodat buiten de volgorde afronden een keuze is en geen ongeluk.
+Vink je een taak af die nog op een andere wacht, dan vraagt Mitra het eerst. Is de andere ook klaar en vergat je alleen hem af te vinken? **Alles markeren als klaar** rondt ze samen af. Werk je bewust in een andere volgorde? **Alleen deze** rondt alleen deze taak af. Mitra houdt je nooit tegen, het zorgt er alleen voor dat het geen vergissing was.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="De vraag Nog geblokkeerd boven een taak die op een andere wacht, met Alles markeren als klaar en Alleen deze">
+</picture>
 
 ## TickTick-integratie
 Koppel je TickTick-account, en de lijsten ervan komen in Mitra als takenagenda's, in beide richtingen gesynchroniseerd.

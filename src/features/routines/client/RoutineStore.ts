@@ -226,6 +226,9 @@ export class RoutineStore extends Controller {
 	/** Ticks today's task of a routine off, as the tick on the calendar does. */
 	static async completeToday(routine: Routine) {
 		const today = RoutineStore.todayOf(routine)
+		if (today && !await EntryStore.allowsCompletion(today.entry)) {
+			return
+		}
 		const occurrence = today && RoutineStore.occurrenceOf(today)
 		if (occurrence) {
 			const entry = EntryStore.editable(occurrence)

@@ -46,6 +46,11 @@ export class EntryHierarchy {
 		return this.around((graph, uid) => graph.getPredecessors(uid))
 	}
 
+	/** The open tasks that must finish before it, nearest first; completing it while any is left asks first. */
+	get blockers() {
+		return this.graph.getBlockers(this.entry.uid)
+	}
+
 	/** The ancestors that completing this one completes, deepest first. */
 	get completedAncestors() {
 		return this.graph.getAncestorsCompletedBy(this.entry.uid)
@@ -135,6 +140,16 @@ export class EntryHierarchy {
 		return EntryPlan.of({
 			writes: this.completedAncestors.map(parent => ({
 				entry: parent,
+				mutate: (target: Entry) => { target.status = EntryStatus.Done },
+			})),
+		})
+	}
+
+	/** What holds it up, done, the earliest first so each finishes after what it waits for. */
+	planCompletingBlockers() {
+		return EntryPlan.of({
+			writes: this.blockers.toReversed().map(blocker => ({
+				entry: blocker,
 				mutate: (target: Entry) => { target.status = EntryStatus.Done },
 			})),
 		})

@@ -26,6 +26,15 @@ A vista de semana, a vista de mês e a linha do tempo desenham uma linha do fim 
 
 Quando uma entrada começa antes de terminar aquela por que ela espera, a dependência está quebrada. A linha dela no calendário fica vermelha e, nas linhas **Bloqueado por** e **Bloqueia** do editor, a entrada do outro lado aparece nomeada em vermelho. Coloque qualquer uma das entradas de volta na ordem e o aviso some.
 
+## Concluir uma tarefa bloqueada
+
+O Mitra não impede você de concluir uma tarefa que ainda aguarda outra aberta, porque os planos nem sempre seguem a ordem, mas pergunta antes. **Ainda bloqueada** nomeia as tarefas abertas que ela aguarda:
+
+- **Marcar todas como concluídas** conclui essas tarefas junto com esta, para quando também estiverem prontas.
+- **Só esta** conclui apenas esta tarefa.
+
+Feche a pergunta para deixar a tarefa aberta. Marcar várias tarefas como concluídas de uma vez na [tabela](views/table.md) pergunta uma só vez: **Marcar todas como concluídas** ou **Ignorar as bloqueadas**. Cancelar uma tarefa nunca pergunta, e um evento, uma tarefa cancelada ou uma tarefa que se repete nunca bloqueiam nada. Um [assistente de IA](ai-connectors.md) que conclui uma tarefa também não é impedido: o Mitra diz a ele o que continua aberto, para que ele possa dizer a você.
+
 ## Mover uma cadeia
 
 Quando você arrasta uma entrada, ou uma das bordas dela, e outras entradas dependem dela, o Mitra pergunta **Mover também as entradas dependentes?**. As opções que movem outras entradas informam quantas são:

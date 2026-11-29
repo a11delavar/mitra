@@ -47,7 +47,7 @@ Der Kalender muss den Fortschritt speichern können: [Kalenderserver](integratio
 
 ## Einen Aufgabenbaum abschließen
 
-Wenn du die letzte offene Teilaufgabe abhakst, fragt Mitra, ob auch die größere Aufgabe als erledigt markiert werden soll. Wenn damit weiter oben weitere Aufgaben fertig werden, bietet es an, sie alle als erledigt zu markieren. Es fragt erst, wenn auch die Checkliste der größeren Aufgabe vollständig abgehakt ist.
+Wenn du die letzte offene Teilaufgabe abhakst, fragt Mitra, ob auch die größere Aufgabe als erledigt markiert werden soll. Wenn damit weiter oben weitere Aufgaben fertig werden, bietet es an, sie alle als erledigt zu markieren. Es fragt erst, wenn auch die Checkliste der größeren Aufgabe vollständig abgehakt ist. Wähle **Als erledigt markieren** oder **Offen lassen**.
 
 Wenn du eine Aufgabe als erledigt oder abgebrochen markierst, während einige ihrer Teilaufgaben noch offen sind, fragt Mitra, was damit geschehen soll: **Als erledigt markieren** oder **Als abgebrochen markieren**. Schließ die Frage, um sie offen zu lassen. Du kannst später darauf zurückkommen: Im Statusmenü der Aufgabe führt die Zahl der Teilaufgaben zur selben Frage.
 

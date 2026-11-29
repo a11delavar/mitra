@@ -29,7 +29,12 @@ Wybierz więcej niż język i region: kalendarz, w którym zapisywane są twoje 
 Planowanie wymienia w osobnej sekcji otwarte zadania, których nie blokuje żadne inne otwarte zadanie, więc od razu wiadomo, nad czym możesz pracować.
 
 ## Ostrzeżenie przy zablokowanych zadaniach
-Ukończenie zadania, które wciąż blokuje inne otwarte zadanie, najpierw wymaga potwierdzenia, więc kończenie poza kolejnością jest wyborem, a nie przypadkiem.
+Odhacz zadanie, które wciąż czeka na inne, a Mitra najpierw zapyta. Tamto też jest gotowe, tylko zapomniałeś je odhaczyć? **Oznacz wszystkie jako gotowe** zamyka je razem. Celowo robisz coś poza kolejnością? **Tylko to** kończy tylko to zadanie. Mitra nigdy cię nie blokuje, upewnia się tylko, że to nie była pomyłka.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="Pytanie Wciąż zablokowane nad zadaniem, które czeka na inne, z Oznacz wszystkie jako gotowe i Tylko to">
+</picture>
 
 ## Integracja z TickTick
 Połącz swoje konto TickTick, a jego listy trafią do Mitry jako kalendarze zadań, synchronizowane w obie strony.

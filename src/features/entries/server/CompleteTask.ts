@@ -22,12 +22,20 @@ class Parameters {
 
 @operation(Parameters)
 @label('Complete a task')
-@description('Marks a task done. A repeating task is done one occurrence at a time: that occurrence leaves the repeating entry as an entry of its own, done, with a new id, which this answers; change it from then on with update_entry. The rest are still to come.')
+@description('Marks a task done, even one still blocked: Mitra lets plans go out of order. The answer carries its relations, each predecessor with its status, so tell the person when one it waits for is still open. A repeating task is done one occurrence at a time: that occurrence leaves the repeating entry as an entry of its own, done, with a new id, which this answers; change it from then on with update_entry. The rest are still to come.')
 @http({ method: 'POST', path: '/entries/:id/complete' })
 @tool({ name: 'complete_task', annotations: { idempotentHint: true } })
 @updates('entries')
 export class CompleteTask extends Operation<Parameters, Entry> {
-	async run({ em, user }: OperationContext) {
+	async run(context: OperationContext) {
+		const completed = await this.complete(context)
+		// Read back as any read answers it: what it waits for, and whether that is still open, comes along.
+		const graph = await context.user.getRelationGraph(context.em, [completed.uid])
+		graph.attach([completed])
+		return completed
+	}
+
+	private async complete({ em, user }: OperationContext) {
 		const { id, occurrence } = this.parameters
 		const existing = await user.getEntry(em, id)
 		if (!existing.type.isTask) {

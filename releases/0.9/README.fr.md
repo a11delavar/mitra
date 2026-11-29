@@ -29,7 +29,12 @@ Choisissez plus qu'une langue et une région : le calendrier dans lequel vos dat
 Planification liste dans une section à part les tâches ouvertes qu'aucune autre tâche ouverte ne bloque, pour qu'il soit clair sur quoi vous pouvez travailler tout de suite.
 
 ## Avertissement sur les tâches bloquées
-Terminer une tâche qu'une autre tâche ouverte bloque encore demande d'abord confirmation, si bien que finir dans le désordre est un choix et non un accident.
+Cochez une tâche qui attend encore une autre, et Mitra vous demande d'abord. L'autre est finie aussi et vous avez juste oublié de la cocher ? **Tout marquer comme terminé** les termine ensemble. Vous travaillez volontairement dans le désordre ? **Seulement celle-ci** ne termine que cette tâche. Mitra ne vous bloque jamais, il s'assure seulement que ce n'était pas une erreur.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="La question Encore bloquée au-dessus d'une tâche qui en attend une autre, avec Tout marquer comme terminé et Seulement celle-ci">
+</picture>
 
 ## Intégration TickTick
 Connectez votre compte TickTick, et ses listes arrivent dans Mitra comme calendriers de tâches, synchronisés dans les deux sens.

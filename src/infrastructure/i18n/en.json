@@ -54,6 +54,7 @@
 	"${done:number} of ${total:pluralityNumber} steps done": ["${done:number} of ${total:pluralityNumber} step done", "${done:number} of ${total:pluralityNumber} steps done"],
 	"This and its ${count:pluralityNumber} subtasks": ["This and its ${count:pluralityNumber} subtask", "This and its ${count:pluralityNumber} subtasks"],
 	"\"${heading}\" is closed, but ${count:pluralityNumber} of its subtasks are still open.": ["\"${heading}\" is closed, but ${count:pluralityNumber} of its subtasks is still open.", "\"${heading}\" is closed, but ${count:pluralityNumber} of its subtasks are still open."],
+	"${count:pluralityNumber} of the selected tasks wait for tasks that are still open:": ["${count:pluralityNumber} of the selected tasks waits for tasks that are still open:", "${count:pluralityNumber} of the selected tasks wait for tasks that are still open:"],
 	"Keep the chain intact": "Keep the chain intact",
 	"Move dependent entries too?": "Move dependent entries too?",
 	"Move them all by the same amount": "Move them all by the same amount",

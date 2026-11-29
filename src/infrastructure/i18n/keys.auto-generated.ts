@@ -10,6 +10,7 @@ declare global {
 		"\"${heading}\" could not be added: ${message}": unknown
 		"\"${heading}\" could not be copied: ${message}": unknown
 		"\"${heading}\" is closed, but ${count:pluralityNumber} of its subtasks are still open.": unknown
+		"\"${heading}\" waits for tasks that are still open:": unknown
 		"\"${name}\" leaves the Routines tab, and entries with its title are no longer gathered into a routine. Its entries stay on your calendar.": unknown
 		"${browser} on ${platform}": unknown
 		"${count:number} in a row": unknown
@@ -56,6 +57,7 @@ declare global {
 		"${count:pluralityNumber} of ${total:number} entries are added": unknown
 		"${count:pluralityNumber} of ${total:number} entries are copied": unknown
 		"${count:pluralityNumber} of ${total:number} entries move": unknown
+		"${count:pluralityNumber} of the selected tasks wait for tasks that are still open:": unknown
 		"${count:pluralityNumber} other changes": unknown
 		"${count:pluralityNumber} participants": unknown
 		"${count:pluralityNumber} refactors": unknown
@@ -377,8 +379,10 @@ declare global {
 		"Join ${service}": unknown
 		"Keep": unknown
 		"Keep it": unknown
+		"Keep it open": unknown
 		"Keep the calendar": unknown
 		"Keep the chain intact": unknown
+		"Keep them open": unknown
 		"Kept": unknown
 		"Keyboard Shortcuts": unknown
 		"KeyboardShortcuts.Keywords": unknown
@@ -402,6 +406,7 @@ declare global {
 		"Mark as cancelled": unknown
 		"Mark as done": unknown
 		"Mark it cancelled": unknown
+		"Mark them all as done": unknown
 		"Match the system": unknown
 		"Maybe": unknown
 		"McpSetting.Keywords": unknown
@@ -501,6 +506,7 @@ declare global {
 		"Only show this calendar": unknown
 		"Only the organizer can change participants": unknown
 		"Only this entry": unknown
+		"Only this one": unknown
 		"Open in ${provider}": unknown
 		"Open in Google Maps": unknown
 		"Open link": unknown
@@ -614,17 +620,20 @@ declare global {
 		"since ${date}": unknown
 		"Since ${date}": unknown
 		"Site URL": unknown
+		"Skip the blocked ones": unknown
 		"Slipping": unknown
 		"Slips most on": unknown
 		"Snap to": unknown
 		"SnapSetting.Keywords": unknown
 		"Snooze ${count} min": unknown
+		"Some are still blocked": unknown
 		"Sort ascending": unknown
 		"Sort descending": unknown
 		"Sources": unknown
 		"Start date": unknown
 		"Starting": unknown
 		"Status": unknown
+		"Still blocked": unknown
 		"Still open": unknown
 		"Stop notifying this device": unknown
 		"Subtask of": unknown

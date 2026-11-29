@@ -47,7 +47,7 @@ The calendar has to be able to store progress: [calendar servers](integrations/c
 
 ## Finish a tree of tasks
 
-When you tick off the last open subtask, Mitra asks whether to mark the bigger task done too. If that finishes more tasks further up, it offers to mark them all done. It only asks once the bigger task's checklist is fully ticked as well.
+When you tick off the last open subtask, Mitra asks whether to mark the bigger task done too. If that finishes more tasks further up, it offers to mark them all done. It only asks once the bigger task's checklist is fully ticked as well. Choose **Mark as done**, or **Keep it open**.
 
 When you mark a task done or cancelled while some of its subtasks are still open, Mitra asks what to do with them: **Mark as done** or **Mark as cancelled**. Close the question to leave them open. You can come back to it later: in the task's status menu, the subtask count leads to the same question.
 

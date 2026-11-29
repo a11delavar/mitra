@@ -47,7 +47,7 @@ Kalendarz musi umieć przechowywać postęp: potrafią to [serwery kalendarzy](i
 
 ## Zakończ całe drzewo zadań
 
-Gdy odhaczysz ostatnie otwarte podzadanie, Mitra zapyta, czy oznaczyć jako gotowe również większe zadanie. Jeśli to zakończy kolejne zadania wyżej, zaproponuje oznaczenie ich wszystkich jako gotowe. Pyta jednak dopiero wtedy, gdy lista kontrolna większego zadania też jest w całości odhaczona.
+Gdy odhaczysz ostatnie otwarte podzadanie, Mitra zapyta, czy oznaczyć jako gotowe również większe zadanie. Jeśli to zakończy kolejne zadania wyżej, zaproponuje oznaczenie ich wszystkich jako gotowe. Pyta jednak dopiero wtedy, gdy lista kontrolna większego zadania też jest w całości odhaczona. Wybierz **Oznacz jako gotowe** albo **Zostaw otwarte**.
 
 Gdy oznaczysz zadanie jako gotowe lub anulowane, a część jego podzadań jest wciąż otwarta, Mitra zapyta, co z nimi zrobić: **Oznacz jako gotowe** czy **Oznacz jako anulowane**. Zamknij pytanie, aby zostawić je otwarte. Możesz do tego wrócić później: w menu statusu zadania liczba podzadań prowadzi do tego samego pytania.
 

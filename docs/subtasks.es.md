@@ -47,7 +47,7 @@ El calendario tiene que poder guardar el progreso: los [servidores de calendario
 
 ## Terminar un árbol de tareas
 
-Cuando marcas la última subtarea abierta, Mitra pregunta si quieres marcar también como hecha la tarea más grande. Si con eso se terminan más tareas por encima, ofrece marcarlas todas como hechas. Solo pregunta cuando la lista de comprobación de la tarea más grande también está completamente marcada.
+Cuando marcas la última subtarea abierta, Mitra pregunta si quieres marcar también como hecha la tarea más grande. Si con eso se terminan más tareas por encima, ofrece marcarlas todas como hechas. Solo pregunta cuando la lista de comprobación de la tarea más grande también está completamente marcada. Elige **Marcar como hecha** o **Dejarla abierta**.
 
 Cuando marcas una tarea como hecha o cancelada mientras algunas de sus subtareas siguen abiertas, Mitra pregunta qué hacer con ellas: **Marcar como hecha** o **Marcar como cancelada**. Cierra la pregunta para dejarlas abiertas. Puedes volver a ella más tarde: en el menú de estado de la tarea, el recuento de subtareas lleva a la misma pregunta.
 

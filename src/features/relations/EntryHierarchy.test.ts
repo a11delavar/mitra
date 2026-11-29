@@ -42,4 +42,13 @@ describe('EntryHierarchy', () => {
 		assert.equal(stated(trip, step('booked', EntryStatus.Done), step('packed', EntryStatus.Done)), 1)
 		assert.equal(stated(new Entry({ id: 'trip', uid: 'trip', type: EntryType.Event, heading: 'trip', status: EntryStatus.Cancelled }), step('booked')), undefined, 'a cancelled event is closed')
 	})
+
+	it('plans completing what holds it up, the earliest first', () => {
+		const first = task('first')
+		const second = task('second', { relations: EntryRelations.of([{ type: RelationType.FinishToStart, targetUid: 'first' }]) })
+		const last = task('last', { relations: EntryRelations.of([{ type: RelationType.FinishToStart, targetUid: 'second' }]) })
+		EntryHierarchy.from(() => RelationGraph.of([first, second, last]))
+		assert.deepEqual(last.hierarchy.blockers.map(entry => entry.uid), ['second', 'first'])
+		assert.deepEqual(last.hierarchy.planCompletingBlockers().writes.map(write => write.entry.uid), ['first', 'second'])
+	})
 })

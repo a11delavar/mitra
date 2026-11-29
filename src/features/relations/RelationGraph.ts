@@ -204,6 +204,24 @@ export class RelationGraph {
 		return found
 	}
 
+	/**
+	 * What still holds this entry up, nearest first: its predecessors that are open tasks, and theirs, the walk ending at
+	 * one already closed, as nothing before it holds anything up now. Events finish by themselves and a repeating task is
+	 * never done as a whole, so neither blocks.
+	 */
+	getBlockers(uid: string | undefined): Array<Entry> {
+		const blocking = (entry: Entry) => entry.open && !entry.occurrences.recurring
+		const found = new Set<Entry>()
+		let frontier = uid === undefined ? [] : [uid]
+		for (let depth = 0; depth < MAX_DEPTH && frontier.length; depth++) {
+			const next = this.resolve(frontier.flatMap(from => this.step(from, 'dependency', 'up')))
+				.filter(entry => blocking(entry) && entry.uid !== uid && !found.has(entry))
+			next.forEach(entry => found.add(entry))
+			frontier = next.map(entry => entry.uid!)
+		}
+		return [...found]
+	}
+
 	/** Breadth-first walk bounded by visited set and MAX_DEPTH. */
 	private walk(seeds: ReadonlyArray<string>, family: 'hierarchy' | 'dependency', towards: 'up' | 'down', origin?: string): Array<string> {
 		// Origin is pre-marked visited to prevent reporting an entry as its own descendant in cyclic graphs.

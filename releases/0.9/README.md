@@ -29,7 +29,12 @@ Choose more than a language and region: the calendar your dates are written in, 
 Planning lists the open tasks no other open task blocks in a section of their own, so it's clear what you can work on right now.
 
 ## Warning on blocked tasks
-Completing a task that another open task still blocks asks first, so finishing out of order is a choice and not an accident.
+Tick off a task that's still waiting for another one, and Mitra checks with you first. Finished the other one too and just forgot to tick it? **Mark all as done** closes them together. Doing things out of order on purpose? **Only this one** completes just this task. Mitra never stands in your way, it only makes sure it wasn't a slip.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="The Still blocked question over a task that waits for another, with Mark all as done and Only this one">
+</picture>
 
 ## TickTick integration
 Connect your TickTick account, and its lists come into Mitra as task calendars, kept in sync both ways.

@@ -1,4 +1,4 @@
-import { aroundEditorWith, chipOf, click, details, openChip, scrollToMorning, show, waitFor } from '../../scripts/capture.ts'
+import { aroundEditorWith, aroundOpenDialog, bringIntoView, chipOf, click, details, openChip, scrollToMorning, show, waitFor } from '../../scripts/capture.ts'
 import { still } from '../../scripts/scenes.ts'
 
 // The captures only 0.9's notes show, shot on the build in development.
@@ -82,4 +82,16 @@ still('calendar-groups', async ({ browser, open, origin }) => {
 	await waitFor(() => browser.evaluate<boolean>('return !!document.querySelector("mitra-sidebar .list-options mitra-menu:popover-open")'), 'the grouping menu')
 	const bottom = await browser.evaluate<number>('return document.querySelector("mitra-sidebar .list-options mitra-menu").getBoundingClientRect().bottom')
 	return { x: 0, y: 0, width: details.sidebar.width, height: Math.round(Math.max(details.sidebar.height, bottom + 16)) }
+})
+
+/** Ticking off a task that still waits for an open one: the warning, naming what it waits for, with its two ways on. */
+still('blocked-warning', async ({ browser, open, text }) => {
+	await open()
+	await show(browser, 'week')
+	await scrollToMorning(browser)
+	const heading = text('DA: Solve Practice Exam')
+	await bringIntoView(browser, `[...document.querySelectorAll('mitra-entry-segment')].filter(segment => segment.textContent.includes(${JSON.stringify(heading)}))`)
+	await click(browser, `${chipOf(heading)}.querySelector('mitra-entry-status button')`)
+	await waitFor(() => browser.evaluate<boolean>('return !!document.querySelector("mitra-dialog-complete-blocked")'), 'the blocked warning')
+	return aroundOpenDialog(browser, 28)
 })

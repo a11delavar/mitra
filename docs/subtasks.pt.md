@@ -47,7 +47,7 @@ O calendário precisa ser capaz de guardar o progresso: os [servidores de calend
 
 ## Concluir uma árvore de tarefas
 
-Quando você marca a última subtarefa aberta, o Mitra pergunta se deve marcar também a tarefa maior como concluída. Se isso concluir mais tarefas acima, ele oferece marcá-las todas como concluídas. Ele só pergunta quando a lista de verificação da tarefa maior também está totalmente marcada.
+Quando você marca a última subtarefa aberta, o Mitra pergunta se deve marcar também a tarefa maior como concluída. Se isso concluir mais tarefas acima, ele oferece marcá-las todas como concluídas. Ele só pergunta quando a lista de verificação da tarefa maior também está totalmente marcada. Escolha **Marcar como concluída** ou **Deixar aberta**.
 
 Quando você marca uma tarefa como concluída ou cancelada enquanto algumas das suas subtarefas ainda estão abertas, o Mitra pergunta o que fazer com elas: **Marcar como concluída** ou **Marcar como cancelada**. Feche a pergunta para deixá-las abertas. Você pode voltar a ela depois: no menu de status da tarefa, a contagem de subtarefas leva à mesma pergunta.
 

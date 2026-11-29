@@ -6,10 +6,11 @@ import { type ShiftStrategy } from '../ShiftStrategy.js'
 import { EntryPlan } from '../EntryPlan.js'
 import { DialogCompleteParent } from './DialogCompleteParent.js'
 import { DialogCloseSubtasks } from './DialogCloseSubtasks.js'
+import { DialogCompleteBlocked } from './DialogCompleteBlocked.js'
 
 /**
  * What a gesture on an entry asks and pulls along in the browser: the scope it reaches across its series, subtree and
- * dependents, and the follow-ups offered once a task closes. The plans are the entry's own (`entry.hierarchy`); this asks
+ * dependents, the warning before a blocked task is completed, and the follow-ups offered once a task closes. The plans are the entry's own (`entry.hierarchy`); this asks
  * about them and applies them through the store.
  */
 export class Hierarchy {
@@ -66,6 +67,43 @@ export class Hierarchy {
 			await EntryStore.applyPlan(entry.hierarchy.planDeletion())
 		}
 		return EntryStore.delete(entry, scope.recurrence)
+	}
+
+	/**
+	 * Whether to go on completing `entry`: at once where no open task holds it up, else as the person answers the warning,
+	 * its blockers completed first where they ask for that. Dismissing the warning completes nothing.
+	 */
+	async allowsCompletion(entry: Entry) {
+		const blockers = entry.type.isTask ? entry.hierarchy.blockers : []
+		if (!blockers.length) {
+			return true
+		}
+		const answer = await new DialogCompleteBlocked({ entry, blockers }).confirm()
+		if (answer === 'withBlockers') {
+			await this.apply(entry.hierarchy.planCompletingBlockers())
+		}
+		return answer !== undefined
+	}
+
+	/**
+	 * Which of `entries`, completed together, to complete: all where none waits for an open task outside them, else as the
+	 * person answers the warning. Dismissing it completes none.
+	 */
+	async completable(entries: ReadonlyArray<Entry>): Promise<ReadonlyArray<Entry>> {
+		if (entries.length === 1) {
+			return await this.allowsCompletion(entries[0]!) ? entries : []
+		}
+		const completing = new Set(entries.map(entry => entry.uid))
+		const blocked = entries.filter(entry => entry.type.isTask && entry.hierarchy.blockers.some(blocker => !completing.has(blocker.uid)))
+		if (!blocked.length) {
+			return entries
+		}
+		const answer = await new DialogCompleteBlocked({ blocked }).confirm()
+		switch (answer) {
+			case 'anyway': return entries
+			case 'unblocked': return entries.filter(entry => !blocked.includes(entry))
+			default: return []
+		}
 	}
 
 	/** Offers what closing a task leads to: closing its open subtasks, then completing the parents it completes. */

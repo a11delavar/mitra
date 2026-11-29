@@ -172,6 +172,9 @@ export class EntryStore extends Controller {
 	static resolveScope: (entry: Entry, intent: 'edit' | 'delete') => Promise<EntryOccurrenceChangeScope | undefined> =
 		() => Promise.resolve(EntryOccurrenceChangeScope.All)
 
+	/** Whether to go on completing `entry`, which the app asks the person where it is still blocked. */
+	static allowsCompletion: (entry: Entry) => Promise<boolean> = () => Promise.resolve(true)
+
 	private static readonly closings = new Set<(entry: Entry) => void>()
 
 	/** Calls `listener` once a task the store saves closes, after the server took it; answers how to stop. */

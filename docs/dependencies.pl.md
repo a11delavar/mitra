@@ -26,6 +26,15 @@ Widok tygodnia, widok miesiąca i oś czasu rysują linię od końca każdego wp
 
 Gdy wpis zaczyna się, zanim skończy się ten, na który czeka, zależność jest naruszona. Jej linia w kalendarzu robi się czerwona, a w wierszach **Blokowany przez** i **Blokuje** w edytorze wpis po drugiej stronie jest wyróżniony na czerwono. Przesuń jeden z wpisów tak, aby znów były we właściwej kolejności, a ostrzeżenie zniknie.
 
+## Ukończ zablokowane zadanie
+
+Mitra nie zabrania ukończenia zadania, które wciąż czeka na otwarte zadanie, bo plany nie zawsze idą po kolei, ale najpierw pyta. **Wciąż zablokowane** wymienia otwarte zadania, na które czeka:
+
+- **Oznacz wszystkie jako gotowe** kończy je razem z tym, na wypadek gdyby też były gotowe.
+- **Tylko to** kończy tylko to zadanie.
+
+Zamknij pytanie, aby zostawić zadanie otwarte. Oznaczenie kilku zadań naraz jako gotowe w [tabeli](views/table.md) pyta tylko raz: **Oznacz wszystkie jako gotowe** albo **Pomiń zablokowane**. Anulowanie zadania nigdy nie pyta, a wydarzenie, anulowane zadanie czy powtarzające się zadanie nigdy niczego nie blokuje. [Asystent AI](ai-connectors.md), który kończy zadanie, też nie jest zatrzymywany: Mitra mówi mu, co jest wciąż otwarte, żeby mógł ci to przekazać.
+
 ## Przesuń łańcuch
 
 Gdy przeciągasz wpis lub jedną z jego krawędzi, a inne wpisy od niego zależą, Mitra pyta: **Przenieść też wpisy zależne?**. Opcje, które przesuwają inne wpisy, podają, ile ich jest:

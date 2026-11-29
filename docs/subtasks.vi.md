@@ -47,7 +47,7 @@ Lịch phải lưu trữ được tiến độ: [máy chủ lịch](integrations
 
 ## Hoàn thành một cây công việc
 
-Khi bạn đánh dấu xong công việc con cuối cùng còn mở, Mitra hỏi có nên đánh dấu cả công việc lớn hơn là đã xong không. Nếu điều đó hoàn thành thêm các công việc ở cấp trên, nó đề nghị đánh dấu tất cả là đã xong. Nó chỉ hỏi khi danh sách kiểm tra của công việc lớn hơn cũng đã được đánh dấu hết.
+Khi bạn đánh dấu xong công việc con cuối cùng còn mở, Mitra hỏi có nên đánh dấu cả công việc lớn hơn là đã xong không. Nếu điều đó hoàn thành thêm các công việc ở cấp trên, nó đề nghị đánh dấu tất cả là đã xong. Nó chỉ hỏi khi danh sách kiểm tra của công việc lớn hơn cũng đã được đánh dấu hết. Chọn **Đánh dấu là đã xong** hoặc **Giữ nguyên là chưa xong**.
 
 Khi bạn đánh dấu một công việc là đã xong hoặc đã hủy trong lúc vài công việc con của nó vẫn còn mở, Mitra hỏi nên làm gì với chúng: **Đánh dấu là đã xong** hoặc **Đánh dấu là đã hủy**. Đóng câu hỏi để để chúng ở trạng thái mở. Bạn có thể quay lại sau: trong menu trạng thái của công việc, số công việc con dẫn đến cùng câu hỏi đó.
 

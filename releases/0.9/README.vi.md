@@ -29,7 +29,12 @@ Chọn nhiều hơn một ngôn ngữ và khu vực: loại lịch dùng để v
 Kế hoạch liệt kê trong một phần riêng các công việc còn mở mà không công việc mở nào khác chặn, để thấy rõ bạn có thể làm gì ngay bây giờ.
 
 ## Cảnh báo với công việc bị chặn
-Hoàn thành một công việc mà một công việc mở khác vẫn còn chặn sẽ hỏi trước, để việc làm xong không theo thứ tự là một lựa chọn chứ không phải một sự cố.
+Đánh dấu một công việc vẫn còn chờ việc khác, Mitra sẽ hỏi bạn trước. Việc kia cũng đã xong và bạn chỉ quên đánh dấu? **Đánh dấu tất cả là đã xong** đóng cả hai cùng lúc. Cố ý làm không theo thứ tự? **Chỉ việc này** chỉ hoàn thành công việc này. Mitra không bao giờ cản bạn, chỉ đảm bảo đó không phải là sơ suất.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
+	<img src="blocked-warning-light.webp" alt="Câu hỏi Vẫn bị chặn phía trên một công việc đang chờ việc khác, với Đánh dấu tất cả là đã xong và Chỉ việc này">
+</picture>
 
 ## Tích hợp TickTick
 Kết nối tài khoản TickTick của bạn, và các danh sách của nó vào Mitra thành các lịch công việc, được đồng bộ hai chiều.

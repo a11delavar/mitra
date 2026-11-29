@@ -56,6 +56,7 @@ import { DialogDeleteEntries } from '#features/entries/client/DialogDeleteEntrie
 import { DialogDuplicateDays } from '#features/entries/client/DialogDuplicateDays.js'
 import { DialogCompleteParent } from '#features/relations/client/DialogCompleteParent.js'
 import { DialogCloseSubtasks } from '#features/relations/client/DialogCloseSubtasks.js'
+import { DialogCompleteBlocked } from '#features/relations/client/DialogCompleteBlocked.js'
 import { DialogRelationFailed } from '#features/relations/client/DialogRelationFailed.js'
 import { EntryDetailsWhen } from '#features/entries/client/EntryDetailsWhen.js'
 import { EntryDetailsSharing } from '#features/entries/client/EntryDetailsSharing.js'
@@ -81,6 +82,7 @@ import { consumeSubscribeParameter, observeFileDrops, observeLaunches } from './
 import { syncThemeColor } from './pwa.js'
 
 EntryStore.resolveScope = (entry, intent) => hierarchy.resolveRecurrenceScope(entry, intent)
+EntryStore.allowsCompletion = entry => hierarchy.allowsCompletion(entry)
 hierarchy.listen()
 
 @application()
@@ -313,6 +315,7 @@ export class Mitra extends Application {
 			${DialogDuplicateDays.styles}
 			${DialogCompleteParent.styles}
 			${DialogCloseSubtasks.styles}
+			${DialogCompleteBlocked.styles}
 			${DialogRelationFailed.styles}
 			${EntryStatusComponent.styles}
 			${SourceIcon.styles}

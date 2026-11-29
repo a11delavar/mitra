@@ -26,6 +26,15 @@ De weekweergave, de maandweergave en de tijdlijn trekken een lijn van het einde 
 
 Begint een item voordat het item waarop het wacht klaar is, dan is de afhankelijkheid verbroken. De lijn in de agenda wordt rood, en in de rijen **Geblokkeerd door** en **Blokkeert** van de editor staat het item aan de andere kant in het rood. Zet een van beide items weer in de juiste volgorde, en de waarschuwing verdwijnt.
 
+## Een geblokkeerde taak afronden
+
+Mitra houdt je niet tegen als je een taak afrondt die nog op een openstaande wacht, want plannen lopen niet altijd op volgorde, maar vraagt het eerst. **Nog geblokkeerd** noemt de openstaande taken waarop ze wacht:
+
+- **Alles markeren als klaar** rondt ze samen met deze af, voor als ze ook klaar zijn.
+- **Alleen deze** rondt alleen deze taak af.
+
+Sluit de vraag om de taak open te laten. Markeer je in de [tabel](views/table.md) meerdere taken tegelijk als klaar, dan vraagt Mitra het één keer: **Ze allemaal markeren als klaar** of **Geblokkeerde overslaan**. Een taak annuleren vraagt nooit iets, en een afspraak, een geannuleerde of een herhalende taak blokkeert nooit iets. Ook een [AI-assistent](ai-connectors.md) die een taak afrondt, wordt niet tegengehouden: Mitra vertelt hem wat nog openstaat, zodat hij het jou kan vertellen.
+
 ## Een keten verplaatsen
 
 Sleep je een item, of een van zijn randen, terwijl andere items ervan afhangen, dan vraagt Mitra **Afhankelijke items ook verplaatsen?**. Bij de keuzes die andere items verplaatsen, staat hoeveel het er zijn:

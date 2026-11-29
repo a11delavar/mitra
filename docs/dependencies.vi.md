@@ -26,6 +26,15 @@ Chế độ xem tuần, chế độ xem tháng và dòng thời gian vẽ một 
 
 Khi một mục bắt đầu trước khi mục nó chờ kết thúc, phụ thuộc bị phá vỡ. Đường của nó trên lịch chuyển sang màu đỏ, và trong các hàng **Bị chặn bởi** và **Chặn** của trình chỉnh sửa, mục ở phía bên kia được ghi tên màu đỏ. Hãy đưa một trong hai mục về đúng thứ tự, và cảnh báo sẽ biến mất.
 
+## Hoàn thành một công việc bị chặn
+
+Mitra không ngăn bạn hoàn thành một công việc vẫn đang chờ một công việc còn mở, vì kế hoạch không phải lúc nào cũng đi đúng thứ tự, nhưng sẽ hỏi trước. **Vẫn bị chặn** liệt kê những công việc còn mở mà nó đang chờ:
+
+- **Đánh dấu tất cả là đã xong** hoàn thành chúng cùng với công việc này, khi chúng cũng đã xong.
+- **Chỉ việc này** chỉ hoàn thành công việc này.
+
+Đóng câu hỏi để giữ công việc còn mở. Đánh dấu nhiều công việc là đã xong cùng lúc trong [bảng](views/table.md) chỉ hỏi một lần: **Đánh dấu tất cả là đã xong** hoặc **Bỏ qua những việc bị chặn**. Hủy một công việc không bao giờ hỏi, và một sự kiện, một công việc đã hủy hay một công việc lặp lại không bao giờ chặn gì cả. Một [trợ lý AI](ai-connectors.md) hoàn thành công việc cũng không bị ngăn lại: Mitra cho nó biết những gì vẫn còn mở, để nó có thể nói với bạn.
+
 ## Di chuyển một chuỗi
 
 Khi bạn kéo một mục, hoặc một cạnh của mục, và các mục khác phụ thuộc vào nó, Mitra hỏi **Di chuyển cả các mục phụ thuộc?**. Các lựa chọn di chuyển mục khác cho biết số lượng:

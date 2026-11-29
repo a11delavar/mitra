@@ -26,6 +26,15 @@ La vue semaine, la vue mois et la chronologie tracent une ligne de la fin de cha
 
 Quand une entrée commence avant la fin de celle qu'elle attend, la dépendance est rompue. Sa ligne dans le calendrier devient rouge et, dans les lignes **Bloqué par** et **Bloque** de l'éditeur, l'entrée de l'autre côté est nommée en rouge. Remettez l'une des deux entrées dans l'ordre, et l'avertissement disparaît.
 
+## Terminer une tâche bloquée
+
+Mitra ne vous empêche pas de terminer une tâche qui attend encore une tâche ouverte, car les projets ne suivent pas toujours l'ordre prévu, mais il pose d'abord la question. **Encore bloquée** nomme les tâches ouvertes qu'elle attend :
+
+- **Tout marquer comme terminé** les termine avec celle-ci, si elles sont finies elles aussi.
+- **Seulement celle-ci** ne termine que cette tâche.
+
+Fermez la question pour laisser la tâche ouverte. Marquer plusieurs tâches comme terminées à la fois dans le [tableau](views/table.md) pose la question une seule fois : **Toutes les marquer comme terminées** ou **Ignorer les tâches bloquées**. Annuler une tâche ne pose jamais la question, et un événement, une tâche annulée ou une tâche répétée ne bloque jamais rien. Un [assistant IA](ai-connectors.md) qui termine une tâche n'est pas arrêté non plus : Mitra lui dit ce qui reste ouvert, pour qu'il puisse vous le dire.
+
 ## Déplacer une chaîne
 
 Quand vous faites glisser une entrée, ou l'un de ses bords, et que d'autres entrées en dépendent, Mitra demande **Déplacer aussi les entrées dépendantes ?**. Les choix qui déplacent d'autres entrées indiquent combien :

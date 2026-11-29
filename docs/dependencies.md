@@ -26,6 +26,15 @@ The week view, the month view and the timeline draw a line from the end of each 
 
 When an entry starts before the one it waits for has finished, the dependency is broken. Its line on the calendar turns red, and in the editor's **Blocked by** and **Blocks** rows, the entry on the other side is named in red. Move either entry back into order, and the warning goes away.
 
+## Complete a blocked task
+
+Mitra doesn't stop you from completing a task that still waits for an open one, as plans don't always go in order, but it asks first. **Still blocked** names the open tasks it waits for:
+
+- **Mark all as done** completes them along with this one, for when they're finished too.
+- **Only this one** completes just this task.
+
+Close the question to leave the task open. Marking several tasks done at once in the [table](views/table.md) asks once: **Mark them all as done**, or **Skip the blocked ones**. Cancelling a task never asks, and an event, a cancelled task or a repeating task never blocks anything. An [AI assistant](ai-connectors.md) completing a task isn't stopped either: Mitra tells it what's still open, so it can tell you.
+
 ## Move a chain
 
 When you drag an entry, or one of its edges, and other entries depend on it, Mitra asks **Move dependent entries too?**. The choices that move other entries say how many:
