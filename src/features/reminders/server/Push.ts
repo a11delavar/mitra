@@ -5,6 +5,7 @@ import { orm } from '#infrastructure/database/orm.js'
 import { State } from '#infrastructure/database/State.js'
 import { environment, type Environment } from '#infrastructure/server/Environment.js'
 import type { ReminderNotification } from '../ReminderNotification.js'
+import { WebPushSubscription } from '../WebPushSubscription.js'
 
 const logger = createLogger('Push')
 
@@ -41,7 +42,7 @@ export class Push {
 	/** Renders the notification for each device the user registered, in that device's locale and zone; a device gone for good is let go. */
 	async send(user: User, notification: ReminderNotification) {
 		const em = orm.em.fork()
-		const devices = await user.getDevices(em)
+		const devices = (await user.getDevices(em)).filter(device => device instanceof WebPushSubscription)
 		const heading = notification.facts.heading
 		if (!devices.length) {
 			logger.warn(`"${heading}" not delivered: user ${user.id} has no push subscriptions on this instance.`)

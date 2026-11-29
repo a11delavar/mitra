@@ -17,7 +17,7 @@ class Parameters {
 export class UnregisterDevice extends Operation<Parameters, void> {
 	async run({ em, user }: OperationContext) {
 		const { endpoint } = this.parameters
-		const [subscription] = await user.filterDevices(em, { endpoint })
+		const [subscription] = await user.filterDevices(em, { endpoint, type: 'web-push' })
 		if (subscription) {
 			em.remove(subscription)
 			await em.flush()

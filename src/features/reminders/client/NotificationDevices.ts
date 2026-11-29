@@ -4,7 +4,11 @@ import { ListDevices, RenameDevice } from '#operations'
 import { type TextField } from '#design/TextField.js'
 import { ClockController } from '#features/time/client/ClockController.js'
 import { type NotificationSubscription } from '../NotificationSubscription.js'
+import { type WebPushSubscription } from '../WebPushSubscription.js'
 import { currentEndpoint, forgetDevice } from './push.js'
+
+/** A row as the list reads it: a browser's facts are its own. */
+type Device = NotificationSubscription & Partial<Pick<WebPushSubscription, 'platform' | 'browser' | 'mobile'>>
 
 /** The devices that receive the user's reminders, each renamed or removed from its menu; laid out as its setting's list. */
 @component('mitra-notification-devices')
@@ -25,13 +29,13 @@ export class NotificationDevices extends Component {
 
 	protected override createRenderRoot() { return this }
 
-	private readonly forget = async (device: NotificationSubscription) => {
+	private readonly forget = async (device: Device) => {
 		await forgetDevice(device)
 		await this.devices.run()
 	}
 
 	/** What the browser reports about itself, e.g. "Chrome on Android". */
-	private reportedName(device: NotificationSubscription) {
+	private reportedName(device: Device) {
 		const browser = !device.browser ? undefined : NotificationDevices.shortBrands.get(device.browser) ?? device.browser
 		const platform = device.platform || undefined
 		if (browser && platform) {
@@ -41,12 +45,12 @@ export class NotificationDevices extends Component {
 	}
 
 	// A string, never t()'s fresh object: the clock renders every second, and a new object would reset the field being typed in.
-	private name(device: NotificationSubscription) {
+	private name(device: Device) {
 		return device.name || String(this.reportedName(device))
 	}
 
 	// A text field replaces the label: making a lit-rendered label contenteditable breaks lit's next update.
-	private async startRename(device: NotificationSubscription) {
+	private async startRename(device: Device) {
 		this.renamingId = device.id
 		await this.updateComplete
 		const field = this.querySelector<TextField>(`mitra-text-field[data-rename-id="${device.id}"]`)
@@ -68,7 +72,7 @@ export class NotificationDevices extends Component {
 	}
 
 	/** Typing the reported label back clears the custom name. */
-	private async commitRename(device: NotificationSubscription, field: TextField) {
+	private async commitRename(device: Device, field: TextField) {
 		if (this.renamingId !== device.id) {
 			return
 		}
@@ -107,7 +111,7 @@ export class NotificationDevices extends Component {
 		})}`
 	}
 
-	private getDeviceTemplate(device: NotificationSubscription, endpoint?: string) {
+	private getDeviceTemplate(device: Device, endpoint?: string) {
 		const seen = !device.lastSeenAt ? t('never') : new DateTime(device.lastSeenAt).since().format()
 		return html`
 			<li>

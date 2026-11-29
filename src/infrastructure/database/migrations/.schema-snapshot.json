@@ -1455,7 +1455,7 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "unique": true,
+          "unique": false,
           "length": null,
           "precision": null,
           "scale": null,
@@ -1601,6 +1601,25 @@
           "enumItems": [],
           "mappedType": "text"
         },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [
+            "web-push"
+          ],
+          "mappedType": "text"
+        },
         "user_id": {
           "name": "user_id",
           "type": "text",
@@ -1621,14 +1640,23 @@
       },
       "indexes": [
         {
-          "columnNames": [
-            "endpoint"
-          ],
+          "columnNames": [],
           "composite": false,
           "constraint": true,
           "keyName": "notification_subscription_endpoint_unique",
           "primary": false,
-          "unique": true
+          "unique": true,
+          "expression": "create unique index `notification_subscription_endpoint_unique` on `notification_subscription` (`endpoint`) where `type` = 'web-push'"
+        },
+        {
+          "columnNames": [
+            "type"
+          ],
+          "composite": false,
+          "constraint": false,
+          "keyName": "notification_subscription_type_index",
+          "primary": false,
+          "unique": false
         },
         {
           "columnNames": [

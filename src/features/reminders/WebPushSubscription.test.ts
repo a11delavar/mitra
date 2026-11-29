@@ -1,11 +1,11 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { asBrowser, wireOf } from '#infrastructure/model/wire.testing.js'
-import { NotificationSubscription } from './NotificationSubscription.js'
+import { WebPushSubscription } from './WebPushSubscription.js'
 
-describe('NotificationSubscription', () => {
+describe('WebPushSubscription', () => {
 	const keys = { p256dh: 'public-key', auth: 'auth-secret' }
-	const subscription = () => new NotificationSubscription({ id: 's', userId: 'u', endpoint: 'https://push.example.com/abc', keys, name: 'Phone' })
+	const subscription = () => new WebPushSubscription({ id: 's', userId: 'u', endpoint: 'https://push.example.com/abc', keys, name: 'Phone' })
 
 	describe('register', () => {
 		it('restamps what the device reports and keeps the name the user gave it', () => {
@@ -49,9 +49,9 @@ describe('NotificationSubscription', () => {
 	})
 
 	it('keeps the name and locale of the subscription the browser rotated away from', () => {
-		const rotated = new NotificationSubscription({ id: 'r', endpoint: 'https://push.example.com/new' })
+		const rotated = new WebPushSubscription({ id: 'r', endpoint: 'https://push.example.com/new' })
 		rotated.register('u', { keys })
-		rotated.succeed(new NotificationSubscription({ ...subscription(), locale: 'de' }))
+		rotated.succeed(new WebPushSubscription({ ...subscription(), locale: 'de' }))
 		assert.equal(rotated.name, 'Phone')
 		assert.equal(rotated.locale, 'de')
 	})
@@ -64,7 +64,11 @@ describe('NotificationSubscription', () => {
 
 	describe('crossing the API', () => {
 		it('answers without the push keys', () => {
-			assert.deepEqual(wireOf(subscription()).keys, { p256dh: '', auth: '' })
+			assert.equal(wireOf(subscription()).keys, '')
+		})
+
+		it('names its kind, which the list shows it by', () => {
+			assert.equal(wireOf(subscription()).type, 'web-push')
 		})
 
 		it('keeps the endpoint, by which a browser recognizes itself', () => {

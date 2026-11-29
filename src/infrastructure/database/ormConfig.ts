@@ -5,6 +5,7 @@ import { Source, SourceGroup } from '#features/sources'
 import { EntryRelation } from '#features/relations'
 import { Entry, EntryFile } from '#features/entries'
 import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { WebPushSubscription } from '#features/reminders/WebPushSubscription.js'
 import { Session } from '#features/identity/server/Session.js'
 import { File } from '#features/files/File.js'
 import { Routine } from '#features/routines/Routine.js'
@@ -19,7 +20,7 @@ import { migrations, nameOf } from './migrations/index.js'
 /** ORM configuration shared between runtime (orm.ts) and migration CLI. */
 export function ormConfig(dbName: string) {
 	return defineConfig({
-		entities: [User, Identity, Integration, MitraCalendar, Demo, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, Tempo, SourceGroup, Source, Entry, EntryRelation, NotificationSubscription, Session, AccessToken, File, EntryFile, Routine, State],
+		entities: [User, Identity, Integration, MitraCalendar, Demo, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, Tempo, SourceGroup, Source, Entry, EntryRelation, NotificationSubscription, WebPushSubscription, Session, AccessToken, File, EntryFile, Routine, State],
 		subscribers: [children.subscriber, RoutineSubscriber],
 		dbName,
 		extensions: [Migrator],

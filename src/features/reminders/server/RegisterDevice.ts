@@ -2,7 +2,7 @@ import { description, label } from '@a11d/metadata'
 import { z } from 'zod'
 import { validation } from '#infrastructure/validation'
 import { http, operation, Operation, type OperationContext } from '#infrastructure/operations/Operation.js'
-import { NotificationSubscription } from '../NotificationSubscription.js'
+import { WebPushSubscription } from '../WebPushSubscription.js'
 
 class Registration {
 	@validation(z.string().min(1, 'Missing subscription endpoint or keys'))
@@ -46,11 +46,11 @@ class Registration {
 @label('Register a device')
 @description('Registers a browser\'s push subscription for reminders, with the locale and zone they are worded in; a rotated subscription takes over its predecessor\'s name.')
 @http({ method: 'POST', path: '/push/subscription' })
-export class RegisterDevice extends Operation<Registration, NotificationSubscription> {
+export class RegisterDevice extends Operation<Registration, WebPushSubscription> {
 	async run({ em, user }: OperationContext) {
 		const { endpoint, previousEndpoint, keys, timeZone, locale, language, platform, browser, mobile } = this.parameters
-		const existing = await NotificationSubscription.at(em, endpoint)
-		const subscription = existing ?? new NotificationSubscription({ id: crypto.randomUUID(), endpoint })
+		const existing = await WebPushSubscription.at(em, endpoint)
+		const subscription = existing ?? new WebPushSubscription({ id: crypto.randomUUID(), endpoint })
 		subscription.register(user.id, {
 			keys: { p256dh: keys.p256dh, auth: keys.auth },
 			timeZone: timeZone ?? undefined,
@@ -59,7 +59,7 @@ export class RegisterDevice extends Operation<Registration, NotificationSubscrip
 			browser: browser ?? undefined,
 			mobile: mobile ?? undefined,
 		})
-		const [previous] = previousEndpoint && previousEndpoint !== endpoint ? await user.filterDevices(em, { endpoint: previousEndpoint }) : []
+		const [previous] = previousEndpoint && previousEndpoint !== endpoint ? await user.filterDevices(em, { endpoint: previousEndpoint, type: 'web-push' }) : []
 		if (previous) {
 			subscription.succeed(previous)
 			em.remove(previous)

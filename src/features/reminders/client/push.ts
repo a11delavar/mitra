@@ -62,7 +62,7 @@ export async function currentEndpoint(): Promise<string | undefined> {
 /** Also unsubscribes this browser when it is the device removed. */
 export async function forgetDevice(device: NotificationSubscription) {
 	await RemoveDevice.call({ id: device.id })
-	if (await currentEndpoint() === device.endpoint) {
+	if (device.type === 'web-push' && await currentEndpoint() === device.endpoint) {
 		const registration = await navigator.serviceWorker.getRegistration()
 		await (await registration?.pushManager.getSubscription())?.unsubscribe()
 	}
