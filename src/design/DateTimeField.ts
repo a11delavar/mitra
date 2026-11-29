@@ -84,7 +84,7 @@ export class DateTimeField extends DateField {
 				grid-template-columns: auto auto;
 				column-gap: 0.5rem;
 				min-inline-size: max-content;
-				overflow: clip;
+				overflow-x: clip;
 
 				&:popover-open {
 					display: grid;

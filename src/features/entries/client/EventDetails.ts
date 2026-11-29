@@ -360,12 +360,12 @@ export class EntryDetailsComponent extends Component {
 						row-gap: 0.125rem;
 						column-gap: 0.5rem;
 
-						/* The rows' pickers open beside the editor rather than over it; a dialog's open at their controls. */
+						/* The rows' pickers start beside the editor rather than over it; with no room there, as on a phone, they fall
+						   back under or over the row. A dialog's open at their controls. */
 						:where(.field [popover]:not(mitra-dialog *)),
 						:where(.field mitra-select:not(mitra-dialog *))::part(listbox) {
 							min-inline-size: 10rem;
 							position-area: inline-end span-all;
-							position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block;
 							margin: 0 0.875rem;
 						}
 

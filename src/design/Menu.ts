@@ -61,7 +61,6 @@ export class Menu extends Popover {
 				overflow-y: auto;
 				${scrollbar};
 				position-area: block-end span-inline-start;
-				position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --centered;
 			}
 
 			/* Laid out while closed too, so that it keeps its column as it fades away. */
@@ -78,7 +77,6 @@ export class Menu extends Popover {
 			:host([slot=submenu]) {
 				margin: -0.25rem 0.25rem;
 				position-area: inline-end span-block-end;
-				position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline, --centered;
 			}
 
 			::slotted(hr) {

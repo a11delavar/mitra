@@ -83,7 +83,6 @@ export class TableColumnMenu extends Component {
 				/* Hangs from the heading's start edge, or its end edge where the heading sits near the end. */
 				> mitra-menu {
 					position-area: block-end span-inline-end;
-					position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
 
 					/* The two days a custom range spans, under a label ticked like the presets above it while it is in force. */
 					> .range {

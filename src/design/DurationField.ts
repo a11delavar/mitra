@@ -125,7 +125,7 @@ export class DurationField extends SegmentedField<number, InputSegment> {
 			/* The list reaches the popover's edges, so that its scrollbar runs along the edge. */
 			mitra-popover {
 				padding: 0;
-				overflow: clip;
+				overflow-x: clip;
 			}
 
 			.slots {

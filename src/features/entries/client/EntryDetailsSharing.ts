@@ -73,6 +73,14 @@ export class EntryDetailsSharing extends Component {
 						mitra-select {
 							flex: 1;
 							min-width: 0;
+							/* Two short lists in one row: each starts under its own field, not beside the editor as a row's picker
+							   does, which would be far from it, nor beside the field, which would be over the other. */
+							&::part(listbox) {
+								position-area: block-end span-inline-end;
+								margin: 0;
+								/* As wide as its field, wider only for an option that needs it. */
+								min-inline-size: anchor-size(inline);
+							}
 						}
 					}
 				}

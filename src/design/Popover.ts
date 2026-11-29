@@ -6,8 +6,9 @@ import { fieldChromeRestored } from './fieldChrome.css.js'
 import './ModalSheet.js'
 
 /**
- * The last rung of an anchored popover with no room around its anchor: the middle of the viewport, anchored to
- * nothing, as a dialog would be. A tree-scoped name, so every stylesheet naming it declares it.
+ * The last rung of a panel (an entry's editor) with no room around its anchor: the middle of the viewport, anchored to
+ * nothing, as a dialog would be. Never a picker's, which it would put over its field. A tree-scoped name, so every
+ * stylesheet naming it declares it.
  */
 export const centered = css`
 	@position-try --centered {
@@ -22,9 +23,10 @@ export const centered = css`
 /**
  * A floating panel, and its own popover. In a `mitra-popover-container` its trigger opens it; elsewhere
  * `show(anchor)` opens it at any element. Being the popover itself, a context places it with plain CSS on the
- * element, as a field does to open its pickers beside the row. Anchored where there is room, centered where there is
- * none (`--centered`, which a context's fallbacks end on too), and with `sheet` a modal sheet on a narrow screen: its
- * content is slotted, so it moves between the two without being rebuilt.
+ * element. Under its anchor, else over it, never on it: a context only says where it starts (`position-area`, beside
+ * the editor for an entry's rows) and what it hangs from, and falls back on the same rungs. A panel ends on
+ * `--centered` instead, and with `sheet` is a modal sheet on a narrow screen: its content is slotted, so it moves
+ * between the two without being rebuilt.
  */
 @component('mitra-popover')
 export class Popover extends Component {
@@ -164,6 +166,22 @@ export class Popover extends Component {
 		return css`
 			${centered}
 
+			/* Flush under the anchor and at least as wide as it, or over it flipped, wherever a context starts it. */
+			@position-try --mitra-popover-below {
+				position-area: block-end span-inline-end;
+				margin: 0;
+				min-inline-size: max(10rem, anchor-size(inline));
+			}
+
+			/* Shrunk to the room there, where the whole fits on neither side but a few rows still do. */
+			@position-try --mitra-popover-below-shrunk {
+				position-area: block-end span-inline-end;
+				margin: 0;
+				min-inline-size: max(10rem, anchor-size(inline));
+				min-block-size: 10rem;
+				max-block-size: 100%;
+			}
+
 			:host {
 				${surface};
 				${fieldChromeRestored};
@@ -171,8 +189,12 @@ export class Popover extends Component {
 				margin: 0.25rem 0;
 				padding: 0.5rem;
 				inset: auto;
+				overflow-y: auto;
 				position-area: block-end span-inline-end;
-				position-try-fallbacks: flip-block, flip-inline, --centered;
+				/* Chrome tries six at most and ignores the rest. */
+				position-try-fallbacks: flip-inline, flip-block,
+					--mitra-popover-below, --mitra-popover-below flip-block,
+					--mitra-popover-below-shrunk, --mitra-popover-below-shrunk flip-block;
 				outline: none;
 			}
 
@@ -256,8 +278,9 @@ export class PopoverContainer extends Component {
 	}
 
 	// The popover hangs from a named anchor: the one its invoker gives it is taken away as it hides, while it still
-	// fades out. A shadow root's names are its own, so every container's trigger is its own popover's. Important,
-	// since any page rule beats `::slotted`, and a trigger styled with `all: unset` would lose its name.
+	// fades out. A shadow root's names are its own, so every container's trigger is its own popover's. The name is
+	// important, since any page rule beats `::slotted`, and a trigger styled with `all: unset` would lose it; the
+	// popover's anchor is not, so that a context may hang it elsewhere, as the entry editor hangs a row's from the row.
 	static override get styles() {
 		return css`
 			:host {
@@ -269,7 +292,7 @@ export class PopoverContainer extends Component {
 			}
 
 			::slotted([slot=popover]) {
-				position-anchor: --mitra-popover-trigger !important;
+				position-anchor: --mitra-popover-trigger;
 			}
 		`
 	}

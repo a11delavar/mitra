@@ -538,7 +538,6 @@ export class Sidebar extends Component {
 					/* The menu sits inside its row in the DOM, so the row's grab cursor reached its gaps. */
 					cursor: auto;
 					position-area: inline-end span-block-end;
-					position-try-fallbacks: flip-block;
 				}
 			}
 

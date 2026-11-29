@@ -143,7 +143,6 @@ export class Select<T = unknown> extends Control {
 				--mitra-option-inset: 1.75rem;
 				min-inline-size: max(10rem, anchor-size(inline));
 				max-block-size: min(32rem, 80dvh);
-				position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --centered;
 			}
 
 			/* A listbox owns options alone, so a line between them is drawn but not announced (aria-hidden). */
