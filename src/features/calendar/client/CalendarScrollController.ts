@@ -52,7 +52,42 @@ export class CalendarScrollController extends Controller {
 	navigate(date: DateTime, { arrive = true } = {}) {
 		const days = this.dates.days
 		this.dates.navigatingDate = date
-		void this.anchor(date, { arrive, glide: this.anchored && (() => this.dates.days === days) })
+		this.arrived = arrive ? date : undefined
+		void this.anchor(date, { glide: this.anchored && (() => this.dates.days === days) })
+	}
+
+	/**
+	 * The date arrived at on the cross axis, held until the person scrolls, zooms or steps: what lays out after an
+	 * arrival (the header, the all-day lane once entries load) moves the day's time, and each anchor arrives again.
+	 */
+	private arrived?: DateTime
+
+	@eventListener('wheel', { capture: true, passive: true })
+	@eventListener('touchstart', { capture: true, passive: true })
+	@eventListener('pointerdown', { capture: true, passive: true })
+	@eventListener('keydown', { capture: true, passive: true })
+	protected handleInput() {
+		this.arrived = undefined
+	}
+
+	private relayoutAfterGlide = false
+
+	/** The host's layout moved what lies on the cross axis: an arrival still held arrives again, once a glide ends rather than cutting it short. */
+	relayout() {
+		if (!this.arrived) {
+			return
+		}
+		if (this.gliding) {
+			if (!this.relayoutAfterGlide) {
+				this.relayoutAfterGlide = true
+				this.geometry.scroller()?.addEventListener('scrollend', () => {
+					this.relayoutAfterGlide = false
+					this.relayout()
+				}, { once: true })
+			}
+			return
+		}
+		void this.anchor()
 	}
 
 	/** Whether the date is on screen now, not merely among the rendered days. */
@@ -97,7 +132,7 @@ export class CalendarScrollController extends Controller {
 	 * Anchor scroll offset to the specified date. A glide happens only within two viewports and without
 	 * reduced motion; while it runs the offset is not read back into a date, which would chase the glide.
 	 */
-	async anchor(date = this.dates.navigatingDate, { glide, arrive }: { glide?: false | (() => boolean), arrive?: boolean } = {}) {
+	async anchor(date = this.dates.navigatingDate, { glide }: { glide?: false | (() => boolean) } = {}) {
 		await this.host.updateComplete
 		const scroller = this.geometry.scroller()
 		const offset = scroller ? this.geometry.offsetOf(date) : undefined
@@ -110,10 +145,14 @@ export class CalendarScrollController extends Controller {
 			: Math.max(0, Math.min(offset, scroller.scrollHeight - scroller.clientHeight))
 		const current = inline ? Math.abs(scroller.scrollLeft) : scroller.scrollTop
 		const viewport = inline ? scroller.clientWidth : scroller.clientHeight
-		const smooth = !!glide && glide() && Math.abs(distance - current) >= 1 && Math.abs(distance - current) <= viewport * 2
+		const cross = this.arrived ? this.geometry.arrival?.(this.arrived) : undefined
+		// Today's column already in view still glides to the time it is now.
+		const crossRange = inline ? scroller.scrollHeight - scroller.clientHeight : scroller.scrollWidth - scroller.clientWidth
+		const crossMoves = cross !== undefined
+			&& Math.abs(Math.max(0, Math.min(cross, crossRange)) - (inline ? scroller.scrollTop : Math.abs(scroller.scrollLeft))) >= 1
+		const smooth = !!glide && glide() && (Math.abs(distance - current) >= 1 || crossMoves) && Math.abs(distance - current) <= viewport * 2
 			&& !matchMedia('(prefers-reduced-motion: reduce)').matches
 		const position = inline && scroller.matches(':dir(rtl)') ? -distance : distance
-		const cross = arrive ? this.geometry.arrival?.(date) : undefined
 		if (smooth) {
 			this.glideRunning = true
 			scroller.addEventListener('scrollend', () => this.glideRunning = false, { once: true })

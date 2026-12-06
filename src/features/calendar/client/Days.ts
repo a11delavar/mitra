@@ -1,4 +1,4 @@
-import { Component, component, html, property, css, repeat, type PropertyValues, eventListener, queryAsync, styleMap } from '@a11d/lit'
+import { Component, component, html, property, css, repeat, type PropertyValues, eventListener, styleMap } from '@a11d/lit'
 import { DateTime } from '@3mo/date-time'
 import { Localizer } from '@3mo/localization'
 import { observeResize } from '@3mo/resize-observer'
@@ -96,8 +96,9 @@ export class Days extends Component {
 	private readonly updateHeaderSize = ([entry]: ResizeObserverEntry[]) => {
 		const target = entry?.target as HTMLElement | undefined
 		const height = entry?.borderBoxSize?.[0]?.blockSize ?? target?.offsetHeight
-		if (height) {
+		if (height && this.style.getPropertyValue('--header-height') !== `${height}px`) {
 			this.style.setProperty('--header-height', `${height}px`)
+			this.scrolling.relayout()
 		}
 		const width = entry?.borderBoxSize?.[0]?.inlineSize ?? target?.offsetWidth
 		if (!width) {
@@ -166,13 +167,8 @@ export class Days extends Component {
 		clearTimeout(this.timeTimeout)
 	}
 
-	@queryAsync('.now') readonly nowElement?: Promise<HTMLElement>
-
-	protected override async initialized() {
-		this.dates.navigatingDate = this.navigatingDate
-		void this.scrolling.anchor()
-		const now = await this.nowElement
-		now?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+	protected override initialized() {
+		this.scrolling.navigate(this.navigatingDate)
 	}
 
 	protected override updated(props: PropertyValues<this>) {
@@ -217,7 +213,11 @@ export class Days extends Component {
 				deepest = Math.max(deepest, placement.lane)
 			}
 		}
-		this.style.setProperty('--_all-day-rows', `${deepest + 2}`)
+		const rows = `${deepest + 2}`
+		if (this.style.getPropertyValue('--_all-day-rows') !== rows) {
+			this.style.setProperty('--_all-day-rows', rows)
+			this.scrolling.relayout()
+		}
 	}
 
 	@eventListener('scroll')
