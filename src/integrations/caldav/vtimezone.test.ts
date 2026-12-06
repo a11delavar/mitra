@@ -30,6 +30,20 @@ describe('buildVTimezone', () => {
 		assert.match(rule(newYork, 'standard')!, /BYDAY=1SU/)
 	})
 
+	it('writes no endless rule for a zone that stops changing its clocks in the window (Mexico City from 2022, as British Columbia from 2026)', () => {
+		const mexicoCity = buildVTimezone('America/Mexico_City', 2021)
+		assert.ok(observances(mexicoCity).every(observance => !observance.hasProperty('rrule')))
+		const zone = new ICAL.Timezone(mexicoCity)
+		assert.equal(ICAL.Time.fromJSDate(new Date('2025-07-04T18:00:00Z'), true).convertToZone(zone).toString(), '2025-07-04T12:00:00')
+	})
+
+	it('keeps British Columbia on UTC−7 from 2026 (needs Node with tz 2026b or later)', () => {
+		const vancouver = buildVTimezone('America/Vancouver', 2026)
+		assert.ok(observances(vancouver).every(observance => !observance.hasProperty('rrule')))
+		const zone = new ICAL.Timezone(vancouver)
+		assert.equal(ICAL.Time.fromJSDate(new Date('2026-12-04T21:00:00Z'), true).convertToZone(zone).toString(), '2026-12-04T14:00:00')
+	})
+
 	it('emits a single standing observance for a zone without transitions', () => {
 		const tehran = buildVTimezone('Asia/Tehran', 2026)
 		const all = observances(tehran)

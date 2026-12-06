@@ -50,10 +50,11 @@ const onsetOf = (transition: Transition): Temporal.PlainDateTime =>
 
 const WEEKDAYS = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'] as const
 
-function yearlyRule(group: ReadonlyArray<Observance>): string | undefined {
+function yearlyRule(group: ReadonlyArray<Observance>, lastYear: number): string | undefined {
 	const first = group[0]!
 	const same = (get: (o: Observance) => unknown) => group.every(o => get(o) === get(first))
-	if (!same(o => o.fromOffset) || !same(o => o.toOffset) || !same(o => o.onset.month)
+	// A rule never ends, so a change the zone stopped making (British Columbia's from 2026) is none.
+	if (group.at(-1)!.onset.year !== lastYear || !same(o => o.fromOffset) || !same(o => o.toOffset) || !same(o => o.onset.month)
 		|| !same(o => o.onset.hour) || !same(o => o.onset.minute) || !same(o => o.onset.dayOfWeek)) {
 		return undefined
 	}
@@ -79,8 +80,10 @@ function addObservance(vtimezone: ICAL.Component, observance: Observance) {
 }
 
 export function buildVTimezone(tzid: string, aroundYear: number): ICAL.Component {
-	const windowStart = Date.UTC(aroundYear - 1, 0, 1)
-	const windowEnd = Date.UTC(aroundYear - 1 + WINDOW_YEARS, 0, 1)
+	const firstYear = aroundYear - 1
+	const lastYear = firstYear + WINDOW_YEARS - 1
+	const windowStart = Date.UTC(firstYear, 0, 1)
+	const windowEnd = Date.UTC(lastYear + 1, 0, 1)
 	const transitions = transitionsIn(tzid, windowStart, windowEnd)
 
 	const vtimezone = new ICAL.Component('vtimezone')
@@ -99,7 +102,7 @@ export function buildVTimezone(tzid: string, aroundYear: number): ICAL.Component
 	}))
 
 	const kinds = [...new Set(observances.map(o => o.kind))]
-	const rules = kinds.map(kind => yearlyRule(observances.filter(o => o.kind === kind)))
+	const rules = kinds.map(kind => yearlyRule(observances.filter(o => o.kind === kind), lastYear))
 	if (rules.every(rule => rule !== undefined)) {
 		kinds.forEach((kind, index) => {
 			const first = observances.find(o => o.kind === kind)!
