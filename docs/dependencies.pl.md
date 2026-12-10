@@ -55,6 +55,6 @@ Gdy wpis przesuwa się jako część łańcucha, jego podzadania przesuwają si�
 Powiązanie jest zapisywane razem z wpisem, który czeka, w kalendarzu tego wpisu. [Serwery kalendarzy](integrations/caldav.md), [Kalendarz Apple](integrations/apple.md) i [kalendarze przechowywane w aplikacji Mitra](integrations/mitra.md) przechowują dowolne powiązania, a na serwerze kalendarzy są one zapisywane w standardowym formacie kalendarza, więc mogą je odczytać inne aplikacje korzystające z tego samego kalendarza.
 
 - W [Notion](integrations/notion.md) powiązanie z zadaniem z tej samej bazy danych trafia do odpowiedniej właściwości typu Relation, na przykład „Blocked by”. Powiązania z czymkolwiek innym Mitra przechowuje sama.
-- [Todoist](integrations/todoist.md) nie obsługuje zależności, więc Mitra przechowuje je sama. Przepadają, gdy odłączysz konto.
+- [Todoist](integrations/todoist.md) i [TickTick](integrations/ticktick.md) nie obsługują zależności, więc Mitra przechowuje je sama. Przepadają, gdy odłączysz konto.
 - [Kalendarz Google](integrations/google.md) usuwa powiązania, więc wpis w kalendarzu Google nie może na nic czekać. Wpisy w innych kalendarzach mogą jednak na niego czekać.
 - [Subskrypcje kalendarzy](integrations/subscriptions.md) są tylko do odczytu, a [Tempo](integrations/tempo.md) nie obsługuje powiązań.

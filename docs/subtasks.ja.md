@@ -43,7 +43,7 @@ description: "タスクをサブタスクやチェックリストに分け、進
 
 サブタスクもチェックリストもないタスクには、自分で進捗を設定できます。チェックボックスを右クリックまたは <kbd>Alt</kbd> + クリックし、**進捗** を 5% 刻みでドラッグします。100% でタスクは **完了** になります。100% を下回ると、完了したタスクは **進行中** に戻り、0% では **未着手** に戻ります。値の隣の **✕** で消去できます。
 
-カレンダーが進捗を保存できる必要があります。[カレンダーサーバー](integrations/caldav.md)、[Apple カレンダー](integrations/apple.md)、[Mitra カレンダー](integrations/mitra.md)は保存できます。Google カレンダー、Notion、Todoist、Tempo は保存できないので、それらのタスクには **進捗** スライダーがありません。
+カレンダーが進捗を保存できる必要があります。[カレンダーサーバー](integrations/caldav.md)、[Apple カレンダー](integrations/apple.md)、[Mitra カレンダー](integrations/mitra.md)は保存できます。Google カレンダー、Notion、Todoist、TickTick、Tempo は保存できないので、それらのタスクには **進捗** スライダーがありません。
 
 ## タスクのツリーをまとめて完了にする
 
@@ -64,5 +64,6 @@ description: "タスクをサブタスクやチェックリストに分け、進
 
 - [Notion](integrations/notion.md) では、同じデータベースのタスクへのリンクは対応するリレーションプロパティ（「親タスク」など）に入ります。それ以外へのリンクは Mitra が自分で保持します。
 - [Todoist](integrations/todoist.md) では、同じ Todoist アカウントのタスクが親の場合、リンクは Todoist にも保存され、サブタスクが親のプロジェクトに入ります。それ以外へのリンクは Mitra が自分で保持します。
+- [TickTick](integrations/ticktick.md) では、同じ TickTick アカウントのタスクが親の場合、リンクは TickTick にも保存されます。それ以外へのリンクは Mitra が自分で保持します。
 - [Google カレンダー](integrations/google.md)はリンクを捨てるので、Google カレンダーの項目には親を付けられません。他のカレンダーの項目からそれへリンクすることはできます。
 - [カレンダー購読](integrations/subscriptions.md)は読み取り専用で、[Tempo](integrations/tempo.md)にはリンクがありません。

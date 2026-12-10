@@ -36,8 +36,15 @@ Spunta un'attività che aspetta ancora un'altra e Mitra prima te lo chiede. Hai 
 	<img src="blocked-warning-light.webp" alt="La domanda Ancora bloccata sopra un'attività che ne aspetta un'altra, con Segna tutte come completate e Solo questa">
 </picture>
 
-## Integrazione con TickTick
-Collega il tuo account TickTick e le sue liste arrivano in Mitra come calendari di attività, sincronizzati in entrambe le direzioni.
+## TickTick
+Collega il tuo account TickTick, e la tua Posta in arrivo e le tue liste stanno sulla stessa linea temporale dei tuoi eventi, sincronizzate in entrambe le direzioni.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="La finestra Aggiungi integrazione, con il puntatore su TickTick tra gli altri servizi">
+</picture>
+
+Documentazione: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Notifiche dove sei
 I promemoria raggiungono gli strumenti che usi già, come ntfy, Apprise o il tuo webhook.
@@ -53,3 +60,4 @@ Mitra ora parla giapponese, coreano e vietnamita, ciascuna lingua tradotta per i
 ## Collaboratori
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

@@ -67,8 +67,8 @@ Iets wat zich vaak herhaalt, zoals een dagelijkse workout, verschijnt in de maan
 
 ## Welke agenda's herhalingen ondersteunen
 
-[Agenda's die in Mitra zijn opgeslagen](integrations/mitra.md) en [agendaservers](integrations/caldav.md), waaronder Google en Apple, kunnen terugkerende items bevatten. Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) en [Tempo](integrations/tempo.md) kunnen dat niet, dus hun editor heeft geen regel **Herhalen**, en de editor van een reeks biedt ze niet aan als agenda. Een taak die in Todoist terugkeert, staat op zijn volgende datum: rond je hem af, dan schuift hij door naar de datum daarna, zoals Todoist dat doet, en de regel wijzig je alleen in Todoist.
+[Agenda's die in Mitra zijn opgeslagen](integrations/mitra.md) en [agendaservers](integrations/caldav.md), waaronder Google en Apple, kunnen terugkerende items bevatten. Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) en [Tempo](integrations/tempo.md) kunnen dat niet, dus hun editor heeft geen regel **Herhalen**, en de editor van een reeks biedt ze niet aan als agenda. Een taak die in Todoist of TickTick terugkeert, staat op zijn volgende datum: rond je hem af, dan schuift hij door naar de datum daarna, zoals Todoist en TickTick dat doen, en de regel wijzig je alleen daar.
 
 Als je [alle items van een agenda verplaatst](calendars.md#move-or-copy-every-entry-to-another-calendar) naar een agenda die geen terugkerende items ondersteunt, vraagt Mitra wat er met de terugkerende items moet gebeuren. **Hier laten** laat ze staan waar ze zijn. **Opsplitsen in losse items** zet elke herhaling in het komende jaar om in een apart item dat zich niet meer herhaalt.
 
-[Beschikbaarheid](availability.md) is ook een terugkerend item, en begint als wekelijks. Daarom kan het evenmin in agenda's van Notion, Todoist of Tempo staan.
+[Beschikbaarheid](availability.md) is ook een terugkerend item, en begint als wekelijks. Daarom kan het evenmin in agenda's van Notion, Todoist, TickTick of Tempo staan.

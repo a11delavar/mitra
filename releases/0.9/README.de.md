@@ -36,8 +36,15 @@ Hakst du eine Aufgabe ab, die noch auf eine andere wartet, fragt Mitra erst nach
 	<img src="blocked-warning-light.webp" alt="Die Frage Noch blockiert über einer Aufgabe, die auf eine andere wartet, mit Alle als erledigt markieren und Nur diese">
 </picture>
 
-## TickTick-Integration
-Verbinde dein TickTick-Konto, und seine Listen kommen als Aufgabenkalender in Mitra, in beide Richtungen synchron gehalten.
+## TickTick
+Verbinde dein TickTick-Konto, und dein Eingang und deine Listen stehen auf derselben Zeitleiste wie deine Termine, in beide Richtungen synchronisiert.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="Der Dialog „Integration hinzufügen“, der Zeiger auf TickTick zwischen den anderen Anbietern">
+</picture>
+
+Doku: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Benachrichtigungen dort, wo du bist
 Erinnerungen erreichen die Werkzeuge, die du schon nutzt, etwa ntfy, Apprise oder deinen eigenen Webhook.
@@ -53,3 +60,4 @@ Mitra spricht jetzt Japanisch, Koreanisch und Vietnamesisch, jede Sprache vollst
 ## Mitwirkende
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

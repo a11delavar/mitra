@@ -18,7 +18,7 @@ Voorstellen geven de voorkeur aan plaatsen bij jou in de buurt. De eerste keer d
 
 Photon geeft plaatsen een Engelse, Duitse of Franse naam als Mitra in een van die talen staat, en anders de naam in de plaatselijke taal.
 
-Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) en [Tempo](integrations/tempo.md) kennen geen locatie, dus hun items hebben geen locatieveld.
+Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) en [Tempo](integrations/tempo.md) kennen geen locatie, dus hun items hebben geen locatieveld.
 
 ## Privacy
 

@@ -18,7 +18,7 @@ description: "Как поле места подсказывает места, ч
 
 Photon называет места на английском, немецком или французском, если Mitra настроен на один из этих языков, а в остальных случаях на местном языке.
 
-У календарей [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) и [Tempo](integrations/tempo.md) нет места, поэтому у их записей нет поля места.
+У календарей [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) и [Tempo](integrations/tempo.md) нет места, поэтому у их записей нет поля места.
 
 ## Конфиденциальность
 

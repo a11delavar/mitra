@@ -46,7 +46,7 @@ Het type kan niet veranderen bij een terugkerend item, of in een agenda die maar
 
 **Verwijderen** verwijdert het item. Zolang de editor open is, kan dat ook met <kbd>Delete</kbd> of <kbd>Backspace</kbd>, mits je niet in een veld aan het typen bent. Herhaalt het item zich of heeft het subtaken, dan vraagt Mitra welke je bedoelt.
 
-Een item uit Notion, Todoist of Tempo biedt ook **Openen in Notion**, **Openen in Todoist** of **Openen in Jira**, waarmee je het opent waar het vandaan komt.
+Een item uit Notion, Todoist, TickTick of Tempo biedt ook **Openen in Notion**, **Openen in Todoist**, **Openen in TickTick** of **Openen in Jira**, waarmee je het opent waar het vandaan komt.
 
 ## Titel en tijd
 

@@ -36,8 +36,15 @@ title: مهام فرعية أفضل وTickTick وتجميع مخصص للتقو�
 	<img src="blocked-warning-light.webp" alt="سؤال «ما زالت بانتظار غيرها» فوق مهمة تنتظر أخرى، مع «وضع علامة على الكل كمكتملة» و«هذه فقط»">
 </picture>
 
-## تكامل TickTick
-اربط حسابك في TickTick، فتصل قوائمه إلى Mitra كتقويمات مهام تبقى متزامنة في الاتجاهين.
+## TickTick
+اربط حسابك في TickTick، فتظهر مهام صندوق الوارد وقوائمك بين أحداثك على الخط الزمني نفسه، مع مزامنة في الاتجاهين.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="مربع الحوار «إضافة تكامل»، والمؤشر على TickTick بين المزوّدين الآخرين">
+</picture>
+
+التوثيق: [TickTick](../../docs/integrations/ticktick.md)
 
 ## إشعارات حيث تكون
 تصل التذكيرات إلى الأدوات التي تستخدمها بالفعل، مثل ntfy أو Apprise أو خطاف الويب الخاص بك.
@@ -53,3 +60,4 @@ title: مهام فرعية أفضل وTickTick وتجميع مخصص للتقو�
 ## المساهمون
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

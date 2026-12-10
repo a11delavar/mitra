@@ -18,7 +18,7 @@ Khi mục nằm trong lịch từ [máy chủ lịch](integrations/caldav.md), [
 
 Trong [lịch Mitra](integrations/mitra.md) không có máy chủ nào đứng sau lịch, nên danh sách chỉ là bản ghi những người liên quan. Không ai được mời và cũng không có phản hồi nào gửi đến.
 
-Lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) và [Tempo](integrations/tempo.md) không thể chứa người tham gia, nên các mục của chúng không có hàng người tham gia. Trong [lịch đăng ký](integrations/subscriptions.md), bạn xem được người tham gia nhưng không thay đổi được, vì lịch chỉ đọc.
+Lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) và [Tempo](integrations/tempo.md) không thể chứa người tham gia, nên các mục của chúng không có hàng người tham gia. Trong [lịch đăng ký](integrations/subscriptions.md), bạn xem được người tham gia nhưng không thay đổi được, vì lịch chỉ đọc.
 
 ## Thêm người
 
@@ -59,5 +59,5 @@ Với mục do người khác tổ chức, bạn không thể thêm, xóa hay th
 - Nếu mọi người cứ ở trạng thái đang chờ và không có lời mời nào đến, mục nằm trong lịch Mitra, hoặc máy chủ lịch của nó không gửi lời mời. Để kiểm tra máy chủ, hãy mời cùng những người đó từ ứng dụng riêng của nhà cung cấp.
 - Nếu phản hồi đã đến nhưng huy hiệu không đổi, hãy đợi lần đồng bộ kế tiếp của Mitra, vì phản hồi đến qua máy chủ lịch.
 - Nếu không có cách nào để thêm người, thì người khác tổ chức mục này, hoặc lịch là chỉ đọc.
-- Nếu mục không có hàng người tham gia, lịch của nó không thể chứa người tham gia, như trong Notion, Todoist và Tempo.
+- Nếu mục không có hàng người tham gia, lịch của nó không thể chứa người tham gia, như trong Notion, Todoist, TickTick và Tempo.
 - Nếu phòng họp không có trong danh sách, đó là chủ ý: phòng và thiết bị không phải là người, nên Mitra bỏ chúng ra.

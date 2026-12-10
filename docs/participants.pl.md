@@ -18,7 +18,7 @@ Gdy wpis jest w kalendarzu z [serwera kalendarzy](integrations/caldav.md), [Kale
 
 W [kalendarzu przechowywanym w aplikacji Mitra](integrations/mitra.md) za kalendarzem nie stoi żaden serwer, więc lista jest tylko zapisem tego, kogo dotyczy wpis. Nikt nie dostaje zaproszenia i nie przychodzą żadne odpowiedzi.
 
-Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) i [Tempo](integrations/tempo.md) nie mogą przechowywać uczestników, więc ich wpisy nie mają wiersza uczestników. W [subskrypcji kalendarza](integrations/subscriptions.md) widzisz uczestników, ale nie możesz ich zmieniać, bo kalendarz jest tylko do odczytu.
+Kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) i [Tempo](integrations/tempo.md) nie mogą przechowywać uczestników, więc ich wpisy nie mają wiersza uczestników. W [subskrypcji kalendarza](integrations/subscriptions.md) widzisz uczestników, ale nie możesz ich zmieniać, bo kalendarz jest tylko do odczytu.
 
 ## Dodaj osoby
 
@@ -59,5 +59,5 @@ We wpisie zorganizowanym przez kogoś innego nie możesz dodawać, usuwać ani z
 - Jeśli wszyscy wciąż mają status oczekujący i nie dotarło żadne zaproszenie, wpis jest w kalendarzu przechowywanym w aplikacji Mitra albo jego serwer kalendarzy nie wysyła zaproszeń. Aby sprawdzić serwer, zaproś te same osoby z własnej aplikacji dostawcy.
 - Jeśli odpowiedź przyszła, ale plakietka się nie zmieniła, poczekaj na następną synchronizację aplikacji Mitra, bo odpowiedzi docierają przez serwer kalendarzy.
 - Jeśli nie da się dodać osób, wpis organizuje ktoś inny albo kalendarz jest tylko do odczytu.
-- Jeśli wpis nie ma wiersza uczestników, jego kalendarz nie może ich przechowywać, tak jak w Notion, Todoist i Tempo.
+- Jeśli wpis nie ma wiersza uczestników, jego kalendarz nie może ich przechowywać, tak jak w Notion, Todoist, TickTick i Tempo.
 - Jeśli na liście brakuje sali konferencyjnej, to celowe: sale i sprzęt to nie osoby, więc Mitra je pomija.

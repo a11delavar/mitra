@@ -1,6 +1,6 @@
 ---
 title: 연동
-description: 캘린더를 Mitra 자체에 두거나, CalDAV, Google 캘린더, Apple 캘린더, 캘린더 구독, Notion, Todoist, Tempo를 연결하세요. 동기화가 어떻게 이루어지는지도 알아보세요.
+description: 캘린더를 Mitra 자체에 두거나, CalDAV, Google 캘린더, Apple 캘린더, 캘린더 구독, Notion, Todoist, TickTick, Tempo를 연결하세요. 동기화가 어떻게 이루어지는지도 알아보세요.
 sidebar:
   label: 개요
 ---
@@ -25,6 +25,7 @@ Mitra에 캘린더를 두는 방법은 두 가지입니다. 계정 없이 서버
 | [캘린더 구독](subscriptions.md) | 공개된 `webcal://` 또는 `.ics` 피드, 읽기 전용 | 없음 |
 | [Notion](notion.md) | Notion 데이터베이스 보기의 작업 | 없음 |
 | [Todoist](todoist.md) | Todoist 프로젝트의 작업 | 없음 |
+| [TickTick](ticktick.md) | TickTick 목록의 작업 | 없음 |
 | [Tempo](tempo.md) | Jira 이슈에 기록한 근무 시간 | 없음 |
 
 제공 업체마다 저장하는 것이 다릅니다. 예를 들어 Notion 작업은 반복할 수 없고, Tempo 작업 로그에는 위치가 없습니다. Mitra는 캘린더가 저장할 수 없는 필드를 숨기므로, 입력한 내용이 다음 동기화 때 사라지지 않습니다.
@@ -38,11 +39,11 @@ Mitra에 캘린더를 두는 방법은 두 가지입니다. 계정 없이 서버
 | | Mitra가 열려 있을 때 | 아무도 열어 두지 않았을 때 |
 | --- | --- | --- |
 | CalDAV와 Apple 캘린더 | 10초마다 | 5분마다 |
-| Google 캘린더, Notion, Todoist, Tempo | 약 1분마다 | 5분마다 |
+| Google 캘린더, Notion, Todoist, TickTick, Tempo | 약 1분마다 | 5분마다 |
 | 캘린더 구독 | 15분마다 | 15분마다 |
 | Mitra 캘린더 | 동기화할 것 없음 | 동기화할 것 없음 |
 
-Google, Notion, Todoist, Tempo는 앱이 호출할 수 있는 빈도를 제한하므로 더 느립니다. Mitra를 열면 동기화할 때가 된 모든 계정이 바로 동기화되므로, 따로 누를 새로 고침 버튼이 없습니다.
+Google, Notion, Todoist, Tempo는 앱이 호출할 수 있는 빈도를 제한하고, TickTick은 무엇이 바뀌었는지 앱에 알려 주지 않으므로 더 느립니다. Mitra를 열면 동기화할 때가 된 모든 계정이 바로 동기화되므로, 따로 누를 새로 고침 버튼이 없습니다.
 
 변경 사항은 양방향으로 오갑니다. 항목을 만들거나, 편집하거나, 옮기거나, 삭제하면 Mitra가 그 항목이 속한 캘린더에 다시 씁니다. 한 계정이 실패해도 다른 계정은 영향을 받지 않으며, Mitra가 1분 뒤에 다시 시도합니다.
 

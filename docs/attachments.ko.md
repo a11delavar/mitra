@@ -39,7 +39,7 @@ description: "일정이나 작업에 파일을 추가하세요. Mitra는 파일�
 
 파일은 설명에도 넣을 수 있습니다. 파일 행에 있는 그림 또는 링크 버튼을 누르면 텍스트 끝에 추가되는데, 이미지는 그림으로, 나머지는 링크로 들어갑니다. 첨부 파일을 제거하면 이것도 함께 제거됩니다.
 
-[Google 캘린더](integrations/google.md)에서 첨부 파일은 Google Calendar에서 첨부한 Google Drive 파일입니다. Mitra는 이를 보여 주지만 추가하거나 제거할 수는 없습니다. [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [Tempo](integrations/tempo.md) 캘린더에는 첨부 파일 행이 없습니다. 첨부 파일이 있는 항목을 이런 캘린더로 옮기면 파일이 빠지며, Mitra는 옮기기 전에 이를 알려 줍니다.
+[Google 캘린더](integrations/google.md)에서 첨부 파일은 Google Calendar에서 첨부한 Google Drive 파일입니다. Mitra는 이를 보여 주지만 추가하거나 제거할 수는 없습니다. [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md), [Tempo](integrations/tempo.md) 캘린더에는 첨부 파일 행이 없습니다. 첨부 파일이 있는 항목을 이런 캘린더로 옮기면 파일이 빠지며, Mitra는 옮기기 전에 이를 알려 줍니다.
 
 > [!NOTE]
 > 다른 앱이 추가한 첨부 파일도 Mitra에 표시됩니다. 캘린더 서버가 직접 보관하는 파일도 포함되며, 이런 파일은 그 서버의 주소로 열립니다. Mitra는 알아보지 못하는 첨부 파일을 있는 그대로 두므로, Mitra에서 항목을 편집해도 다른 앱의 첨부 파일은 바뀌지 않습니다.

@@ -49,7 +49,7 @@ Ikona oka przy kalendarzu w panelu bocznym ukrywa jego dostępność razem z wyd
 
 Dostępność może zawierać każdy kalendarz, do którego możesz dodawać wpisy, w tym [kalendarze przechowywane w aplikacji Mitra](integrations/mitra.md). Nie mogą jej zawierać:
 
-- kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) i [Tempo](integrations/tempo.md), bo ich wpisy nie mogą się powtarzać;
+- kalendarze [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) i [Tempo](integrations/tempo.md), bo ich wpisy nie mogą się powtarzać;
 - kalendarze tylko do odczytu, na przykład [subskrypcje kalendarzy](integrations/subscriptions.md).
 
 Dostępność pozostaje przy swoim kalendarzu. Usunięcie kalendarza albo odłączenie konta, do którego należy, usuwa również jego dostępność.

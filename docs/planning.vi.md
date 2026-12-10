@@ -131,3 +131,4 @@ Mọi thay đổi được lưu thẳng vào lịch mà công việc thuộc v�
 - **[Máy chủ lịch](integrations/caldav.md)** cũng hỗ trợ mọi thứ. Các ứng dụng khác dùng cùng lịch sẽ thấy ngày bắt đầu và hạn chót của công việc.
 - **[Notion](integrations/notion.md)** hỗ trợ lịch trình, nhưng không hỗ trợ ràng buộc, vì cơ sở dữ liệu Notion chỉ giữ một ngày cho mỗi công việc.
 - **[Todoist](integrations/todoist.md)** hỗ trợ mọi thứ: ngày của công việc là lịch trình, thời lượng là ước tính và deadline là hạn chót. Todoist chỉ giữ deadline trên gói Pro và Business, và chỉ giữ ngày.
+- **[TickTick](integrations/ticktick.md)** hỗ trợ lịch trình, nhưng không hỗ trợ ràng buộc, vì một công việc TickTick chỉ giữ một ngày duy nhất.

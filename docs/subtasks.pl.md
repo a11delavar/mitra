@@ -43,7 +43,7 @@ Wydarzenie może zawierać zadania, które do niego prowadzą, na przykład wyja
 
 Zadanie bez podzadań i bez listy kontrolnej może mieć postęp ustawiony przez ciebie. Kliknij jego pole wyboru prawym przyciskiem myszy lub kliknij je z <kbd>Alt</kbd> i przeciągnij suwak **Postęp** w krokach co 5%. Przy 100% zadanie zmienia status na **Gotowe**. Poniżej 100% gotowe zadanie wraca do statusu **W toku**, a przy 0% do statusu **Do zrobienia**. **✕** obok wartości ją czyści.
 
-Kalendarz musi umieć przechowywać postęp: potrafią to [serwery kalendarzy](integrations/caldav.md), [Kalendarz Apple](integrations/apple.md) i [kalendarze przechowywane w aplikacji Mitra](integrations/mitra.md). Kalendarz Google, Notion, Todoist i Tempo tego nie potrafią, więc ich zadania nie mają suwaka **Postęp**.
+Kalendarz musi umieć przechowywać postęp: potrafią to [serwery kalendarzy](integrations/caldav.md), [Kalendarz Apple](integrations/apple.md) i [kalendarze przechowywane w aplikacji Mitra](integrations/mitra.md). Kalendarz Google, Notion, Todoist, TickTick i Tempo tego nie potrafią, więc ich zadania nie mają suwaka **Postęp**.
 
 ## Zakończ całe drzewo zadań
 
@@ -64,5 +64,6 @@ Powiązanie jest zapisywane razem z podzadaniem, w kalendarzu tego wpisu. [Serwe
 
 - W [Notion](integrations/notion.md) powiązanie z zadaniem z tej samej bazy danych trafia do odpowiedniej właściwości typu Relation, na przykład „Parent task”. Powiązania z czymkolwiek innym Mitra przechowuje sama.
 - W [Todoist](integrations/todoist.md) zadanie nadrzędne, które jest zadaniem z tego samego konta Todoist, zapisuje się też w Todoist, a podzadanie trafia wtedy do projektu swojego zadania nadrzędnego. Powiązania z czymkolwiek innym Mitra przechowuje sama.
+- W [TickTick](integrations/ticktick.md) zadanie nadrzędne, które jest zadaniem z tego samego konta TickTick, zapisuje się też w TickTick. Powiązania z czymkolwiek innym Mitra przechowuje sama.
 - [Kalendarz Google](integrations/google.md) usuwa powiązania, więc wpisowi w kalendarzu Google nie można przypisać zadania nadrzędnego. Wpisy w innych kalendarzach mogą się jednak do niego odwoływać.
 - [Subskrypcje kalendarzy](integrations/subscriptions.md) są tylko do odczytu, a [Tempo](integrations/tempo.md) nie obsługuje powiązań.

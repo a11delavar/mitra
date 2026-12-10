@@ -18,7 +18,7 @@ Các gợi ý ưu tiên những nơi gần bạn. Lần đầu bạn nhấp vào
 
 Photon gọi tên các nơi bằng tiếng Anh, tiếng Đức hoặc tiếng Pháp khi Mitra được đặt sang một trong các ngôn ngữ đó, và bằng ngôn ngữ địa phương trong các trường hợp còn lại.
 
-Các lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) và [Tempo](integrations/tempo.md) không có địa điểm, nên các mục của chúng không có ô địa điểm.
+Các lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) và [Tempo](integrations/tempo.md) không có địa điểm, nên các mục của chúng không có ô địa điểm.
 
 ## Quyền riêng tư
 

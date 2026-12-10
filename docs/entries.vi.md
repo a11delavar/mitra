@@ -46,7 +46,7 @@ Không thể đổi loại của mục lặp lại, hoặc trong lịch chỉ ch
 
 **Xóa** xóa mục. Khi trình chỉnh sửa đang mở, <kbd>Delete</kbd> hoặc <kbd>Backspace</kbd> cũng làm được việc đó, miễn là bạn không đang gõ trong một ô. Nếu mục lặp lại hoặc có công việc con, Mitra sẽ hỏi bạn muốn xóa những mục nào.
 
-Một mục từ Notion, Todoist hoặc Tempo còn có **Mở trong Notion**, **Mở trong Todoist** hoặc **Mở trong Jira**, để mở nó ở nơi nó đến từ đó.
+Một mục từ Notion, Todoist, TickTick hoặc Tempo còn có **Mở trong Notion**, **Mở trong Todoist**, **Mở trong TickTick** hoặc **Mở trong Jira**, để mở nó ở nơi nó đến từ đó.
 
 ## Tiêu đề và thời gian
 

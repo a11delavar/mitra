@@ -1,0 +1,2138 @@
+{
+	"minted": {
+		"id": [],
+		"token": [
+			"1a3119i93s771n64419a5x05",
+			"2c5482z96v798r95346c6h4s",
+			"5v8504t96f555u1r66421575",
+			"3e2535ve6q66dmuy5x18a768",
+			"bf5iwdx0",
+			"1p3307k35w233v2c298772er",
+			"d5on9q3s",
+			"7a8081j82e967t55948k6s88",
+			"1r299h4t",
+			"3b6045u61h151i83ng825606",
+			"zaoijx19",
+			"4f3221k42l777r8l41122452",
+			"qhohgi1q",
+			"2d4446cq8p84djhm3y81z8v0",
+			"2m1100fc5r92otwx6z13q1o8",
+			"7f1807ir2a87ejnk1z32o5km",
+			"jab4g2di",
+			"4t1189sc5j508v47831a2xy6",
+			"3c8818zl7e83221178n15yqp",
+			"vh0pn4t5",
+			"d4l03tcv",
+			"fwktzpgc",
+			"8nw5xsr6",
+			"sbfitpnr",
+			"wyxbdueq",
+			"rr6zankn",
+			"93s4jetn",
+			"0a3499556p16633205y212g2",
+			"cmfgghhb",
+			"ims6pu2m",
+			"3tk7w8pz",
+			"9wn78rm8",
+			"9m1583fn5m11592023p62l34",
+			"hcjodzqo",
+			"2a41285h7w813a09634l6498",
+			"rkp4i20m",
+			"5o8204076l619v1t01773402",
+			"z2irk26b",
+			"9q8673595t92375522c15cq5",
+			"3p4ovzlx",
+			"bihxzitx",
+			"04xfo3if",
+			"x2nkzdjr",
+			"2o4haa6k",
+			"ery9wm6g",
+			"6q7027m73t52ncnu2k55usyh",
+			"ka6zs5fz",
+			"zkbc685u",
+			"2vlhdzc8",
+			"482687190",
+			"4h3044z15l50htzt5r98mcc3",
+			"e5vtpuh4",
+			"9v27yqo3",
+			"4d0339x75t60606520i62w54",
+			"y98iag5y",
+			"qemdk1gn",
+			"8q4367b58n474q02666z4961",
+			"2ftasuig",
+			"e1np1fwj",
+			"env1aup6",
+			"tfxata9h",
+			"xn1jid3i",
+			"3i5515553y091l8q71965092",
+			"0kiylfq9"
+		],
+		"time": [
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:18.466+0000",
+			"2026-12-08T19:05:17.174+0000",
+			"2026-12-08T19:05:18.470+0000",
+			"2026-12-08T19:05:18.459+0000",
+			"2026-12-08T19:06:25.546+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:06:36.548+0000",
+			"2026-12-08T19:05:17.174+0000",
+			"2026-12-08T19:06:48.685+0000",
+			"2026-12-08T19:06:48.685+0000",
+			"2026-12-08T19:06:25.546+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:06:36.548+0000",
+			"2026-12-08T19:05:17.174+0000",
+			"2026-12-08T19:06:48.685+0000",
+			"2026-12-08T19:06:48.685+0000",
+			"2026-12-08T19:06:25.546+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:06:36.548+0000",
+			"2026-12-08T19:05:17.174+0000",
+			"2026-12-08T19:06:25.546+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:06:36.548+0000",
+			"2026-12-08T19:05:17.174+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:06:32.855+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:06:32.855+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:06:36.552+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:06:36.552+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:07:00.757+0000",
+			"2026-12-08T19:07:00.762+0000",
+			"2026-12-08T19:06:59.554+0000",
+			"2026-12-08T19:07:00.757+0000",
+			"2026-12-08T19:07:00.762+0000",
+			"2026-12-08T19:06:59.554+0000",
+			"2026-12-08T19:07:04.384+0000",
+			"2026-12-08T19:07:04.384+0000",
+			"2026-12-08T19:07:04.384+0000",
+			"2026-12-08T19:07:04.384+0000",
+			"2026-12-08T19:06:12.293+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:12.293+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:12.293+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:12.293+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:06:25.546+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:06:25.546+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:06:40.164+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:06:47.475+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:06:40.164+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:06:47.475+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:06:40.164+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:06:40.164+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:17.174+0000",
+			"2026-12-08T19:05:17.174+0000",
+			"2026-12-08T19:05:18.470+0000",
+			"2026-12-08T19:05:18.459+0000",
+			"2026-12-08T19:05:19.677+0000",
+			"2026-12-08T19:05:19.677+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:05:22.130+0000",
+			"2026-12-08T19:05:23.361+0000",
+			"2026-12-08T19:05:23.361+0000",
+			"2026-12-08T19:05:24.564+0000",
+			"2026-12-08T19:05:24.564+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:05:50.105+0000",
+			"2026-12-08T19:06:48.685+0000",
+			"2026-12-08T19:06:48.685+0000",
+			"2026-12-08T19:06:59.554+0000",
+			"2026-12-08T19:06:59.554+0000",
+			"2026-12-08T19:07:04.384+0000",
+			"2026-12-08T19:07:04.384+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:14.611+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:06:32.855+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:06:36.552+0000",
+			"2026-12-08T19:05:15.889+0000",
+			"2026-12-08T19:05:27.042+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:09.781+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:05:10.993+0000",
+			"2026-12-08T19:06:12.293+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:06:19.519+0000",
+			"2026-12-08T19:06:12.300+0000",
+			"2026-12-08T19:05:12.204+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:25.783+0000",
+			"2026-12-08T19:05:25.785+0000",
+			"2026-12-08T19:05:19.677+0000",
+			"2026-12-08T19:06:45.026+0000",
+			"2026-12-08T19:06:45.046+0000",
+			"2026-12-08T19:05:18.459+0000",
+			"2026-12-08T19:06:25.540+0000",
+			"2026-12-08T19:06:25.540+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:07:00.757+0000",
+			"2026-12-08T19:07:00.762+0000",
+			"2026-12-08T19:06:59.554+0000",
+			"2026-12-08T19:06:45.026+0000",
+			"2026-12-08T19:06:45.046+0000",
+			"2026-12-08T19:05:18.459+0000",
+			"2026-12-08T19:06:25.540+0000",
+			"2026-12-08T19:06:25.540+0000",
+			"2026-12-08T19:05:13.402+0000",
+			"2026-12-08T19:05:27.042+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:27.042+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:27.042+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:05:20.883+0000",
+			"2026-12-08T19:06:40.164+0000",
+			"2026-12-08T19:06:47.475+0000"
+		]
+	},
+	"exchanges": [
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/preference",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"timeZone\":\"Europe/Berlin\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/preference",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"timeZone\":\"Europe/Berlin\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/preference",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"timeZone\":\"Europe/Berlin\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:2}\",\"name\":\"Mitra Notes\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"NOTE\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:2}\",\"name\":\"Mitra Notes\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"NOTE\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:2}\",\"name\":\"Mitra Notes\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"NOTE\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},{\"id\":\"{token:2}\",\"name\":\"Mitra Notes\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"NOTE\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"kind\":\"TASK\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"name\":\"Mitra Errands\",\"kind\":\"TASK\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"name\":\"Mitra Notes\",\"kind\":\"NOTE\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:2}\",\"name\":\"Mitra Notes\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"NOTE\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/{token:0}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"reminders\":[\"TRIGGER:PT0S\",\"TRIGGER:-PT15M\"],\"status\":0,\"tags\":[],\"etag\":\"{token:4}\",\"etimestamp\":1796756714612,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:0}\",\"createdTime\":\"{time:1}\"},{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:6}\",\"etimestamp\":1796756712206,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:2}\",\"createdTime\":\"{time:3}\"},{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T15:00:00.000+0000\",\"dueDate\":\"2026-11-03T15:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:8}\",\"etimestamp\":1796756710996,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:4}\",\"createdTime\":\"{time:5}\"},{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"tags\":[],\"etag\":\"{token:10}\",\"etimestamp\":1796756713403,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:6}\",\"createdTime\":\"{time:7}\"},{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay rent\",\"startDate\":\"2026-11-01T23:00:00.000+0000\",\"dueDate\":\"2026-11-01T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:12}\",\"etimestamp\":1796756709784,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:8}\",\"createdTime\":\"{time:9}\"},{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":0,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"tags\":[],\"etag\":\"{token:16}\",\"etimestamp\":1796756715896,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:10}\",\"createdTime\":\"{time:11}\"},{\"id\":\"{token:17}\",\"projectId\":\"{token:0}\",\"sortOrder\":-7696581394432,\"title\":\"Paint the hallway\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"childIds\":[\"{token:18}\"],\"etag\":\"{token:19}\",\"etimestamp\":1796756718466,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:12}\",\"createdTime\":\"{time:13}\"},{\"id\":\"{token:18}\",\"projectId\":\"{token:0}\",\"sortOrder\":-8796093022208,\"title\":\"Pick a color\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"parentId\":\"{token:17}\",\"etag\":\"{token:20}\",\"etimestamp\":1796756718470,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:14}\",\"createdTime\":\"{time:15}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-12-14T08:00:00.000+0000\",\"dueDate\":\"2026-12-14T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"progress\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:21}\",\"etimestamp\":1796756785549,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:16}\",\"createdTime\":\"{time:17}\"},{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup, moved\",\"startDate\":\"2026-11-04T15:00:00.000+0000\",\"dueDate\":\"2026-11-04T15:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:18}\",\"status\":0,\"etag\":\"{token:22}\",\"etimestamp\":1796756803814,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:19}\",\"createdTime\":\"{time:20}\"},{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T23:00:00.000+0000\",\"dueDate\":\"2026-11-03T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:23}\",\"etimestamp\":1796756761385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:21}\",\"createdTime\":\"{time:22}\"},{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Madrid\",\"isAllDay\":false,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:24}\",\"etimestamp\":1796756757611,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:23}\",\"createdTime\":\"{time:24}\"},{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:25}\",\"etimestamp\":1796756765029,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:25}\",\"createdTime\":\"{time:26}\"},{\"id\":\"{token:17}\",\"projectId\":\"{token:0}\",\"sortOrder\":-7696581394432,\"title\":\"Paint the hallway\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"childIds\":[\"{token:18}\"],\"etag\":\"{token:26}\",\"etimestamp\":1796756796548,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:27}\",\"createdTime\":\"{time:28}\"},{\"id\":\"{token:27}\",\"projectId\":\"{token:0}\",\"sortOrder\":-14293651161088,\"title\":\"Call the bank\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:28}\",\"etimestamp\":1796756808687,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:29}\",\"createdTime\":\"{time:30}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-12-14T08:00:00.000+0000\",\"dueDate\":\"2026-12-14T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"progress\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:21}\",\"etimestamp\":1796756785549,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:31}\",\"createdTime\":\"{time:32}\"},{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup, moved\",\"startDate\":\"2026-11-04T15:00:00.000+0000\",\"dueDate\":\"2026-11-04T15:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:33}\",\"status\":0,\"etag\":\"{token:22}\",\"etimestamp\":1796756803814,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:34}\",\"createdTime\":\"{time:35}\"},{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T23:00:00.000+0000\",\"dueDate\":\"2026-11-03T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:23}\",\"etimestamp\":1796756761385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:36}\",\"createdTime\":\"{time:37}\"},{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Madrid\",\"isAllDay\":false,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:24}\",\"etimestamp\":1796756757611,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:38}\",\"createdTime\":\"{time:39}\"},{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:25}\",\"etimestamp\":1796756765029,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:40}\",\"createdTime\":\"{time:41}\"},{\"id\":\"{token:17}\",\"projectId\":\"{token:0}\",\"sortOrder\":-7696581394432,\"title\":\"Paint the hallway\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"childIds\":[\"{token:18}\"],\"etag\":\"{token:26}\",\"etimestamp\":1796756796548,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:42}\",\"createdTime\":\"{time:43}\"},{\"id\":\"{token:27}\",\"projectId\":\"{token:0}\",\"sortOrder\":-14293651161088,\"title\":\"Call the bank\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:28}\",\"etimestamp\":1796756808687,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:44}\",\"createdTime\":\"{time:45}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-12-14T08:00:00.000+0000\",\"dueDate\":\"2026-12-14T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"progress\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:21}\",\"etimestamp\":1796756785549,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:46}\",\"createdTime\":\"{time:47}\"},{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup, moved\",\"startDate\":\"2026-11-04T15:00:00.000+0000\",\"dueDate\":\"2026-11-04T15:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:48}\",\"status\":0,\"etag\":\"{token:22}\",\"etimestamp\":1796756803814,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:49}\",\"createdTime\":\"{time:50}\"},{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T23:00:00.000+0000\",\"dueDate\":\"2026-11-03T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:23}\",\"etimestamp\":1796756761385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:51}\",\"createdTime\":\"{time:52}\"},{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Madrid\",\"isAllDay\":false,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:24}\",\"etimestamp\":1796756757611,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:53}\",\"createdTime\":\"{time:54}\"},{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:25}\",\"etimestamp\":1796756765029,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:55}\",\"createdTime\":\"{time:56}\"},{\"id\":\"{token:17}\",\"projectId\":\"{token:0}\",\"sortOrder\":-7696581394432,\"title\":\"Paint the hallway\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"childIds\":[\"{token:18}\"],\"etag\":\"{token:26}\",\"etimestamp\":1796756796548,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:57}\",\"createdTime\":\"{time:58}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:0}\",\"name\":\"Mitra Home\",\"color\":\"#F18181\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-12-14T08:00:00.000+0000\",\"dueDate\":\"2026-12-14T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"progress\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:21}\",\"etimestamp\":1796756785549,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:59}\",\"createdTime\":\"{time:60}\"},{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup, moved\",\"startDate\":\"2026-11-04T15:00:00.000+0000\",\"dueDate\":\"2026-11-04T15:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:61}\",\"status\":0,\"etag\":\"{token:22}\",\"etimestamp\":1796756803814,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:62}\",\"createdTime\":\"{time:63}\"},{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T23:00:00.000+0000\",\"dueDate\":\"2026-11-03T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:23}\",\"etimestamp\":1796756761385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:64}\",\"createdTime\":\"{time:65}\"},{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Madrid\",\"isAllDay\":false,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:24}\",\"etimestamp\":1796756757611,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:66}\",\"createdTime\":\"{time:67}\"},{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:25}\",\"etimestamp\":1796756765029,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:68}\",\"createdTime\":\"{time:69}\"},{\"id\":\"{token:17}\",\"projectId\":\"{token:0}\",\"sortOrder\":-7696581394432,\"title\":\"Paint the hallway\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"childIds\":[\"{token:18}\"],\"etag\":\"{token:26}\",\"etimestamp\":1796756796548,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:70}\",\"createdTime\":\"{time:71}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/members",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"username\":\"{email}\",\"displayName\":\"{email}\",\"self\":true}]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/members",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"username\":\"{email}\",\"displayName\":\"{email}\",\"self\":true}]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/members",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"username\":\"{email}\",\"displayName\":\"{email}\",\"self\":true}]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:3}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:25}\",\"etimestamp\":1796756765029,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:72}\",\"createdTime\":\"{time:73}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:3}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:25}\",\"etimestamp\":1796756765029,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:74}\",\"createdTime\":\"{time:75}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:13}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:29}\",\"etimestamp\":1796756789184,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:76}\",\"createdTime\":\"{time:77}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:13}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:29}\",\"etimestamp\":1796756789184,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:78}\",\"createdTime\":\"{time:79}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:13}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"parentId\":\"{token:17}\",\"etag\":\"{token:30}\",\"etimestamp\":1796756792855,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:80}\",\"createdTime\":\"{time:81}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:13}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"parentId\":\"{token:17}\",\"etag\":\"{token:30}\",\"etimestamp\":1796756792855,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:82}\",\"createdTime\":\"{time:83}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:13}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:31}\",\"etimestamp\":1796756796552,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:84}\",\"createdTime\":\"{time:85}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:13}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:31}\",\"etimestamp\":1796756796552,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:86}\",\"createdTime\":\"{time:87}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project/{token:0}/task/{token:18}/complete",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/{token:0}/task/{token:32}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project/{token:0}/task/{token:32}/complete",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:11}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-01T23:00:00.000+0000\",\"dueDate\":\"2026-11-01T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:33}\",\"etimestamp\":1796756753806,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:88}\",\"createdTime\":\"{time:89}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:11}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-01T23:00:00.000+0000\",\"dueDate\":\"2026-11-01T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:33}\",\"etimestamp\":1796756753806,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:90}\",\"createdTime\":\"{time:91}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:11}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Madrid\",\"isAllDay\":false,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:24}\",\"etimestamp\":1796756757611,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:92}\",\"createdTime\":\"{time:93}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:11}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Madrid\",\"isAllDay\":false,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:24}\",\"etimestamp\":1796756757611,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:94}\",\"createdTime\":\"{time:95}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:34}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:34}\",\"projectId\":\"{token:0}\",\"sortOrder\":-12094627905536,\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:35}\",\"etimestamp\":1796756750108,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:96}\",\"createdTime\":\"{time:97}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:34}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:34}\",\"projectId\":\"{token:0}\",\"sortOrder\":-12094627905536,\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:35}\",\"etimestamp\":1796756750108,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:98}\",\"createdTime\":\"{time:99}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:7}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T23:00:00.000+0000\",\"dueDate\":\"2026-11-03T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:23}\",\"etimestamp\":1796756761385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:100}\",\"createdTime\":\"{time:101}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:7}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T23:00:00.000+0000\",\"dueDate\":\"2026-11-03T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:23}\",\"etimestamp\":1796756761385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:102}\",\"createdTime\":\"{time:103}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/{token:0}/task/{token:27}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/{token:0}/task/{token:27}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:36}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:36}\",\"projectId\":\"{token:0}\",\"sortOrder\":-15393162788864,\"title\":\"Return the books\",\"content\":\"\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:104}\",\"status\":2,\"etag\":\"{token:37}\",\"etimestamp\":1796756820762,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:105}\",\"createdTime\":\"{time:106}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:36}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:36}\",\"projectId\":\"{token:0}\",\"sortOrder\":-15393162788864,\"title\":\"Return the books\",\"content\":\"\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:107}\",\"status\":2,\"etag\":\"{token:37}\",\"etimestamp\":1796756820762,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:108}\",\"createdTime\":\"{time:109}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project/{token:0}/task/{token:36}/complete",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/{token:0}/task/{token:38}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:38}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:38}\",\"projectId\":\"{token:0}\",\"sortOrder\":-16492674416640,\"title\":\"Retro\",\"content\":\"\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:39}\",\"etimestamp\":1796756824385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:110}\",\"createdTime\":\"{time:111}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:38}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:38}\",\"projectId\":\"{token:0}\",\"sortOrder\":-16492674416640,\"title\":\"Retro\",\"content\":\"\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:39}\",\"etimestamp\":1796756824385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:112}\",\"createdTime\":\"{time:113}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:5}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:114}\",\"status\":2,\"etag\":\"{token:40}\",\"etimestamp\":1796756772300,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:115}\",\"createdTime\":\"{time:116}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:5}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:117}\",\"status\":2,\"etag\":\"{token:40}\",\"etimestamp\":1796756772300,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:118}\",\"createdTime\":\"{time:119}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:5}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:120}\",\"status\":0,\"etag\":\"{token:41}\",\"etimestamp\":1796756775916,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:121}\",\"createdTime\":\"{time:122}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:5}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:123}\",\"status\":0,\"etag\":\"{token:41}\",\"etimestamp\":1796756775916,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:124}\",\"createdTime\":\"{time:125}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:5}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:126}\",\"status\":-1,\"etag\":\"{token:42}\",\"etimestamp\":1796756779520,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:127}\",\"createdTime\":\"{time:128}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:5}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:129}\",\"status\":-1,\"etag\":\"{token:42}\",\"etimestamp\":1796756779520,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:130}\",\"createdTime\":\"{time:131}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:5}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:132}\",\"status\":0,\"etag\":\"{token:43}\",\"etimestamp\":1796756783115,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:133}\",\"createdTime\":\"{time:134}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project/{token:0}/task/{token:5}/complete",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:9}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-11-03T08:00:00.000+0000\",\"dueDate\":\"2026-11-03T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:44}\",\"etimestamp\":1796756768668,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:135}\",\"createdTime\":\"{time:136}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:9}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-11-03T08:00:00.000+0000\",\"dueDate\":\"2026-11-03T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:44}\",\"etimestamp\":1796756768668,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:137}\",\"createdTime\":\"{time:138}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:9}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-12-14T08:00:00.000+0000\",\"dueDate\":\"2026-12-14T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"progress\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:21}\",\"etimestamp\":1796756785549,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:139}\",\"createdTime\":\"{time:140}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:0}/task/{token:9}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-12-14T08:00:00.000+0000\",\"dueDate\":\"2026-12-14T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"progress\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:21}\",\"etimestamp\":1796756785549,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:141}\",\"createdTime\":\"{time:142}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/project/{token:0}/task/{token:9}/complete",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/{token:1}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:1}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:45}\",\"projectId\":\"{token:1}\",\"sortOrder\":-1099511627776,\"title\":\"Fetch the parcel\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:46}\",\"etimestamp\":1796756722133,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:143}\",\"createdTime\":\"{time:144}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:1}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:34}\",\"projectId\":\"{token:1}\",\"sortOrder\":-12094627905536,\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:47}\",\"etimestamp\":1796756800164,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:145}\",\"createdTime\":\"{time:146}\"},{\"id\":\"{token:13}\",\"projectId\":\"{token:1}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:48}\",\"etimestamp\":1796756807475,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:147}\",\"createdTime\":\"{time:148}\"},{\"id\":\"{token:45}\",\"projectId\":\"{token:1}\",\"sortOrder\":-1099511627776,\"title\":\"Fetch the parcel\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:46}\",\"etimestamp\":1796756722133,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:149}\",\"createdTime\":\"{time:150}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:1}/data",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"project\":{\"id\":\"{token:1}\",\"name\":\"Mitra Errands\",\"sortOrder\":0,\"viewMode\":\"list\",\"kind\":\"TASK\"},\"tasks\":[{\"id\":\"{token:34}\",\"projectId\":\"{token:1}\",\"sortOrder\":-12094627905536,\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:47}\",\"etimestamp\":1796756800164,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:151}\",\"createdTime\":\"{time:152}\"},{\"id\":\"{token:13}\",\"projectId\":\"{token:1}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:48}\",\"etimestamp\":1796756807475,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:153}\",\"createdTime\":\"{time:154}\"},{\"id\":\"{token:45}\",\"projectId\":\"{token:1}\",\"sortOrder\":-1099511627776,\"title\":\"Fetch the parcel\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:46}\",\"etimestamp\":1796756722133,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:155}\",\"createdTime\":\"{time:156}\"}],\"columns\":[]}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:1}/task/{token:34}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:34}\",\"projectId\":\"{token:1}\",\"sortOrder\":-12094627905536,\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:47}\",\"etimestamp\":1796756800164,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:157}\",\"createdTime\":\"{time:158}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/{token:1}/task/{token:34}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:34}\",\"projectId\":\"{token:1}\",\"sortOrder\":-12094627905536,\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:47}\",\"etimestamp\":1796756800164,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:159}\",\"createdTime\":\"{time:160}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/{token:2}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/group",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/group",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/group",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "GET",
+				"path": "/open/v1/project/group",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "DELETE",
+				"path": "/open/v1/project/inbox{token:49}/task/{token:50}",
+				"headers": {},
+				"body": ""
+			},
+			"response": {
+				"status": 200,
+				"headers": {},
+				"body": ""
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Pay rent\",\"isAllDay\":true,\"startDate\":\"2026-11-01T23:00:00+0000\",\"dueDate\":\"2026-11-01T23:00:00+0000\",\"timeZone\":\"Europe/Berlin\",\"priority\":5,\"tags\":[\"mitra-bills\"]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay rent\",\"startDate\":\"2026-11-01T23:00:00.000+0000\",\"dueDate\":\"2026-11-01T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:12}\",\"etimestamp\":1796756709784,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:161}\",\"createdTime\":\"{time:162}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Call the plumber\",\"isAllDay\":false,\"isFloating\":true,\"startDate\":\"2026-11-03T15:00:00+0000\",\"dueDate\":\"2026-11-03T15:00:00+0000\",\"timeZone\":\"Europe/Berlin\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T15:00:00.000+0000\",\"dueDate\":\"2026-11-03T15:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:8}\",\"etimestamp\":1796756710996,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:163}\",\"createdTime\":\"{time:164}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Standup\",\"isAllDay\":false,\"startDate\":\"2026-11-04T14:00:00+0000\",\"dueDate\":\"2026-11-04T14:00:00+0000\",\"timeZone\":\"America/New_York\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:6}\",\"etimestamp\":1796756712206,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:165}\",\"createdTime\":\"{time:166}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Water the plants\",\"isAllDay\":false,\"startDate\":\"2026-11-02T08:00:00+0000\",\"dueDate\":\"2026-11-02T08:00:00+0000\",\"timeZone\":\"Europe/Berlin\",\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"tags\":[],\"etag\":\"{token:10}\",\"etimestamp\":1796756713403,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:167}\",\"createdTime\":\"{time:168}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"See the dentist\",\"isAllDay\":false,\"startDate\":\"2026-11-06T09:00:00+0000\",\"dueDate\":\"2026-11-06T09:00:00+0000\",\"timeZone\":\"Europe/Berlin\",\"reminders\":[\"TRIGGER:PT0S\",\"TRIGGER:-PT15M\"]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"reminders\":[\"TRIGGER:PT0S\",\"TRIGGER:-PT15M\"],\"status\":0,\"tags\":[],\"etag\":\"{token:4}\",\"etimestamp\":1796756714612,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:169}\",\"createdTime\":\"{time:170}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Buy groceries\",\"kind\":\"CHECKLIST\",\"desc\":\"From the **market**\",\"items\":[{\"title\":\"Oat milk\",\"status\":0},{\"title\":\"Bread\",\"status\":1}]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":0,\"title\":\"Oat milk\",\"sortOrder\":0,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":0,\"timeZone\":\"Europe/Berlin\"}],\"tags\":[],\"etag\":\"{token:16}\",\"etimestamp\":1796756715896,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:171}\",\"createdTime\":\"{time:172}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Paint the hallway\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:17}\",\"projectId\":\"{token:0}\",\"sortOrder\":-7696581394432,\"title\":\"Paint the hallway\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:51}\",\"etimestamp\":1796756717175,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:173}\",\"createdTime\":\"{time:174}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Pick a color\",\"parentId\":\"{token:17}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:18}\",\"projectId\":\"{token:0}\",\"sortOrder\":-8796093022208,\"title\":\"Pick a color\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"parentId\":\"{token:17}\",\"etag\":\"{token:20}\",\"etimestamp\":1796756718470,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:175}\",\"createdTime\":\"{time:176}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Old chore\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:32}\",\"projectId\":\"{token:0}\",\"sortOrder\":-9895604649984,\"title\":\"Old chore\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:52}\",\"etimestamp\":1796756719679,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:177}\",\"createdTime\":\"{time:178}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Skip the gym\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:53}\",\"projectId\":\"{token:0}\",\"sortOrder\":-10995116277760,\"title\":\"Skip the gym\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:54}\",\"etimestamp\":1796756720884,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:179}\",\"createdTime\":\"{time:180}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:1}\",\"title\":\"Fetch the parcel\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:45}\",\"projectId\":\"{token:1}\",\"sortOrder\":-1099511627776,\"title\":\"Fetch the parcel\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:46}\",\"etimestamp\":1796756722133,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:181}\",\"createdTime\":\"{time:182}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"inbox\",\"title\":\"Inbox idea\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:50}\",\"projectId\":\"inbox{token:49}\",\"sortOrder\":-4398046511104,\"title\":\"Inbox idea\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:55}\",\"etimestamp\":1796756723366,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:183}\",\"createdTime\":\"{time:184}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:2}\",\"title\":\"A note\",\"content\":\"Plain text\",\"kind\":\"NOTE\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:56}\",\"projectId\":\"{token:2}\",\"sortOrder\":-1099511627776,\"title\":\"A note\",\"content\":\"Plain text\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:57}\",\"etimestamp\":1796756724566,\"kind\":\"NOTE\",\"modifiedTime\":\"{time:185}\",\"createdTime\":\"{time:186}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"isAllDay\":false,\"isFloating\":true,\"timeZone\":\"Europe/Berlin\",\"reminders\":[],\"startDate\":\"2026-11-06T09:00:00+0000\",\"dueDate\":\"2026-11-06T09:00:00+0000\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:34}\",\"projectId\":\"{token:0}\",\"sortOrder\":-12094627905536,\"title\":\"Plan the week\",\"content\":\"Look **ahead**\",\"startDate\":\"2026-11-06T09:00:00.000+0000\",\"dueDate\":\"2026-11-06T09:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":true,\"status\":0,\"tags\":[],\"etag\":\"{token:35}\",\"etimestamp\":1796756750108,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:187}\",\"createdTime\":\"{time:188}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Call the bank\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:27}\",\"projectId\":\"{token:0}\",\"sortOrder\":-14293651161088,\"title\":\"Call the bank\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:28}\",\"etimestamp\":1796756808687,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:189}\",\"createdTime\":\"{time:190}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Return the books\",\"content\":\"\",\"reminders\":[]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:36}\",\"projectId\":\"{token:0}\",\"sortOrder\":-15393162788864,\"title\":\"Return the books\",\"content\":\"\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:58}\",\"etimestamp\":1796756819555,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:191}\",\"createdTime\":\"{time:192}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectId\":\"{token:0}\",\"title\":\"Retro\",\"content\":\"\",\"reminders\":[]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:38}\",\"projectId\":\"{token:0}\",\"sortOrder\":-16492674416640,\"title\":\"Retro\",\"content\":\"\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"tags\":[],\"etag\":\"{token:39}\",\"etimestamp\":1796756824385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:193}\",\"createdTime\":\"{time:194}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:3}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"reminders\":[],\"startDate\":null,\"dueDate\":null}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:3}\",\"projectId\":\"{token:0}\",\"sortOrder\":-5497558138880,\"title\":\"See the dentist\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:25}\",\"etimestamp\":1796756765029,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:195}\",\"createdTime\":\"{time:196}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:13}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"items\":[{\"id\":\"{token:14}\",\"title\":\"Oat milk\",\"status\":1,\"sortOrder\":0},{\"id\":\"{token:15}\",\"title\":\"Bread\",\"status\":1,\"sortOrder\":1}]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:29}\",\"etimestamp\":1796756789184,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:197}\",\"createdTime\":\"{time:198}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:13}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"parentId\":\"{token:17}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"parentId\":\"{token:17}\",\"etag\":\"{token:30}\",\"etimestamp\":1796756792855,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:199}\",\"createdTime\":\"{time:200}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:13}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"parentId\":\"\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:13}\",\"projectId\":\"{token:0}\",\"sortOrder\":-6597069766656,\"title\":\"Buy groceries\",\"desc\":\"From the **market**\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"status\":0,\"items\":[{\"id\":\"{token:14}\",\"status\":1,\"title\":\"Oat milk\",\"sortOrder\":0,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"},{\"id\":\"{token:15}\",\"status\":1,\"title\":\"Bread\",\"sortOrder\":1,\"isAllDay\":false,\"timeZone\":\"Europe/Berlin\"}],\"etag\":\"{token:31}\",\"etimestamp\":1796756796552,\"kind\":\"CHECKLIST\",\"modifiedTime\":\"{time:201}\",\"createdTime\":\"{time:202}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:53}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:53}\",\"projectId\":\"{token:0}\",\"status\":-1}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:53}\",\"projectId\":\"{token:0}\",\"sortOrder\":-10995116277760,\"title\":\"Skip the gym\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:203}\",\"status\":-1,\"etag\":\"{token:59}\",\"etimestamp\":1796756727045,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:204}\",\"createdTime\":\"{time:205}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:11}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"title\":\"Pay the rent\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-01T23:00:00.000+0000\",\"dueDate\":\"2026-11-01T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:33}\",\"etimestamp\":1796756753806,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:206}\",\"createdTime\":\"{time:207}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:11}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"isAllDay\":false,\"isFloating\":false,\"startDate\":\"2026-11-02T08:00:00+0000\",\"dueDate\":\"2026-11-02T08:00:00+0000\",\"timeZone\":\"Europe/Madrid\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:11}\",\"projectId\":\"{token:0}\",\"sortOrder\":-1099511627776,\"title\":\"Pay the rent\",\"startDate\":\"2026-11-02T08:00:00.000+0000\",\"dueDate\":\"2026-11-02T08:00:00.000+0000\",\"timeZone\":\"Europe/Madrid\",\"isAllDay\":false,\"priority\":5,\"isFloating\":false,\"status\":0,\"tags\":[\"mitra-bills\"],\"etag\":\"{token:24}\",\"etimestamp\":1796756757611,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:208}\",\"createdTime\":\"{time:209}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:7}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"isAllDay\":true,\"isFloating\":false,\"startDate\":\"2026-11-03T23:00:00+0000\",\"dueDate\":\"2026-11-03T23:00:00+0000\",\"timeZone\":\"Europe/Berlin\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:7}\",\"projectId\":\"{token:0}\",\"sortOrder\":-2199023255552,\"title\":\"Call the plumber\",\"startDate\":\"2026-11-03T23:00:00.000+0000\",\"dueDate\":\"2026-11-03T23:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":true,\"priority\":0,\"isFloating\":false,\"status\":0,\"etag\":\"{token:23}\",\"etimestamp\":1796756761385,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:210}\",\"createdTime\":\"{time:211}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:5}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"status\":0}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:212}\",\"status\":0,\"etag\":\"{token:41}\",\"etimestamp\":1796756775916,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:213}\",\"createdTime\":\"{time:214}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:5}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"status\":-1}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:215}\",\"status\":-1,\"etag\":\"{token:42}\",\"etimestamp\":1796756779520,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:216}\",\"createdTime\":\"{time:217}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:5}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"status\":0}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup\",\"startDate\":\"2026-11-04T14:00:00.000+0000\",\"dueDate\":\"2026-11-04T14:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:218}\",\"status\":0,\"etag\":\"{token:43}\",\"etimestamp\":1796756783115,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:219}\",\"createdTime\":\"{time:220}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:5}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"title\":\"Standup, moved\",\"isAllDay\":false,\"startDate\":\"2026-11-04T15:00:00+0000\",\"dueDate\":\"2026-11-04T15:00:00+0000\",\"timeZone\":\"America/New_York\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:5}\",\"projectId\":\"{token:0}\",\"sortOrder\":-3298534883328,\"title\":\"Standup, moved\",\"startDate\":\"2026-11-04T15:00:00.000+0000\",\"dueDate\":\"2026-11-04T15:00:00.000+0000\",\"timeZone\":\"America/New_York\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:221}\",\"status\":0,\"etag\":\"{token:22}\",\"etimestamp\":1796756803814,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:222}\",\"createdTime\":\"{time:223}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/{token:9}",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"isAllDay\":false,\"isFloating\":false,\"startDate\":\"2026-11-03T08:00:00+0000\",\"dueDate\":\"2026-11-03T08:00:00+0000\",\"timeZone\":\"Europe/Berlin\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "{\"id\":\"{token:9}\",\"projectId\":\"{token:0}\",\"sortOrder\":-4398046511104,\"title\":\"Water the plants\",\"startDate\":\"2026-11-03T08:00:00.000+0000\",\"dueDate\":\"2026-11-03T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"repeatFlag\":\"RRULE:FREQ=WEEKLY;BYDAY=MO\",\"repeatFrom\":\"2\",\"status\":0,\"etag\":\"{token:44}\",\"etimestamp\":1796756768668,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:224}\",\"createdTime\":\"{time:225}\"}"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/completed",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:0}\"],\"startDate\":\"{now}\",\"endDate\":\"{now}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:32}\",\"projectId\":\"{token:0}\",\"sortOrder\":-9895604649984,\"title\":\"Old chore\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:226}\",\"status\":2,\"etag\":\"{token:60}\",\"etimestamp\":1796756725785,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:227}\",\"createdTime\":\"{time:228}\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/completed",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:1}\"],\"startDate\":\"{now}\",\"endDate\":\"{now}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/completed",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:0}\"],\"startDate\":\"{now}\",\"endDate\":\"{now}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:18}\",\"projectId\":\"{token:0}\",\"sortOrder\":-8796093022208,\"title\":\"Pick a color\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:229}\",\"status\":2,\"parentId\":\"{token:17}\",\"etag\":\"{token:61}\",\"etimestamp\":1796756805046,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:230}\",\"createdTime\":\"{time:231}\"},{\"id\":\"{token:62}\",\"projectId\":\"{token:0}\",\"sortOrder\":-13194139533312,\"title\":\"Water the plants\",\"startDate\":\"2026-11-03T08:00:00.000+0000\",\"dueDate\":\"2026-11-03T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:232}\",\"status\":2,\"etag\":\"{token:63}\",\"etimestamp\":1796756785540,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:233}\",\"createdTime\":\"{time:234}\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/completed",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:1}\"],\"startDate\":\"{now}\",\"endDate\":\"{now}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/completed",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:0}\"],\"startDate\":\"{now}\",\"endDate\":\"{now}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:36}\",\"projectId\":\"{token:0}\",\"sortOrder\":-15393162788864,\"title\":\"Return the books\",\"content\":\"\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:235}\",\"status\":2,\"etag\":\"{token:37}\",\"etimestamp\":1796756820762,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:236}\",\"createdTime\":\"{time:237}\"},{\"id\":\"{token:18}\",\"projectId\":\"{token:0}\",\"sortOrder\":-8796093022208,\"title\":\"Pick a color\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:238}\",\"status\":2,\"parentId\":\"{token:17}\",\"etag\":\"{token:61}\",\"etimestamp\":1796756805046,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:239}\",\"createdTime\":\"{time:240}\"},{\"id\":\"{token:62}\",\"projectId\":\"{token:0}\",\"sortOrder\":-13194139533312,\"title\":\"Water the plants\",\"startDate\":\"2026-11-03T08:00:00.000+0000\",\"dueDate\":\"2026-11-03T08:00:00.000+0000\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:241}\",\"status\":2,\"etag\":\"{token:63}\",\"etimestamp\":1796756785540,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:242}\",\"createdTime\":\"{time:243}\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/completed",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:1}\"],\"startDate\":\"{now}\",\"endDate\":\"{now}\"}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/filter",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:0}\"],\"status\":[-1]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:53}\",\"projectId\":\"{token:0}\",\"sortOrder\":-10995116277760,\"title\":\"Skip the gym\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:244}\",\"status\":-1,\"etag\":\"{token:59}\",\"etimestamp\":1796756727045,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:245}\",\"createdTime\":\"{time:246}\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/filter",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:1}\"],\"status\":[-1]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/filter",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:0}\"],\"status\":[-1]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:53}\",\"projectId\":\"{token:0}\",\"sortOrder\":-10995116277760,\"title\":\"Skip the gym\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:247}\",\"status\":-1,\"etag\":\"{token:59}\",\"etimestamp\":1796756727045,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:248}\",\"createdTime\":\"{time:249}\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/filter",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:1}\"],\"status\":[-1]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/filter",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:0}\"],\"status\":[-1]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:53}\",\"projectId\":\"{token:0}\",\"sortOrder\":-10995116277760,\"title\":\"Skip the gym\",\"timeZone\":\"Europe/Berlin\",\"isAllDay\":false,\"priority\":0,\"isFloating\":false,\"completedTime\":\"{time:250}\",\"status\":-1,\"etag\":\"{token:59}\",\"etimestamp\":1796756727045,\"kind\":\"TEXT\",\"modifiedTime\":\"{time:251}\",\"createdTime\":\"{time:252}\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/filter",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "{\"projectIds\":[\"{token:1}\"],\"status\":[-1]}"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/move",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "[{\"fromProjectId\":\"{token:0}\",\"toProjectId\":\"{token:1}\",\"taskId\":\"{token:34}\"}]"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:34}\",\"isAllDay\":false,\"isFloating\":false,\"etag\":\"{token:47}\",\"etimestamp\":1796756800164,\"modifiedTime\":\"{time:253}\"}]"
+			}
+		},
+		{
+			"request": {
+				"method": "POST",
+				"path": "/open/v1/task/move",
+				"headers": {
+					"content-type": "application/json"
+				},
+				"body": "[{\"fromProjectId\":\"{token:0}\",\"toProjectId\":\"{token:1}\",\"taskId\":\"{token:13}\"}]"
+			},
+			"response": {
+				"status": 200,
+				"headers": {
+					"content-type": "application/json;charset=UTF-8"
+				},
+				"body": "[{\"id\":\"{token:13}\",\"isAllDay\":false,\"isFloating\":false,\"etag\":\"{token:48}\",\"etimestamp\":1796756807475,\"modifiedTime\":\"{time:254}\"}]"
+			}
+		}
+	]
+}

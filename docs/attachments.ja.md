@@ -39,7 +39,7 @@ description: "予定やタスクにファイルを追加できます。Mitra は
 
 ファイルは説明文にも現れます: その行にある画像ボタンやリンクボタンで、テキストの末尾に追加されます。画像は画像として、それ以外はリンクとして挿入されます。添付ファイルを外すと、それも消えます。
 
-[Google カレンダー](integrations/google.md)では、添付ファイルは Google カレンダー側で添付された Google ドライブのファイルです。Mitra はそれを表示しますが、追加も削除もできません。[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[Tempo](integrations/tempo.md) のカレンダーには添付ファイルの行がありません。添付ファイル付きの項目をこれらへ移すとファイルは失われますが、移動の前に Mitra が知らせます。
+[Google カレンダー](integrations/google.md)では、添付ファイルは Google カレンダー側で添付された Google ドライブのファイルです。Mitra はそれを表示しますが、追加も削除もできません。[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[TickTick](integrations/ticktick.md)、[Tempo](integrations/tempo.md) のカレンダーには添付ファイルの行がありません。添付ファイル付きの項目をこれらへ移すとファイルは失われますが、移動の前に Mitra が知らせます。
 
 > [!NOTE]
 > 他のアプリが追加した添付ファイルも Mitra に表示されます。カレンダーサーバー自身が保管しているファイルも含まれ、その場合はそのサーバー自身のアドレスで開きます。Mitra は認識できない添付ファイルをそのままにしておくので、Mitra で項目を編集しても他のアプリの添付ファイルが変わることはありません。

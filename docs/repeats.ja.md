@@ -67,8 +67,8 @@ description: "項目を繰り返しに設定し、1 回だけまたはシリー�
 
 ## 繰り返しに対応するカレンダー
 
-[Mitra に保存されるカレンダー](integrations/mitra.md)と、Google・Apple を含む[カレンダーサーバー](integrations/caldav.md)には、繰り返しの項目を保存できます。[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[Tempo](integrations/tempo.md) のカレンダーには保存できないため、それらのエディターには **繰り返し** の行がなく、シリーズのエディターでもカレンダーの候補に出ません。Todoist で繰り返すタスクは次の日付に表示されます。完了にすると Todoist と同じようにその次の日付へ進み、ルールの変更は Todoist 側で行います。
+[Mitra に保存されるカレンダー](integrations/mitra.md)と、Google・Apple を含む[カレンダーサーバー](integrations/caldav.md)には、繰り返しの項目を保存できます。[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[TickTick](integrations/ticktick.md)、[Tempo](integrations/tempo.md) のカレンダーには保存できないため、それらのエディターには **繰り返し** の行がなく、シリーズのエディターでもカレンダーの候補に出ません。Todoist や TickTick で繰り返すタスクは次の日付に表示されます。完了にすると Todoist や TickTick と同じようにその次の日付へ進み、ルールの変更はそれぞれのアプリ側で行います。
 
 カレンダーの[すべての項目を](calendars.md#move-or-copy-every-entry-to-another-calendar)繰り返しに対応しないカレンダーへ移動するとき、Mitra は繰り返しの項目をどうするか尋ねます。**ここに残す** はその場に残します。**単一の項目に平坦化** は、これから 1 年分の各回を、繰り返さない独立した項目として書き出します。
 
-[対応可能時間](availability.md)も繰り返しの項目で、初期設定は毎週です。同じ理由で、Notion・Todoist・Tempo のカレンダーには置けません。
+[対応可能時間](availability.md)も繰り返しの項目で、初期設定は毎週です。同じ理由で、Notion・Todoist・TickTick・Tempo のカレンダーには置けません。

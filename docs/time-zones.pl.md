@@ -41,6 +41,7 @@ Wybranie strefy dla takiego wpisu przypisuje mu tę strefę i zachowuje jego god
 - **Kalendarze przechowywane w aplikacji Mitra**, [serwery kalendarzy](integrations/caldav.md) i [Kalendarz Google](integrations/google.md) zachowują strefę czasową każdego wpisu, a inne aplikacje ją widzą. Kalendarze Mitra i serwery kalendarzy przechowują też godziny, które są wszędzie takie same. Kalendarz Google tego nie potrafi, więc przeniesienie tam takiego wpisu przypisuje mu stałą strefę.
 - **[Notion](integrations/notion.md)** nie ma stref czasowych. Godziny wyświetlają się w twojej strefie, a edytor nie ma wiersza strefy czasowej.
 - **[Todoist](integrations/todoist.md)** zachowuje strefę czasową każdego zadania, a godziny, które Todoist nazywa pływającymi, pozostają [wszędzie takie same](#same-time-everywhere).
+- **[TickTick](integrations/ticktick.md)** zachowuje strefę czasową każdego zadania, a godziny, które TickTick nazywa pływającymi, pozostają [wszędzie takie same](#same-time-everywhere).
 - **[Tempo](integrations/tempo.md)** odczytuje wpisy z dziennika pracy w strefie czasowej ustawionej w twoim profilu Jira, a edytor również nie ma wiersza strefy czasowej.
 - **[Subskrypcje](integrations/subscriptions.md)** są tylko do odczytu: widzisz strefę wpisu i możesz przełączać się między oboma czasami, ale nie możesz jej zmienić.
 

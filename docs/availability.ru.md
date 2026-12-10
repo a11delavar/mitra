@@ -49,7 +49,7 @@ description: Отмечайте в нужном календаре время, �
 
 Доступность может быть в любом календаре, в который можно добавлять записи, включая календари [Mitra](integrations/mitra.md). Исключения:
 
-- Календари [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) и [Tempo](integrations/tempo.md), поскольку их записи не могут повторяться.
+- Календари [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) и [Tempo](integrations/tempo.md), поскольку их записи не могут повторяться.
 - Календари только для чтения, например [подписки на календари](integrations/subscriptions.md).
 
 Доступность остаётся со своим календарём. При удалении календаря или отключении аккаунта, к которому он относится, его доступность тоже удаляется.

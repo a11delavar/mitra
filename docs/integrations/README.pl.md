@@ -1,6 +1,6 @@
 ---
 title: Integracje
-description: Przechowuj kalendarze w samej aplikacji Mitra albo połącz CalDAV, Kalendarz Google, Kalendarz Apple, subskrypcje kalendarzy, Notion, Todoist i Tempo, i zobacz, jak działa synchronizacja.
+description: Przechowuj kalendarze w samej aplikacji Mitra albo połącz CalDAV, Kalendarz Google, Kalendarz Apple, subskrypcje kalendarzy, Notion, Todoist, TickTick i Tempo, i zobacz, jak działa synchronizacja.
 sidebar:
   label: Przegląd
 ---
@@ -25,6 +25,7 @@ Aby dodać kalendarz w jeden lub drugi sposób, wybierz **Dodaj integrację** na
 | [Subskrypcje kalendarzy](subscriptions.md) | Opublikowany kanał `webcal://` lub `.ics`, tylko do odczytu | Brak |
 | [Notion](notion.md) | Zadania z widoków baz danych Notion | Brak |
 | [Todoist](todoist.md) | Zadania z twoich projektów w Todoist | Brak |
+| [TickTick](ticktick.md) | Zadania z twoich list w TickTick | Brak |
 | [Tempo](tempo.md) | Godziny zarejestrowane na zgłoszeniach Jira | Brak |
 
 Każdy dostawca przechowuje co innego. Na przykład zadania w Notion nie mogą się powtarzać, a wpis czasu pracy w Tempo nie ma lokalizacji. Mitra ukrywa pola, których dany kalendarz nie może przechować, więc nic, co wpiszesz, nie zniknie przy następnej synchronizacji.
@@ -38,11 +39,11 @@ Potem serwer sam synchronizuje kalendarze w tle. Sprawdza je częściej, gdy kto
 | | Gdy aplikacja Mitra jest otwarta | Gdy nikt z niej nie korzysta |
 | --- | --- | --- |
 | CalDAV i Kalendarz Apple | co 10 sekund | co 5 minut |
-| Kalendarz Google, Notion, Todoist i Tempo | mniej więcej raz na minutę | co 5 minut |
+| Kalendarz Google, Notion, Todoist, TickTick i Tempo | mniej więcej raz na minutę | co 5 minut |
 | Subskrypcje kalendarzy | co 15 minut | co 15 minut |
 | Kalendarze Mitra | nie ma czego synchronizować | nie ma czego synchronizować |
 
-Google, Notion, Todoist i Tempo ograniczają, jak często aplikacje mogą się z nimi łączyć, dlatego synchronizują się rzadziej. Gdy otworzysz aplikację Mitra, każde konto, na które przyszła kolej, synchronizuje się od razu, więc nie ma przycisku odświeżania.
+Google, Notion, Todoist i Tempo ograniczają, jak często aplikacje mogą się z nimi łączyć, a TickTick nie informuje aplikacji, co się zmieniło, dlatego synchronizują się rzadziej. Gdy otworzysz aplikację Mitra, każde konto, na które przyszła kolej, synchronizuje się od razu, więc nie ma przycisku odświeżania.
 
 Zmiany działają w obie strony. Gdy tworzysz, edytujesz, przenosisz lub usuwasz wpis, Mitra zapisuje zmianę w kalendarzu, do którego wpis należy. Błąd jednego konta nie wstrzymuje pozostałych: Mitra ponawia próbę minutę później.
 

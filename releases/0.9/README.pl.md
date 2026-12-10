@@ -36,8 +36,15 @@ Odhacz zadanie, które wciąż czeka na inne, a Mitra najpierw zapyta. Tamto te�
 	<img src="blocked-warning-light.webp" alt="Pytanie Wciąż zablokowane nad zadaniem, które czeka na inne, z Oznacz wszystkie jako gotowe i Tylko to">
 </picture>
 
-## Integracja z TickTick
-Połącz swoje konto TickTick, a jego listy trafią do Mitry jako kalendarze zadań, synchronizowane w obie strony.
+## TickTick
+Połącz swoje konto TickTick, a twoja skrzynka odbiorcza i listy znajdą się na tej samej osi czasu co twoje wydarzenia i będą synchronizowane w obie strony.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="Okno Dodaj integrację z kursorem na TickTick wśród innych dostawców">
+</picture>
+
+Dokumentacja: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Powiadomienia tam, gdzie jesteś
 Przypomnienia docierają do narzędzi, których już używasz, takich jak ntfy, Apprise czy twój własny webhook.
@@ -53,3 +60,4 @@ Mitra mówi teraz po japońsku, koreańsku i wietnamsku, a każdy z tych język�
 ## Współtwórcy
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

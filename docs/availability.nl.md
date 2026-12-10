@@ -49,7 +49,7 @@ Het oog van een agenda in de zijbalk verbergt de beschikbaarheid samen met de af
 
 Elke agenda waaraan je items kunt toevoegen, kan beschikbaarheid bevatten, ook [Mitra](integrations/mitra.md)-agenda's. Deze agenda's niet:
 
-- Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) en [Tempo](integrations/tempo.md), omdat hun items niet kunnen worden herhaald.
+- Agenda's van [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) en [Tempo](integrations/tempo.md), omdat hun items niet kunnen worden herhaald.
 - Agenda's die alleen-lezen zijn, zoals [agenda-abonnementen](integrations/subscriptions.md).
 
 Beschikbaarheid blijft bij haar agenda. Verwijder je de agenda, of koppel je het account los waar die bij hoort, dan wordt de beschikbaarheid ook verwijderd.

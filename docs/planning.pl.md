@@ -131,3 +131,4 @@ Każda zmiana zapisuje się od razu w kalendarzu, do którego należy zadanie.
 - **[Serwery kalendarzy](integrations/caldav.md)** także obsługują wszystko. Inne aplikacje korzystające z tego samego kalendarza widzą początek i termin zadania.
 - **[Notion](integrations/notion.md)** obsługuje zaplanowany czas, ale nie ograniczenia, ponieważ baza danych Notion przechowuje dla każdego zadania tylko jedną datę.
 - **[Todoist](integrations/todoist.md)** obsługuje wszystko: data zadania to jego zaplanowany czas, czas trwania to szacowany czas, a pole Deadline to termin. Todoist przechowuje to pole tylko w planach Pro i Business i zapisuje w nim sam dzień, bez godziny.
+- **[TickTick](integrations/ticktick.md)** obsługuje zaplanowany czas, ale nie ograniczenia, ponieważ zadanie w TickTick ma tylko jedną datę.

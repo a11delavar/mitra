@@ -46,7 +46,7 @@ Typu nie można zmienić we wpisie cyklicznym ani w kalendarzu, który obsługuj
 
 **Usuń** usuwa wpis. Gdy edytor jest otwarty, to samo robią klawisze <kbd>Delete</kbd> i <kbd>Backspace</kbd>, o ile nie piszesz akurat w polu tekstowym. Jeśli wpis się powtarza albo ma podzadania, Mitra zapyta, o które chodzi.
 
-Wpis z Notion, Todoist lub Tempo ma też polecenie **Otwórz w aplikacji Notion**, **Otwórz w aplikacji Todoist** lub **Otwórz w aplikacji Jira**, które otwiera go tam, skąd pochodzi.
+Wpis z Notion, Todoist, TickTick lub Tempo ma też polecenie **Otwórz w aplikacji Notion**, **Otwórz w aplikacji Todoist**, **Otwórz w aplikacji TickTick** lub **Otwórz w aplikacji Jira**, które otwiera go tam, skąd pochodzi.
 
 ## Tytuł i czas
 

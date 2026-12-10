@@ -41,6 +41,7 @@ Chọn một múi giờ cho một mục như vậy sẽ gán múi giờ đó cho
 - **Các lịch lưu trong Mitra**, [máy chủ lịch](integrations/caldav.md) và [Google Lịch](integrations/google.md) giữ múi giờ của từng mục, và các ứng dụng khác nhìn thấy nó. Mitra và máy chủ lịch cũng giữ các giờ giống nhau ở mọi nơi; Google Lịch thì không có, nên chuyển một mục như vậy sang đó sẽ cố định nó vào một múi giờ.
 - **[Notion](integrations/notion.md)** không có múi giờ. Giờ của nó hiển thị theo múi giờ của bạn, và trình chỉnh sửa không có dòng múi giờ.
 - **[Todoist](integrations/todoist.md)** giữ múi giờ của từng công việc, hoặc [cùng một giờ ở mọi nơi](#same-time-everywhere) cho thứ Todoist gọi là giờ thả nổi.
+- **[TickTick](integrations/ticktick.md)** giữ múi giờ của từng công việc, hoặc [cùng một giờ ở mọi nơi](#same-time-everywhere) cho thứ TickTick gọi là giờ thả nổi.
 - **[Tempo](integrations/tempo.md)** đọc worklog theo múi giờ trong hồ sơ Jira của bạn, và trình chỉnh sửa cũng không có dòng múi giờ.
 - **[Lịch đăng ký](integrations/subscriptions.md)** chỉ đọc: bạn có thể xem múi giờ của một mục và chuyển qua lại giữa hai loại giờ, nhưng không thể đổi nó.
 

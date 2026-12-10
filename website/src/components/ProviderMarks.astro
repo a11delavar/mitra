@@ -18,6 +18,7 @@ const providers = [
 	{ id: 'apple', name: 'Apple Calendar', doc: 'integrations/apple' },
 	{ id: 'notion', name: 'Notion', doc: 'integrations/notion' },
 	{ id: 'todoist', name: 'Todoist', doc: 'integrations/todoist' },
+	{ id: 'ticktick', name: 'TickTick', doc: 'integrations/ticktick' },
 	{ id: 'tempo', name: 'Tempo', doc: 'integrations/tempo' },
 	{ id: 'ics', name: t('Subscriptions'), doc: 'integrations/subscriptions' },
 ]
@@ -45,8 +46,8 @@ const marks = providers.map(provider => {
 </ul>
 
 <style>
-	/* The built-in card stands beside the seven providers, which sit four and three across, or two
-	   across with the last one spanning the row, so a row is never left with one card on its own. */
+	/* The built-in card stands beside the eight providers, which sit four and four across, or two
+	   across, so a row is never left with one card on its own. */
 	.marks {
 		list-style: none;
 		margin: 0;

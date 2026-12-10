@@ -24,7 +24,7 @@ docker compose up -d
 
 ## 서버에서 설정해야 하는 것
 
-거의 없습니다. [Mitra 캘린더](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Apple 캘린더](integrations/apple.md), [캘린더 구독](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [Tempo](integrations/tempo.md)는 사용자가 앱에서 직접 추가합니다.
+거의 없습니다. [Mitra 캘린더](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Apple 캘린더](integrations/apple.md), [캘린더 구독](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md), [Tempo](integrations/tempo.md)는 사용자가 앱에서 직접 추가합니다.
 
 두 가지는 먼저 다른 곳에 등록해서 받은 자격 증명이 필요합니다. [Google 캘린더](integrations/google.md)(`MITRA_GOOGLE_*`)와 [로그인](sso.md)(`MITRA_OIDC_*`)입니다.
 

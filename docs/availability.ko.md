@@ -49,7 +49,7 @@ description: 업무, 공부 등 무언가를 위해 비워 둔 시간을 해당 
 
 [Mitra](integrations/mitra.md) 캘린더를 포함해 항목을 추가할 수 있는 캘린더라면 어디든 가용 시간을 담을 수 있습니다. 다음 캘린더는 담을 수 없습니다.
 
-- [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [Tempo](integrations/tempo.md) 캘린더. 항목이 반복할 수 없기 때문입니다.
+- [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md), [Tempo](integrations/tempo.md) 캘린더. 항목이 반복할 수 없기 때문입니다.
 - [캘린더 구독](integrations/subscriptions.md) 같은 읽기 전용 캘린더.
 
 가용 시간은 자신의 캘린더와 운명을 같이합니다. 캘린더를 삭제하거나 캘린더가 속한 계정의 연결을 끊으면 가용 시간도 삭제됩니다.

@@ -1,4 +1,4 @@
-import { aroundEditorWith, aroundOpenDialog, bringIntoView, chipOf, click, details, openChip, scrollToMorning, show, waitFor } from '../../scripts/capture.ts'
+import { aroundEditorWith, aroundOpenDialog, appText, bringIntoView, chipOf, click, details, openChip, scrollToMorning, show, waitFor } from '../../scripts/capture.ts'
 import { still } from '../../scripts/scenes.ts'
 
 // The captures only 0.9's notes show, shot on the build in development.
@@ -93,5 +93,18 @@ still('blocked-warning', async ({ browser, open, text }) => {
 	await bringIntoView(browser, `[...document.querySelectorAll('mitra-entry-segment')].filter(segment => segment.textContent.includes(${JSON.stringify(heading)}))`)
 	await click(browser, `${chipOf(heading)}.querySelector('mitra-entry-status button')`)
 	await waitFor(() => browser.evaluate<boolean>('return !!document.querySelector("mitra-dialog-complete-blocked")'), 'the blocked warning')
+	return aroundOpenDialog(browser, 28)
+})
+
+/** The Add integration dialog, the pointer resting on TickTick. */
+still('ticktick', async ({ browser, open, language }) => {
+	const ui = (english: string) => appText(english, language)
+	await open()
+	await click(browser, `[...document.querySelectorAll("mitra-sidebar .action")].find(button => button.textContent.trim() === ${JSON.stringify(ui('Add Integration'))})`)
+	const ticktick = `[...document.querySelectorAll("mitra-dialog-integration button.type")].find(button => button.querySelector(".name")?.textContent.trim() === ${JSON.stringify(ui('TickTick'))})`
+	await waitFor(() => browser.evaluate<boolean>(`return !!${ticktick}`), 'TickTick among the integrations')
+	const point = await browser.evaluate<{ x: number, y: number }>(`const { x, y, width, height } = ${ticktick}.getBoundingClientRect(); return { x: x + width / 2, y: y + height / 2 }`)
+	await browser.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point, button: 'none' })
+	await browser.evaluate('await new Promise(resolve => setTimeout(resolve, 400))')
 	return aroundOpenDialog(browser, 28)
 })

@@ -55,6 +55,6 @@ Mitra는 선택지마다 결과가 다를 때만 묻습니다. 편집기에서 �
 연결은 기다리는 항목과 함께, 그 항목이 속한 캘린더에 저장됩니다. [캘린더 서버](integrations/caldav.md), [Apple 캘린더](integrations/apple.md), [Mitra 캘린더](integrations/mitra.md)는 어떤 연결이든 담을 수 있으며, 캘린더 서버에서는 표준 캘린더 형식으로 기록되므로 같은 캘린더를 쓰는 다른 앱도 읽을 수 있습니다.
 
 - [Notion](integrations/notion.md)에서는 같은 데이터베이스에 있는 작업으로의 연결이 "Blocked by" 같은 해당 관계 속성에 들어갑니다. 그 밖의 연결은 Mitra가 직접 보관합니다.
-- [Todoist](integrations/todoist.md)에는 종속 관계가 없으므로 Mitra가 직접 보관합니다. 계정 연결을 끊으면 사라집니다.
+- [Todoist](integrations/todoist.md)와 [TickTick](integrations/ticktick.md)에는 종속 관계가 없으므로 Mitra가 직접 보관합니다. 계정 연결을 끊으면 사라집니다.
 - [Google 캘린더](integrations/google.md)는 연결을 버리므로, Google 캘린더의 항목에는 기다릴 항목을 지정할 수 없습니다. 다른 캘린더의 항목은 여전히 그 항목에 연결할 수 있습니다.
 - [캘린더 구독](integrations/subscriptions.md)은 읽기 전용이고, [Tempo](integrations/tempo.md)에는 연결이 없습니다.

@@ -43,7 +43,7 @@ description: "작업을 하위 작업이나 체크리스트로 나누고, 진행
 
 하위 작업도 체크리스트도 없는 작업에는 진행률을 직접 정할 수 있습니다. 체크박스를 마우스 오른쪽 버튼으로 클릭하거나 <kbd>Alt</kbd>를 누른 채 클릭하고, **진행률**을 5% 단위로 드래그하세요. 100%가 되면 작업이 **완료**가 됩니다. 100% 아래로 내리면 완료된 작업이 **진행 중**으로, 0%면 **할 일**로 돌아갑니다. 값 옆의 **✕** 버튼을 누르면 지워집니다.
 
-캘린더가 진행률을 저장할 수 있어야 합니다. [캘린더 서버](integrations/caldav.md), [Apple 캘린더](integrations/apple.md), [Mitra 캘린더](integrations/mitra.md)는 저장할 수 있습니다. Google 캘린더, Notion, Todoist, Tempo는 저장할 수 없으므로 그 작업에는 **진행률** 슬라이더가 없습니다.
+캘린더가 진행률을 저장할 수 있어야 합니다. [캘린더 서버](integrations/caldav.md), [Apple 캘린더](integrations/apple.md), [Mitra 캘린더](integrations/mitra.md)는 저장할 수 있습니다. Google 캘린더, Notion, Todoist, TickTick, Tempo는 저장할 수 없으므로 그 작업에는 **진행률** 슬라이더가 없습니다.
 
 ## 작업 트리 끝내기
 
@@ -64,5 +64,6 @@ description: "작업을 하위 작업이나 체크리스트로 나누고, 진행
 
 - [Notion](integrations/notion.md)에서는 같은 데이터베이스에 있는 작업으로의 연결이 "Parent task" 같은 해당 관계 속성에 들어갑니다. 그 밖의 연결은 Mitra가 직접 보관합니다.
 - [Todoist](integrations/todoist.md)에서는 상위 작업이 같은 Todoist 계정의 작업이면 Todoist에도 저장되며, 하위 작업은 상위 작업의 프로젝트로 옮겨집니다. 그 밖의 연결은 Mitra가 직접 보관합니다.
+- [TickTick](integrations/ticktick.md)에서는 상위 작업이 같은 TickTick 계정의 작업이면 TickTick에도 저장됩니다. 그 밖의 연결은 Mitra가 직접 보관합니다.
 - [Google 캘린더](integrations/google.md)는 연결을 버리므로, Google 캘린더의 항목에는 상위 작업을 지정할 수 없습니다. 다른 캘린더의 항목에서 그 항목으로 연결하는 것은 여전히 됩니다.
 - [캘린더 구독](integrations/subscriptions.md)은 읽기 전용이고, [Tempo](integrations/tempo.md)에는 연결이 없습니다.

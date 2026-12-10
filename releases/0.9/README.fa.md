@@ -36,8 +36,15 @@ title: زیرکارهای بهتر، TickTick، گروه‌بندی دلخواه
 	<img src="blocked-warning-light.webp" alt="پرسش «هنوز مسدود است» روی کاری که منتظر کار دیگری است، با «علامت‌گذاری همه به‌عنوان انجام‌شده» و «فقط همین»">
 </picture>
 
-## یکپارچگی با TickTick
-حساب TickTick خود را وصل کنید تا فهرست‌هایش به شکل تقویم‌های کار به میترا بیایند و در هر دو جهت همگام بمانند.
+## TickTick
+حساب TickTick خود را وصل کنید تا صندوق ورودی و فهرست‌هایتان در همان خط زمانی رویدادهایتان قرار بگیرند، با همگام‌سازی در هر دو جهت.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="پنجرهٔ افزودن یکپارچه‌سازی، با نشانگر روی TickTick در میان دیگر سرویس‌ها">
+</picture>
+
+مستندات: [TickTick](../../docs/integrations/ticktick.md)
 
 ## اعلان‌ها همان‌جا که هستید
 یادآوری‌ها به ابزارهایی می‌رسند که از قبل استفاده می‌کنید، مثل ntfy، Apprise یا وب‌هوک خودتان.
@@ -53,3 +60,4 @@ title: زیرکارهای بهتر، TickTick، گروه‌بندی دلخواه
 ## مشارکت‌کنندگان
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

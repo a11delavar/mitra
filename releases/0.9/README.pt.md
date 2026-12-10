@@ -36,8 +36,15 @@ Marque uma tarefa que ainda aguarda outra e o Mitra pergunta antes. A outra tamb
 	<img src="blocked-warning-light.webp" alt="A pergunta Ainda bloqueada sobre uma tarefa que aguarda outra, com Marcar todas como concluídas e Só esta">
 </picture>
 
-## Integração com o TickTick
-Conecte sua conta do TickTick, e as listas dela chegam ao Mitra como calendários de tarefas, sincronizados nos dois sentidos.
+## TickTick
+Conecte a sua conta do TickTick, e a sua Caixa de entrada e as suas listas ficam na mesma linha do tempo que os seus eventos, sincronizadas nos dois sentidos.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="A caixa de diálogo Adicionar integração, com o ponteiro sobre o TickTick entre os outros provedores">
+</picture>
+
+Documentação: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Notificações onde você está
 Os lembretes chegam às ferramentas que você já usa, como ntfy, Apprise ou o seu próprio webhook.
@@ -53,3 +60,4 @@ O Mitra agora fala japonês, coreano e vietnamita, cada um totalmente traduzido,
 ## Colaboradores
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

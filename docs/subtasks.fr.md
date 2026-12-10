@@ -43,7 +43,7 @@ Un événement peut regrouper les tâches qui y mènent, comme un voyage avec se
 
 Une tâche sans sous-tâches ni liste de contrôle peut porter une progression que vous réglez vous-même. Faites un clic droit sur sa case à cocher, ou un clic avec <kbd>Alt</kbd>, et faites glisser **Progression** par pas de 5 %. À 100 %, la tâche passe à **Terminé**. Sous 100 %, une tâche terminée repasse à **En cours**, ou à **À faire** à 0 %. Le **✕** à côté de la valeur l'efface.
 
-Le calendrier doit pouvoir stocker la progression : c'est le cas des [serveurs de calendrier](integrations/caldav.md), de [Apple Calendar](integrations/apple.md) et des [calendriers Mitra](integrations/mitra.md). Google Calendar, Notion, Todoist et Tempo ne le peuvent pas, leurs tâches n'ont donc pas de curseur **Progression**.
+Le calendrier doit pouvoir stocker la progression : c'est le cas des [serveurs de calendrier](integrations/caldav.md), de [Apple Calendar](integrations/apple.md) et des [calendriers Mitra](integrations/mitra.md). Google Calendar, Notion, Todoist, TickTick et Tempo ne le peuvent pas, leurs tâches n'ont donc pas de curseur **Progression**.
 
 ## Terminer une arborescence de tâches
 
@@ -64,5 +64,6 @@ Un lien est enregistré avec la sous-tâche, dans le calendrier propre à cette 
 
 - Dans [Notion](integrations/notion.md), un lien vers une tâche de la même base de données va dans la propriété de relation correspondante, comme « Parent task ». Mitra conserve lui-même les liens vers tout le reste.
 - Dans [Todoist](integrations/todoist.md), un parent qui est une tâche du même compte Todoist est aussi enregistré dans Todoist, ce qui déplace la sous-tâche dans le projet de son parent. Mitra conserve lui-même les liens vers tout le reste.
+- Dans [TickTick](integrations/ticktick.md), un parent qui est une tâche du même compte TickTick est aussi enregistré dans TickTick. Mitra conserve lui-même les liens vers tout le reste.
 - [Google Calendar](integrations/google.md) abandonne les liens : une entrée d'un calendrier Google ne peut donc pas recevoir de parent. Les entrées d'autres calendriers peuvent toujours s'y lier.
 - Les [abonnements à un calendrier](integrations/subscriptions.md) sont en lecture seule, et [Tempo](integrations/tempo.md) n'a pas de liens.

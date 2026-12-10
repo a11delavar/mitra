@@ -24,7 +24,7 @@ docker compose up -d
 
 ## Wat je op de server moet instellen
 
-Bijna niets. Gebruikers voegen [Mitra-agenda's](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Apple Agenda](integrations/apple.md), [agenda-abonnementen](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) en [Tempo](integrations/tempo.md) zelf toe, in de app.
+Bijna niets. Gebruikers voegen [Mitra-agenda's](integrations/mitra.md), [CalDAV](integrations/caldav.md), [Apple Agenda](integrations/apple.md), [agenda-abonnementen](integrations/subscriptions.md), [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) en [Tempo](integrations/tempo.md) zelf toe, in de app.
 
 Voor twee dingen heb je eerst inloggegevens nodig die je bij een andere partij registreert: [Google Agenda](integrations/google.md) (`MITRA_GOOGLE_*`) en [inloggen](sso.md) (`MITRA_OIDC_*`).
 

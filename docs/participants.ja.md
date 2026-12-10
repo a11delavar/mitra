@@ -18,7 +18,7 @@ Mitra 自身がメールを送ることはありません。誰かを追加し�
 
 [Mitra カレンダー](integrations/mitra.md)にはカレンダーの背後にサーバーがないので、リストは誰が関わっているかの記録にすぎません。誰も招待されず、返答も届きません。
 
-[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[Tempo](integrations/tempo.md) のカレンダーは参加者を持てないので、それらの項目に参加者行はありません。[カレンダー購読](integrations/subscriptions.md)では参加者は見えますが、カレンダーが読み取り専用なので変更はできません。
+[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[TickTick](integrations/ticktick.md)、[Tempo](integrations/tempo.md) のカレンダーは参加者を持てないので、それらの項目に参加者行はありません。[カレンダー購読](integrations/subscriptions.md)では参加者は見えますが、カレンダーが読み取り専用なので変更はできません。
 
 ## 人を追加する
 
@@ -59,5 +59,5 @@ Mitra は全員の返答を表示しますが、あなたの返答は送信し�
 - 全員が未回答のままで招待も届かない場合、その項目が Mitra カレンダーにあるか、カレンダーサーバーが招待を送りません。サーバーを確かめるには、提供元の公式アプリから同じ人たちを招待してみてください。
 - 返答が届いたのにバッジが変わらない場合、Mitra の次の同期を待ってください。返答はカレンダーサーバー経由で届きます。
 - 人を追加する手段がない場合、その項目は他の人が主催しているか、カレンダーが読み取り専用です。
-- 項目に参加者行がない場合、そのカレンダーは参加者を持てません。Notion、Todoist、Tempo がそうです。
+- 項目に参加者行がない場合、そのカレンダーは参加者を持てません。Notion、Todoist、TickTick、Tempo がそうです。
 - 会議室がリストにない場合、それは意図的です。会議室や備品は人ではないので、Mitra は除外しています。

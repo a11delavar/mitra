@@ -36,8 +36,15 @@ Kế hoạch liệt kê trong một phần riêng các công việc còn mở m�
 	<img src="blocked-warning-light.webp" alt="Câu hỏi Vẫn bị chặn phía trên một công việc đang chờ việc khác, với Đánh dấu tất cả là đã xong và Chỉ việc này">
 </picture>
 
-## Tích hợp TickTick
-Kết nối tài khoản TickTick của bạn, và các danh sách của nó vào Mitra thành các lịch công việc, được đồng bộ hai chiều.
+## TickTick
+Kết nối tài khoản TickTick của bạn, và Hộp thư đến cùng các danh sách của bạn nằm trên cùng dòng thời gian với sự kiện của bạn, đồng bộ hai chiều.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="Hộp thoại Thêm tích hợp, con trỏ trên TickTick giữa các nhà cung cấp khác">
+</picture>
+
+Tài liệu: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Thông báo ở nơi bạn dùng
 Lời nhắc đến với các công cụ bạn đang dùng, như ntfy, Apprise hoặc webhook của riêng bạn.
@@ -53,3 +60,4 @@ Mitra giờ đã nói tiếng Nhật, tiếng Hàn và tiếng Việt, mỗi ng�
 ## Người đóng góp
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

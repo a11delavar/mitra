@@ -18,7 +18,7 @@ Mitra는 직접 이메일을 보내지 않습니다. 누군가를 추가했을 �
 
 [Mitra 캘린더](integrations/mitra.md)에는 뒤에 서버가 없으므로 목록은 누가 관련되어 있는지 기록할 뿐입니다. 아무도 초대되지 않고 응답도 오지 않습니다.
 
-[Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [Tempo](integrations/tempo.md) 캘린더는 참석자를 담을 수 없으므로 항목에 참석자 행이 없습니다. [캘린더 구독](integrations/subscriptions.md)에서는 캘린더가 읽기 전용이라 참석자를 볼 수는 있지만 바꿀 수는 없습니다.
+[Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md), [Tempo](integrations/tempo.md) 캘린더는 참석자를 담을 수 없으므로 항목에 참석자 행이 없습니다. [캘린더 구독](integrations/subscriptions.md)에서는 캘린더가 읽기 전용이라 참석자를 볼 수는 있지만 바꿀 수는 없습니다.
 
 ## 사람 추가하기
 
@@ -59,5 +59,5 @@ Mitra는 모든 사람의 응답을 보여 주지만 본인의 응답을 보내�
 - 모두가 계속 대기 중이고 초대장이 오지 않았다면, 항목이 Mitra 캘린더에 있거나 캘린더 서버가 초대장을 보내지 않는 것입니다. 서버를 확인하려면 서비스 자체 앱에서 같은 사람들을 초대해 보세요.
 - 응답이 왔는데 배지가 바뀌지 않았다면 Mitra의 다음 동기화를 기다리세요. 응답은 캘린더 서버를 거쳐 도착합니다.
 - 사람을 추가할 방법이 없다면, 다른 사람이 항목의 주최자이거나 캘린더가 읽기 전용입니다.
-- 항목에 참석자 행이 없다면, Notion, Todoist, Tempo처럼 캘린더가 참석자를 담을 수 없는 것입니다.
+- 항목에 참석자 행이 없다면, Notion, Todoist, TickTick, Tempo처럼 캘린더가 참석자를 담을 수 없는 것입니다.
 - 회의실이 목록에 없다면 의도된 것입니다. 회의실과 장비는 사람이 아니므로 Mitra가 목록에서 뺍니다.

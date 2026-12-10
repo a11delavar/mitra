@@ -666,6 +666,7 @@ declare global {
 		"The step dragging and resizing land on": unknown
 		"The streak ended": unknown
 		"The task databases of your workspace": unknown
+		"The tasks of your TickTick lists": unknown
 		"The tasks of your Todoist projects": unknown
 		"Their copies landed but the originals could not be deleted. Delete them here by hand.": unknown
 		"Theme": unknown
@@ -682,6 +683,10 @@ declare global {
 		"This relationship could not be saved": unknown
 		"This relationship is not possible": unknown
 		"This window has room for ${days}.": unknown
+		"TickTick": unknown
+		"TickTick account": unknown
+		"TickTick API Token": unknown
+		"TickTick.TokenHint": unknown
 		"Time": unknown
 		"Time zone": unknown
 		"Time zone names": unknown

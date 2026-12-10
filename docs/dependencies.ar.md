@@ -55,6 +55,6 @@ description: "اجعل عنصرًا ينتظر عنصرًا آخر، وشاهد 
 يُحفظ الرابط مع العنصر الذي ينتظر، في تقويم ذلك العنصر نفسه. وتحفظ [خوادم التقويم](integrations/caldav.md) و[تقويم Apple](integrations/apple.md) و[تقويمات Mitra](integrations/mitra.md) أي رابط، وفي خادم التقويم يُكتب الرابط بتنسيق التقويم القياسي، فتستطيع قراءته التطبيقات الأخرى التي تستخدم التقويم نفسه.
 
 - في [Notion](integrations/notion.md)، يُحفظ الرابط إلى مهمة في قاعدة البيانات نفسها في خاصية العلاقة المقابلة، مثل «Blocked by». ويحتفظ Mitra بنفسه بالروابط إلى أي شيء آخر.
-- لا يعرف [Todoist](integrations/todoist.md) الاعتماديات، لذا يحتفظ بها Mitra بنفسه. وتضيع إذا ألغيت ربط الحساب.
+- لا يعرف [Todoist](integrations/todoist.md) و[TickTick](integrations/ticktick.md) الاعتماديات، لذا يحتفظ بها Mitra بنفسه. وتضيع إذا ألغيت ربط الحساب.
 - يحذف [تقويم Google](integrations/google.md) الروابط، فلا يمكن أن يُجعل عنصر في تقويم Google ينتظر شيئًا. لكن يظل بإمكان العناصر في التقويمات الأخرى الارتباط به.
 - [الاشتراكات في التقويمات](integrations/subscriptions.md) للقراءة فقط، و[Tempo](integrations/tempo.md) لا يدعم الروابط.

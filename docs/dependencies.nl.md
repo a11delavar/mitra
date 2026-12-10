@@ -55,6 +55,6 @@ Verschuift een item als deel van een keten, dan gaan zijn subtaken mee. Terugker
 Een koppeling wordt opgeslagen bij het item dat wacht, in de agenda van dat item zelf. [Agendaservers](integrations/caldav.md), [Apple Agenda](integrations/apple.md) en [Mitra-agenda's](integrations/mitra.md) kunnen elke koppeling bevatten, en op een agendaserver wordt die in het standaardformaat voor agenda's geschreven, zodat andere apps die dezelfde agenda gebruiken hem kunnen lezen.
 
 - In [Notion](integrations/notion.md) komt een koppeling naar een taak in dezelfde database in de bijbehorende relatie-eigenschap terecht, zoals ‘Blocked by’. Koppelingen naar al het andere bewaart Mitra zelf.
-- [Todoist](integrations/todoist.md) kent geen afhankelijkheden, dus die bewaart Mitra zelf. Ze gaan verloren als je de verbinding met het account verbreekt.
+- [Todoist](integrations/todoist.md) en [TickTick](integrations/ticktick.md) kennen geen afhankelijkheden, dus die bewaart Mitra zelf. Ze gaan verloren als je de verbinding met het account verbreekt.
 - [Google Agenda](integrations/google.md) laat koppelingen weg, dus een item in een Google-agenda kan nergens op laten wachten. Items in andere agenda's kunnen er wel naar koppelen.
 - [Agenda-abonnementen](integrations/subscriptions.md) zijn alleen-lezen, en [Tempo](integrations/tempo.md) heeft geen koppelingen.

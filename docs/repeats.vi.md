@@ -67,8 +67,8 @@ Thứ gì lặp lại thường xuyên, như tập thể dục hằng ngày, hi�
 
 ## Lịch nào có thể lặp lại
 
-[Các lịch lưu trong Mitra](integrations/mitra.md) và [máy chủ lịch](integrations/caldav.md), gồm cả Google và Apple, chứa được các mục lặp lại. Các lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md) và [Tempo](integrations/tempo.md) thì không, nên trình chỉnh sửa của chúng không có dòng **Lặp lại**, và trình chỉnh sửa của một chuỗi lặp lại không đưa chúng ra làm lịch của nó. Một công việc lặp lại trong Todoist hiển thị ở ngày kế tiếp của nó: hoàn thành nó sẽ chuyển nó sang ngày sau đó, như Todoist làm, và quy tắc của nó vẫn do Todoist thay đổi.
+[Các lịch lưu trong Mitra](integrations/mitra.md) và [máy chủ lịch](integrations/caldav.md), gồm cả Google và Apple, chứa được các mục lặp lại. Các lịch [Notion](integrations/notion.md), [Todoist](integrations/todoist.md), [TickTick](integrations/ticktick.md) và [Tempo](integrations/tempo.md) thì không, nên trình chỉnh sửa của chúng không có dòng **Lặp lại**, và trình chỉnh sửa của một chuỗi lặp lại không đưa chúng ra làm lịch của nó. Một công việc lặp lại trong Todoist hoặc TickTick hiển thị ở ngày kế tiếp của nó: hoàn thành nó sẽ chuyển nó sang ngày sau đó, như Todoist và TickTick làm, và quy tắc của nó vẫn do chúng thay đổi.
 
 Khi bạn [di chuyển mọi mục của một lịch](calendars.md#move-or-copy-every-entry-to-another-calendar) vào một lịch không lặp lại được, Mitra hỏi bạn muốn làm gì với các mục lặp lại. **Để chúng ở đây** giữ chúng ở chỗ cũ. **Tách thành các mục riêng lẻ** ghi ra mọi lần lặp trong năm tới thành từng mục riêng không còn lặp lại.
 
-[Thời gian khả dụng](availability.md) cũng là một mục lặp lại, và bắt đầu ở dạng hằng tuần. Vì lý do đó, nó không thể nằm trong các lịch Notion, Todoist hay Tempo.
+[Thời gian khả dụng](availability.md) cũng là một mục lặp lại, và bắt đầu ở dạng hằng tuần. Vì lý do đó, nó không thể nằm trong các lịch Notion, Todoist, TickTick hay Tempo.

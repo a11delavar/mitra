@@ -41,6 +41,7 @@ Mitra는 기기에 설정된 시간대로 시간을 보여 줍니다. 여행 중
 - **Mitra에 저장된 캘린더**, [캘린더 서버](integrations/caldav.md), [Google 캘린더](integrations/google.md)는 항목마다 시간대를 유지하며, 다른 앱에서도 볼 수 있습니다. Mitra와 캘린더 서버는 어디서나 같은 시각도 유지합니다. Google 캘린더에는 이런 시간이 없으므로, 그런 항목을 옮기면 한 시간대로 고정됩니다.
 - [**Notion**](integrations/notion.md)에는 시간대가 없습니다. 시간은 내 시간대로 표시되며, 편집기에 시간대 행이 없습니다.
 - [**Todoist**](integrations/todoist.md)는 작업마다 시간대를 유지하며, Todoist에서 유동 시간이라고 부르는 것은 [어디서나 같은 시각](#same-time-everywhere)으로 유지합니다.
+- [**TickTick**](integrations/ticktick.md)은 작업마다 시간대를 유지하며, TickTick에서 유동 시간이라고 부르는 것은 [어디서나 같은 시각](#same-time-everywhere)으로 유지합니다.
 - [**Tempo**](integrations/tempo.md)는 Jira 프로필의 시간대로 작업 로그를 읽으며, 여기도 편집기에 시간대 행이 없습니다.
 - [**구독**](integrations/subscriptions.md)은 읽기 전용입니다. 항목의 시간대를 보고 두 시간 사이를 전환할 수는 있지만, 시간대를 바꿀 수는 없습니다.
 

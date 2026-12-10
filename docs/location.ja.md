@@ -18,7 +18,7 @@ description: "場所フィールドがどう場所を提案するか、何がど
 
 Mitra が英語、ドイツ語、フランス語に設定されている場合、Photon はその言語で場所の名前を返し、それ以外の言語では現地の言語で返します。
 
-[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[Tempo](integrations/tempo.md) のカレンダーには場所がないため、それらの項目に場所フィールドはありません。
+[Notion](integrations/notion.md)、[Todoist](integrations/todoist.md)、[TickTick](integrations/ticktick.md)、[Tempo](integrations/tempo.md) のカレンダーには場所がないため、それらの項目に場所フィールドはありません。
 
 ## プライバシー
 

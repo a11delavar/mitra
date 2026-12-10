@@ -36,8 +36,15 @@ Mitra 0.9 仍在规划中。它把更大的工作汇聚到一起并展示接下�
 	<img src="blocked-warning-light.webp" alt="在等待其他任务的任务上方弹出的“仍被阻塞”提问，带有“全部标为完成”和“仅此一项”">
 </picture>
 
-## TickTick 集成
-连接你的 TickTick 账户，它的清单会作为任务日历进入 Mitra，并双向保持同步。
+## TickTick
+连接你的 TickTick 账户，你的收集箱和清单会和你的日程出现在同一条时间线上，并双向同步。
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="“添加集成”对话框，指针停在其他服务之间的 TickTick 上">
+</picture>
+
+文档：[TickTick](../../docs/integrations/ticktick.md)
 
 ## 在你所在之处的通知
 提醒会送达你已经在用的工具，例如 ntfy、Apprise 或你自己的 webhook。
@@ -53,3 +60,4 @@ Mitra 现已支持日语、韩语和越南语，每种语言都完整翻译，�
 ## 贡献者
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)
