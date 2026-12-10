@@ -9,12 +9,12 @@ Bạn kết nối từ ứng dụng bằng một mã API. Không có gì cần t
 
 ## Kết nối một tài khoản
 
-1. Trong ứng dụng web của TickTick, mở **Cài đặt** → **Tài khoản** → **Khóa API**, tạo một khóa và sao chép nó.
-2. Trong Mitra, chọn **Thêm tích hợp** ở cuối thanh bên, rồi **TickTick**, và dán khóa vào **Mã API TickTick**.
+1. Trong ứng dụng web của TickTick, bấm vào ảnh đại diện của bạn, mở **Cài đặt** → **Tài khoản** → **Mã API**, rồi tạo một mã và sao chép nó.
+2. Trong Mitra, chọn **Thêm tích hợp** ở cuối thanh bên, rồi **TickTick**, và dán mã vào **Mã API TickTick**.
 3. Nhấn **Kết nối**. Mitra liệt kê hộp thư đến của bạn trước, rồi đến các danh sách, mỗi danh sách có màu của nó từ TickTick. Một danh sách nằm trong thư mục được đặt tên theo cả hai, chẳng hạn “Work · Launch”.
 4. Chọn các danh sách bạn muốn, rồi nhấn **Lưu**.
 
-Bạn có thể kết nối nhiều tài khoản TickTick. Các danh sách ghi chú và danh sách đã đóng không được liệt kê, và một danh sách được chia sẻ với bạn chỉ để xem hoặc bình luận thì chỉ đọc.
+Bạn có thể kết nối nhiều tài khoản TickTick. Các danh sách ghi chú và danh sách đã lưu trữ không được liệt kê, và một danh sách được chia sẻ với bạn chỉ để xem hoặc bình luận thì chỉ đọc.
 
 ## Những gì được đồng bộ
 
@@ -35,7 +35,9 @@ TickTick Premium có thể cho một công việc một khoảng thời gian, t�
 
 Các mục của một công việc dạng danh sách kiểm tra hiển thị thành ô đánh dấu bên dưới mô tả của nó, nên đánh dấu một mục trong Mitra cũng đánh dấu nó trong TickTick. Trong mọi công việc khác, ô đánh dấu vẫn là một phần của văn bản.
 
-Mitra không hiển thị mức ưu tiên, thẻ, bình luận hay tệp đính kèm của một công việc, và để chúng nguyên như trong TickTick. Di chuyển một công việc sang lịch TickTick khác sẽ chuyển nó sang danh sách đó, và giữ lại tất cả những thứ này.
+Lời nhắc vào chính ngày của công việc, chẳng hạn 9:00 vào ngày đó, vẫn nằm trong TickTick và không hiển thị trong Mitra.
+
+Mitra không hiển thị mức ưu tiên, thẻ, bình luận hay tệp đính kèm của một công việc, và để chúng nguyên như trong TickTick. Di chuyển một công việc sang lịch TickTick khác sẽ chuyển nó sang danh sách đó, và giữ lại những thứ này.
 
 Để mở một công việc trong TickTick, chọn **Mở trong TickTick** trong menu **⋯** của trình chỉnh sửa. Xóa một công việc trong Mitra sẽ chuyển nó vào thùng rác của TickTick.
 
@@ -43,7 +45,7 @@ TickTick không cho ứng dụng biết những gì đã thay đổi, nên Mitra
 
 ## Công việc lặp lại
 
-Một công việc lặp lại trong TickTick hiển thị ở ngày kế tiếp của nó, như TickTick lưu giữ, mà không có quy tắc. Hoàn thành nó trong Mitra sẽ hoàn thành nó trong TickTick, và TickTick chuyển nó sang ngày sau đó và giữ riêng công việc đã hoàn thành, như vẫn luôn làm. Di chuyển nó sang ngày khác chỉ đổi ngày kế tiếp, còn quy tắc của nó giữ nguyên. Để đổi chính quy tắc, hãy sửa công việc trong TickTick.
+Một công việc lặp lại trong TickTick hiển thị ở ngày kế tiếp của nó, như TickTick lưu giữ, mà không có quy tắc. Hoàn thành nó trong Mitra sẽ hoàn thành nó trong TickTick, và TickTick chuyển nó sang ngày kế tiếp, đồng thời giữ lại bản ghi của lần bạn đã hoàn thành. Di chuyển nó sang ngày khác chỉ đổi ngày kế tiếp, còn quy tắc của nó giữ nguyên. Để đổi chính quy tắc, hãy sửa công việc trong TickTick.
 
 ## Những gì chỉ ở trong Mitra
 
@@ -60,6 +62,5 @@ Mitra ẩn các trường này trên công việc TickTick, nên không có gì 
 
 ## Khắc phục sự cố
 
-- Nếu Mitra báo TickTick từ chối mã API, hãy tạo một khóa mới trong **Cài đặt** → **Tài khoản** → **Khóa API**, rồi mở **⋯ → Sửa** của tài khoản trong Mitra và dán nó vào.
-- Nếu thiếu một danh sách, có thể nó đã đóng hoặc là danh sách ghi chú. Sau khi mở lại nó trong TickTick, mở **⋯ → Sửa** của tài khoản trong Mitra và nhấn **Làm mới**.
-- Một tài khoản TickTick miễn phí chứa được chín danh sách. TickTick từ chối danh sách thứ mười mà không nói lý do, nên hãy xóa hoặc đóng một danh sách trong TickTick trước khi tạo danh sách mới.
+- Nếu Mitra báo TickTick từ chối mã API, hãy tạo một mã mới trong **Cài đặt** → **Tài khoản** → **Mã API**, rồi mở **⋯ → Sửa** của tài khoản trong Mitra và dán nó vào.
+- Nếu thiếu một danh sách, có thể nó đã được lưu trữ hoặc là danh sách ghi chú. Sau khi bỏ lưu trữ nó trong TickTick, mở **⋯ → Sửa** của tài khoản trong Mitra và nhấn **Làm mới**.

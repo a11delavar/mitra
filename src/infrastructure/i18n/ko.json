@@ -250,7 +250,7 @@
 	"Todoist.TokenHint": "Todoist에서 설정 → 연동 → 개발자를 열고 API 토큰을 복사해 여기에 붙여 넣으세요. 각 프로젝트가 작업 캘린더가 됩니다.",
 	"TickTick account": "TickTick 계정",
 	"TickTick API Token": "TickTick API 토큰",
-	"TickTick.TokenHint": "TickTick 웹 앱에서 설정 → 계정 → API 키를 열고 키를 만들어 여기에 붙여 넣으세요. 받은 편지함과 각 목록이 작업 캘린더가 됩니다.",
+	"TickTick.TokenHint": "TickTick 웹 앱에서 아바타를 클릭하고 설정 → 계정 → API 토큰을 연 다음, 토큰을 만들어 여기에 붙여 넣으세요. 받은 편지함과 각 목록이 작업 캘린더가 됩니다.",
 	"Hide calendar": "캘린더 숨기기",
 	"Hide all calendars": "모든 캘린더 숨기기",
 	"Show all calendars": "모든 캘린더 표시",

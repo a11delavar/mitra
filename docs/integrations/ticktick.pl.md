@@ -9,12 +9,12 @@ Mitra korzysta z TickTick jako źródła zadań. Twoja skrzynka odbiorcza i każ
 
 ## Połącz konto
 
-1. W aplikacji webowej TickTick otwórz **Ustawienia** → **Konto** → **Klucze API**, utwórz klucz i skopiuj go.
-2. W aplikacji Mitra wybierz **Dodaj integrację** u dołu panelu bocznego, a potem **TickTick**, i wklej klucz w pole **Token API TickTick**.
+1. W aplikacji webowej TickTick kliknij swój awatar, otwórz **Ustawienia** → **Konto** → **Token API**, a potem utwórz token i skopiuj go.
+2. W aplikacji Mitra wybierz **Dodaj integrację** u dołu panelu bocznego, a potem **TickTick**, i wklej token w pole **Token API TickTick**.
 3. Naciśnij **Połącz**. Mitra wyświetli najpierw twoją skrzynkę odbiorczą, a potem twoje listy, każdą w kolorze z TickTick. Lista umieszczona w folderze nosi nazwy obu, na przykład „Praca · Premiera”.
 4. Wybierz listy, które chcesz, i naciśnij **Zapisz**.
 
-Możesz połączyć więcej niż jedno konto TickTick. List notatek i zamkniętych list nie ma na liście, a lista udostępniona ci tylko do odczytu lub komentowania jest tylko do odczytu.
+Możesz połączyć więcej niż jedno konto TickTick. List notatek i zarchiwizowanych list nie ma na liście, a lista udostępniona ci tylko do odczytu lub komentowania jest tylko do odczytu.
 
 ## Co jest synchronizowane
 
@@ -35,7 +35,9 @@ TickTick Premium pozwala nadać zadaniu czas trwania, od początku do końca. Mi
 
 Elementy zadania z listą kontrolną są widoczne jako pola wyboru pod jego opisem, więc zaznaczenie jednego z nich w aplikacji Mitra zaznacza je w TickTick. W każdym innym zadaniu pola wyboru pozostają częścią tekstu.
 
-Mitra nie pokazuje priorytetu, tagów, komentarzy ani załączników zadania i zostawia je w TickTick bez zmian. Przeniesienie zadania do innego kalendarza TickTick przenosi je do tamtej listy, a wszystkie te dane zostają zachowane.
+Przypomnienie w sam dzień, na przykład o 9:00 w dniu zadania, zostaje w TickTick i nie jest widoczne w aplikacji Mitra.
+
+Mitra nie pokazuje priorytetu, tagów, komentarzy ani załączników zadania i zostawia je w TickTick bez zmian. Przeniesienie zadania do innego kalendarza TickTick przenosi je do tamtej listy, a te dane zostają zachowane.
 
 Aby otworzyć zadanie w TickTick, wybierz **Otwórz w aplikacji TickTick** w menu **⋯** edytora. Usunięcie zadania w aplikacji Mitra przenosi je do kosza w TickTick.
 
@@ -43,7 +45,7 @@ TickTick nie informuje aplikacji, co się zmieniło, dlatego Mitra odczytuje ka�
 
 ## Zadania cykliczne
 
-Zadanie, które powtarza się w TickTick, pojawia się pod swoją najbliższą datą, tak jak przechowuje je TickTick, bez reguły powtarzania. Gdy ukończysz je w aplikacji Mitra, zostaje ukończone w TickTick, a TickTick jak zawsze przesuwa je na kolejną datę i zachowuje ukończone wystąpienie osobno. Przeniesienie go na inny dzień zmienia tylko jego najbliższą datę, a reguła pozostaje bez zmian. Aby zmienić samą regułę, edytuj zadanie w TickTick.
+Zadanie, które powtarza się w TickTick, pojawia się pod swoją najbliższą datą, tak jak przechowuje je TickTick, bez reguły powtarzania. Gdy ukończysz je w aplikacji Mitra, zostaje ukończone w TickTick, a TickTick przesuwa je na kolejną datę i zachowuje zapis ukończonego wystąpienia. Przeniesienie go na inny dzień zmienia tylko jego najbliższą datę, a reguła pozostaje bez zmian. Aby zmienić samą regułę, edytuj zadanie w TickTick.
 
 ## Co zostaje w aplikacji Mitra
 
@@ -60,6 +62,5 @@ Mitra ukrywa te pola w zadaniach z TickTick, więc nic, co tam wpiszesz, nie zni
 
 ## Rozwiązywanie problemów
 
-- Jeśli Mitra informuje, że TickTick odrzucił token API, utwórz nowy klucz w **Ustawienia** → **Konto** → **Klucze API**, a potem otwórz w aplikacji Mitra menu konta **⋯ → Edytuj** i wklej go.
-- Jeśli brakuje listy, może być zamknięta albo być listą notatek. Gdy otworzysz ją ponownie w TickTick, otwórz w aplikacji Mitra menu konta **⋯ → Edytuj** i naciśnij **Odśwież**.
-- Darmowe konto TickTick mieści dziewięć list. TickTick odrzuca dziesiątą, nie podając powodu, więc zanim utworzysz nową listę, usuń lub zamknij którąś w TickTick.
+- Jeśli Mitra informuje, że TickTick odrzucił token API, utwórz nowy token w **Ustawienia** → **Konto** → **Token API**, a potem otwórz w aplikacji Mitra menu konta **⋯ → Edytuj** i wklej go.
+- Jeśli brakuje listy, może być zarchiwizowana albo być listą notatek. Gdy przywrócisz ją z archiwum w TickTick, otwórz w aplikacji Mitra menu konta **⋯ → Edytuj** i naciśnij **Odśwież**.

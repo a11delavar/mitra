@@ -31,7 +31,7 @@ import { TickTickClient } from './server/TickTickClient.ts'
 	subtasks and statuses, Mitra's writes landing in TickTick, changes made in TickTick read back by the next sync, moves,
 	deletions, a re-import, and disconnecting. Each recording in recordings/ replays what TickTick answered when it was made;
 	a request TickTick never answered fails it. Record one again with the plan and the API token (TickTick: Settings →
-	Account → API Keys) of an account on that plan with three lists to spare (a free one holds nine):
+	Account → API Token) of an account on that plan with three lists to spare (a free one holds nine):
 
 		MITRA_TEST_TICKTICK=free=<token> npm run record:ticktick
 

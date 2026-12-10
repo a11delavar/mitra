@@ -13,7 +13,7 @@ import { type TickTickClient } from './server/TickTickClient.js'
 export interface TickTickCredentials {
 	/** The account's address, read on connect from a list's members. */
 	username: string
-	/** A personal API token (Settings → Account → API Keys). */
+	/** A personal API token (Settings → Account → API Token). */
 	token: string
 	/** The account's zone, where a time Mitra holds without one is fixed when written. */
 	timeZone: string

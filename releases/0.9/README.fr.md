@@ -36,8 +36,15 @@ Cochez une tâche qui attend encore une autre, et Mitra vous demande d'abord. L'
 	<img src="blocked-warning-light.webp" alt="La question Encore bloquée au-dessus d'une tâche qui en attend une autre, avec Tout marquer comme terminé et Seulement celle-ci">
 </picture>
 
-## Intégration TickTick
-Connectez votre compte TickTick, et ses listes arrivent dans Mitra comme calendriers de tâches, synchronisés dans les deux sens.
+## TickTick
+Connectez votre compte TickTick, et votre Boîte de réception et vos listes prennent place sur la même chronologie que vos événements, synchronisées dans les deux sens.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="La boîte de dialogue Ajouter une intégration, le pointeur sur TickTick parmi les autres fournisseurs">
+</picture>
+
+Documentation : [TickTick](../../docs/integrations/ticktick.md)
 
 ## Des notifications là où vous êtes
 Les rappels atteignent les outils que vous utilisez déjà, comme ntfy, Apprise ou votre propre webhook.
@@ -53,3 +60,4 @@ Mitra parle désormais japonais, coréen et vietnamien, chaque langue entièreme
 ## Contributeurs
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

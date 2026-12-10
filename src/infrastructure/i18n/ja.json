@@ -250,7 +250,7 @@
 	"Todoist.TokenHint": "Todoistで設定 → 連携 → デベロッパーを開き、APIトークンをコピーしてここに貼り付けてください。各プロジェクトがタスクのカレンダーになります。",
 	"TickTick account": "TickTickアカウント",
 	"TickTick API Token": "TickTick APIトークン",
-	"TickTick.TokenHint": "TickTickのWebアプリで設定 → アカウント → APIキーを開き、キーを作成してここに貼り付けてください。インボックスと各リストがタスクのカレンダーになります。",
+	"TickTick.TokenHint": "TickTickのWebアプリでアバターをクリックし、設定 → アカウント → APIトークンを開いて、トークンを作成してここに貼り付けてください。インボックスと各リストがタスクのカレンダーになります。",
 	"Hide calendar": "カレンダーを非表示",
 	"Hide all calendars": "すべてのカレンダーを非表示",
 	"Show all calendars": "すべてのカレンダーを表示",

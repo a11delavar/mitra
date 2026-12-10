@@ -39,7 +39,7 @@ export class TickTickSyncEngine implements SourceSyncEngine {
 		const client = this.client(ticktick)
 		const projects = await client.projects().catch((error: unknown) => {
 			throw error instanceof TickTickRequestError && (error.status === 401 || error.status === 403)
-				? new Error('TickTick refused the API token. Create one again under Settings → Account → API Keys in TickTick')
+				? new Error('TickTick refused the API token. Create a new one under Settings → Account → API Token in TickTick')
 				: error
 		})
 		// The account is named only among a list's members, read once.
@@ -95,7 +95,7 @@ export class TickTickSyncEngine implements SourceSyncEngine {
 
 		const read = new Set(tasks.map(task => task.id))
 		for (const [uri, entry] of byUri) {
-			if (!read.has(uri) && entry.status !== EntryStatus.Done) {
+			if (!read.has(uri) && !entry.done) {
 				em.remove(entry)
 				changed = true
 			}

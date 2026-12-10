@@ -9,12 +9,12 @@ Du verbindest dich in der App mit einem API-Token. Auf dem Server musst du nicht
 
 ## Ein Konto verbinden
 
-1. Öffne in der Web-App von TickTick **Einstellungen** → **Konto** → **API-Schlüssel**, erstelle einen Schlüssel und kopiere ihn.
-2. Wähle in Mitra unten in der Seitenleiste **Integration hinzufügen** und dann **TickTick**, und füge den Schlüssel bei **TickTick-API-Token** ein.
+1. Klick in der Web-App von TickTick auf deinen Avatar, öffne **Einstellungen** → **Konto** → **API-Token**, erstelle dann ein Token und kopiere es.
+2. Wähle in Mitra unten in der Seitenleiste **Integration hinzufügen** und dann **TickTick**, und füge das Token bei **TickTick-API-Token** ein.
 3. Drück auf **Verbinden**. Mitra listet zuerst deinen Eingang auf, dann deine Listen, jede in ihrer Farbe aus TickTick. Eine Liste in einem Ordner heißt nach beiden, etwa „Arbeit · Launch“.
 4. Wähle die Listen, die du willst, und drück dann auf **Speichern**.
 
-Du kannst mehr als ein TickTick-Konto verbinden. Notizlisten und geschlossene Listen werden nicht aufgelistet, und eine Liste, die mit dir nur zum Lesen oder Kommentieren geteilt ist, ist schreibgeschützt.
+Du kannst mehr als ein TickTick-Konto verbinden. Notizlisten und archivierte Listen werden nicht aufgelistet, und eine Liste, die mit dir nur zum Lesen oder Kommentieren geteilt ist, ist schreibgeschützt.
 
 ## Was synchronisiert wird
 
@@ -35,7 +35,9 @@ Mit TickTick Premium kann eine Aufgabe eine Dauer haben, von einem Beginn bis zu
 
 Die Einträge einer Checklisten-Aufgabe erscheinen als Kontrollkästchen unter ihrer Beschreibung, und wenn du einen in Mitra abhakst, wird er auch in TickTick abgehakt. In jeder anderen Aufgabe bleiben Kontrollkästchen Teil des Textes.
 
-Mitra zeigt Priorität, Tags, Kommentare und Anhänge einer Aufgabe nicht an und lässt sie in TickTick, wie sie sind. Wenn du eine Aufgabe in einen anderen TickTick-Kalender verschiebst, landet sie in TickTick in dieser Liste, mit all dem.
+Eine Erinnerung am Tag selbst, etwa um 9:00 am Tag einer Aufgabe, bleibt in TickTick und wird in Mitra nicht angezeigt.
+
+Mitra zeigt Priorität, Tags, Kommentare und Anhänge einer Aufgabe nicht an und lässt sie in TickTick, wie sie sind. Wenn du eine Aufgabe in einen anderen TickTick-Kalender verschiebst, landet sie in TickTick in dieser Liste, und all das bleibt erhalten.
 
 Um eine Aufgabe in TickTick zu öffnen, wähle **In TickTick öffnen** im **⋯**-Menü des Editors. Wenn du eine Aufgabe in Mitra löschst, landet sie im Papierkorb von TickTick.
 
@@ -43,7 +45,7 @@ TickTick sagt Apps nicht, was sich geändert hat, deshalb liest Mitra jede Liste
 
 ## Wiederkehrende Aufgaben
 
-Eine Aufgabe, die sich in TickTick wiederholt, erscheint wie in TickTick an ihrem nächsten Datum, ohne ihre Regel. Wenn du sie in Mitra erledigst, wird sie in TickTick erledigt, und TickTick rückt sie wie immer auf das folgende Datum vor und bewahrt die erledigte getrennt auf. Verschiebst du sie auf einen anderen Tag, ändert sich nur ihr nächstes Datum, und ihre Regel bleibt, wie sie ist. Die Regel selbst änderst du in TickTick.
+Eine Aufgabe, die sich in TickTick wiederholt, erscheint wie in TickTick an ihrem nächsten Datum, ohne ihre Regel. Wenn du sie in Mitra erledigst, wird sie in TickTick erledigt, und TickTick rückt sie auf ihr nächstes Datum vor und hält die erledigte fest. Verschiebst du sie auf einen anderen Tag, ändert sich nur ihr nächstes Datum, und ihre Regel bleibt, wie sie ist. Die Regel selbst änderst du in TickTick.
 
 ## Was in Mitra bleibt
 
@@ -60,6 +62,5 @@ Mitra blendet diese Felder bei TickTick-Aufgaben aus, damit nichts, was du dort 
 
 ## Fehlerbehebung
 
-- Wenn Mitra meldet, dass TickTick das API-Token abgelehnt hat, erstelle einen neuen Schlüssel unter **Einstellungen** → **Konto** → **API-Schlüssel**, öffne dann in Mitra **⋯ → Bearbeiten** des Kontos und füge ihn ein.
-- Wenn eine Liste fehlt, ist sie vielleicht geschlossen oder eine Notizliste. Öffne sie in TickTick wieder, öffne dann in Mitra **⋯ → Bearbeiten** des Kontos und drück auf **Aktualisieren**.
-- Ein kostenloses TickTick-Konto fasst neun Listen. Eine zehnte lehnt TickTick ab, ohne zu sagen, warum, also lösche oder schließe in TickTick eine Liste, bevor du eine neue anlegst.
+- Wenn Mitra meldet, dass TickTick das API-Token abgelehnt hat, erstelle ein neues Token unter **Einstellungen** → **Konto** → **API-Token**, öffne dann in Mitra **⋯ → Bearbeiten** des Kontos und füge es ein.
+- Wenn eine Liste fehlt, ist sie vielleicht archiviert oder eine Notizliste. Hol sie in TickTick aus dem Archiv, öffne dann in Mitra **⋯ → Bearbeiten** des Kontos und drück auf **Aktualisieren**.

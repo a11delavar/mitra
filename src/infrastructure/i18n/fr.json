@@ -201,7 +201,7 @@
 	"Todoist.TokenHint": "Dans Todoist, ouvrez Paramètres → Intégrations → Développeur, copiez votre jeton d'API et collez-le ici. Chacun de vos projets devient un calendrier de tâches.",
 	"TickTick account": "Compte TickTick",
 	"TickTick API Token": "Jeton d'API TickTick",
-	"TickTick.TokenHint": "Dans l'app web de TickTick, ouvrez Paramètres → Compte → Clés API, créez une clé et collez-la ici. Votre boîte de réception et chacune de vos listes deviennent un calendrier de tâches.",
+	"TickTick.TokenHint": "Dans l'app web de TickTick, cliquez sur votre avatar, ouvrez Paramètres → Compte → Jeton d'API, créez un jeton et collez-le ici. Votre Boîte de réception et chacune de vos listes deviennent un calendrier de tâches.",
 	"Hide calendar": "Masquer le calendrier",
 	"Hide all calendars": "Masquer tous les calendriers",
 	"Show all calendars": "Afficher tous les calendriers",

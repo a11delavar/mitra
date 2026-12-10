@@ -3,18 +3,18 @@ title: TickTick
 description: Traga suas listas do TickTick para o Mitra como calendários de tarefas sincronizados nos dois sentidos.
 ---
 
-O Mitra se conecta ao TickTick para tarefas. A sua caixa de entrada e cada uma das suas listas do TickTick viram, no Mitra, um calendário que guarda as tarefas dela. O título, a descrição, a data, os lembretes e o estado de uma tarefa são sincronizados nos dois sentidos.
+O Mitra se conecta ao TickTick para tarefas. A sua Caixa de entrada e cada uma das suas listas do TickTick viram, no Mitra, um calendário que guarda as tarefas dela. O título, a descrição, a data, os lembretes e o estado de uma tarefa são sincronizados nos dois sentidos.
 
 Você se conecta pelo app com um token de API. Não há nada para configurar no servidor.
 
 ## Conectar uma conta
 
-1. No app web do TickTick, abra **Configurações** → **Conta** → **Chaves de API**, crie uma chave e copie-a.
-2. No Mitra, escolha **Adicionar integração** no fim da barra lateral, depois **TickTick**, e cole a chave em **Token de API do TickTick**.
-3. Pressione **Conectar**. O Mitra lista primeiro a sua caixa de entrada, depois as suas listas, cada uma com a sua cor do TickTick. Uma lista dentro de uma pasta leva o nome das duas, como "Trabalho · Lançamento".
+1. No app web do TickTick, clique no seu avatar, abra **Configurações** → **Conta** → **Token de API**, depois crie um token e copie-o.
+2. No Mitra, escolha **Adicionar integração** no fim da barra lateral, depois **TickTick**, e cole o token em **Token de API do TickTick**.
+3. Pressione **Conectar**. O Mitra lista primeiro a sua Caixa de entrada, depois as suas listas, cada uma com a sua cor do TickTick. Uma lista dentro de uma pasta leva o nome das duas, como "Trabalho · Lançamento".
 4. Escolha as listas que você quer e pressione **Salvar**.
 
-Você pode conectar mais de uma conta do TickTick. Listas de notas e listas fechadas não são listadas, e uma lista compartilhada com você para ler ou comentar é somente leitura.
+Você pode conectar mais de uma conta do TickTick. Listas de notas e listas arquivadas não são listadas, e uma lista compartilhada com você para ler ou comentar é somente leitura.
 
 ## O que é sincronizado
 
@@ -35,7 +35,9 @@ O TickTick Premium pode dar a uma tarefa uma duração, de um início a um fim. 
 
 Os itens de uma tarefa com checklist aparecem como caixas de seleção abaixo da descrição, então marcar um no Mitra o marca no TickTick. Em qualquer outra tarefa, as caixas de seleção continuam fazendo parte do texto.
 
-O Mitra não mostra a prioridade, as tags, os comentários nem os anexos de uma tarefa, e os deixa como estão no TickTick. Mover uma tarefa para outro calendário do TickTick a move para aquela lista, mantendo todos eles.
+Um lembrete no próprio dia, como às 9:00 no dia de uma tarefa, fica no TickTick e não aparece no Mitra.
+
+O Mitra não mostra a prioridade, as tags, os comentários nem os anexos de uma tarefa, e os deixa como estão no TickTick. Mover uma tarefa para outro calendário do TickTick a move para aquela lista, mantendo-os.
 
 Para abrir uma tarefa no TickTick, escolha **Abrir no TickTick** no menu **⋯** do editor. Excluir uma tarefa no Mitra a move para a lixeira do TickTick.
 
@@ -43,7 +45,7 @@ O TickTick não diz aos aplicativos o que mudou, então o Mitra lê cada lista d
 
 ## Tarefas que se repetem
 
-Uma tarefa que se repete no TickTick aparece na sua próxima data, como o TickTick a guarda, sem a sua regra. Concluí-la no Mitra a conclui no TickTick, que a passa para a data seguinte e guarda à parte a que foi concluída, como sempre faz. Movê-la para outro dia muda só a sua próxima data, e a regra continua como está. Para mudar a regra em si, edite a tarefa no TickTick.
+Uma tarefa que se repete no TickTick aparece na sua próxima data, como o TickTick a guarda, sem a sua regra. Concluí-la no Mitra a conclui no TickTick, que a passa para a sua próxima data e guarda um registro da que você concluiu. Movê-la para outro dia muda só a sua próxima data, e a regra continua como está. Para mudar a regra em si, edite a tarefa no TickTick.
 
 ## O que fica no Mitra
 
@@ -60,6 +62,5 @@ O Mitra oculta esses campos nas tarefas do TickTick, para que nada do que você 
 
 ## Solução de problemas
 
-- Se o Mitra disser que o TickTick recusou o token de API, crie uma nova chave em **Configurações** → **Conta** → **Chaves de API**, depois abra **⋯ → Editar** da conta no Mitra e cole-a.
-- Se falta uma lista, talvez ela esteja fechada ou seja uma lista de notas. Depois de abri-la de novo no TickTick, abra **⋯ → Editar** da conta no Mitra e pressione **Atualizar**.
-- Uma conta gratuita do TickTick guarda nove listas. O TickTick recusa a décima sem dizer por quê, então exclua ou feche uma lista no TickTick antes de criar uma nova.
+- Se o Mitra disser que o TickTick recusou o token de API, crie um novo token em **Configurações** → **Conta** → **Token de API**, depois abra **⋯ → Editar** da conta no Mitra e cole-o.
+- Se falta uma lista, talvez ela esteja arquivada ou seja uma lista de notas. Depois de desarquivá-la no TickTick, abra **⋯ → Editar** da conta no Mitra e pressione **Atualizar**.

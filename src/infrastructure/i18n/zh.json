@@ -250,7 +250,7 @@
 	"Todoist.TokenHint": "在 Todoist 中打开 设置 → 集成 → 开发者，复制你的 API 令牌并粘贴到这里。你的每个项目都会成为一个任务日历。",
 	"TickTick account": "TickTick 账号",
 	"TickTick API Token": "TickTick API 令牌",
-	"TickTick.TokenHint": "在 TickTick 网页版中打开 设置 → 账户 → API 密钥，创建一个密钥并粘贴到这里。你的收集箱和每个清单都会成为一个任务日历。",
+	"TickTick.TokenHint": "在 TickTick 网页版中点击你的头像，打开 设置 → 账户 → API 令牌，创建一个令牌并粘贴到这里。你的收集箱和每个清单都会成为一个任务日历。",
 	"Hide calendar": "隐藏日历",
 	"Hide all calendars": "隐藏所有日历",
 	"Show all calendars": "显示所有日历",

@@ -249,7 +249,7 @@
 	"Todoist.TokenHint": "Open in Todoist Instellingen → Integraties → Ontwikkelaar, kopieer je API-token en plak het hier. Elk van je projecten wordt een agenda met taken.",
 	"TickTick account": "TickTick-account",
 	"TickTick API Token": "TickTick-API-token",
-	"TickTick.TokenHint": "Open in de webapp van TickTick Instellingen → Account → API-sleutels, maak een sleutel aan en plak hem hier. Je inbox en elk van je lijsten worden een agenda met taken.",
+	"TickTick.TokenHint": "Klik in de webapp van TickTick op je avatar, open Instellingen → Account → API-token, maak een token aan en plak het hier. Je Inbox en elk van je lijsten worden een agenda met taken.",
 	"Hide calendar": "Agenda verbergen",
 	"Hide all calendars": "Alle agenda's verbergen",
 	"Show all calendars": "Alle agenda's weergeven",

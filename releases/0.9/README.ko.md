@@ -36,8 +36,15 @@ Mitra 0.9는 아직 계획 중입니다. 큰 작업을 한데 모아 다음에 �
 	<img src="blocked-warning-light.webp" alt="다른 작업을 기다리는 작업 위에 뜬 "아직 막혀 있음" 질문과 "모두 완료로 표시", "이것만"">
 </picture>
 
-## TickTick 연동
-TickTick 계정을 연결하면 목록이 작업 캘린더로 Mitra에 들어오고, 양방향으로 동기화됩니다.
+## TickTick
+TickTick 계정을 연결하면 받은 편지함과 목록이 일정과 같은 타임라인에 놓이고 양방향으로 동기화됩니다.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="연동 추가 대화 상자. 다른 서비스들 사이에서 포인터가 TickTick 위에 있습니다">
+</picture>
+
+문서: [TickTick](../../docs/integrations/ticktick.md)
 
 ## 내가 있는 곳으로 오는 알림
 알림이 ntfy, Apprise, 직접 만든 웹훅처럼 이미 쓰고 있는 도구로 전달됩니다.
@@ -53,3 +60,4 @@ TickTick 계정을 연결하면 목록이 작업 캘린더로 Mitra에 들어오
 ## 기여자
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

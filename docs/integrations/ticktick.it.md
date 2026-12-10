@@ -3,18 +3,18 @@ title: TickTick
 description: Porta le tue liste TickTick in Mitra come calendari di attività che si sincronizzano in entrambe le direzioni.
 ---
 
-Mitra si collega a TickTick per le attività. La tua posta in arrivo e ognuna delle tue liste TickTick diventano in Mitra un calendario che contiene le sue attività. Titolo, descrizione, data, promemoria e stato di un'attività si sincronizzano in entrambe le direzioni.
+Mitra si collega a TickTick per le attività. La tua Posta in arrivo e ognuna delle tue liste TickTick diventano in Mitra un calendario che contiene le sue attività. Titolo, descrizione, data, promemoria e stato di un'attività si sincronizzano in entrambe le direzioni.
 
 Ti colleghi dall'app con un token API. Non c'è niente da configurare sul server.
 
 ## Collegare un account
 
-1. Nell'app web di TickTick, apri **Impostazioni** → **Account** → **Chiavi API**, crea una chiave e copiala.
-2. In Mitra, scegli **Aggiungi integrazione** in fondo alla barra laterale, poi **TickTick**, e incolla la chiave in **Token API TickTick**.
-3. Premi **Connetti**. Mitra elenca prima la tua posta in arrivo, poi le tue liste, ciascuna con il suo colore di TickTick. Una lista in una cartella prende il nome di entrambe, come "Lavoro · Lancio".
+1. Nell'app web di TickTick, fai clic sul tuo avatar, apri **Impostazioni** → **Account** → **Token API**, poi crea un token e copialo.
+2. In Mitra, scegli **Aggiungi integrazione** in fondo alla barra laterale, poi **TickTick**, e incolla il token in **Token API TickTick**.
+3. Premi **Connetti**. Mitra elenca prima la tua Posta in arrivo, poi le tue liste, ciascuna con il suo colore di TickTick. Una lista in una cartella prende il nome di entrambe, come "Lavoro · Lancio".
 4. Scegli le liste che vuoi, poi premi **Salva**.
 
-Puoi collegare più di un account TickTick. Le liste di note e le liste chiuse non vengono elencate, e una lista condivisa con te in sola lettura o per commentare è di sola lettura.
+Puoi collegare più di un account TickTick. Le liste di note e le liste archiviate non vengono elencate, e una lista condivisa con te in sola lettura o per commentare è di sola lettura.
 
 ## Cosa si sincronizza
 
@@ -35,7 +35,9 @@ TickTick Premium può dare a un'attività una durata, da un inizio a una fine. M
 
 Gli elementi di un'attività con checklist appaiono come caselle di controllo sotto la sua descrizione, così spuntarne uno in Mitra lo spunta in TickTick. In qualsiasi altra attività, le caselle di controllo restano parte del testo.
 
-Mitra non mostra la priorità, i tag, i commenti né gli allegati di un'attività, e li lascia come sono in TickTick. Spostare un'attività in un altro calendario TickTick la sposta in quella lista, e li mantiene tutti.
+Un promemoria nel giorno stesso, come alle 9:00 del giorno di un'attività, resta in TickTick e non viene mostrato in Mitra.
+
+Mitra non mostra la priorità, i tag, i commenti né gli allegati di un'attività, e li lascia come sono in TickTick. Spostare un'attività in un altro calendario TickTick la sposta in quella lista, e li mantiene.
 
 Per aprire un'attività in TickTick, scegli **Apri in TickTick** nel menu **⋯** dell'editor. Eliminare un'attività in Mitra la sposta nel cestino di TickTick.
 
@@ -43,7 +45,7 @@ TickTick non dice alle app cosa è cambiato, quindi Mitra rilegge ogni lista cir
 
 ## Attività ricorrenti
 
-Un'attività che si ripete in TickTick appare alla sua prossima data, come la tiene TickTick, senza la sua regola. Completarla in Mitra la completa in TickTick, che la porta alla data successiva e tiene da parte quella completata, come fa sempre. Spostarla in un altro giorno cambia solo la sua prossima data, e la sua regola resta com'è. Per cambiare la regola, modifica l'attività in TickTick.
+Un'attività che si ripete in TickTick appare alla sua prossima data, come la tiene TickTick, senza la sua regola. Completarla in Mitra la completa in TickTick, che la porta alla sua prossima data e tiene traccia di quella che hai completato. Spostarla in un altro giorno cambia solo la sua prossima data, e la sua regola resta com'è. Per cambiare la regola, modifica l'attività in TickTick.
 
 ## Cosa resta in Mitra
 
@@ -60,6 +62,5 @@ Mitra nasconde questi campi nelle attività TickTick, così niente di ciò che s
 
 ## Risoluzione dei problemi
 
-- Se Mitra dice che TickTick ha rifiutato il token API, crea una nuova chiave in **Impostazioni** → **Account** → **Chiavi API**, poi apri **⋯ → Modifica** dell'account in Mitra e incollala.
-- Se manca una lista, forse è chiusa o è una lista di note. Dopo averla riaperta in TickTick, apri **⋯ → Modifica** dell'account in Mitra e premi **Aggiorna**.
-- Un account TickTick gratuito contiene nove liste. TickTick rifiuta la decima senza dire perché, quindi elimina o chiudi una lista in TickTick prima di crearne una nuova.
+- Se Mitra dice che TickTick ha rifiutato il token API, crea un nuovo token in **Impostazioni** → **Account** → **Token API**, poi apri **⋯ → Modifica** dell'account in Mitra e incollalo.
+- Se manca una lista, forse è archiviata o è una lista di note. Dopo averla tolta dall'archivio in TickTick, apri **⋯ → Modifica** dell'account in Mitra e premi **Aggiorna**.

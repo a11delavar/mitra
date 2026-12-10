@@ -3,18 +3,18 @@ title: TickTick
 description: Bring your TickTick lists into Mitra as calendars of tasks that sync both ways.
 ---
 
-Mitra connects to TickTick for tasks. Your inbox and each of your TickTick lists become a calendar in Mitra that holds its tasks. A task's title, description, date, reminders and status sync both ways.
+Mitra connects to TickTick for tasks. Your Inbox and each of your TickTick lists become a calendar in Mitra that holds its tasks. A task's title, description, date, reminders and status sync both ways.
 
 You connect from the app with an API token. There's nothing to set up on the server.
 
 ## Connect an account
 
-1. In TickTick's web app, open **Settings** → **Account** → **API Keys**, create a key and copy it.
-2. In Mitra, choose **Add Integration** at the foot of the sidebar, then **TickTick**, and paste the key into **TickTick API Token**.
-3. Press **Connect**. Mitra lists your inbox first, then your lists, each in its color from TickTick. A list in a folder is named after both, such as "Work · Launch".
+1. In TickTick's web app, click your avatar, open **Settings** → **Account** → **API Token**, then create a token and copy it.
+2. In Mitra, choose **Add Integration** at the foot of the sidebar, then **TickTick**, and paste the token into **TickTick API Token**.
+3. Press **Connect**. Mitra lists your Inbox first, then your lists, each in its color from TickTick. A list in a folder is named after both, such as "Work · Launch".
 4. Choose the lists you want, then press **Save**.
 
-You can connect more than one TickTick account. Note lists and closed lists aren't listed, and a list shared with you to read or comment on is read-only.
+You can connect more than one TickTick account. Note lists and archived lists aren't listed, and a list shared with you to read or comment on is read-only.
 
 ## What syncs
 
@@ -35,7 +35,9 @@ TickTick Premium can give a task a duration, from a start to an end. Mitra shows
 
 A checklist task's items show as checkboxes below its description, so ticking one in Mitra ticks it in TickTick. In any other task, checkboxes stay part of the text.
 
-Mitra doesn't show a task's priority, tags, comments or attachments, and leaves them as they are in TickTick. Moving a task to another TickTick calendar moves it to that list, and keeps all of them.
+A reminder on the day itself, such as 9:00 on a task's day, stays in TickTick and isn't shown in Mitra.
+
+Mitra doesn't show a task's priority, tags, comments or attachments, and leaves them as they are in TickTick. Moving a task to another TickTick calendar moves it to that list, and keeps them.
 
 To open a task in TickTick, choose **Open in TickTick** in the editor's **⋯** menu. Deleting a task in Mitra moves it to TickTick's trash.
 
@@ -43,7 +45,7 @@ TickTick doesn't tell apps what changed, so Mitra reads each list again about on
 
 ## Repeating tasks
 
-A task that repeats in TickTick shows at its next date, as TickTick keeps it, without its rule. Completing it in Mitra completes it in TickTick, which moves it on to the date after and keeps the completed one apart, as TickTick always does. Moving it to another day changes only its next date, and its rule stays as it is. To change the rule itself, edit the task in TickTick.
+A task that repeats in TickTick shows at its next date, as TickTick keeps it, without its rule. Completing it in Mitra completes it in TickTick, which moves it on to its next date and keeps a record of the one you completed. Moving it to another day changes only its next date, and its rule stays as it is. To change the rule itself, edit the task in TickTick.
 
 ## What stays in Mitra
 
@@ -60,6 +62,5 @@ Mitra hides these fields on TickTick tasks, so nothing you type there disappears
 
 ## Troubleshooting
 
-- If Mitra says TickTick refused the API token, create a new key under **Settings** → **Account** → **API Keys**, then open the account's **⋯ → Edit** in Mitra and paste it.
-- If a list is missing, it may be closed or a note list. After opening it again in TickTick, open the account's **⋯ → Edit** in Mitra and press **Refresh**.
-- A free TickTick account holds nine lists. TickTick refuses a tenth without saying why, so delete or close a list in TickTick before making a new one.
+- If Mitra says TickTick refused the API token, create a new token under **Settings** → **Account** → **API Token**, then open the account's **⋯ → Edit** in Mitra and paste it.
+- If a list is missing, it may be archived or a note list. After unarchiving it in TickTick, open the account's **⋯ → Edit** in Mitra and press **Refresh**.

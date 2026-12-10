@@ -36,8 +36,15 @@ Mitra 0.9はまだ計画中です。大きな作業をひとまとまりにし�
 	<img src="blocked-warning-light.webp" alt="ほかのタスクを待っているタスクの上に出た「まだブロックされています」の確認と、「すべて完了にする」「これだけ」">
 </picture>
 
-## TickTick連携
-TickTickアカウントを接続すると、そのリストがタスクのカレンダーとしてMitraに入り、双方向に同期されます。
+## TickTick
+TickTickのアカウントを接続すると、インボックスと各リストが予定と同じタイムラインに並び、双方向に同期されます。
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="連携を追加ダイアログ。ほかのサービスの中でTickTickにポインターが合っています">
+</picture>
+
+ドキュメント：[TickTick](../../docs/integrations/ticktick.md)
 
 ## あなたのいる場所への通知
 リマインダーが、ntfy、Apprise、独自のwebhookなど、すでに使っているツールに届きます。
@@ -53,3 +60,4 @@ Mitraは日本語、韓国語、ベトナム語に対応しました。どの言
 ## コントリビューター
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

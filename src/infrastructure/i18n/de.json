@@ -261,7 +261,7 @@
 	"Todoist.TokenHint": "Öffne in Todoist Einstellungen → Integrationen → Entwickler, kopiere dein API-Token und füge es hier ein. Jedes deiner Projekte wird zu einem Kalender mit Aufgaben.",
 	"TickTick account": "TickTick-Konto",
 	"TickTick API Token": "TickTick-API-Token",
-	"TickTick.TokenHint": "Öffne in der TickTick-Web-App Einstellungen → Konto → API-Schlüssel, erstelle einen Schlüssel und füge ihn hier ein. Dein Eingang und jede deiner Listen werden zu einem Kalender mit Aufgaben.",
+	"TickTick.TokenHint": "Klick in der TickTick-Web-App auf deinen Avatar, öffne Einstellungen → Konto → API-Token, erstelle ein Token und füge es hier ein. Dein Eingang und jede deiner Listen werden zu einem Kalender mit Aufgaben.",
 	"Hide calendar": "Kalender ausblenden",
 	"Hide all calendars": "Alle Kalender ausblenden",
 	"Show all calendars": "Alle Kalender einblenden",

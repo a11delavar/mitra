@@ -3,18 +3,18 @@ title: TickTick
 description: Haal je TickTick-lijsten naar Mitra, als agenda's met taken die in beide richtingen synchroniseren.
 ---
 
-Mitra maakt verbinding met TickTick voor taken. Je inbox en elk van je TickTick-lijsten worden in Mitra een agenda met de taken van die lijst. De titel, beschrijving, datum, herinneringen en status van een taak synchroniseren in beide richtingen.
+Mitra maakt verbinding met TickTick voor taken. Je Inbox en elk van je TickTick-lijsten worden in Mitra een agenda met de taken van die lijst. De titel, beschrijving, datum, herinneringen en status van een taak synchroniseren in beide richtingen.
 
 Je verbindt TickTick vanuit de app met een API-token. Op de server hoef je niets in te stellen.
 
 ## Een account verbinden
 
-1. Open in de webapp van TickTick **Instellingen** → **Account** → **API-sleutels**, maak een sleutel aan en kopieer hem.
-2. Kies in Mitra onder in de zijbalk **Integratie toevoegen** en daarna **TickTick**, en plak de sleutel in **TickTick-API-token**.
-3. Klik op **Verbinden**. Mitra toont eerst je inbox en daarna je lijsten, elk in zijn kleur uit TickTick. Een lijst in een map krijgt de naam van allebei, zoals ‘Werk · Lancering’.
+1. Klik in de webapp van TickTick op je avatar, open **Instellingen** → **Account** → **API-token**, maak daarna een token aan en kopieer het.
+2. Kies in Mitra onder in de zijbalk **Integratie toevoegen** en daarna **TickTick**, en plak het token in **TickTick-API-token**.
+3. Klik op **Verbinden**. Mitra toont eerst je Inbox en daarna je lijsten, elk in zijn kleur uit TickTick. Een lijst in een map krijgt de naam van allebei, zoals ‘Werk · Lancering’.
 4. Kies de lijsten die je wilt en klik op **Opslaan**.
 
-Je kunt meer dan één TickTick-account verbinden. Notitielijsten en gesloten lijsten staan niet in de lijst, en een lijst die met je is gedeeld om te lezen of op te reageren, is alleen-lezen.
+Je kunt meer dan één TickTick-account verbinden. Notitielijsten en gearchiveerde lijsten staan niet in de lijst, en een lijst die met je is gedeeld om te lezen of op te reageren, is alleen-lezen.
 
 ## Wat er synchroniseert
 
@@ -35,7 +35,9 @@ TickTick Premium kan een taak een duur geven, van een begin tot een einde. Mitra
 
 De items van een checklisttaak staan als selectievakjes onder de beschrijving, dus vink je er een aan in Mitra, dan wordt hij ook in TickTick aangevinkt. In elke andere taak blijven selectievakjes deel van de tekst.
 
-Mitra toont de prioriteit, tags, opmerkingen en bijlagen van een taak niet, en laat ze in TickTick zoals ze zijn. Verplaats je een taak naar een andere TickTick-agenda, dan verhuist hij in TickTick naar die lijst, met dat alles erbij.
+Een herinnering op de dag zelf, zoals 9:00 op de dag van een taak, blijft in TickTick en wordt in Mitra niet getoond.
+
+Mitra toont de prioriteit, tags, opmerkingen en bijlagen van een taak niet, en laat ze in TickTick zoals ze zijn. Verplaats je een taak naar een andere TickTick-agenda, dan verhuist hij in TickTick naar die lijst, en dat blijft allemaal behouden.
 
 Wil je een taak in TickTick openen, kies dan **Openen in TickTick** in het **⋯**-menu van de editor. Verwijder je een taak in Mitra, dan gaat hij in TickTick naar de prullenbak.
 
@@ -43,7 +45,7 @@ TickTick vertelt apps niet wat er is veranderd, daarom leest Mitra elke lijst on
 
 ## Terugkerende taken
 
-Een taak die in TickTick terugkeert, staat op zijn volgende datum, zoals TickTick hem bewaart, zonder zijn regel. Rond je hem af in Mitra, dan wordt hij ook in TickTick afgerond, en TickTick schuift hem zoals altijd door naar de datum daarna en bewaart de afgeronde apart. Verplaats je hem naar een andere dag, dan verandert alleen zijn volgende datum en blijft de regel zoals hij is. Wil je de regel zelf wijzigen, bewerk de taak dan in TickTick.
+Een taak die in TickTick terugkeert, staat op zijn volgende datum, zoals TickTick hem bewaart, zonder zijn regel. Rond je hem af in Mitra, dan wordt hij ook in TickTick afgerond, en TickTick schuift hem door naar zijn volgende datum en houdt bij dat je hem hebt afgerond. Verplaats je hem naar een andere dag, dan verandert alleen zijn volgende datum en blijft de regel zoals hij is. Wil je de regel zelf wijzigen, bewerk de taak dan in TickTick.
 
 ## Wat in Mitra blijft
 
@@ -60,6 +62,5 @@ Mitra verbergt deze velden bij TickTick-taken, zodat niets wat je daar invult bi
 
 ## Probleemoplossing
 
-- Meldt Mitra dat TickTick het API-token heeft geweigerd, maak dan een nieuwe sleutel aan via **Instellingen** → **Account** → **API-sleutels**, open daarna in Mitra **⋯ → Bewerken** bij het account en plak hem.
-- Ontbreekt een lijst, dan is hij misschien gesloten of een notitielijst. Open hem in TickTick opnieuw, open daarna in Mitra **⋯ → Bewerken** bij het account en klik op **Vernieuwen**.
-- Een gratis TickTick-account heeft ruimte voor negen lijsten. TickTick weigert een tiende zonder te zeggen waarom, dus verwijder of sluit een lijst in TickTick voordat je een nieuwe maakt.
+- Meldt Mitra dat TickTick het API-token heeft geweigerd, maak dan een nieuw token aan via **Instellingen** → **Account** → **API-token**, open daarna in Mitra **⋯ → Bewerken** bij het account en plak het.
+- Ontbreekt een lijst, dan is hij misschien gearchiveerd of een notitielijst. Haal hem in TickTick uit het archief, open daarna in Mitra **⋯ → Bewerken** bij het account en klik op **Vernieuwen**.

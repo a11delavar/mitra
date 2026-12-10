@@ -250,7 +250,7 @@
 	"Todoist.TokenHint": "Trong Todoist, mở Cài đặt → Tích hợp → Nhà phát triển, sao chép mã API và dán vào đây. Mỗi dự án của bạn sẽ trở thành một lịch công việc.",
 	"TickTick account": "Tài khoản TickTick",
 	"TickTick API Token": "Mã API TickTick",
-	"TickTick.TokenHint": "Trong ứng dụng web TickTick, mở Cài đặt → Tài khoản → Khóa API, tạo một khóa và dán vào đây. Hộp thư đến và mỗi danh sách của bạn sẽ trở thành một lịch công việc.",
+	"TickTick.TokenHint": "Trong ứng dụng web TickTick, bấm vào ảnh đại diện của bạn, mở Cài đặt → Tài khoản → Mã API, tạo một mã và dán vào đây. Hộp thư đến và mỗi danh sách của bạn sẽ trở thành một lịch công việc.",
 	"Hide calendar": "Ẩn lịch",
 	"Hide all calendars": "Ẩn tất cả lịch",
 	"Show all calendars": "Hiện tất cả lịch",

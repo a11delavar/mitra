@@ -36,8 +36,15 @@ Mitra 0.9 ещё в планах. Эта версия собирает боль�
 	<img src="blocked-warning-light.webp" alt="Вопрос «Ещё заблокирована» над задачей, которая ждёт другую, с кнопками «Отметить все как выполненные» и «Только эту»">
 </picture>
 
-## Интеграция с TickTick
-Подключите свой аккаунт TickTick, и его списки появятся в Mitra как календари задач, синхронизируемые в обе стороны.
+## TickTick
+Подключите свой аккаунт TickTick, и ваши «Входящие» и списки встанут в календарь рядом с вашими событиями и будут синхронизироваться в обе стороны.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="Окно «Добавить интеграцию» с указателем на TickTick среди других провайдеров">
+</picture>
+
+Документация: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Уведомления там, где вы
 Напоминания приходят в инструменты, которыми вы уже пользуетесь, например в ntfy, Apprise или ваш собственный вебхук.
@@ -53,3 +60,4 @@ Mitra теперь говорит по-японски, по-корейски и 
 ## Авторы
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)

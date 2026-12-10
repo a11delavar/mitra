@@ -382,7 +382,7 @@
 	"Todoist.TokenHint": "في Todoist، افتح Settings → Integrations → Developer، وانسخ رمز API الخاص بك ثم الصقه هنا. يصبح كل مشروع من مشاريعك تقويمًا لمهامه.",
 	"TickTick account": "حساب TickTick",
 	"TickTick API Token": "رمز API في TickTick",
-	"TickTick.TokenHint": "في تطبيق TickTick على الويب، افتح Settings → Account → API Keys، وأنشئ مفتاحًا ثم الصقه هنا. يصبح صندوق الوارد وكل قائمة من قوائمك تقويمًا لمهامها.",
+	"TickTick.TokenHint": "في تطبيق TickTick على الويب، انقر على صورتك الرمزية، وافتح Settings → Account → API Token، وأنشئ رمزًا ثم الصقه هنا. يصبح صندوق الوارد وكل قائمة من قوائمك تقويمًا لمهامها.",
 	"Hide calendar": "إخفاء التقويم",
 	"Hide all calendars": "إخفاء كل التقويمات",
 	"Show all calendars": "إظهار كل التقويمات",

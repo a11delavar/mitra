@@ -36,8 +36,15 @@ Tick off a task that's still waiting for another one, and Mitra checks with you 
 	<img src="blocked-warning-light.webp" alt="The Still blocked question over a task that waits for another, with Mark all as done and Only this one">
 </picture>
 
-## TickTick integration
-Connect your TickTick account, and its lists come into Mitra as task calendars, kept in sync both ways.
+## TickTick
+Connect your TickTick account, and your Inbox and lists sit on the same timeline as your events, synced both ways.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="The Add integration dialog, the pointer on TickTick among the other providers">
+</picture>
+
+Docs: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Notifications where you are
 Reminders reach the tools you already use, such as ntfy, Apprise or your own webhook.
@@ -52,4 +59,5 @@ Mitra now speaks Japanese, Korean and Vietnamese, each fully translated, includi
 
 ## Contributors
 - [@a11delavar](https://github.com/a11delavar)
+- [@d8monx](https://github.com/d8monx)
 - [@Mugwort150](https://github.com/Mugwort150)

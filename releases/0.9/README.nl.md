@@ -36,8 +36,15 @@ Vink je een taak af die nog op een andere wacht, dan vraagt Mitra het eerst. Is 
 	<img src="blocked-warning-light.webp" alt="De vraag Nog geblokkeerd boven een taak die op een andere wacht, met Alles markeren als klaar en Alleen deze">
 </picture>
 
-## TickTick-integratie
-Koppel je TickTick-account, en de lijsten ervan komen in Mitra als takenagenda's, in beide richtingen gesynchroniseerd.
+## TickTick
+Verbind je TickTick-account, en je Inbox en lijsten staan op dezelfde tijdlijn als je afspraken, in beide richtingen gesynchroniseerd.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="ticktick-dark.webp">
+	<img src="ticktick-light.webp" alt="Het venster Integratie toevoegen, met de aanwijzer op TickTick tussen de andere aanbieders">
+</picture>
+
+Documentatie: [TickTick](../../docs/integrations/ticktick.md)
 
 ## Meldingen waar jij bent
 Herinneringen bereiken de tools die je al gebruikt, zoals ntfy, Apprise of je eigen webhook.
@@ -53,3 +60,4 @@ Mitra spreekt nu Japans, Koreaans en Vietnamees, elk volledig vertaald, de docum
 ## Bijdragers
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
+- [@d8monx](https://github.com/d8monx)
