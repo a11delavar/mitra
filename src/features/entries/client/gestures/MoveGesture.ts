@@ -1,7 +1,6 @@
 import { type Entry } from '../../Entry.js'
 import { SnapSetting } from '../SnapSetting.js'
 import { EntryStore } from '../EntryStore.js'
-import type { EntrySegmentComponent } from '../EventSegment.js'
 import { DragGesture, type DragMode, type DragPoint, type DragStart, type Pointer } from './DragGesture.js'
 import { EditGesture } from './EditGesture.js'
 
@@ -11,8 +10,7 @@ export class MoveGesture extends EditGesture {
 
 	constructor(start: DragStart, mode: DragMode, entry: Entry,
 		/** The point of the entry the gesture has hold of; the drop carries the same offset to the pointer. */
-		private readonly anchor: DragPoint | undefined,
-		private readonly grabbedSegment: EntrySegmentComponent) {
+		private readonly anchor: DragPoint | undefined) {
 		super(start, mode, entry)
 	}
 
@@ -69,10 +67,6 @@ export class MoveGesture extends EditGesture {
 		if (this.preview) {
 			EntryStore.pending.setPreview(undefined)
 		}
-	}
-
-	protected override tapped() {
-		this.grabbedSegment.open = true
 	}
 
 	/** With Alt, a copy lands where the entry would have gone, and the entry stays. */

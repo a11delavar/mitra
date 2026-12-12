@@ -1,5 +1,4 @@
 import type { Source } from '#features/sources'
-import type { AvailabilitySegment } from '#features/availability/client/AvailabilitySegment.js'
 import { type Entry } from '../../Entry.js'
 import { EntrySpan } from '../../EntrySpan.js'
 import { type EntryType } from '../../EntryType.js'
@@ -13,9 +12,7 @@ export class CreateGesture extends DragGesture {
 	private draft?: Entry
 
 	constructor(start: DragStart, mode: DragMode, private readonly anchor: DragPoint, private readonly source: Source,
-		private readonly type: EntryType | undefined,
-		/** The availability it started on, opened if the tap never became a drag. */
-		private readonly availability?: AvailabilitySegment) {
+		private readonly type: EntryType | undefined) {
 		super(start, mode)
 	}
 
@@ -49,10 +46,6 @@ export class CreateGesture extends DragGesture {
 			return
 		}
 		EntryStore.pending.discardDraft()
-		// Pointer capture swallows the click, so the tap is handled here.
-		if (this.availability) {
-			this.availability.open = true
-		}
 	}
 
 	override cancel() {

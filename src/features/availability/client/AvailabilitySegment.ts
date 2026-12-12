@@ -1,4 +1,4 @@
-import { Component, component, css, html, property, state, bind } from '@a11d/lit'
+import { Component, component, css, html, property, state, bind, eventListener } from '@a11d/lit'
 import { type EntrySegment } from '#features/entries/client/EntrySegment.js'
 import { EntryEditorAnchor } from '#features/entries/client/EntryEditorAnchor.js'
 import { EntryStore } from '#features/entries/client/EntryStore.js'
@@ -7,9 +7,7 @@ import { Availability } from './Availability.js'
 
 /**
  * One day's slice of an availability entry: a tinted window, with its label along the day's end edge if it says something. The editor sits in the window, which is what it anchors at: the element itself has no box.
- *
- * It has no click handler of its own: the grid captures the pointer for its create gesture, so
- * `EntryGestureController` turns a tap into {@link open}, just as it does for chips. A drag across it still creates an entry.
+ * A tap opens it, as one opens a chip; a drag across it still creates an entry.
  */
 @component('mitra-availability-segment')
 export class AvailabilitySegment extends Component {
@@ -19,6 +17,12 @@ export class AvailabilitySegment extends Component {
 	readonly editor = new EntryEditorAnchor(this)
 
 	@state() open = false
+
+	@eventListener('click')
+	protected handleClick(e: MouseEvent) {
+		e.stopPropagation()
+		this.open = true
+	}
 
 	protected override updated(changed: Map<PropertyKey, unknown>) {
 		super.updated?.(changed)

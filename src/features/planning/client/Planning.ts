@@ -20,7 +20,7 @@ export class Planning extends Component {
 	private readonly reorder = new ReorderabilityController(this, { handleReorder: (from, to) => this.commitReorder(from, to) })
 
 	/** The unscheduled chip a reorder has hold of, so the gesture can carry on as a scheduling drag. */
-	private held?: { occurrence: EntryOccurrence, segment: EntrySegmentComponent, bounds: DOMRect }
+	private held?: { occurrence: EntryOccurrence, bounds: DOMRect }
 
 	/**
 	 * Open tasks whose day has gone by, most overdue first. A drag's ghost belongs to the grid it is
@@ -87,10 +87,10 @@ export class Planning extends Component {
 		// Closed tasks, overdue ones, and a list too short to reorder go straight to scheduling.
 		const section = (e.currentTarget as HTMLElement).closest('section')!
 		if (section.classList.contains('unscheduled') && Planning.reorderable(occurrence) && Planning.unscheduled.filter(Planning.reorderable).length >= 2) {
-			this.held = { occurrence, segment, bounds: section.getBoundingClientRect() }
+			this.held = { occurrence, bounds: section.getBoundingClientRect() }
 			return
 		}
-		EntryGestureController.beginExternal(EntryStore.editable(occurrence), segment, this, e)
+		EntryGestureController.beginExternal(EntryStore.editable(occurrence), this, e)
 	}
 
 	/** `from` and `to` index into {@link unscheduled}. */
@@ -116,7 +116,7 @@ export class Planning extends Component {
 		}
 		this.held = undefined
 		this.reorder.abandon()
-		EntryGestureController.beginExternal(EntryStore.editable(held.occurrence), held.segment, this, e, { held: true })
+		EntryGestureController.beginExternal(EntryStore.editable(held.occurrence), this, e, { held: true })
 	}
 
 	private static near(bounds: DOMRect, e: PointerEvent) {

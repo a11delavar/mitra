@@ -3,7 +3,6 @@ import { DateTime } from '@3mo/date-time'
 import { haptic } from '#design'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { type EntryConnections } from '#features/relations/client/EntryConnections.js'
-import type { AvailabilitySegment } from '#features/availability/client/AvailabilitySegment.js'
 import { type Entry } from '../../Entry.js'
 import { EntryType } from '../../EntryType.js'
 import { EntryStore } from '../EntryStore.js'
@@ -19,10 +18,16 @@ import { RelateGesture } from './RelateGesture.js'
 const TOUCH_HOLD_MS = 500
 const TOUCH_HOLD_TOLERANCE = 10
 const TOUCH_HOLD_FEEDBACK_MS = 15
+/** How far a pointer may stray and still tap. */
+const TAP_SLOP = 4
 
 /**
  * Listens for gestures on a calendar grid and hands each to the {@link DragGesture} it begins (create, move, resize,
  * relate): the pointer, a touch's hold, one frame at a time, the drop and a cancel.
+ *
+ * The pointer is captured only once a drag begins, past a tap's slop or a touch's hold. A tap stays the element's own,
+ * so its click opens what it lands on, last of its events: a touch's click trails its pointerup by a frame or more, and
+ * an editor shown before it would be light-dismissed by the same tap.
  */
 export class EntryGestureController extends Controller {
 	private static readonly grids = new Set<EntryGestureController>()
@@ -30,9 +35,9 @@ export class EntryGestureController extends Controller {
 	/**
 	 * Hand off an external drag gesture (e.g. from the unscheduled drawer) to the active calendar grid.
 	 */
-	static beginExternal(entry: Entry, segment: EntrySegmentComponent, surface: HTMLElement, e: PointerEvent, options?: { held?: boolean }) {
+	static beginExternal(entry: Entry, surface: HTMLElement, e: PointerEvent, options?: { held?: boolean }) {
 		const controller = [...this.grids].filter(controller => controller.element.isConnected).at(-1)
-		controller?.beginExternal(entry, segment, surface, e, options)
+		controller?.beginExternal(entry, surface, e, options)
 	}
 
 	/** Where a chip listed outside the grid is held: by its own start, so the drop lands it on the pointer. */
@@ -80,7 +85,7 @@ export class EntryGestureController extends Controller {
 		this.element.removeEventListener('pointerdown', this.onPointerDown)
 	}
 
-	private beginExternal(entry: Entry, segment: EntrySegmentComponent, surface: HTMLElement, e: PointerEvent, options?: { held?: boolean }) {
+	private beginExternal(entry: Entry, surface: HTMLElement, e: PointerEvent, options?: { held?: boolean }) {
 		if (this.gesture || !entry.persisted || !entry.editable) {
 			return
 		}
@@ -90,7 +95,7 @@ export class EntryGestureController extends Controller {
 		}
 		const start = this.startAt(e, cells, surface)
 		// A gesture handed off mid-drag (the list's reorder leaving the list) has served its touch hold.
-		this.begin(new MoveGesture(options?.held ? { ...start, armed: false } : start, this.editMode(entry), entry, EntryGestureController.grabOf(entry), segment))
+		this.begin(new MoveGesture(options?.held ? { ...start, armed: false } : start, this.editMode(entry), entry, EntryGestureController.grabOf(entry)))
 	}
 
 	/** Snapshotted at pointer-down, so every frame stays free of DOM reads: the two boxes outside the day cells a frame may land in, plus what the drag captures and listens on. */
@@ -146,23 +151,23 @@ export class EntryGestureController extends Controller {
 			window.addEventListener('keydown', this.onKeyDown)
 		}
 		if (gesture.armed) {
-			gesture.holdTimer = setTimeout(() => this.activate(true), TOUCH_HOLD_MS)
-		} else {
-			this.activate(false)
+			gesture.holdTimer = setTimeout(this.hold, TOUCH_HOLD_MS)
 		}
 	}
 
-	private activate(fromHold: boolean) {
+	private readonly hold = () => {
 		const gesture = this.gesture!
 		gesture.armed = false
-		if (gesture.holdTimer !== undefined) {
-			clearTimeout(gesture.holdTimer)
-			gesture.holdTimer = undefined
-		}
-		gesture.surface.setPointerCapture(gesture.pointerId)
-		if (fromHold) {
-			haptic(TOUCH_HOLD_FEEDBACK_MS)
-			gesture.held()
+		gesture.holdTimer = undefined
+		this.capture(gesture)
+		haptic(TOUCH_HOLD_FEEDBACK_MS)
+		gesture.held()
+	}
+
+	/** Keeps the drag's pointer on the surface wherever it goes, and its click off the element it began on. */
+	private capture(gesture: DragGesture) {
+		if (!gesture.surface.hasPointerCapture(gesture.pointerId)) {
+			gesture.surface.setPointerCapture(gesture.pointerId)
 		}
 	}
 
@@ -237,26 +242,21 @@ export class EntryGestureController extends Controller {
 				return
 			}
 			const edge = target.closest('.resize-start') ? 'start' : target.closest('.resize-end') ? 'end' : undefined
-			this.begin(edge ? new ResizeGesture(start, mode, entry, edge) : new MoveGesture(start, mode, entry, anchor, segment))
+			this.begin(edge ? new ResizeGesture(start, mode, entry, edge) : new MoveGesture(start, mode, entry, anchor))
 			return
 		}
 
 		// Create on empty grid / lane / cell. A drag over availability still creates; a tap opens the availability.
-		const availability = target.closest('mitra-availability-segment') as AvailabilitySegment | null
 		const mode = this.createModeAt(target)
 		const source = mode ? Calendars.getPrimary(this.createType) : undefined
 		if (!mode || !source) {
-			// Nothing can be created here, so open the availability right away.
-			if (availability) {
-				availability.open = true
-			}
 			return
 		}
 		const anchor = DragGesture.pointIn(cells, e.clientX, e.clientY, mode)
 		if (!anchor) {
 			return
 		}
-		this.begin(new CreateGesture(start, mode, anchor, source, this.createType, availability ?? undefined))
+		this.begin(new CreateGesture(start, mode, anchor, source, this.createType))
 	}
 
 	private readonly onPointerMove = (e: PointerEvent) => {
@@ -271,6 +271,9 @@ export class EntryGestureController extends Controller {
 			return
 		}
 		gesture.point = { x: e.clientX, y: e.clientY }
+		if (Math.hypot(e.clientX - gesture.origin.x, e.clientY - gesture.origin.y) > TAP_SLOP) {
+			this.capture(gesture)
+		}
 		gesture.frame ??= requestAnimationFrame(this.processFrame)
 	}
 
@@ -287,7 +290,7 @@ export class EntryGestureController extends Controller {
 		}
 		gesture.frame = undefined
 		if (!gesture.moved) {
-			if (Math.hypot(gesture.point.x - gesture.origin.x, gesture.point.y - gesture.origin.y) <= 4) {
+			if (Math.hypot(gesture.point.x - gesture.origin.x, gesture.point.y - gesture.origin.y) <= TAP_SLOP) {
 				return
 			}
 			gesture.moved = true

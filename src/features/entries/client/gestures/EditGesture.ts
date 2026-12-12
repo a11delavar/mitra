@@ -26,9 +26,6 @@ export abstract class EditGesture extends DragGesture {
 	/** What the hierarchy is asked about the drop: a move may carry subtasks and dependents along. */
 	protected abstract get intent(): 'move' | 'edit'
 
-	/** A tap, which never moved: the entry stays put. */
-	protected tapped() { }
-
 	/** What the drop does with `built`: places the entry there and answers how far its start moved, or keeps it where it was. */
 	protected dropOn(built: Entry, _e: PointerEvent): number | undefined {
 		const { entry } = this
@@ -41,8 +38,8 @@ export abstract class EditGesture extends DragGesture {
 	override drop(e: PointerEvent) {
 		EntryStore.pending.setPreview(undefined)
 		EntryStore.pending.setDragging(undefined)
+		// A tap, which never moved, leaves the entry where it is; its click opens it.
 		if (!this.moved) {
-			this.tapped()
 			return
 		}
 		const built = this.build(this.point)

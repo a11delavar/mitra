@@ -6,7 +6,6 @@ import { DayCells } from '../DayCells.js'
 import { type DragStart } from './DragGesture.js'
 import { MoveGesture } from './MoveGesture.js'
 import { ResizeGesture } from './ResizeGesture.js'
-import type { EntrySegmentComponent } from '../EventSegment.js'
 
 describe('DragGesture', () => {
 	/** A week from Monday 12 October, each day 100 wide and a minute a pixel tall. */
@@ -25,14 +24,14 @@ describe('DragGesture', () => {
 
 	describe('a move', () => {
 		it('lands the entry where the pointer is, keeping the point it was held by', () => {
-			const gesture = new MoveGesture(start, 'timed', meeting(), { date: day(0), minute: 10 * 60 + 30 }, {} as EntrySegmentComponent)
+			const gesture = new MoveGesture(start, 'timed', meeting(), { date: day(0), minute: 10 * 60 + 30 })
 			const built = gesture.build({ x: 150, y: 12 * 60 + 30 })!
 			assert.equal(built.start!.valueOf(), at(1, 12).valueOf())
 			assert.equal(built.end!.valueOf(), at(1, 13).valueOf())
 		})
 
 		it('moves by whole days where the grid places days, each date keeping its time', () => {
-			const gesture = new MoveGesture(start, 'allday', meeting(), { date: day(0), minute: 0 }, {} as EntrySegmentComponent)
+			const gesture = new MoveGesture(start, 'allday', meeting(), { date: day(0), minute: 0 })
 			const built = gesture.build({ x: 350, y: 100 })!
 			assert.equal(built.start!.valueOf(), at(3, 10).valueOf())
 			assert.equal(built.end!.valueOf(), at(3, 11).valueOf())
@@ -40,7 +39,7 @@ describe('DragGesture', () => {
 
 		it('lands nowhere outside the grid, and leaves the entry as it was', () => {
 			const entry = meeting()
-			const gesture = new MoveGesture(start, 'timed', entry, { date: day(0), minute: 600 }, {} as EntrySegmentComponent)
+			const gesture = new MoveGesture(start, 'timed', entry, { date: day(0), minute: 600 })
 			assert.equal(gesture.build({ x: 900, y: 600 }), undefined)
 			assert.equal(entry.start!.valueOf(), at(0, 10).valueOf())
 		})
