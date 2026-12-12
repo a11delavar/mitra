@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { MikroORM, UnderscoreNamingStrategy, type EntityManager } from '@mikro-orm/sqlite'
 import { User, Identity } from '#features/identity'
 import { EntryType, Entry } from '#features/entries'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { Session } from '#features/identity/server/Session.js'
 import { Integration } from '#integrations'
 import { GoogleCalendar } from '#integrations/google/GoogleCalendar.js'
@@ -15,7 +15,7 @@ import { Source } from '../Source.js'
 
 async function inMemoryOrm() {
 	const orm = await MikroORM.init({
-		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, MitraCalendar, Source, Entry, NotificationSubscription, Session],
+		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, MitraCalendar, Source, Entry, NotificationDestination, Session],
 		dbName: ':memory:',
 		subscribers: [children.subscriber],
 		forceUndefined: true,

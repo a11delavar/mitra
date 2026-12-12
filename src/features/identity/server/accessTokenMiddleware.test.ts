@@ -14,13 +14,13 @@ describe('accessTokenMiddleware', () => {
 
 	it('signs an automation in across the API, a read token only to read', async () => {
 		const { token: read } = await CreateAccessToken.call({ name: 'Automation', scope: AccessTokenScope.Read })
-		assert.equal((await call(read, 'GET', '/push/subscriptions')).status, 200)
-		assert.equal((await call(read, 'POST', '/push/test')).status, 403)
+		assert.equal((await call(read, 'GET', '/notifications/destinations')).status, 200)
+		assert.equal((await call(read, 'POST', '/notifications/test')).status, 403)
 		const { token: write } = await CreateAccessToken.call({ name: 'Automation', scope: AccessTokenScope.Write })
-		assert.equal((await call(write, 'POST', '/push/test')).status, 202)
+		assert.equal((await call(write, 'POST', '/notifications/test')).status, 202)
 	})
 
 	it('refuses a token that is not one', async () => {
-		assert.equal((await call('mitra_nope', 'GET', '/push/subscriptions')).status, 401)
+		assert.equal((await call('mitra_nope', 'GET', '/notifications/destinations')).status, 401)
 	})
 })

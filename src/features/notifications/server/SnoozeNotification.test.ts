@@ -1,16 +1,15 @@
 import { describe, it, before, after } from 'node:test'
 import assert from 'node:assert/strict'
+import { Api } from '@a11d/api'
 import { OperationServer } from '#infrastructure/operations/OperationServer.testing.js'
-import { GetPushKey } from './GetPushKey.js'
 
-describe('GetPushKey', () => {
+// A snooze that is taken waits a quarter of an hour on a timer, which would keep the test's process alive.
+describe('SnoozeNotification', () => {
 	let server: OperationServer
 	before(async () => server = await OperationServer.start())
 	after(() => server.close())
 
-	it('answers the instance\'s public push key, the same every time', async () => {
-		const { key } = await GetPushKey.call()
-		assert.ok(key.length > 40)
-		assert.equal((await GetPushKey.call()).key, key)
+	it('refuses a notification without its facts', async () => {
+		await assert.rejects(Api.post('/notifications/snooze', {}))
 	})
 })

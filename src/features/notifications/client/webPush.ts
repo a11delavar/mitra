@@ -1,6 +1,8 @@
-import { GetPushKey, RegisterDevice, RemoveDevice } from '#operations'
+import { AddNotificationDestination, GetWebPushKey, RemoveNotificationDestination } from '#operations'
+import { TimeZone } from '#features/time/TimeZone.js'
 import { DeviceFacts } from '../DeviceFacts.js'
-import { type NotificationSubscription } from '../NotificationSubscription.js'
+import { type NotificationDestination } from '../NotificationDestination.js'
+import { WebPush } from '../WebPush.js'
 
 function base64UrlToBytes(value: string): Uint8Array {
 	const padded = value + '='.repeat((4 - value.length % 4) % 4)
@@ -14,18 +16,20 @@ export function pushSupported() {
 
 async function subscribe(): Promise<PushSubscription> {
 	const registration = await navigator.serviceWorker.register('/sw.js')
-	const { key } = await GetPushKey.call()
+	const { key } = await GetWebPushKey.call()
 	const subscription = await registration.pushManager.subscribe({
 		userVisibleOnly: true,
 		applicationServerKey: base64UrlToBytes(key) as BufferSource,
 	})
 	const { endpoint, keys } = subscription.toJSON()
-	await RegisterDevice.call({
-		endpoint: endpoint!,
-		keys: { p256dh: keys!.p256dh!, auth: keys!.auth! },
-		timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-		locale: String(Localizer.locales.current),
-		...DeviceFacts.current(),
+	await AddNotificationDestination.call({
+		destination: new WebPush({
+			endpoint: endpoint!,
+			keys: { p256dh: keys!.p256dh!, auth: keys!.auth! },
+			timeZone: TimeZone.parse(TimeZone.deviceId),
+			locale: String(Localizer.locales.current),
+			...DeviceFacts.current(),
+		}),
 	})
 	return subscription
 }
@@ -59,10 +63,10 @@ export async function currentEndpoint(): Promise<string | undefined> {
 	return subscription?.endpoint
 }
 
-/** Also unsubscribes this browser when it is the device removed. */
-export async function forgetDevice(device: NotificationSubscription) {
-	await RemoveDevice.call({ id: device.id })
-	if (device.type === 'web-push' && await currentEndpoint() === device.endpoint) {
+/** Also unsubscribes this browser when it is the destination removed. */
+export async function removeDestination(destination: NotificationDestination) {
+	await RemoveNotificationDestination.call({ id: destination.id })
+	if (await currentEndpoint() === destination.endpoint) {
 		const registration = await navigator.serviceWorker.getRegistration()
 		await (await registration?.pushManager.getSubscription())?.unsubscribe()
 	}

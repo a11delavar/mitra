@@ -2,7 +2,6 @@ import type { AddressInfo } from 'node:net'
 import type { Server } from 'node:http'
 import express from 'express'
 import { Api } from '@a11d/api'
-import { ModelValueConstructor } from '@a11d/api-model-value-constructor'
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { User } from '#features/identity'
 import { Source } from '#features/sources'
@@ -12,6 +11,7 @@ import { holdLocalIn } from '#features/time/TimeZone.testing.js'
 import { MitraCalendar } from '#integrations/mitra/MitraCalendar.js'
 import '#integrations/server/registerEngines.js'
 import { errorHandler } from '#infrastructure/http/errorHandler.js'
+import { modelReviver } from '#infrastructure/http/modelReviver.js'
 // The browser's client, whose error an operation's call throws.
 import '#infrastructure/http/Api.js'
 
@@ -60,7 +60,6 @@ export class OperationServer {
 		em.persist([user, integration, source])
 		await em.flush()
 
-		const models = new ModelValueConstructor()
 		const app = express()
 		app.use((req, res, next) => {
 			req.user = user
@@ -73,7 +72,7 @@ export class OperationServer {
 			}) as typeof res.end
 			next()
 		})
-		app.use(express.json({ reviver: (_key, value) => models.shallConstruct(value) ? models.construct(value) : value }))
+		app.use(express.json({ reviver: modelReviver() }))
 		app.use('/api/entries', staleTabs)
 		app.use('/api/sources', express.text({ type: 'text/calendar', limit: '25mb' }))
 		app.use('/api', accessTokenMiddleware)

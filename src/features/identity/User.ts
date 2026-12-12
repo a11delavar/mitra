@@ -4,7 +4,7 @@ import { NotFoundError, type EntityManager, type FilterQuery } from '@mikro-orm/
 import { Source, SourceGroup } from '#features/sources'
 import { Entry, EntryType, EntryStatus } from '#features/entries'
 import { EntryRelation, EntryRelations, RelationGraph } from '#features/relations'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { UserSettings } from '#features/settings/UserSettings.js'
 import { ReminderDefaults } from '#features/reminders/ReminderDefaults.js'
 import { UserTimeZones } from '#features/time/UserTimeZones.js'
@@ -275,17 +275,17 @@ export class User {
 		}
 	}
 
-	getDevices(em: EntityManager) {
-		return this.filterDevices(em, {})
+	getNotificationDestinations(em: EntityManager) {
+		return this.filterNotificationDestinations(em, {})
 	}
 
-	/** The user's devices `where` names, the last seen first. */
-	filterDevices(em: EntityManager, where: FilterQuery<NotificationSubscription>) {
-		return em.find(NotificationSubscription, { $and: [where, { userId: this.id }] }, { orderBy: { lastSeenAt: 'desc' } })
+	/** The user's notification destinations `where` names, the last seen first. */
+	filterNotificationDestinations(em: EntityManager, where: FilterQuery<NotificationDestination>) {
+		return em.find(NotificationDestination, { $and: [where, { userId: this.id }] }, { orderBy: { lastSeenAt: 'desc' } })
 	}
 
-	getDevice(em: EntityManager, id: string) {
-		return em.findOneOrFail(NotificationSubscription, { id, userId: this.id }, { failHandler: () => new NotFoundError('No such device') })
+	getNotificationDestination(em: EntityManager, id: string) {
+		return em.findOneOrFail(NotificationDestination, { id, userId: this.id }, { failHandler: () => new NotFoundError('No such notification destination') })
 	}
 
 	getAccessTokens(em: EntityManager) {

@@ -4,7 +4,7 @@ import { MikroORM, UnderscoreNamingStrategy, type EntityManager } from '@mikro-o
 import { User, Identity } from '#features/identity'
 import { Source } from '#features/sources'
 import { EntryType, Entry } from '#features/entries'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { Session } from '#features/identity/server/Session.js'
 import { Integration } from '#integrations'
 import { GoogleCalendar } from '#integrations/google/GoogleCalendar.js'
@@ -20,7 +20,7 @@ import { EntryRelation } from './EntryRelation.js'
 
 async function inMemoryOrm() {
 	const orm = await MikroORM.init({
-		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, MitraCalendar, Source, Entry, EntryRelation, NotificationSubscription, Session],
+		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, MitraCalendar, Source, Entry, EntryRelation, NotificationDestination, Session],
 		dbName: ':memory:',
 		forceUndefined: true,
 		namingStrategy: class extends UnderscoreNamingStrategy {

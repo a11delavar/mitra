@@ -33,7 +33,7 @@ export default [
 					message: 'Client code must not import server code.',
 				}],
 			}],
-		}
+		},
 	},
 	{
 		files: ['src/**/server/**', 'src/app/server.ts'],
@@ -50,10 +50,13 @@ export default [
 		files: ['src/features/*/*.ts', 'src/integrations/*.ts'],
 		ignores: ['src/features/*/*.test.ts', 'src/integrations/*.test.ts'],
 		rules: {
-			'no-restricted-imports': ['error', {
+			// A type may be named, as it is erased at build: a model receives the server's notifier by its type alone.
+			'no-restricted-imports': 'off',
+			'@typescript-eslint/no-restricted-imports': ['error', {
 				patterns: [{
 					regex: '^[#.].*/(client|server)(/|$)',
 					message: 'Isomorphic domain models must not import client or server code.',
+					allowTypeImports: true,
 				}],
 			}],
 		},

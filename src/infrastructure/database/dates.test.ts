@@ -5,8 +5,8 @@ import { User } from '#features/identity'
 import { Session } from '#features/identity/server/Session.js'
 import { Source } from '#features/sources'
 import { Entry, EntryType } from '#features/entries'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
-import { WebPushSubscription } from '#features/reminders/WebPushSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
+import { WebPush } from '#features/notifications/WebPush.js'
 import { MitraCalendar } from '#integrations/mitra/MitraCalendar.js'
 import { ormConfig } from './ormConfig.js'
 
@@ -29,14 +29,14 @@ describe('Dates in the database', () => {
 			const source = new Source({ integrationId: integration.id, uri: 'mitra://calendar/1', entryTypes: [EntryType.Task], name: 'Calendar', enabled: true, hidden: false, importedAt: at('2026-06-01T08:00:00Z') })
 			const id = crypto.randomUUID()
 			const entry = new Entry({ id, sourceId: source.id, type: EntryType.Task, heading: 'Report', start: at('2026-06-01T09:00:00Z'), end: at('2026-06-01T10:00:00Z'), due: at('2026-06-05T17:00:00Z'), recurrenceId: at('2026-06-01T09:00:00Z') })
-			const device = new WebPushSubscription({ id: 'device', userId: user.id, endpoint: 'https://push.example.com/device', keys: { p256dh: 'key', auth: 'auth' }, lastSeenAt: at('2026-06-01T08:30:00Z') })
+			const device = new WebPush({ id: 'device', userId: user.id, endpoint: 'https://push.example.com/device', keys: { p256dh: 'key', auth: 'auth' }, lastSeenAt: at('2026-06-01T08:30:00Z') })
 			em.persist([user, integration, source, entry, device, Session.issue(user).session])
 			await em.flush()
 
 			const fork = orm.em.fork()
 			const loaded = await fork.findOneOrFail(Entry, { id })
 			await fork.findOneOrFail(Source, { id: source.id })
-			await fork.findOneOrFail(NotificationSubscription, { id: 'device' })
+			await fork.findOneOrFail(NotificationDestination, { id: 'device' })
 			await fork.findOneOrFail(Session, { userId: user.id })
 			assert.deepEqual(changes(fork), [])
 

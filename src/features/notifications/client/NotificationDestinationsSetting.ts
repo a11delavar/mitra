@@ -2,12 +2,12 @@ import { html } from '@a11d/lit'
 import { SendTestNotification } from '#operations'
 import { Setting, setting, type SettingStorage } from '#features/settings/client/Setting.js'
 import { PageState } from '#infrastructure/http/PageState.js'
-import { pushSupported } from './push.js'
-import './NotificationDevices.js'
+import { pushSupported } from './webPush.js'
+import './NotificationDestinationList.js'
 
-/** The devices reminders arrive on, once this browser shows them: a test sent to them all, and each one listed. Nothing here is a preference. */
+/** Where notifications arrive, once this browser shows them: a test sent to them all, and each one listed. Nothing here is a preference. */
 @setting()
-export class DevicesSetting extends Setting<undefined> {
+export class NotificationDestinationsSetting extends Setting<undefined> {
 	private static sent?: 'event' | 'task'
 
 	readonly heading = t('Devices')
@@ -21,7 +21,7 @@ export class DevicesSetting extends Setting<undefined> {
 	override get applies() { return pushSupported() && Notification.permission === 'granted' }
 
 	override get hint() {
-		switch (DevicesSetting.sent) {
+		switch (NotificationDestinationsSetting.sent) {
 			case 'event': return t('Sent a test event reminder to your devices.')
 			case 'task': return t('Sent a test task reminder to your devices.')
 			default: return t('Where your reminders arrive')
@@ -30,7 +30,7 @@ export class DevicesSetting extends Setting<undefined> {
 
 	private async test(kind: 'event' | 'task') {
 		await SendTestNotification.call({ kind })
-		DevicesSetting.sent = kind
+		NotificationDestinationsSetting.sent = kind
 		PageState.changed()
 	}
 
@@ -42,6 +42,6 @@ export class DevicesSetting extends Setting<undefined> {
 	}
 
 	override get details() {
-		return html`<mitra-notification-devices></mitra-notification-devices>`
+		return html`<mitra-notification-destination-list></mitra-notification-destination-list>`
 	}
 }

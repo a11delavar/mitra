@@ -1,11 +1,11 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { asBrowser, wireOf } from '#infrastructure/model/wire.testing.js'
-import { WebPushSubscription } from './WebPushSubscription.js'
+import { WebPush } from './WebPush.js'
 
-describe('WebPushSubscription', () => {
+describe('WebPush', () => {
 	const keys = { p256dh: 'public-key', auth: 'auth-secret' }
-	const subscription = () => new WebPushSubscription({ id: 's', userId: 'u', endpoint: 'https://push.example.com/abc', keys, name: 'Phone' })
+	const subscription = () => new WebPush({ id: 's', userId: 'u', endpoint: 'https://push.example.com/abc', keys, name: 'Phone' })
 
 	describe('register', () => {
 		it('restamps what the device reports and keeps the name the user gave it', () => {
@@ -49,9 +49,9 @@ describe('WebPushSubscription', () => {
 	})
 
 	it('keeps the name and locale of the subscription the browser rotated away from', () => {
-		const rotated = new WebPushSubscription({ id: 'r', endpoint: 'https://push.example.com/new' })
+		const rotated = new WebPush({ id: 'r', endpoint: 'https://push.example.com/new' })
 		rotated.register('u', { keys })
-		rotated.succeed(new WebPushSubscription({ ...subscription(), locale: 'de' }))
+		rotated.succeed(new WebPush({ ...subscription(), locale: 'de' }))
 		assert.equal(rotated.name, 'Phone')
 		assert.equal(rotated.locale, 'de')
 	})
@@ -64,6 +64,12 @@ describe('WebPushSubscription', () => {
 		assert.deepEqual(device.lastDeliveredAt, new Date('2026-10-01T08:00:00Z'))
 		device.delivered()
 		assert.equal(device.lastError, undefined)
+	})
+
+	it('labels itself by browser and platform, or what it knows of them', () => {
+		assert.equal(new WebPush({ browser: 'Google Chrome', platform: 'Android' }).label, 'Chrome on Android')
+		assert.equal(new WebPush({ platform: 'Linux' }).label, 'Linux')
+		assert.equal(new WebPush().label, 'Unknown device')
 	})
 
 	it('falls back to the reported name when renamed to nothing', () => {

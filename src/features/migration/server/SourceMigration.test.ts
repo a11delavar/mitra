@@ -8,7 +8,7 @@ import { Participants } from '#features/participants/Participant.js'
 import { EntryReminders } from '#features/reminders/EntryReminders.js'
 import { EntryRelation, RelationType } from '#features/relations'
 import { Recurrence } from '#features/recurrence'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { Source } from '#features/sources'
 import { Integration } from '#integrations'
 import { MitraCalendar } from '#integrations/mitra/MitraCalendar.js'
@@ -53,7 +53,7 @@ class Failing extends MitraCalendar {
 
 async function inMemoryOrm() {
 	const orm = await MikroORM.init({
-		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, Notion, MitraCalendar, Minting, Limited, Failing, Source, Entry, EntryRelation, NotificationSubscription, Session],
+		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, Notion, MitraCalendar, Minting, Limited, Failing, Source, Entry, EntryRelation, NotificationDestination, Session],
 		dbName: ':memory:',
 		subscribers: [children.subscriber],
 		forceUndefined: true,

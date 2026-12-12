@@ -6,7 +6,7 @@ import { User, Identity } from '#features/identity'
 import { Source } from '#features/sources'
 import { Entry, EntryType } from '#features/entries'
 import { EntryRelation } from '#features/relations'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { Session } from '#features/identity/server/Session.js'
 import { RecurrenceFrequency } from '#features/recurrence'
 import { Integration } from '#integrations'
@@ -23,7 +23,7 @@ import { IcsImport } from './IcsImport.js'
 
 async function inMemoryOrm() {
 	const orm = await MikroORM.init({
-		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Tempo, MitraCalendar, Source, Entry, EntryRelation, NotificationSubscription, Session],
+		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Tempo, MitraCalendar, Source, Entry, EntryRelation, NotificationDestination, Session],
 		dbName: ':memory:',
 		subscribers: [children.subscriber],
 		forceUndefined: true,

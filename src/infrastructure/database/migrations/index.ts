@@ -28,6 +28,7 @@ import { Migration20261115000828_SourceRoutinesDisabled } from './Migration20261
 import { Migration20261128164734_SourceGroups } from './Migration20261128164734_SourceGroups.js'
 import { Migration20261128170000_NotificationDestinationKinds } from './Migration20261128170000_NotificationDestinationKinds.js'
 import { Migration20261128170100_DeliveryStatus } from './Migration20261128170100_DeliveryStatus.js'
+import { Migration20261212010557_NotificationDestinations } from './Migration20261212010557_NotificationDestinations.js'
 /** A migration's name as its file spells it, which keys the log: esbuild renames a class that refers to itself (`_Migration…`). */
 export const nameOf = (migration: Constructor<Migration>) => migration.name.replace(/^_/, '')
 
@@ -64,4 +65,5 @@ export const migrations: Array<Constructor<Migration>> = [
 	Migration20261128164734_SourceGroups,
 	Migration20261128170000_NotificationDestinationKinds,
 	Migration20261128170100_DeliveryStatus,
+	Migration20261212010557_NotificationDestinations,
 ]

@@ -3,7 +3,6 @@ import path from 'path'
 import fs from 'fs'
 import cors from 'cors'
 import '#integrations/server/registerEngines.js'
-import { ModelValueConstructor } from '@a11d/api-model-value-constructor'
 import { createLogger, logLevelName } from '#infrastructure/logging/Logger.js'
 import { orm } from '#infrastructure/database/orm.js'
 import { environment } from '#infrastructure/server/Environment.js'
@@ -21,9 +20,10 @@ import './operations.js'
 import { healthRouter } from '#infrastructure/http/health.js'
 import { compression, precompressed } from '#infrastructure/http/compression.js'
 import { errorHandler } from '#infrastructure/http/errorHandler.js'
+import { modelReviver } from '#infrastructure/http/modelReviver.js'
 import { cacheControlOf } from '#infrastructure/http/caching.js'
 import { updateChecker } from '#features/about/server/updates.js'
-import { ReminderScheduler } from '#features/reminders/server/ReminderScheduler.js'
+import { ReminderNotifier } from '#features/reminders/server/ReminderNotifier.js'
 import { UnusedFileDisposer } from '#features/files/server/UnusedFileDisposer.js'
 import { fileContentRouter, filesRouter } from '#features/files/server/files.js'
 import { EntryFile } from '#features/entries'
@@ -35,7 +35,7 @@ await Session.sweep(orm.em.fork())
 const authentication = await Authentication.of(orm.em.fork(), environment)
 
 synchronizer.start()
-new ReminderScheduler(orm).start()
+new ReminderNotifier(orm).start()
 /** The tables holding files, which serving looks a file up in and the disposer keeps the bytes for. */
 const fileTables = [EntryFile]
 new UnusedFileDisposer(orm, fileTables).start()
@@ -69,8 +69,7 @@ app.use('/api/files', fileContentRouter(fileTables))
 app.use('/api/files', authentication.middleware, filesRouter)
 
 // Rehydrate typed JSON into domain model instances.
-const modelConstructor = new ModelValueConstructor()
-app.use(express.json({ reviver: (_key, value) => modelConstructor.shallConstruct(value) ? modelConstructor.construct(value) : value }))
+app.use(express.json({ reviver: modelReviver() }))
 
 // Only a provider's sign-in has routes of its own: its round trip at `/auth`.
 const { router } = authentication

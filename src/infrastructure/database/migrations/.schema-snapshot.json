@@ -1429,7 +1429,7 @@
       "comment": null
     },
     {
-      "name": "notification_subscription",
+      "name": "notification_destination",
       "columns": {
         "browser": {
           "name": "browser",
@@ -1677,10 +1677,10 @@
           "columnNames": [],
           "composite": false,
           "constraint": true,
-          "keyName": "notification_subscription_endpoint_unique",
+          "keyName": "notification_destination_endpoint_unique",
           "primary": false,
           "unique": true,
-          "expression": "create unique index `notification_subscription_endpoint_unique` on `notification_subscription` (`endpoint`) where `type` = 'web-push'"
+          "expression": "create unique index `notification_destination_endpoint_unique` on `notification_destination` (`endpoint`) where `type` = 'web-push'"
         },
         {
           "columnNames": [
@@ -1688,7 +1688,7 @@
           ],
           "composite": false,
           "constraint": false,
-          "keyName": "notification_subscription_type_index",
+          "keyName": "notification_destination_type_index",
           "primary": false,
           "unique": false
         },
@@ -1698,7 +1698,7 @@
           ],
           "composite": false,
           "constraint": false,
-          "keyName": "notification_subscription_user_id_index",
+          "keyName": "notification_destination_user_id_index",
           "primary": false,
           "unique": false
         },
@@ -1716,12 +1716,12 @@
       "checks": [],
       "triggers": [],
       "foreignKeys": {
-        "notification_subscription_user_id_foreign": {
+        "notification_destination_user_id_foreign": {
           "columnNames": [
             "user_id"
           ],
-          "constraintName": "notification_subscription_user_id_foreign",
-          "localTableName": "notification_subscription",
+          "constraintName": "notification_destination_user_id_foreign",
+          "localTableName": "notification_destination",
           "referencedColumnNames": [
             "id"
           ],

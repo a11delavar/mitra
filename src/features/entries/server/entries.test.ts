@@ -7,7 +7,7 @@ import { User, Identity } from '#features/identity'
 import { Source } from '#features/sources'
 import { Recurrence, EntryOccurrences, RecurrenceFrequency } from '#features/recurrence'
 import { TimeZone } from '#features/time/TimeZone.js'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { Session } from '#features/identity/server/Session.js'
 import { Integration } from '#integrations'
 import { GoogleCalendar } from '#integrations/google/GoogleCalendar.js'
@@ -20,7 +20,7 @@ import { EntryStatus } from '../EntryStatus.js'
 
 async function inMemoryOrm() {
 	const orm = await MikroORM.init({
-		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, MitraCalendar, Source, Entry, NotificationSubscription, Session],
+		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, MitraCalendar, Source, Entry, NotificationDestination, Session],
 		dbName: ':memory:',
 		subscribers: [children.subscriber],
 		forceUndefined: true,

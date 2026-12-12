@@ -11,7 +11,7 @@ import { Entry, EntryStatus, Transparency, EntryType, EntryTypes } from '#featur
 import { Participants } from '#features/participants/Participant.js'
 import { EntryReminders } from '#features/reminders/EntryReminders.js'
 import { EntryRelation, EntryRelations, RelationGraph, RelationType } from '#features/relations'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { MigrationVerdict, MigrationBlocker } from '#features/migration/MigrationPlan.js'
 import { Integration, registerEngine, type SourceSyncEngine, type IntegrationCapabilities } from '#integrations'
 import { CalDAV } from '#integrations/caldav/CalDAV.js'
@@ -169,7 +169,7 @@ describe('moving availability to a calendar', () => {
 
 async function inMemoryOrm() {
 	const orm = await MikroORM.init({
-		entities: [User, Identity, Integration, CalDAV, MitraCalendar, Source, Entry, EntryRelation, NotificationSubscription, Session],
+		entities: [User, Identity, Integration, CalDAV, MitraCalendar, Source, Entry, EntryRelation, NotificationDestination, Session],
 		dbName: ':memory:',
 		subscribers: [children.subscriber],
 		forceUndefined: true,

@@ -2,7 +2,7 @@
  * The service worker: the piece the browser's push service can wake with NO mitra tab open, receiving
  * the (end-to-end encrypted) reminder payload and showing the OS notification. Bundled standalone
  * (scripts/esbuild.ts `serviceWorkerOptions`) and served as `/sw.js`; the page registers it in
- * features/reminders/client/push.ts. It deliberately does nothing else (no caching or offline concerns), so
+ * features/notifications/client/webPush.ts. It deliberately does nothing else (no caching or offline concerns), so
  * updates to it are rare and never gate the app.
  *
  * The server renders each notification for this device, so the worker shows what it receives. Anything it
@@ -11,7 +11,7 @@
  */
 
 import { type PushPayload } from '#features/reminders/ReminderNotification.js'
-import { DeviceFacts } from '#features/reminders/DeviceFacts.js'
+import { DeviceFacts } from '#features/notifications/DeviceFacts.js'
 
 // The worker global, typed structurally: the bundle shares the frontend tsconfig (DOM lib), which
 // doesn't know the ServiceWorker globals.
@@ -104,7 +104,7 @@ worker.addEventListener('notificationclick', event => {
 	const payload = event.notification.data
 	event.notification.close()
 	if (event.action === 'snooze') {
-		event.waitUntil(post('/api/push/snooze', payload?.facts ?? {}))
+		event.waitUntil(post('/api/notifications/snooze', payload?.facts ?? {}))
 		return
 	}
 	if (event.action === 'done') {
@@ -153,20 +153,32 @@ function post(url: string, body: unknown) {
 /** Re-subscribes when push service rotates subscription endpoints. */
 worker.addEventListener('pushsubscriptionchange', event => {
 	event.waitUntil((async () => {
-		const { key } = await fetch('/api/push/key').then(response => response.json()) as { key: string }
+		const { key } = await fetch('/api/notifications/destinations/web-push/key').then(response => response.json()) as { key: string }
 		const subscription = await worker.registration.pushManager.subscribe({
 			userVisibleOnly: true,
 			applicationServerKey: base64UrlToBytes(key) as BufferSource,
 		})
-		// The old endpoint lets the server carry over the device's name and locale, which this worker can't read.
-		await post('/api/push/subscription', {
+		// The destination as the page's `WebPush` writes itself, which this worker can't import. The old endpoint lets the
+		// server carry over the device's name and locale, which this worker can't read.
+		const replaced = event.oldSubscription?.endpoint
+		await post(`/api/notifications/destinations${replaced ? `?previousEndpoint=${encodeURIComponent(replaced)}` : ''}`, {
+			'@type': 'WebPush',
 			...subscription.toJSON() as object,
-			previousEndpoint: event.oldSubscription?.endpoint,
-			timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+			timeZone: knownZone(Intl.DateTimeFormat().resolvedOptions().timeZone),
 			...DeviceFacts.current(),
 		})
 	})())
 })
+
+/** A zone Intl formats in, or none: one it cannot tell (`Etc/Unknown`) would have the server refuse the whole subscription. */
+function knownZone(zone: string) {
+	try {
+		new Intl.DateTimeFormat(undefined, { timeZone: zone })
+		return zone
+	} catch {
+		return undefined
+	}
+}
 
 /** Convert base64url VAPID key to Uint8Array for PushManager. */
 function base64UrlToBytes(value: string): Uint8Array {

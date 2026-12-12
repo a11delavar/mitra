@@ -111,9 +111,10 @@ describe('migrate', () => {
 
 			await orm.migrator.up()
 
-			const columns = await connection.execute<Array<{ name: string }>>('select name from pragma_table_info(\'notification_subscription\')')
+			// The table has since become `notification_destination`, its rows kept.
+			const columns = await connection.execute<Array<{ name: string }>>('select name from pragma_table_info(\'notification_destination\')')
 			assert.ok(!columns.some(column => column.name === 'language'))
-			assert.deepEqual(await connection.execute('select `locale` from `notification_subscription`'), [{ locale: 'en-GB' }])
+			assert.deepEqual(await connection.execute('select `locale` from `notification_destination`'), [{ locale: 'en-GB' }])
 		} finally {
 			await orm.close()
 		}

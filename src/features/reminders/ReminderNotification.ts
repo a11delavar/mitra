@@ -1,5 +1,5 @@
 /**
- * Rendered on the server per device, in its locale and zone; the service worker only shows the result. The body states
+ * Written on the server per notification destination, in its locale and zone; the service worker only shows the result. The body states
  * the entry's time, never a countdown: a shown notification is never re-rendered, and Android counts down from `timestamp`.
  */
 
@@ -54,7 +54,7 @@ export interface PushPayload {
 	facts: ReminderFacts
 }
 
-/** The device a notification is rendered for. */
+/** The destination a notification is written for: its reader. */
 export interface Reader {
 	/** A BCP 47 tag: its language picks the words, the whole tag the clock and the date order. */
 	locale?: string

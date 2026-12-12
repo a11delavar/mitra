@@ -32,7 +32,7 @@ import { DialogIcsImport } from '#features/migration/client/DialogIcsImport.js'
 import { DialogKeyboardShortcuts } from '#features/commands/client/DialogKeyboardShortcuts.js'
 import { DialogSettings } from '#features/settings/client/DialogSettings.js'
 import { SettingRow } from '#features/settings/client/SettingRow.js'
-import { NotificationDevices } from '#features/reminders/client/NotificationDevices.js'
+import { NotificationDestinationList } from '#features/notifications/client/NotificationDestinationList.js'
 import { DialogNewAccessToken } from '#features/agents/client/DialogNewAccessToken.js'
 import { DialogAccessToken } from '#features/agents/client/DialogAccessToken.js'
 import { offerToolsToBrowserAgents } from '#features/agents/client/webMcp.js'
@@ -50,7 +50,7 @@ import { RelationsField } from '#features/relations/client/RelationsField.js'
 import { TimeZoneHeader } from '#features/time/client/TimeZoneHeader.js'
 import '#features/time/client/TimeZonePicker.js'
 import { TimeZones } from '#features/time/client/TimeZones.js'
-import { syncPushSubscription } from '#features/reminders/client/push.js'
+import { syncPushSubscription } from '#features/notifications/client/webPush.js'
 import { DialogEntryScope } from '#features/entries/client/DialogEntryScope.js'
 import { DialogDeleteEntries } from '#features/entries/client/DialogDeleteEntries.js'
 import { DialogDuplicateDays } from '#features/entries/client/DialogDuplicateDays.js'
@@ -306,7 +306,7 @@ export class Mitra extends Application {
 			${DialogSettings.styles}
 			${SettingRow.styles}
 			${CustomCssEditor.styles}
-			${NotificationDevices.styles}
+			${NotificationDestinationList.styles}
 			${DialogNewAccessToken.styles}
 			${DialogAccessToken.styles}
 			${LocalePreview.styles}

@@ -1,6 +1,6 @@
 import { html } from '@a11d/lit'
 import { Setting, setting, type SettingStorage } from '#features/settings/client/Setting.js'
-import { enablePushNotifications, pushSupported } from './push.js'
+import { enablePushNotifications, pushSupported } from './webPush.js'
 
 /** Browser notification permission setting. Uses browser permission state directly. */
 @setting()

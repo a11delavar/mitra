@@ -4,7 +4,7 @@ import type { Entry, EntryType } from '#features/entries'
 import { EntryStore } from '#features/entries/client/EntryStore.js'
 import '#features/time/TimeSpan.time.js'
 import { EntryReminders } from '../EntryReminders.js'
-import { enablePushNotifications } from './push.js'
+import { enablePushNotifications } from '#features/notifications/client/webPush.js'
 
 type CustomUnit = 'minutes' | 'hours' | 'days' | 'weeks'
 

@@ -7,7 +7,7 @@ describe('SendTestNotification', () => {
 	before(async () => server = await OperationServer.start())
 	after(() => server.close())
 
-	it('accepts a rehearsal, which reaches no one without a device', async () => {
+	it('accepts a rehearsal, which reaches no one without a destination', async () => {
 		await SendTestNotification.call({ kind: 'task' })
 	})
 })

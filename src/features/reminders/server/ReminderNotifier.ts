@@ -6,21 +6,21 @@ import { localizeIn } from '#infrastructure/i18n/dictionaries.js'
 import { State } from '#infrastructure/database/State.js'
 import { BackgroundJob } from '#infrastructure/server/BackgroundJob.js'
 import { DueReminder } from '../Reminders.js'
-import { NotificationSubscription } from '../NotificationSubscription.js'
-import { push } from './Push.js'
-
-/**
- * Periodic reminder tick scheduler. Scans upcoming reminders in `(watermark, now + interval]` window,
- * exact-schedules timers, and manages persistent watermark for crash-resilient exactly-once delivery.
- */
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
+import { Notifier } from '#features/notifications/server/Notifier.js'
 
 const MINUTE = 60_000
 
 /** Missed-while-down grace: reminders older than this on boot are dropped, not replayed. */
 const CLAMP = 15 * MINUTE
 
-export class ReminderScheduler {
-	private readonly logger = createLogger('Reminders')
+/**
+ * Notifies users of their reminders as they come due. Every minute it claims the reminders due in
+ * `(watermark, now + interval]`, sets an exact timer for each, and keeps the watermark so a restart neither repeats nor
+ * loses one.
+ */
+export class ReminderNotifier extends Notifier {
+	protected override readonly logger = createLogger('Reminders')
 
 	private static readonly interval = 60_000
 	private static readonly watermarkStateKey = 'reminder.watermark'
@@ -28,22 +28,24 @@ export class ReminderScheduler {
 	/** In-flight timers keyed by `entryId|minutes|fireAt`. */
 	private readonly dispatched = new Map<string, number>()
 
-	private readonly job = new BackgroundJob(this.logger, { every: ReminderScheduler.interval }, () => this.tick())
+	private readonly job = new BackgroundJob(this.logger, { every: ReminderNotifier.interval }, () => this.tick())
 
-	constructor(private readonly orm: MikroORM) { }
+	constructor(private readonly orm: MikroORM) {
+		super()
+	}
 
 	start() {
-		this.logger.info(`Started reminder scheduler. Will check every ${ReminderScheduler.interval / 1000}s.`)
+		this.logger.info(`Started the reminder notifier. Will check every ${ReminderNotifier.interval / 1000}s.`)
 		this.job.start()
 	}
 
 	private async readWatermark(): Promise<Date | undefined> {
-		const iso = await State.read<string>(this.orm.em.fork(), ReminderScheduler.watermarkStateKey)
+		const iso = await State.read<string>(this.orm.em.fork(), ReminderNotifier.watermarkStateKey)
 		return iso ? new Date(iso) : undefined
 	}
 
 	private writeWatermark(value: Date) {
-		return State.write(this.orm.em.fork(), ReminderScheduler.watermarkStateKey, value.toISOString())
+		return State.write(this.orm.em.fork(), ReminderNotifier.watermarkStateKey, value.toISOString())
 	}
 
 	private async tick() {
@@ -53,14 +55,14 @@ export class ReminderScheduler {
 		if (persisted < watermark.getTime()) {
 			this.logger.warn(`Skipped reminders due between ${new Date(persisted).toISOString()} and ${watermark.toISOString()}: too far behind to still be useful.`)
 		}
-		const until = new Date(now.getTime() + ReminderScheduler.interval)
+		const until = new Date(now.getTime() + ReminderNotifier.interval)
 
 		const em = this.orm.em.fork()
-		// Only those with a device are reminded, each where their device was seen last.
-		const devices = Map.groupBy(await em.find(NotificationSubscription, {}, { orderBy: { lastSeenAt: 'desc' } }), device => device.userId)
+		// Only those with a destination are reminded, each where theirs was seen last.
+		const destinations = Map.groupBy(await em.find(NotificationDestination, {}, { orderBy: { lastSeenAt: 'desc' } }), destination => destination.userId)
 		let scheduled = 0
-		for (const user of await em.find(User, { id: { $in: [...devices.keys()] } })) {
-			const zone = devices.get(user.id)!.find(device => device.timeZone)?.timeZone
+		for (const user of await em.find(User, { id: { $in: [...destinations.keys()] } })) {
+			const zone = destinations.get(user.id)!.find(destination => destination.timeZone)?.timeZone
 			for (const reminder of await DueReminder.of(em, user, watermark, until, zone)) {
 				const key = `${reminder.occurrence.key}|${reminder.minutes}|${reminder.fireAt}`
 				if (this.dispatched.has(key)) {
@@ -82,13 +84,13 @@ export class ReminderScheduler {
 		}
 	}
 
-	/** Schedule exact timer for reminder delivery. */
+	/** Notifies at the reminder's exact time. */
 	private schedule(user: User, reminder: DueReminder, now: number) {
 		const { occurrence: { entry }, minutes, fireAt } = reminder
 		const notification = reminder.notification()
 		const send = () => {
 			this.logger.info(`Reminder: "${entry.heading}" ${minutes ? `in ${TimeSpan.fromMinutes(minutes).formatAsWholeUnit(localizeIn('en'))}` : 'now'}`)
-			push.send(user, notification).catch(error => this.logger.warn('Reminder delivery failed:', error instanceof Error ? error.message : error))
+			this.notify(user, notification).catch(error => this.logger.warn('Reminder delivery failed:', error instanceof Error ? error.message : error))
 		}
 		const delay = fireAt - now
 		if (delay <= 0) {

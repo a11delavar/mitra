@@ -8,7 +8,7 @@ import { EntryTimeZone } from '#features/time/EntryTimeZone.js'
 import { User, Identity } from '#features/identity'
 import { Source, Color } from '#features/sources'
 import { EntryRelation } from '#features/relations'
-import { NotificationSubscription } from '#features/reminders/NotificationSubscription.js'
+import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { Session } from '#features/identity/server/Session.js'
 import { Integration, registerEngine } from '#integrations'
 import { CalDAV } from '#integrations/caldav/CalDAV.js'
@@ -24,7 +24,7 @@ const BERLIN = 'Europe/Berlin'
 
 async function inMemoryOrm() {
 	const orm = await MikroORM.init({
-		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Tempo, MitraCalendar, Source, Entry, EntryRelation, NotificationSubscription, Session],
+		entities: [User, Identity, Integration, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Tempo, MitraCalendar, Source, Entry, EntryRelation, NotificationDestination, Session],
 		dbName: ':memory:',
 		subscribers: [children.subscriber],
 		forceUndefined: true,
