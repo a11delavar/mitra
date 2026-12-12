@@ -1,26 +1,35 @@
 ---
 title: Notification services
-description: Send your reminders to an ntfy topic of your own.
+description: Send your reminders to ntfy or Apprise.
 ---
 
-Besides the browsers that show your [reminders](reminders.md), Mitra can send them to an [ntfy](https://ntfy.sh) topic, on ntfy.sh or a server of your own. That's how reminders reach a notification pipeline of your own, or a phone where Mitra isn't installed.
+Besides the browsers that show your [reminders](reminders.md), Mitra can send them to a service you run or use already: an [ntfy](https://ntfy.sh) topic, or an [Apprise](https://github.com/caronc/apprise-api) API. That's how reminders reach a notification pipeline of your own, or a phone where Mitra isn't installed.
 
 ## Add a service
 
-Open **Settings → Notifications** and choose **Add service** under **Devices and services**. Fill in the topic's address, and choose **Add**. Mitra sends a test reminder straight away, so the list shows at once whether it arrived.
+Open **Settings → Notifications**, choose **Add** under **Devices and services**, and pick the service. Fill in its address and choose **Add**. Mitra sends a test reminder straight away, so the list shows at once whether it arrived.
 
 A service gets every reminder, just as each device does, written in the language and time zone of the browser you added it from. It appears in the same list as your devices, where its **⋯** menu renames it, sends it another test or removes it. Below its name, the list shows when a reminder last arrived, or why the last one didn't, such as `HTTP 401`.
 
-> [!NOTE]
-> A service receives your entries' titles, times and places. On the public ntfy.sh, anyone who knows a topic's name can read what's sent to it, so pick a long, unguessable name, or use a server of your own.
+> [!CAUTION]
+> A service receives your entries' titles, times and places. On the public ntfy.sh, a topic has no password: anyone who knows or guesses its name can read every reminder sent to it. Pick a long, random name, or use a server of your own that asks for an access token.
 
 ## ntfy
 
 Enter the topic's address, such as `https://ntfy.sh/my-reminders`, or the same on your own server. If the topic is protected, give an access token (`tk_…`) or `user:password`.
 
-The notification opens the entry when you tap it, as does its **Open** button.
+Tapping the notification opens the entry.
 
 On iOS, ntfy delivers instantly only through ntfy.sh. If you run your own ntfy server, set `upstream-base-url: "https://ntfy.sh"` in its `server.yml`, or reminders can arrive hours late.
+
+## Apprise
+
+Enter the address of your Apprise API, such as `http://apprise:8000`. Then either:
+
+- give the **Configuration key** of a configuration saved there, and optionally a **Tag** to reach only some of its services, or
+- leave the key empty and give the **Apprise URLs** of the services to notify, separated by spaces.
+
+If your Apprise API asks for a password, give it as `user:password` under **Credentials**. Apprise has no buttons, so the link to the entry is the last line of the message.
 
 ## Automations and the API
 

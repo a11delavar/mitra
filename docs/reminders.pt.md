@@ -30,13 +30,13 @@ Um dispositivo que estava offline quando um lembrete foi enviado o descarta cinc
 
 ## Seus dispositivos
 
-Cada navegador ou aplicativo instalado em que você permite notificações é um dispositivo, e cada dispositivo recebe todos os seus lembretes. **Configurações → Notificações** os lista, com aquele em que você está marcado como **este dispositivo**. Renomeie um com o lápis, remova um com o **✕** e envie um exemplo para você mesmo com **Evento de teste** ou **Tarefa de teste**. Os lembretes também podem ir para [um tópico do ntfy](notifications.md).
+Cada browser ou app instalado que você adiciona é um dispositivo, e cada dispositivo recebe todos os seus lembretes. Em **Configurações → Notificações**, **Adicionar → Este browser** adiciona aquele em que você está, assim que você permite que ele mostre notificações. A lista mostra seus dispositivos, com o que você está usando marcado como **este dispositivo**. Renomeie ou remova um pelo menu **⋯** dele, e mande para você mesmo uma amostra com **Testar → Evento de teste** ou **Tarefa de teste**. Um browser que você remove continua removido até você adicioná-lo de novo. Os lembretes também podem ir para o [ntfy ou o Apprise](notifications.md).
 
 ## Solução de problemas
 
 - Se um lembrete não chega, envie um **Evento de teste**. Se o teste chegar, a entrada provavelmente está em um calendário desativado. A permissão vale por navegador e por endereço, então permitir o Mitra em um endereço não vale para outro.
-- Se não há a linha **Notificações de lembrete** em **Configurações → Notificações**, este navegador não pode receber notificações do Mitra: em um iPhone ou iPad, abra o [aplicativo instalado](install-app.md) em vez do Safari, e em qualquer outro lugar o Mitra precisa ser servido por HTTPS.
-- Se a linha mostra **Bloqueadas**, permita as notificações do Mitra nas configurações de site do navegador.
+- Se **Configurações → Notificações** diz que este browser não consegue mostrar notificações do Mitra, abra o [app instalado](install-app.md) em vez do Safari num iPhone ou iPad; em qualquer outro lugar, o Mitra precisa ser servido por HTTPS.
+- Se diz que este browser está bloqueando notificações, permita as notificações do Mitra nas configurações do site no browser.
 - Se nada chega no Windows enquanto o Chrome está fechado, ative **Continue running background apps when Google Chrome is closed** nas configurações do Chrome, ou instale o Mitra pelo Edge.
 
 ## No servidor

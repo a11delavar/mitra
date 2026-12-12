@@ -30,13 +30,13 @@ Was een apparaat offline toen een herinnering werd verstuurd, dan vervalt ze daa
 
 ## Je apparaten
 
-Elke browser of geïnstalleerde app waarin je meldingen toestaat, is een apparaat, en elk apparaat krijgt al je herinneringen. Onder **Instellingen → Meldingen** staan ze allemaal, met het apparaat dat je nu gebruikt gemarkeerd als **dit apparaat**. Geef een apparaat een andere naam met het potlood, verwijder er een met het **✕**, en stuur jezelf een voorbeeld met **Testafspraak** of **Testtaak**. Herinneringen kunnen ook naar [een ntfy-onderwerp](notifications.md) gaan.
+Elke browser of geïnstalleerde app die je toevoegt is een apparaat, en elk apparaat krijgt al je herinneringen. Onder **Instellingen → Meldingen** voegt **Toevoegen → Deze browser** de browser toe waarin je zit, zodra je hem meldingen laat tonen. De lijst toont je apparaten, met het apparaat dat je gebruikt gemarkeerd als **dit apparaat**. Hernoem of verwijder er een via het **⋯**-menu, en stuur jezelf een voorbeeld met **Testen → Testafspraak** of **Testtaak**. Een browser die je verwijdert, blijft verwijderd tot je hem weer toevoegt. Herinneringen kunnen ook naar [ntfy of Apprise](notifications.md) gaan.
 
 ## Problemen oplossen
 
 - Komt een herinnering niet aan, stuur dan een **Testafspraak**. Komt de test wel aan, dan staat het item waarschijnlijk in een agenda die is uitgeschakeld. Toestemming geldt per browser en per adres, dus als je Mitra op het ene adres toestaat, geldt dat niet voor een ander adres.
-- Staat er geen rij **Meldingen voor herinneringen** onder **Instellingen → Meldingen**, dan kan deze browser geen meldingen van Mitra ontvangen. Open op een iPhone of iPad de [geïnstalleerde app](install-app.md) in plaats van Safari. Overal anders moet Mitra via HTTPS worden aangeboden.
-- Staat er in de rij **Geblokkeerd**, sta dan meldingen voor Mitra toe in de site-instellingen van je browser.
+- Zegt **Instellingen → Meldingen** dat deze browser geen meldingen van Mitra kan tonen, open dan op een iPhone of iPad de [geïnstalleerde app](install-app.md) in plaats van Safari; overal anders moet Mitra via HTTPS worden aangeboden.
+- Staat er dat deze browser meldingen blokkeert, sta dan meldingen voor Mitra toe in de site-instellingen van de browser.
 - Komt er op Windows niets binnen terwijl Chrome gesloten is, schakel dan in de instellingen van Chrome **Apps op de achtergrond blijven uitvoeren als Google Chrome is gesloten** in, of installeer Mitra vanuit Edge.
 
 ## Op de server

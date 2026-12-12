@@ -30,13 +30,13 @@ A device that was offline when a reminder went out drops it five minutes after t
 
 ## Your devices
 
-Every browser or installed app where you allow notifications is a device, and every device gets all your reminders. **Settings → Notifications** lists them, with the one you're on marked **this device**. Rename or remove one from its **⋯** menu, and send yourself a sample with **Test → Test event** or **Test task**. Reminders can also go to [an ntfy topic](notifications.md).
+Every browser or installed app you add is a device, and every device gets all your reminders. Under **Settings → Notifications**, **Add → This browser** adds the one you're on, once you allow it to show notifications. The list shows your devices, with the one you're on marked **this device**. Rename or remove one from its **⋯** menu, and send yourself a sample with **Test → Test event** or **Test task**. A browser you remove stays removed until you add it again. Reminders can also go to [ntfy or Apprise](notifications.md).
 
 ## Troubleshooting
 
 - If a reminder doesn't arrive, send a **Test event**. If the test arrives, the entry is probably in a calendar that's turned off. Permission is per browser and per address, so allowing Mitra at one address doesn't cover another.
-- If there's no **Reminder notifications** row in **Settings → Notifications**, this browser can't get notifications from Mitra: on an iPhone or iPad, open the [installed app](install-app.md) instead of Safari, and anywhere else, Mitra has to be served over HTTPS.
-- If the row reads **Blocked**, allow notifications for Mitra in the browser's site settings.
+- If **Settings → Notifications** says this browser can't show notifications from Mitra, open the [installed app](install-app.md) instead of Safari on an iPhone or iPad; anywhere else, Mitra has to be served over HTTPS.
+- If it says this browser is blocking notifications, allow notifications for Mitra in the browser's site settings.
 - If nothing arrives on Windows while Chrome is closed, turn on **Continue running background apps when Google Chrome is closed** in Chrome's settings, or install Mitra from Edge.
 
 ## On the server

@@ -30,13 +30,13 @@ Un appareil qui était hors ligne quand un rappel est parti l'abandonne cinq min
 
 ## Vos appareils
 
-Chaque navigateur ou application installée où vous autorisez les notifications est un appareil, et chaque appareil reçoit tous vos rappels. **Paramètres → Notifications** les liste, celui que vous utilisez étant marqué **cet appareil**. Renommez-en un avec le crayon, retirez-en un avec le **✕**, et envoyez-vous un exemple avec **Événement test** ou **Tâche test**. Les rappels peuvent aussi aller vers [un sujet ntfy](notifications.md).
+Chaque navigateur ou application installée que vous ajoutez est un appareil, et chaque appareil reçoit tous vos rappels. Dans **Paramètres → Notifications**, **Ajouter → Ce navigateur** ajoute celui où vous êtes, une fois que vous l'autorisez à afficher des notifications. La liste montre vos appareils, celui où vous êtes étant marqué **cet appareil**. Renommez-en un ou retirez-le depuis son menu **⋯**, et envoyez-vous un exemple avec **Tester → Événement test** ou **Tâche test**. Un navigateur que vous retirez le reste jusqu'à ce que vous l'ajoutiez à nouveau. Les rappels peuvent aussi aller vers [ntfy ou Apprise](notifications.md).
 
 ## Dépannage
 
 - Si un rappel n'arrive pas, envoyez un **Événement test**. Si le test arrive, l'entrée est probablement dans un calendrier désactivé. L'autorisation est propre à chaque navigateur et à chaque adresse : autoriser Mitra à une adresse ne couvre pas une autre.
-- S'il n'y a pas de ligne **Notifications de rappel** dans **Paramètres → Notifications**, ce navigateur ne peut pas recevoir de notifications de Mitra : sur un iPhone ou un iPad, ouvrez l'[application installée](install-app.md) au lieu de Safari, et partout ailleurs, Mitra doit être servi en HTTPS.
-- Si la ligne indique **Bloquées**, autorisez les notifications pour Mitra dans les paramètres de site du navigateur.
+- Si **Paramètres → Notifications** indique que ce navigateur ne peut pas afficher les notifications de Mitra, ouvrez l'[application installée](install-app.md) au lieu de Safari sur un iPhone ou un iPad ; partout ailleurs, Mitra doit être servi en HTTPS.
+- S'il indique que ce navigateur bloque les notifications, autorisez les notifications de Mitra dans les paramètres de site du navigateur.
 - Si rien n'arrive sous Windows alors que Chrome est fermé, activez **Continue running background apps when Google Chrome is closed** dans les paramètres de Chrome, ou installez Mitra depuis Edge.
 
 ## Sur le serveur

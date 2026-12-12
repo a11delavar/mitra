@@ -56,8 +56,6 @@ Chaque langue décide aussi de l'écriture des dates et des heures, du premier j
 
 ## Notifications
 
-**Notifications de rappel** décide si ce navigateur peut vous alerter. Appuyez sur **Autoriser**, et votre navigateur demande l'autorisation ; la ligne indique ensuite **Autorisées** ou **Bloquées**. Pour annuler un blocage, autorisez les notifications pour Mitra dans les paramètres de site du navigateur. Les rappels que vous ajoutez sont enregistrés dans tous les cas. Dans un navigateur qui ne peut pas afficher de notifications de Mitra, cette ligne est absente ; voir le [dépannage](reminders.md#troubleshooting).
+**Appareils et services** liste les endroits où arrivent vos rappels, le navigateur dans lequel vous êtes étant marqué **cet appareil**. **Ajouter → Ce navigateur** l'ajoute, en demandant d'abord l'autorisation du navigateur. Si le navigateur bloque les notifications, la ligne l'indique ; pour lever ce blocage, autorisez les notifications de Mitra dans les paramètres de site du navigateur. **Ajouter** envoie aussi les rappels vers un [service](notifications.md), et **Tester** leur envoie à tous un exemple. Les rappels que vous ajoutez sont enregistrés dans tous les cas.
 
 **Rappel par défaut des événements** et **Rappel par défaut des tâches** règlent les rappels avec lesquels les nouvelles entrées démarrent : 30 minutes avant pour un événement, et à l'heure de la tâche pour une tâche, ou **Aucun**. Ils ne s'appliquent qu'aux entrées avec un horaire.
-
-Une fois que ce navigateur autorise les notifications, la page liste aussi vos **Appareils**, où vous pouvez les renommer, envoyer un rappel test ou en retirer un. Voir [Rappels](reminders.md#your-devices).

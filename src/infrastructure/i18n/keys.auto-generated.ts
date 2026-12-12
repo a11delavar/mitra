@@ -89,6 +89,7 @@ declare global {
 		"${span} before": unknown
 		"${status}. Click for options": unknown
 		"${status}. Click to toggle, Alt-click for options": unknown
+		"A configuration saved on the API, or leave empty and give Apprise URLs": unknown
 		"About": unknown
 		"About every ${count:pluralityNumber} days": unknown
 		"About every ${count:pluralityNumber} weeks": unknown
@@ -109,8 +110,8 @@ declare global {
 		"Add participants": unknown
 		"Add relationship": unknown
 		"Add reminder": unknown
-		"Add service": unknown
 		"Add Task": unknown
+		"Add this browser": unknown
 		"Add time zone": unknown
 		"Add to ${name}": unknown
 		"Add your first integration": unknown
@@ -127,8 +128,6 @@ declare global {
 		"All entries in this calendar will be deleted too. This can't be undone.": unknown
 		"All subtasks done": unknown
 		"All time zones": unknown
-		"Allow": unknown
-		"Allowed": unknown
 		"Alt+click to show only this one": unknown
 		"Alt+click to show the previously visible ones": unknown
 		"Amount": unknown
@@ -138,6 +137,8 @@ declare global {
 		"Apple Calendar": unknown
 		"Apple ID": unknown
 		"Apply to subtasks too?": unknown
+		"Apprise API address": unknown
+		"Apprise URLs": unknown
 		"Ask everyone to attend": unknown
 		"Ask this participant to attend": unknown
 		"At start": unknown
@@ -156,7 +157,6 @@ declare global {
 		"before at ${time}": unknown
 		"best ${count:number}": unknown
 		"best ${count:number} in a row": unknown
-		"Blocked": unknown
 		"Blocked by": unknown
 		"Blocks": unknown
 		"Busy": unknown
@@ -197,6 +197,7 @@ declare global {
 		"Commands": unknown
 		"Commit": unknown
 		"Confidential": unknown
+		"Configuration key": unknown
 		"Confirmed": unknown
 		"Connect": unknown
 		"Connect an account": unknown
@@ -230,6 +231,7 @@ declare global {
 		"CreateAvailability.Keywords": unknown
 		"created ${date}": unknown
 		"CreateEntry.Keywords": unknown
+		"Credentials": unknown
 		"Ctrl": unknown
 		"Current time zone": unknown
 		"Current time zone. Switch to ${city} time to change the zone": unknown
@@ -492,7 +494,6 @@ declare global {
 		"Nothing was moved": unknown
 		"NotificationDestinationsSetting.Keywords": unknown
 		"Notifications": unknown
-		"NotificationsSetting.Keywords": unknown
 		"Notion": unknown
 		"Notion.TokenHint": unknown
 		"Number of days shown": unknown
@@ -522,6 +523,8 @@ declare global {
 		"OpenSettings.Keywords": unknown
 		"Optional": unknown
 		"Optional: a token (tk_…) or user:password": unknown
+		"Optional: only the services with this tag": unknown
+		"Optional: user:password, if the API asks for them": unknown
 		"Options": unknown
 		"or": unknown
 		"Organizer": unknown
@@ -559,9 +562,7 @@ declare global {
 		"Releases": unknown
 		"Reload to finish updating": unknown
 		"Reminder": unknown
-		"Reminder notifications": unknown
 		"Reminders": unknown
-		"Reminders you add are always saved; this decides whether this browser may also alert you.": unknown
 		"Remove": unknown
 		"Remove all": unknown
 		"Remove attachment": unknown
@@ -652,6 +653,7 @@ declare global {
 		"Table": unknown
 		"Table View": unknown
 		"TableView.Keywords": unknown
+		"Tag": unknown
 		"Task": unknown
 		"Tasks": unknown
 		"Tasks with a time only": unknown
@@ -684,8 +686,9 @@ declare global {
 		"There is no other calendar these entries could move to.": unknown
 		"This and following entries": unknown
 		"This and its ${count:pluralityNumber} subtasks": unknown
+		"This browser": unknown
+		"This browser can't show notifications from Mitra.": unknown
 		"This browser is blocking notifications. Allow them in its site settings to get reminders here.": unknown
-		"This browser will show your reminders.": unknown
 		"this device": unknown
 		"This entry": unknown
 		"This file could not be uploaded": unknown

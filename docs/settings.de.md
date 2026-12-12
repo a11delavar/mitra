@@ -56,8 +56,6 @@ Jede Sprache legt auch fest, wie Datum und Uhrzeit aussehen, an welchem Tag die 
 
 ## Benachrichtigungen
 
-**Erinnerungsbenachrichtigungen** legt fest, ob dieser Browser dich benachrichtigen darf. Drück **Erlauben**, dann fragt dein Browser um Erlaubnis. Die Zeile zeigt danach **Erlaubt** oder **Blockiert**. Um eine Blockierung aufzuheben, erlaube Benachrichtigungen für Mitra in den Website-Einstellungen des Browsers. Die Erinnerungen, die du hinzufügst, werden in jedem Fall gespeichert. In einem Browser, der keine Benachrichtigungen von Mitra anzeigen kann, fehlt diese Zeile; siehe [Fehlerbehebung](reminders.md#troubleshooting).
+**Geräte und Dienste** listet auf, wo deine Erinnerungen ankommen; der Browser, in dem du gerade bist, ist mit **dieses Gerät** markiert. **Hinzufügen → Dieser Browser** fügt ihn hinzu und fragt zuerst nach der Berechtigung des Browsers. Blockiert der Browser Benachrichtigungen, steht das in der Zeile; um das rückgängig zu machen, erlaube Benachrichtigungen für Mitra in den Website-Einstellungen des Browsers. **Hinzufügen** schickt Erinnerungen auch an einen [Dienst](notifications.md), und **Testen** schickt allen eine Probe. Die Erinnerungen, die du hinzufügst, werden so oder so gespeichert.
 
 **Standarderinnerung für Termine** und **Standarderinnerung für Aufgaben** legen fest, mit welchen Erinnerungen neue Einträge beginnen: 30 Minuten vorher bei einem Termin und zur Zeit der Aufgabe bei einer Aufgabe, oder **Keine**. Sie gelten nur für Einträge mit Uhrzeit.
-
-Sobald dieser Browser Benachrichtigungen erlaubt, listet die Seite auch deine **Geräte** auf, die du umbenennen, denen du eine Testerinnerung schicken oder die du entfernen kannst. Siehe [Erinnerungen](reminders.md#your-devices).

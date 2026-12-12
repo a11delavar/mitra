@@ -56,8 +56,6 @@ Cada idioma também decide como datas e horas são escritas, em que dia a semana
 
 ## Notificações
 
-**Notificações de lembrete** decide se este navegador pode avisar você. Pressione **Permitir**, e o navegador pede permissão; a linha então mostra **Permitidas** ou **Bloqueadas**. Para desfazer um bloqueio, permita as notificações do Mitra nas configurações de site do navegador. Os lembretes que você adiciona são salvos de qualquer forma. Em um navegador que não pode mostrar notificações do Mitra, essa linha não aparece; veja a [solução de problemas](reminders.md#troubleshooting).
+**Dispositivos e serviços** lista onde seus lembretes chegam, com o browser em que você está marcado como **este dispositivo**. **Adicionar → Este browser** o adiciona, pedindo antes a permissão do browser. Se o browser bloqueia notificações, a linha diz isso; para desfazer o bloqueio, permita as notificações do Mitra nas configurações do site no browser. **Adicionar** também envia lembretes a um [serviço](notifications.md), e **Testar** manda uma amostra a todos. Os lembretes que você adiciona são salvos de qualquer forma.
 
 **Lembrete padrão de eventos** e **Lembrete padrão de tarefas** definem os lembretes com que as novas entradas começam: 30 minutos antes para um evento e na hora da tarefa para uma tarefa, ou **Nenhum**. Eles só valem para entradas com horário.
-
-Quando este navegador permite notificações, a página também lista seus **Dispositivos**, onde você pode renomeá-los, enviar um lembrete de teste ou remover um. Veja [Lembretes](reminders.md#your-devices).

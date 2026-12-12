@@ -56,8 +56,6 @@ Ogni lingua decide anche come si scrivono date e orari, in che giorno inizia la 
 
 ## Notifiche
 
-**Notifiche dei promemoria** decide se questo browser può avvisarti. Premi **Consenti** e il browser chiede il permesso; la riga indica poi **Consentite** o **Bloccate**. Per annullare un blocco, consenti le notifiche per Mitra nelle impostazioni del sito del browser. I promemoria che aggiungi vengono salvati in ogni caso. In un browser che non può mostrare notifiche da Mitra, questa riga manca; vedi la [risoluzione dei problemi](reminders.md#troubleshooting).
+**Dispositivi e servizi** elenca dove arrivano i tuoi promemoria, con il browser in cui ti trovi indicato come **questo dispositivo**. **Aggiungi → Questo browser** lo aggiunge, chiedendo prima il permesso del browser. Se il browser blocca le notifiche, la riga lo dice; per togliere il blocco, consenti le notifiche di Mitra nelle impostazioni del sito del browser. **Aggiungi** invia i promemoria anche a un [servizio](notifications.md), e **Prova** manda a tutti un esempio. I promemoria che aggiungi vengono salvati in ogni caso.
 
 **Promemoria predefinito per eventi** e **Promemoria predefinito per attività** definiscono i promemoria con cui partono le nuove voci: 30 minuti prima per un evento, e all'ora dell'attività per un'attività, oppure **Nessuno**. Si applicano solo alle voci con un orario.
-
-Quando questo browser consente le notifiche, la pagina elenca anche i tuoi **Dispositivi**, dove puoi rinominarli, inviare un promemoria di prova o rimuoverne uno. Vedi [Promemoria](reminders.md#your-devices).

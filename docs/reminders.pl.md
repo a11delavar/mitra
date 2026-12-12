@@ -30,13 +30,13 @@ Jeśli urządzenie było offline, gdy wysłano przypomnienie, odrzuci je pięć 
 
 ## Twoje urządzenia
 
-Każda przeglądarka lub zainstalowana aplikacja, w której zezwolisz na powiadomienia, to osobne urządzenie, a każde urządzenie dostaje wszystkie twoje przypomnienia. Ich listę znajdziesz na stronie **Ustawienia → Powiadomienia**, a urządzenie, którego właśnie używasz, jest na niej oznaczone jako **to urządzenie**. Ołówkiem zmienisz nazwę urządzenia, przyciskiem **✕** je usuniesz, a przyciskiem **Wydarzenie testowe** lub **Zadanie testowe** wyślesz sobie przykładowe powiadomienie. Przypomnienia mogą też trafiać do [tematu w ntfy](notifications.md).
+Każda przeglądarka lub zainstalowana aplikacja, którą dodasz, jest urządzeniem, a każde urządzenie dostaje wszystkie twoje przypomnienia. W **Ustawienia → Powiadomienia** opcja **Dodaj → Ta przeglądarka** dodaje tę, w której jesteś, gdy pozwolisz jej pokazywać powiadomienia. Lista pokazuje twoje urządzenia, a to, którego używasz, jest oznaczone jako **to urządzenie**. Zmień nazwę lub usuń urządzenie z jego menu **⋯** i wyślij sobie próbkę przez **Testuj → Wydarzenie testowe** lub **Zadanie testowe**. Usunięta przeglądarka pozostaje usunięta, dopóki nie dodasz jej ponownie. Przypomnienia mogą też trafiać do [ntfy lub Apprise](notifications.md).
 
 ## Rozwiązywanie problemów
 
 - Jeśli przypomnienie nie dociera, wyślij **Wydarzenie testowe**. Jeśli test dotrze, wpis jest prawdopodobnie w wyłączonym kalendarzu. Zgodę na powiadomienia daje się osobno w każdej przeglądarce i dla każdego adresu, więc zgoda dla aplikacji Mitra pod jednym adresem nie obejmuje innego.
-- Jeśli na stronie **Ustawienia → Powiadomienia** nie ma wiersza **Powiadomienia o przypomnieniach**, ta przeglądarka nie może odbierać powiadomień z aplikacji Mitra. Na iPhonie lub iPadzie otwórz [zainstalowaną aplikację](install-app.md) zamiast Safari, a w pozostałych przypadkach aplikacja Mitra musi być dostępna przez HTTPS.
-- Jeśli w wierszu widnieje **Zablokowane**, zezwól aplikacji Mitra na powiadomienia w ustawieniach witryny w przeglądarce.
+- Jeśli **Ustawienia → Powiadomienia** mówi, że ta przeglądarka nie może pokazywać powiadomień z Mitry, na iPhonie lub iPadzie otwórz [zainstalowaną aplikację](install-app.md) zamiast Safari; wszędzie indziej Mitra musi być serwowana przez HTTPS.
+- Jeśli mówi, że ta przeglądarka blokuje powiadomienia, zezwól na powiadomienia z Mitry w ustawieniach witryny w przeglądarce.
 - Jeśli w systemie Windows nic nie dociera, gdy Chrome jest zamknięty, włącz w ustawieniach Chrome opcję **Kontynuuj działanie aplikacji w tle po zamknięciu Google Chrome** albo zainstaluj aplikację Mitra z przeglądarki Edge.
 
 ## Na serwerze

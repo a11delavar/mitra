@@ -56,8 +56,6 @@ Elke taal bepaalt ook hoe datums en tijden eruitzien, op welke dag de week begin
 
 ## Meldingen
 
-**Meldingen voor herinneringen** bepaalt of deze browser je mag waarschuwen. Klik op **Toestaan**, dan vraagt je browser om toestemming. Daarna staat er in de rij **Toegestaan** of **Geblokkeerd**. Wil je een blokkade ongedaan maken, sta dan meldingen voor Mitra toe in de site-instellingen van je browser. De herinneringen die je toevoegt, worden hoe dan ook bewaard. In een browser die geen meldingen van Mitra kan tonen, ontbreekt deze rij; zie [probleemoplossing](reminders.md#troubleshooting).
+**Apparaten en diensten** toont waar je herinneringen aankomen, met de browser waarin je zit gemarkeerd als **dit apparaat**. **Toevoegen → Deze browser** voegt hem toe en vraagt eerst de toestemming van de browser. Blokkeert de browser meldingen, dan staat dat in de rij; om dat ongedaan te maken, sta je meldingen voor Mitra toe in de site-instellingen van de browser. **Toevoegen** stuurt herinneringen ook naar een [dienst](notifications.md), en **Testen** stuurt ze allemaal een voorbeeld. De herinneringen die je toevoegt worden hoe dan ook bewaard.
 
 **Standaardherinnering voor afspraken** en **Standaardherinnering voor taken** bepalen met welke herinneringen nieuwe items beginnen: 30 minuten van tevoren voor een afspraak en op het tijdstip van de taak voor een taak, of **Geen**. Ze gelden alleen voor items met een tijd.
-
-Zodra deze browser meldingen toestaat, toont de pagina ook je **Apparaten**. Daar kun je ze een andere naam geven, een testherinnering sturen of er een verwijderen. Zie [Herinneringen](reminders.md#your-devices).

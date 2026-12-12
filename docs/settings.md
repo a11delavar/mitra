@@ -56,8 +56,6 @@ Each language also decides how dates and times read, which day the week starts o
 
 ## Notifications
 
-**Reminder notifications** decides whether this browser may alert you. Press **Allow**, and your browser asks for permission; the row then reads **Allowed** or **Blocked**. To undo a block, allow notifications for Mitra in the browser's site settings. The reminders you add are saved either way. In a browser that can't show notifications from Mitra, this row is missing; see [troubleshooting](reminders.md#troubleshooting).
+**Devices and services** lists where your reminders arrive, with the browser you're on marked **this device**. **Add → This browser** adds it, asking for the browser's permission first. If the browser blocks notifications, the row says so; to undo the block, allow notifications for Mitra in the browser's site settings. **Add** also sends reminders to a [service](notifications.md), and **Test** sends a sample to all of them. The reminders you add are saved either way.
 
 **Default event reminder** and **Default task reminder** set the reminders new entries start with: 30 minutes before for an event, and at the time of the task for a task, or **None**. They only apply to entries with a time.
-
-Once this browser allows notifications, the page also lists your **Devices**, where you can rename them, send a test reminder or remove one. See [Reminders](reminders.md#your-devices).

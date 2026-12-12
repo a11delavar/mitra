@@ -56,8 +56,6 @@ Każdy język decyduje też o tym, jak wyglądają daty i godziny, od którego d
 
 ## Powiadomienia
 
-**Powiadomienia o przypomnieniach** decyduje, czy ta przeglądarka może cię powiadamiać. Naciśnij **Zezwól**, a przeglądarka poprosi o pozwolenie; potem w wierszu pojawi się **Dozwolone** lub **Zablokowane**. Aby cofnąć blokadę, zezwól na powiadomienia od aplikacji Mitra w ustawieniach witryny w przeglądarce. Dodane przypomnienia są zapisywane w obu przypadkach. W przeglądarce, która nie potrafi wyświetlać powiadomień z aplikacji Mitra, tego wiersza nie ma; zobacz [rozwiązywanie problemów](reminders.md#troubleshooting).
+**Urządzenia i usługi** pokazuje, dokąd trafiają twoje przypomnienia; przeglądarka, w której jesteś, jest oznaczona jako **to urządzenie**. **Dodaj → Ta przeglądarka** dodaje ją, najpierw prosząc przeglądarkę o pozwolenie. Jeśli przeglądarka blokuje powiadomienia, wiersz to mówi; aby to cofnąć, zezwól na powiadomienia z Mitry w ustawieniach witryny w przeglądarce. **Dodaj** wysyła też przypomnienia do [usługi](notifications.md), a **Testuj** wysyła wszystkim próbkę. Przypomnienia, które dodajesz, są zapisywane tak czy inaczej.
 
 **Domyślne przypomnienie o wydarzeniu** i **Domyślne przypomnienie o zadaniu** ustawiają przypomnienia, z którymi zaczynają nowe wpisy: 30 minut wcześniej w przypadku wydarzenia i o godzinie zadania w przypadku zadania, albo **Brak**. Dotyczą tylko wpisów z godziną.
-
-Gdy ta przeglądarka zezwoli na powiadomienia, strona pokazuje też twoje **Urządzenia**: możesz zmieniać ich nazwy, wysłać testowe przypomnienie albo usunąć urządzenie. Zobacz [Przypomnienia](reminders.md#your-devices).

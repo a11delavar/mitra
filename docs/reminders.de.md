@@ -30,13 +30,13 @@ Ein Gerät, das offline war, als eine Erinnerung verschickt wurde, verwirft sie 
 
 ## Deine Geräte
 
-Jeder Browser und jede installierte App, in dem du Benachrichtigungen erlaubst, ist ein Gerät, und jedes Gerät bekommt alle deine Erinnerungen. **Einstellungen → Benachrichtigungen** listet sie auf, das, auf dem du gerade bist, ist mit **dieses Gerät** markiert. Benenne eines mit dem Stift um, entferne eines mit dem **✕** und schick dir mit **Testtermin** oder **Testaufgabe** eine Probe. Erinnerungen können auch an [ein ntfy-Thema](notifications.md) gehen.
+Jeder Browser und jede installierte App, die du hinzufügst, ist ein Gerät, und jedes Gerät bekommt alle deine Erinnerungen. Unter **Einstellungen → Benachrichtigungen** fügt **Hinzufügen → Dieser Browser** den hinzu, in dem du gerade bist, sobald du ihm Benachrichtigungen erlaubst. Die Liste zeigt deine Geräte, das, auf dem du gerade bist, ist mit **dieses Gerät** markiert. Benenne eines über sein **⋯**-Menü um oder entferne es dort, und schick dir mit **Testen → Testtermin** oder **Testaufgabe** eine Probe. Ein Browser, den du entfernst, bleibt entfernt, bis du ihn wieder hinzufügst. Erinnerungen können auch an [ntfy oder Apprise](notifications.md) gehen.
 
 ## Fehlerbehebung
 
 - Wenn eine Erinnerung nicht ankommt, schick einen **Testtermin**. Kommt der Test an, liegt der Eintrag wahrscheinlich in einem Kalender, der ausgeschaltet ist. Die Berechtigung gilt pro Browser und pro Adresse, Mitra an einer Adresse zu erlauben, deckt also keine andere ab.
-- Wenn unter **Einstellungen → Benachrichtigungen** keine Zeile **Erinnerungsbenachrichtigungen** steht, kann dieser Browser keine Benachrichtigungen von Mitra bekommen: Öffne auf einem iPhone oder iPad die [installierte App](install-app.md) statt Safari, und überall sonst muss Mitra über HTTPS ausgeliefert werden.
-- Wenn die Zeile **Blockiert** zeigt, erlaube Benachrichtigungen für Mitra in den Website-Einstellungen des Browsers.
+- Wenn **Einstellungen → Benachrichtigungen** sagt, dass dieser Browser keine Benachrichtigungen von Mitra anzeigen kann, öffne auf einem iPhone oder iPad die [installierte App](install-app.md) statt Safari; überall sonst muss Mitra über HTTPS ausgeliefert werden.
+- Wenn dort steht, dass dieser Browser Benachrichtigungen blockiert, erlaube Benachrichtigungen für Mitra in den Website-Einstellungen des Browsers.
 - Wenn unter Windows nichts ankommt, solange Chrome geschlossen ist, schalte in den Einstellungen von Chrome **Hintergrundanwendungen weiter ausführen, wenn Google Chrome geschlossen ist** ein oder installiere Mitra über Edge.
 
 ## Auf dem Server

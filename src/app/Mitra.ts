@@ -124,7 +124,7 @@ export class Mitra extends Application {
 		document.title = this.documentTitle
 		// The framework writes the title only when the page heading changes, so a language switch would keep the old name.
 		Localizer.locales.change.subscribe(() => document.title = this.documentTitle)
-		syncPushSubscription()
+		void syncPushSubscription()
 		syncThemeColor()
 		if (session.user && !session.user?.lastSeenVersion) {
 			DialogAbout.markSeen()

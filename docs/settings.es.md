@@ -56,8 +56,6 @@ Cada idioma decide también cómo se escriben las fechas y las horas, qué día 
 
 ## Notificaciones
 
-**Notificaciones de recordatorio** decide si este navegador puede avisarte. Pulsa **Permitir** y tu navegador pide permiso; la fila pasa entonces a decir **Permitidas** o **Bloqueadas**. Para deshacer un bloqueo, permite las notificaciones de Mitra en los ajustes del sitio del navegador. Los recordatorios que añades se guardan en cualquier caso. En un navegador que no puede mostrar notificaciones de Mitra, esta fila no aparece; consulta la [solución de problemas](reminders.md#troubleshooting).
+**Dispositivos y servicios** muestra dónde llegan tus recordatorios, con el navegador en el que estás marcado como **este dispositivo**. **Añadir → Este navegador** lo añade, pidiendo antes el permiso del navegador. Si el navegador bloquea las notificaciones, la fila lo indica; para deshacer el bloqueo, permite las notificaciones de Mitra en los ajustes del sitio del navegador. **Añadir** también envía recordatorios a un [servicio](notifications.md), y **Probar** envía una muestra a todos. Los recordatorios que añades se guardan en cualquier caso.
 
 **Recordatorio predeterminado de eventos** y **Recordatorio predeterminado de tareas** fijan los recordatorios con los que empiezan las entradas nuevas: 30 minutos antes para un evento y a la hora de la tarea para una tarea, o **Ninguno**. Solo se aplican a las entradas con hora.
-
-Cuando este navegador permite notificaciones, la página también enumera tus **Dispositivos**, donde puedes cambiarles el nombre, enviar un recordatorio de prueba o quitar uno. Consulta [Recordatorios](reminders.md#your-devices).

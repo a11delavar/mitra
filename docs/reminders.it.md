@@ -30,13 +30,13 @@ Un dispositivo che era offline quando è partito un promemoria lo scarta cinque 
 
 ## I tuoi dispositivi
 
-Ogni browser o app installata in cui consenti le notifiche è un dispositivo, e ogni dispositivo riceve tutti i tuoi promemoria. **Impostazioni → Notifiche** li elenca, con quello che stai usando contrassegnato come **questo dispositivo**. Rinominane uno con la matita, rimuovine uno con la **✕**, e invia a te stesso un esempio con **Evento di prova** o **Attività di prova**. I promemoria possono anche andare a [un argomento ntfy](notifications.md).
+Ogni browser o app installata che aggiungi è un dispositivo, e ogni dispositivo riceve tutti i tuoi promemoria. In **Impostazioni → Notifiche**, **Aggiungi → Questo browser** aggiunge quello in cui ti trovi, dopo che gli consenti di mostrare notifiche. L'elenco mostra i tuoi dispositivi, con quello che stai usando indicato come **questo dispositivo**. Rinominane uno o rimuovilo dal suo menu **⋯**, e mandati un esempio con **Prova → Evento di prova** o **Attività di prova**. Un browser che rimuovi resta rimosso finché non lo aggiungi di nuovo. I promemoria possono anche andare a [ntfy o Apprise](notifications.md).
 
 ## Risoluzione dei problemi
 
 - Se un promemoria non arriva, invia un **Evento di prova**. Se la prova arriva, la voce è probabilmente in un calendario disattivato. Il permesso vale per browser e per indirizzo, quindi consentire Mitra a un indirizzo non copre un altro.
-- Se in **Impostazioni → Notifiche** non c'è la riga **Notifiche dei promemoria**, questo browser non può ricevere notifiche da Mitra: su un iPhone o un iPad, apri l'[app installata](install-app.md) invece di Safari, e ovunque altrove Mitra deve essere servito tramite HTTPS.
-- Se la riga indica **Bloccate**, consenti le notifiche per Mitra nelle impostazioni del sito del browser.
+- Se **Impostazioni → Notifiche** dice che questo browser non può mostrare le notifiche di Mitra, su un iPhone o un iPad apri l'[app installata](install-app.md) invece di Safari; altrove, Mitra deve essere servito tramite HTTPS.
+- Se dice che questo browser blocca le notifiche, consenti le notifiche di Mitra nelle impostazioni del sito del browser.
 - Se non arriva nulla su Windows mentre Chrome è chiuso, attiva **Continue running background apps when Google Chrome is closed** nelle impostazioni di Chrome, oppure installa Mitra da Edge.
 
 ## Sul server

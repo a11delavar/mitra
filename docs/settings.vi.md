@@ -56,8 +56,6 @@ Mỗi ngôn ngữ cũng quyết định cách ngày và giờ được đọc, t
 
 ## Thông báo
 
-**Thông báo lời nhắc** quyết định trình duyệt này có được phép báo cho bạn hay không. Nhấn **Cho phép**, và trình duyệt của bạn xin quyền; hàng đó sau đó hiện **Đã cho phép** hoặc **Đã chặn**. Để hoàn tác một lần chặn, hãy cho phép thông báo cho Mitra trong cài đặt trang web của trình duyệt. Các lời nhắc bạn thêm vẫn được lưu trong cả hai trường hợp. Ở trình duyệt không thể hiện thông báo từ Mitra, hàng này không có; xem [khắc phục sự cố](reminders.md#troubleshooting).
+**Thiết bị và dịch vụ** liệt kê những nơi lời nhắc của bạn đến, với trình duyệt bạn đang dùng được đánh dấu **thiết bị này**. **Thêm → Trình duyệt này** sẽ thêm nó, sau khi xin quyền của trình duyệt. Nếu trình duyệt chặn thông báo, hàng đó sẽ cho biết; để bỏ chặn, hãy cho phép thông báo của Mitra trong phần cài đặt trang web của trình duyệt. **Thêm** cũng gửi lời nhắc đến một [dịch vụ](notifications.md), và **Thử** gửi một mẫu đến tất cả. Lời nhắc bạn thêm luôn được lưu dù thế nào.
 
 **Lời nhắc mặc định cho sự kiện** và **Lời nhắc mặc định cho công việc** đặt các lời nhắc mà mục mới bắt đầu với: 30 phút trước cho một sự kiện, và đúng thời điểm của công việc cho một công việc, hoặc **Không có**. Chúng chỉ áp dụng cho các mục có giờ.
-
-Khi trình duyệt này cho phép thông báo, trang cũng liệt kê **Thiết bị** của bạn, nơi bạn có thể đổi tên chúng, gửi lời nhắc thử hoặc gỡ một thiết bị. Xem [Lời nhắc](reminders.md#your-devices).

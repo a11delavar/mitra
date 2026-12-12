@@ -14,6 +14,22 @@ export interface SettingsParameters {
 
 @component('mitra-dialog-settings')
 export class DialogSettings extends DialogComponent<SettingsParameters> {
+	/**
+	 * Morphs a change a setting makes to its own size: a view transition scoped to the page's rows, so the row grows or
+	 * shrinks and those below slide along, while an item its list adds or removes fades in or out. Where the browser has
+	 * no scoped transitions, or motion is reduced, the change just happens.
+	 */
+	static transition(from: Element, update: () => Promise<void>) {
+		const scope = from.closest<HTMLElement>('mitra-dialog-settings .rows')
+		if (!scope?.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			return update()
+		}
+		const transition = scope.startViewTransition({ types: ['settings-change'], update })
+		transition.ready.catch(() => void 0)
+		transition.finished.catch(() => void 0)
+		return transition.updateCallbackDone
+	}
+
 	@state() private page: SettingsPageId = DialogSettings.lastPage
 	@state() query = ''
 	/** Single-pane drilldown state for narrow viewports. */
@@ -234,6 +250,36 @@ export class DialogSettings extends DialogComponent<SettingsParameters> {
 					display: flex;
 					flex-direction: column;
 					gap: 0.625rem;
+
+					/* Named only while a setting changes its size (DialogSettings.transition), each row and each item a row lists by itself. */
+					&:active-view-transition-type(settings-change) {
+						> mitra-setting-row {
+							view-transition-name: match-element;
+							view-transition-class: setting-row;
+						}
+
+						ul > li {
+							view-transition-name: match-element;
+							view-transition-class: setting-item;
+							view-transition-group: nearest;
+						}
+					}
+
+					/* A row growing reveals what it gained from its top down, rather than painting past its own edge. */
+					&::view-transition-group(*.setting-row) {
+						overflow: clip;
+					}
+
+					/* An item leaving is gone before the others slide over its place, and one arriving shows once they have made room. */
+					&::view-transition-old(*.setting-item):only-child {
+						animation-duration: 0.1s;
+					}
+
+					&::view-transition-new(*.setting-item):only-child {
+						animation-delay: 0.15s;
+						animation-duration: 0.1s;
+						animation-fill-mode: both;
+					}
 				}
 
 				@container settings (max-width: 40rem) {

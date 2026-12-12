@@ -30,13 +30,13 @@ Một thiết bị ngoại tuyến lúc lời nhắc được gửi sẽ bỏ n�
 
 ## Thiết bị của bạn
 
-Mỗi trình duyệt hoặc ứng dụng đã cài mà bạn cho phép thông báo là một thiết bị, và mọi thiết bị đều nhận tất cả lời nhắc của bạn. **Cài đặt → Thông báo** liệt kê chúng, với thiết bị bạn đang dùng được đánh dấu **thiết bị này**. Đổi tên một thiết bị bằng biểu tượng cây bút chì, xóa bằng **✕**, và gửi cho chính mình một thông báo mẫu bằng **Sự kiện thử** hoặc **Công việc thử**. Lời nhắc cũng có thể gửi đến [một chủ đề ntfy](notifications.md).
+Mỗi trình duyệt hoặc ứng dụng đã cài mà bạn thêm là một thiết bị, và mỗi thiết bị nhận mọi lời nhắc của bạn. Trong **Cài đặt → Thông báo**, **Thêm → Trình duyệt này** thêm trình duyệt bạn đang dùng, sau khi bạn cho phép nó hiện thông báo. Danh sách hiển thị các thiết bị của bạn, với thiết bị bạn đang dùng được đánh dấu **thiết bị này**. Đổi tên hoặc gỡ một thiết bị từ menu **⋯** của nó, và tự gửi cho mình một mẫu bằng **Thử → Sự kiện thử** hoặc **Công việc thử**. Trình duyệt bạn gỡ sẽ không quay lại cho đến khi bạn thêm lại. Lời nhắc cũng có thể đến [ntfy hoặc Apprise](notifications.md).
 
 ## Khắc phục sự cố
 
 - Nếu lời nhắc không đến, hãy gửi một **Sự kiện thử**. Nếu thông báo thử đến nơi, nhiều khả năng mục đó nằm trong một lịch đang bị tắt. Quyền được cấp theo từng trình duyệt và từng địa chỉ, nên cho phép Mitra ở một địa chỉ không áp dụng cho địa chỉ khác.
-- Nếu không có hàng **Thông báo lời nhắc** trong **Cài đặt → Thông báo**, trình duyệt này không nhận được thông báo từ Mitra: trên iPhone hoặc iPad, hãy mở [ứng dụng đã cài](install-app.md) thay vì Safari, còn ở nơi khác, Mitra phải được phục vụ qua HTTPS.
-- Nếu hàng đó ghi **Đã chặn**, hãy cho phép thông báo cho Mitra trong cài đặt trang web của trình duyệt.
+- Nếu **Cài đặt → Thông báo** cho biết trình duyệt này không thể hiện thông báo của Mitra, hãy mở [ứng dụng đã cài](install-app.md) thay vì Safari trên iPhone hoặc iPad; ở mọi nơi khác, Mitra phải được phục vụ qua HTTPS.
+- Nếu nó cho biết trình duyệt này đang chặn thông báo, hãy cho phép thông báo của Mitra trong phần cài đặt trang web của trình duyệt.
 - Nếu không có gì đến trên Windows khi Chrome đã đóng, hãy bật **Continue running background apps when Google Chrome is closed** trong cài đặt của Chrome, hoặc cài Mitra từ Edge.
 
 ## Trên máy chủ
