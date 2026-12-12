@@ -198,4 +198,19 @@ describe('ReminderNotification', () => {
 			assert.equal(ReminderNotification.parse(null), undefined)
 		})
 	})
+
+	describe('absolute', () => {
+		const dentist = notification({ entry: { id: '123' } })
+
+		it('writes a link under the instance\'s address for a reader outside the browser', () => {
+			const linked = dentist.linked({ origin: 'https://mitra.example.com' })
+			const { url } = linked.for(berlin, start)
+			assert.equal(linked.absolute(url), `https://mitra.example.com${url}`)
+		})
+
+		it('writes none without the server\'s links, rather than a broken one, and leaves the browser\'s relative', () => {
+			assert.equal(dentist.absolute(dentist.for(berlin, start).url), undefined)
+			assert.match(dentist.linked({ origin: 'https://mitra.example.com' }).for(berlin, start).url, /^\/\?date=\d{4}-\d{2}-\d{2}&selected=123$/)
+		})
+	})
 })

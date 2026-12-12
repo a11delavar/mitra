@@ -30,7 +30,7 @@ Un appareil qui était hors ligne quand un rappel est parti l'abandonne cinq min
 
 ## Vos appareils
 
-Chaque navigateur ou application installée où vous autorisez les notifications est un appareil, et chaque appareil reçoit tous vos rappels. **Paramètres → Notifications** les liste, celui que vous utilisez étant marqué **cet appareil**. Renommez-en un avec le crayon, retirez-en un avec le **✕**, et envoyez-vous un exemple avec **Événement test** ou **Tâche test**.
+Chaque navigateur ou application installée où vous autorisez les notifications est un appareil, et chaque appareil reçoit tous vos rappels. **Paramètres → Notifications** les liste, celui que vous utilisez étant marqué **cet appareil**. Renommez-en un avec le crayon, retirez-en un avec le **✕**, et envoyez-vous un exemple avec **Événement test** ou **Tâche test**. Les rappels peuvent aussi aller vers [un sujet ntfy](notifications.md).
 
 ## Dépannage
 

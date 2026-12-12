@@ -30,7 +30,7 @@ Un dispositivo che era offline quando è partito un promemoria lo scarta cinque 
 
 ## I tuoi dispositivi
 
-Ogni browser o app installata in cui consenti le notifiche è un dispositivo, e ogni dispositivo riceve tutti i tuoi promemoria. **Impostazioni → Notifiche** li elenca, con quello che stai usando contrassegnato come **questo dispositivo**. Rinominane uno con la matita, rimuovine uno con la **✕**, e invia a te stesso un esempio con **Evento di prova** o **Attività di prova**.
+Ogni browser o app installata in cui consenti le notifiche è un dispositivo, e ogni dispositivo riceve tutti i tuoi promemoria. **Impostazioni → Notifiche** li elenca, con quello che stai usando contrassegnato come **questo dispositivo**. Rinominane uno con la matita, rimuovine uno con la **✕**, e invia a te stesso un esempio con **Evento di prova** o **Attività di prova**. I promemoria possono anche andare a [un argomento ntfy](notifications.md).
 
 ## Risoluzione dei problemi
 

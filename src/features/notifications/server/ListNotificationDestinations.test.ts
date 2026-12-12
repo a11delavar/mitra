@@ -13,6 +13,6 @@ describe('ListNotificationDestinations', () => {
 		assert.deepEqual(await ListNotificationDestinations.call(), [])
 		await addWebPush('https://push.example/phone')
 		await addWebPush('https://push.example/laptop')
-		assert.deepEqual((await ListNotificationDestinations.call()).map(destination => destination.endpoint).sort(), ['https://push.example/laptop', 'https://push.example/phone'])
+		assert.deepEqual((await ListNotificationDestinations.call()).map(destination => destination.endpoint.href).sort(), ['https://push.example/laptop', 'https://push.example/phone'])
 	})
 })

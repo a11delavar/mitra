@@ -1,11 +1,12 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { asBrowser, wireOf } from '#infrastructure/model/wire.testing.js'
+import { validation } from '#infrastructure/validation'
 import { WebPush } from './WebPush.js'
 
 describe('WebPush', () => {
 	const keys = { p256dh: 'public-key', auth: 'auth-secret' }
-	const subscription = () => new WebPush({ id: 's', userId: 'u', endpoint: 'https://push.example.com/abc', keys, name: 'Phone' })
+	const subscription = () => new WebPush({ id: 's', userId: 'u', endpoint: new URL('https://push.example.com/abc'), keys, name: 'Phone' })
 
 	describe('register', () => {
 		it('restamps what the device reports and keeps the name the user gave it', () => {
@@ -24,12 +25,9 @@ describe('WebPush', () => {
 			assert.equal(registered.locale, 'de')
 		})
 
-		it('keeps only a locale Intl takes, written its canonical way', () => {
-			const registered = subscription()
-			registered.register('u', { keys, locale: 'en-gb' })
-			assert.equal(registered.locale, 'en-GB')
-			registered.register('u', { keys, locale: 'de-u-ca-' })
-			assert.equal(registered.locale, 'en-GB')
+		it('takes only a locale Intl takes', () => {
+			assert.equal([...validation.errorsIn(new WebPush({ ...subscription(), locale: 'en-gb' }))].length, 0)
+			assert.notEqual([...validation.errorsIn(new WebPush({ ...subscription(), locale: 'de-u-ca-' }))].length, 0)
 		})
 
 		it('forgets the name the previous user gave the device once another user registers it', () => {
@@ -49,7 +47,7 @@ describe('WebPush', () => {
 	})
 
 	it('keeps the name and locale of the subscription the browser rotated away from', () => {
-		const rotated = new WebPush({ id: 'r', endpoint: 'https://push.example.com/new' })
+		const rotated = new WebPush({ id: 'r', endpoint: new URL('https://push.example.com/new') })
 		rotated.register('u', { keys })
 		rotated.succeed(new WebPush({ ...subscription(), locale: 'de' }))
 		assert.equal(rotated.name, 'Phone')

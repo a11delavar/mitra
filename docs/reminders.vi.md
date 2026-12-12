@@ -30,7 +30,7 @@ Một thiết bị ngoại tuyến lúc lời nhắc được gửi sẽ bỏ n�
 
 ## Thiết bị của bạn
 
-Mỗi trình duyệt hoặc ứng dụng đã cài mà bạn cho phép thông báo là một thiết bị, và mọi thiết bị đều nhận tất cả lời nhắc của bạn. **Cài đặt → Thông báo** liệt kê chúng, với thiết bị bạn đang dùng được đánh dấu **thiết bị này**. Đổi tên một thiết bị bằng biểu tượng cây bút chì, xóa bằng **✕**, và gửi cho chính mình một thông báo mẫu bằng **Sự kiện thử** hoặc **Công việc thử**.
+Mỗi trình duyệt hoặc ứng dụng đã cài mà bạn cho phép thông báo là một thiết bị, và mọi thiết bị đều nhận tất cả lời nhắc của bạn. **Cài đặt → Thông báo** liệt kê chúng, với thiết bị bạn đang dùng được đánh dấu **thiết bị này**. Đổi tên một thiết bị bằng biểu tượng cây bút chì, xóa bằng **✕**, và gửi cho chính mình một thông báo mẫu bằng **Sự kiện thử** hoặc **Công việc thử**. Lời nhắc cũng có thể gửi đến [một chủ đề ntfy](notifications.md).
 
 ## Khắc phục sự cố
 

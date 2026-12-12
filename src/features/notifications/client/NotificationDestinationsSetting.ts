@@ -1,29 +1,34 @@
-import { html } from '@a11d/lit'
+import { html, ElementRef } from '@a11d/lit'
 import { SendTestNotification } from '#operations'
 import { Setting, setting, type SettingStorage } from '#features/settings/client/Setting.js'
 import { PageState } from '#infrastructure/http/PageState.js'
-import { pushSupported } from './webPush.js'
+import { session } from '#infrastructure/http/PageSession.js'
+import { DialogAddNotificationDestination } from './DialogAddNotificationDestination.js'
 import './NotificationDestinationList.js'
 
-/** Where notifications arrive, once this browser shows them: a test sent to them all, and each one listed. Nothing here is a preference. */
+/**
+ * Where notifications arrive: the browsers that show them, and services of the user's own (an ntfy topic), in one list;
+ * a test sent to them all, and a service added. Nothing here is a preference.
+ */
 @setting()
 export class NotificationDestinationsSetting extends Setting<undefined> {
 	private static sent?: 'event' | 'task'
 
-	readonly heading = t('Devices')
+	/** The list this setting renders, told when a destination is added or tested from here. */
+	private readonly list = new ElementRef<HTMLElementTagNameMap['mitra-notification-destination-list']>()
+
+	readonly heading = t('Devices and services')
 	readonly icon = 'monitor-smartphone'
-	readonly keywords = undefined
+	readonly keywords = t('NotificationDestinationsSetting.Keywords')
 	readonly page = 'notifications'
 	readonly fallback = undefined
 
 	protected readonly storage: SettingStorage<undefined> = { read: () => undefined, write: () => undefined }
 
-	override get applies() { return pushSupported() && Notification.permission === 'granted' }
-
 	override get hint() {
 		switch (NotificationDestinationsSetting.sent) {
-			case 'event': return t('Sent a test event reminder to your devices.')
-			case 'task': return t('Sent a test task reminder to your devices.')
+			case 'event': return t('Sent a test event reminder to your devices and services.')
+			case 'task': return t('Sent a test task reminder to your devices and services.')
 			default: return t('Where your reminders arrive')
 		}
 	}
@@ -32,16 +37,28 @@ export class NotificationDestinationsSetting extends Setting<undefined> {
 		await SendTestNotification.call({ kind })
 		NotificationDestinationsSetting.sent = kind
 		PageState.changed()
+		await this.list.value?.refresh()
+	}
+
+	private async add() {
+		await new DialogAddNotificationDestination().confirm()
+		await this.list.value?.refresh()
 	}
 
 	override get control() {
 		return html`
-			<mitra-button @click=${() => this.test('event')}>${t('Test event')}</mitra-button>
-			<mitra-button @click=${() => this.test('task')}>${t('Test task')}</mitra-button>
+			<mitra-popover-container>
+				<mitra-button>${t('Test')}</mitra-button>
+				<mitra-menu slot="popover">
+					<mitra-menu-item icon="calendar" @click=${() => this.test('event')}>${t('Test event')}</mitra-menu-item>
+					<mitra-menu-item icon="calendar-check" @click=${() => this.test('task')}>${t('Test task')}</mitra-menu-item>
+				</mitra-menu>
+			</mitra-popover-container>
+			${session.instance.demo ? html.nothing : html`<mitra-button @click=${() => this.add()}>${t('Add service')}</mitra-button>`}
 		`
 	}
 
 	override get details() {
-		return html`<mitra-notification-destination-list></mitra-notification-destination-list>`
+		return html`<mitra-notification-destination-list ${this.list.ref()}></mitra-notification-destination-list>`
 	}
 }

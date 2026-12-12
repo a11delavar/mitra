@@ -28,17 +28,17 @@ export class WebPush extends NotificationDestination {
 	 * The browser at `endpoint`, whoever's it is: a browser signed in to by another user registers the same endpoint,
 	 * which then becomes theirs (`register`).
 	 */
-	static at(em: EntityManager, endpoint: string) {
+	static at(em: EntityManager, endpoint: URL) {
 		return em.findOne(WebPush, { endpoint })
 	}
 
 	@validation(z.object({ p256dh: z.string().min(1), auth: z.string().min(1) }, 'Missing subscription endpoint or keys'))
 	declare keys: PushKeys
 
-	@validation(z.string().nullish())
+	@validation(z.string().max(64).nullish())
 	@property({ type: 'string', nullable: true }) platform?: string
 
-	@validation(z.string().nullish())
+	@validation(z.string().max(64).nullish())
 	@property({ type: 'string', nullable: true }) browser?: string
 
 	@validation(z.boolean().nullish())
@@ -71,8 +71,9 @@ export class WebPush extends NotificationDestination {
 	async add(em: EntityManager, user: User, previousEndpoint?: string) {
 		const destination = await WebPush.at(em, this.endpoint) ?? new WebPush({ id: crypto.randomUUID(), endpoint: this.endpoint })
 		destination.register(user.id, this)
-		const [previous] = previousEndpoint && previousEndpoint !== this.endpoint
-			? await user.filterNotificationDestinations(em, { endpoint: previousEndpoint, type: 'web-push' })
+		const replaced = previousEndpoint ? URL.parse(previousEndpoint) : undefined
+		const [previous] = replaced && replaced.href !== this.endpoint.href
+			? await user.filterNotificationDestinations(em, { endpoint: replaced, type: 'web-push' })
 			: []
 		if (previous) {
 			destination.succeed(previous)
@@ -80,6 +81,10 @@ export class WebPush extends NotificationDestination {
 		}
 		em.persist(destination)
 		return destination
+	}
+
+	get status() {
+		return t('last seen ${when}', { when: !this.lastSeenAt ? t('never') : new DateTime(this.lastSeenAt).since().format() }).toString()
 	}
 
 	deliver(notification: ReminderNotification, notifier: Notifier) {
@@ -97,9 +102,9 @@ export class WebPush extends NotificationDestination {
 		this.userId = userId
 		this.keys = { p256dh: registration.keys.p256dh, auth: registration.keys.auth }
 		this.timeZone = TimeZone.parse(registration.timeZone)
-		this.locale = NotificationDestination.localeOf(registration.locale) ?? this.locale
-		this.platform = WebPush.textOf(registration.platform, 64)
-		this.browser = WebPush.textOf(registration.browser, 64)
+		this.locale = registration.locale ?? this.locale
+		this.platform = registration.platform
+		this.browser = registration.browser
 		this.mobile = registration.mobile
 		this.lastSeenAt = new Date()
 	}

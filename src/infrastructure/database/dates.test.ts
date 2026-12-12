@@ -29,7 +29,7 @@ describe('Dates in the database', () => {
 			const source = new Source({ integrationId: integration.id, uri: 'mitra://calendar/1', entryTypes: [EntryType.Task], name: 'Calendar', enabled: true, hidden: false, importedAt: at('2026-06-01T08:00:00Z') })
 			const id = crypto.randomUUID()
 			const entry = new Entry({ id, sourceId: source.id, type: EntryType.Task, heading: 'Report', start: at('2026-06-01T09:00:00Z'), end: at('2026-06-01T10:00:00Z'), due: at('2026-06-05T17:00:00Z'), recurrenceId: at('2026-06-01T09:00:00Z') })
-			const device = new WebPush({ id: 'device', userId: user.id, endpoint: 'https://push.example.com/device', keys: { p256dh: 'key', auth: 'auth' }, lastSeenAt: at('2026-06-01T08:30:00Z') })
+			const device = new WebPush({ id: 'device', userId: user.id, endpoint: new URL('https://push.example.com/device'), keys: { p256dh: 'key', auth: 'auth' }, lastSeenAt: at('2026-06-01T08:30:00Z') })
 			em.persist([user, integration, source, entry, device, Session.issue(user).session])
 			await em.flush()
 

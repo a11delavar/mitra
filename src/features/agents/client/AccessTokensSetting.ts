@@ -1,7 +1,6 @@
-import { html } from '@a11d/lit'
+import { html, ElementRef } from '@a11d/lit'
 import { Setting, setting, type SettingStorage } from '#features/settings/client/Setting.js'
 import { session } from '#infrastructure/http/PageSession.js'
-import { accessTokenIssued } from './accessTokens.js'
 import { DialogNewAccessToken } from './DialogNewAccessToken.js'
 import { DialogAccessToken } from './DialogAccessToken.js'
 import './AccessTokenList.js'
@@ -14,6 +13,9 @@ export class AccessTokensSetting extends Setting<undefined> {
 	readonly keywords = undefined
 	readonly page = 'ai'
 	readonly fallback = undefined
+
+	/** The list this setting renders, told when a token is made from here. */
+	private readonly list = new ElementRef<HTMLElementTagNameMap['mitra-access-tokens']>()
 
 	protected readonly storage: SettingStorage<undefined> = { read: () => undefined, write: () => undefined }
 
@@ -29,7 +31,7 @@ export class AccessTokensSetting extends Setting<undefined> {
 	/** Made in one dialog and shown, once, in the next; the list behind has it as soon as it exists. */
 	private async create() {
 		const issued = await new DialogNewAccessToken().confirm()
-		window.dispatchEvent(new Event(accessTokenIssued))
+		void this.list.value?.refresh()
 		await new DialogAccessToken(issued).confirm()
 	}
 
@@ -38,6 +40,6 @@ export class AccessTokensSetting extends Setting<undefined> {
 	}
 
 	override get details() {
-		return html`<mitra-access-tokens></mitra-access-tokens>`
+		return html`<mitra-access-tokens ${this.list.ref()}></mitra-access-tokens>`
 	}
 }

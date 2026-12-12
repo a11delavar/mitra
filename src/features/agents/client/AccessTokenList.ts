@@ -1,9 +1,8 @@
-import { Component, component, eventListener, html } from '@a11d/lit'
+import { Component, component, html } from '@a11d/lit'
 import { Task } from '@lit/task'
 import { ListAccessTokens, RevokeAccessToken } from '#operations'
 import type { AccessToken } from '#features/identity'
 import { ClockController } from '#features/time/client/ClockController.js'
-import { accessTokenIssued } from './accessTokens.js'
 
 /** The access tokens the user has given agents, laid out as its setting's list. */
 @component('mitra-access-tokens')
@@ -17,9 +16,9 @@ export class AccessTokenList extends Component {
 
 	protected override createRenderRoot() { return this }
 
-	@eventListener({ target: window, type: accessTokenIssued })
-	handleIssued() {
-		void this.tokens.run()
+	/** Loads the tokens again, as one was made elsewhere. */
+	refresh() {
+		return this.tokens.run()
 	}
 
 	private async revoke(accessToken: AccessToken) {

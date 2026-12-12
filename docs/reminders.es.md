@@ -30,7 +30,7 @@ Un dispositivo que estaba sin conexión cuando salió un recordatorio lo descart
 
 ## Tus dispositivos
 
-Cada navegador o aplicación instalada donde permites notificaciones es un dispositivo, y cada dispositivo recibe todos tus recordatorios. **Ajustes → Notificaciones** los enumera, con el que estás usando marcado como **este dispositivo**. Cambia el nombre de uno con el lápiz, quita uno con la **✕** y envíate una muestra con **Evento de prueba** o **Tarea de prueba**.
+Cada navegador o aplicación instalada donde permites notificaciones es un dispositivo, y cada dispositivo recibe todos tus recordatorios. **Ajustes → Notificaciones** los enumera, con el que estás usando marcado como **este dispositivo**. Cambia el nombre de uno con el lápiz, quita uno con la **✕** y envíate una muestra con **Evento de prueba** o **Tarea de prueba**. Los recordatorios también pueden ir a [un tema de ntfy](notifications.md).
 
 ## Solución de problemas
 

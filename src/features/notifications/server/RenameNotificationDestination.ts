@@ -9,7 +9,7 @@ class Parameters {
 	@description('The destination\'s id.')
 	readonly id!: string
 
-	@validation(z.string().nullish())
+	@validation(z.string().trim().max(60).nullish())
 	@description('A name of the user\'s own; none names it as it describes itself, a browser by its platform and browser.')
 	readonly name?: string
 }

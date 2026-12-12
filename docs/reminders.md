@@ -30,7 +30,7 @@ A device that was offline when a reminder went out drops it five minutes after t
 
 ## Your devices
 
-Every browser or installed app where you allow notifications is a device, and every device gets all your reminders. **Settings → Notifications** lists them, with the one you're on marked **this device**. Rename one with the pencil, remove one with the **✕**, and send yourself a sample with **Test event** or **Test task**.
+Every browser or installed app where you allow notifications is a device, and every device gets all your reminders. **Settings → Notifications** lists them, with the one you're on marked **this device**. Rename or remove one from its **⋯** menu, and send yourself a sample with **Test → Test event** or **Test task**. Reminders can also go to [an ntfy topic](notifications.md).
 
 ## Troubleshooting
 

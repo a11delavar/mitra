@@ -9,7 +9,7 @@ import { localizeIn } from '#infrastructure/i18n/dictionaries.js'
 const MINUTE = 60_000
 
 /** When the entry happens, in epoch ms. */
-export interface PushWhen {
+export interface ReminderWhen {
 	start?: number
 	end?: number
 	/** Instants are UTC-midnight encodings, read back in UTC. */
@@ -20,7 +20,7 @@ export interface PushWhen {
 	due?: boolean
 }
 
-export interface PushEntry {
+export interface ReminderEntry {
 	/** As the calendar renders it: the composite `<master>__<ms>` id for an occurrence. */
 	id: string
 	master?: string
@@ -37,21 +37,26 @@ export interface ReminderFacts {
 	rehearsal?: boolean
 	/** Anchor event timestamp in epoch ms. */
 	timestamp?: number
-	when?: PushWhen
+	when?: ReminderWhen
 	location?: string
-	entry?: PushEntry
+	entry?: ReminderEntry
 }
 
-/** Wire push notification payload, rendered for one device and shown as is. */
+/** The notification as one reader shows it: what a browser's service worker is sent, and what a service is written from. */
 export interface PushPayload {
 	title: string
 	body: string
 	tag: string
 	timestamp?: number
 	actions: Array<{ action: 'done' | 'snooze', title: string }>
-	/** Target URL on notification click. */
+	/** Where pressing it leads: the entry in Mitra, relative, as a browser reads it on its own origin (see `absolute`). */
 	url: string
 	facts: ReminderFacts
+}
+
+/** What only the server knows, for a reader outside the browser: the instance's own address, which links are written under. */
+export interface ReminderLinks {
+	readonly origin: string
 }
 
 /** The destination a notification is written for: its reader. */
@@ -69,7 +74,20 @@ export class ReminderNotification {
 
 	static readonly snoozeMinutes = 10
 
-	constructor(readonly facts: ReminderFacts) { }
+	constructor(readonly facts: ReminderFacts, readonly links?: ReminderLinks) { }
+
+	/** The same notification, with the links the server makes for readers outside the browser. */
+	linked(links: ReminderLinks | undefined) {
+		return new ReminderNotification(this.facts, links)
+	}
+
+	/**
+	 * A link of the notification as a reader outside the browser follows it: under the instance's address, or none
+	 * without the server's links, rather than a broken one. A browser keeps it relative, on the origin it runs on.
+	 */
+	absolute(url: string) {
+		return this.links ? new URL(url, this.links.origin).href : undefined
+	}
 
 	/** A real reminder for a made-up entry half an hour out. With no entry behind it, Done only dismisses it. */
 	static rehearsal(kind: 'event' | 'task', now: number) {
@@ -170,7 +188,7 @@ export class ReminderNotification {
 	}
 
 	/** The due date for a due-only task, else the start. */
-	private static anchorOf(when: PushWhen | undefined): number | undefined {
+	private static anchorOf(when: ReminderWhen | undefined): number | undefined {
 		return when === undefined ? undefined : when.due ? when.end : when.start ?? when.end
 	}
 
@@ -190,7 +208,7 @@ export class ReminderNotification {
 		return new Intl.DateTimeFormat(locale, { timeZone: zone?.id, weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(at))
 	}
 
-	private clockPhrase(when: PushWhen, zone: TimeZone | undefined, locale: string | undefined): string {
+	private clockPhrase(when: ReminderWhen, zone: TimeZone | undefined, locale: string | undefined): string {
 		const format = new Intl.DateTimeFormat(locale, { timeZone: zone?.id, timeStyle: 'short' })
 		return when.start !== undefined && when.end !== undefined && when.end > when.start
 			? format.formatRange(new Date(when.start), new Date(when.end))

@@ -30,7 +30,7 @@ Jeśli urządzenie było offline, gdy wysłano przypomnienie, odrzuci je pięć 
 
 ## Twoje urządzenia
 
-Każda przeglądarka lub zainstalowana aplikacja, w której zezwolisz na powiadomienia, to osobne urządzenie, a każde urządzenie dostaje wszystkie twoje przypomnienia. Ich listę znajdziesz na stronie **Ustawienia → Powiadomienia**, a urządzenie, którego właśnie używasz, jest na niej oznaczone jako **to urządzenie**. Ołówkiem zmienisz nazwę urządzenia, przyciskiem **✕** je usuniesz, a przyciskiem **Wydarzenie testowe** lub **Zadanie testowe** wyślesz sobie przykładowe powiadomienie.
+Każda przeglądarka lub zainstalowana aplikacja, w której zezwolisz na powiadomienia, to osobne urządzenie, a każde urządzenie dostaje wszystkie twoje przypomnienia. Ich listę znajdziesz na stronie **Ustawienia → Powiadomienia**, a urządzenie, którego właśnie używasz, jest na niej oznaczone jako **to urządzenie**. Ołówkiem zmienisz nazwę urządzenia, przyciskiem **✕** je usuniesz, a przyciskiem **Wydarzenie testowe** lub **Zadanie testowe** wyślesz sobie przykładowe powiadomienie. Przypomnienia mogą też trafiać do [tematu w ntfy](notifications.md).
 
 ## Rozwiązywanie problemów
 

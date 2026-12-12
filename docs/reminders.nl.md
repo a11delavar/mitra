@@ -30,7 +30,7 @@ Was een apparaat offline toen een herinnering werd verstuurd, dan vervalt ze daa
 
 ## Je apparaten
 
-Elke browser of geïnstalleerde app waarin je meldingen toestaat, is een apparaat, en elk apparaat krijgt al je herinneringen. Onder **Instellingen → Meldingen** staan ze allemaal, met het apparaat dat je nu gebruikt gemarkeerd als **dit apparaat**. Geef een apparaat een andere naam met het potlood, verwijder er een met het **✕**, en stuur jezelf een voorbeeld met **Testafspraak** of **Testtaak**.
+Elke browser of geïnstalleerde app waarin je meldingen toestaat, is een apparaat, en elk apparaat krijgt al je herinneringen. Onder **Instellingen → Meldingen** staan ze allemaal, met het apparaat dat je nu gebruikt gemarkeerd als **dit apparaat**. Geef een apparaat een andere naam met het potlood, verwijder er een met het **✕**, en stuur jezelf een voorbeeld met **Testafspraak** of **Testtaak**. Herinneringen kunnen ook naar [een ntfy-onderwerp](notifications.md) gaan.
 
 ## Problemen oplossen
 

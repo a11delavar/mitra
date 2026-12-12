@@ -30,7 +30,7 @@ Um dispositivo que estava offline quando um lembrete foi enviado o descarta cinc
 
 ## Seus dispositivos
 
-Cada navegador ou aplicativo instalado em que você permite notificações é um dispositivo, e cada dispositivo recebe todos os seus lembretes. **Configurações → Notificações** os lista, com aquele em que você está marcado como **este dispositivo**. Renomeie um com o lápis, remova um com o **✕** e envie um exemplo para você mesmo com **Evento de teste** ou **Tarefa de teste**.
+Cada navegador ou aplicativo instalado em que você permite notificações é um dispositivo, e cada dispositivo recebe todos os seus lembretes. **Configurações → Notificações** os lista, com aquele em que você está marcado como **este dispositivo**. Renomeie um com o lápis, remova um com o **✕** e envie um exemplo para você mesmo com **Evento de teste** ou **Tarefa de teste**. Os lembretes também podem ir para [um tópico do ntfy](notifications.md).
 
 ## Solução de problemas
 

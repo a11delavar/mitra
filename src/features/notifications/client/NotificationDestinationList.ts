@@ -1,12 +1,15 @@
 import { Component, component, html, css, state } from '@a11d/lit'
 import { Task } from '@lit/task'
-import { ListNotificationDestinations, RenameNotificationDestination } from '#operations'
+import { ListNotificationDestinations, RenameNotificationDestination, SendTestNotification } from '#operations'
 import { type TextField } from '#design/TextField.js'
 import { ClockController } from '#features/time/client/ClockController.js'
 import { type NotificationDestination } from '../NotificationDestination.js'
 import { currentEndpoint, removeDestination } from './webPush.js'
 
-/** Where the user's notifications arrive, each renamed or removed from its menu; laid out as its setting's list. */
+/**
+ * Where the user's notifications arrive, devices and services alike, each renamed, tested or removed from its menu; laid
+ * out as its setting's list. Each row says how its destination is doing, as people wiring a pipeline need to see it fail.
+ */
 @component('mitra-notification-destination-list')
 export class NotificationDestinationList extends Component {
 	@state() private renamingId?: string
@@ -22,6 +25,16 @@ export class NotificationDestinationList extends Component {
 	})
 
 	protected override createRenderRoot() { return this }
+
+	/** Loads the destinations again, as one was added or tested elsewhere. */
+	refresh() {
+		return this.destinations.run()
+	}
+
+	private async test(destination: NotificationDestination) {
+		await SendTestNotification.call({ kind: 'event', id: destination.id })
+		await this.destinations.run()
+	}
 
 	private readonly stopNotifying = async (destination: NotificationDestination) => {
 		await removeDestination(destination)
@@ -98,36 +111,36 @@ export class NotificationDestinationList extends Component {
 			pending: () => html.nothing,
 			error: () => html`<p class="note">${t('Could not load your devices.')}</p>`,
 			complete: ({ destinations, endpoint }) => !destinations.length
-				? html`<p class="note">${t('No device is registered for reminders yet.')}</p>`
+				? html`<p class="note">${t('No device or service receives your reminders yet.')}</p>`
 				: html`<ul>${destinations.map(destination => this.getDestinationTemplate(destination, endpoint))}</ul>`,
 		})}`
 	}
 
 	private getDestinationTemplate(destination: NotificationDestination, endpoint?: string) {
-		const seen = !destination.lastSeenAt ? t('never') : new DateTime(destination.lastSeenAt).since().format()
 		return html`
 			<li>
 				<mitra-icon icon=${destination.icon}></mitra-icon>
 				<span class="text">
 					${this.renamingId !== destination.id ? html`<span class="label" @dblclick=${() => this.startRename(destination)}>${this.name(destination)}</span>` : html`
 						<mitra-text-field plain data-rename-id=${destination.id} maxlength="60"
-							.value=${this.name(destination)} aria-label=${t('Rename this device')}
+							.value=${this.name(destination)} aria-label=${t('Rename')}
 							@keydown=${(e: KeyboardEvent) => this.handleRenameKeydown(e)}
 							@focusout=${(e: Event) => this.commitRename(destination, e.currentTarget as TextField)}
 						></mitra-text-field>
 					`}
 					<span class="hint">
-						${[destination.name ? destination.label : undefined, destination.timeZone || undefined, t('last seen ${when}', { when: seen })].filter(Boolean).join(' · ')}
+						${[destination.name ? destination.label : undefined, destination.timeZone || undefined, destination.status].filter(Boolean).join(' · ')}
 					</span>
 					${!destination.lastError ? html.nothing : html`<span class="hint" data-failed>${t('Last delivery failed: ${error}', { error: destination.lastError })}</span>`}
 				</span>
 				<span class="end">
-					${destination.endpoint !== endpoint ? html.nothing : html`<span class="chip">${t('this device')}</span>`}
+					${destination.endpoint.href !== endpoint ? html.nothing : html`<span class="chip">${t('this device')}</span>`}
 					<mitra-popover-container>
 						<mitra-icon-button size="small" icon="more-horizontal" label=${t('Options')}></mitra-icon-button>
 						<mitra-menu slot="popover">
-							<mitra-menu-item icon="pencil" @click=${() => this.startRename(destination)}>${t('Rename this device')}</mitra-menu-item>
-							<mitra-menu-item icon="x" variant="danger" @click=${() => this.stopNotifying(destination)}>${t('Stop notifying this device')}</mitra-menu-item>
+							<mitra-menu-item icon="pencil" @click=${() => this.startRename(destination)}>${t('Rename')}</mitra-menu-item>
+							<mitra-menu-item icon="send" @click=${() => this.test(destination)}>${t('Send a test')}</mitra-menu-item>
+							<mitra-menu-item icon="x" variant="danger" @click=${() => this.stopNotifying(destination)}>${t('Stop sending reminders here')}</mitra-menu-item>
 						</mitra-menu>
 					</mitra-popover-container>
 				</span>

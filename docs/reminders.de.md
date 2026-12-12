@@ -30,7 +30,7 @@ Ein Gerät, das offline war, als eine Erinnerung verschickt wurde, verwirft sie 
 
 ## Deine Geräte
 
-Jeder Browser und jede installierte App, in dem du Benachrichtigungen erlaubst, ist ein Gerät, und jedes Gerät bekommt alle deine Erinnerungen. **Einstellungen → Benachrichtigungen** listet sie auf, das, auf dem du gerade bist, ist mit **dieses Gerät** markiert. Benenne eines mit dem Stift um, entferne eines mit dem **✕** und schick dir mit **Testtermin** oder **Testaufgabe** eine Probe.
+Jeder Browser und jede installierte App, in dem du Benachrichtigungen erlaubst, ist ein Gerät, und jedes Gerät bekommt alle deine Erinnerungen. **Einstellungen → Benachrichtigungen** listet sie auf, das, auf dem du gerade bist, ist mit **dieses Gerät** markiert. Benenne eines mit dem Stift um, entferne eines mit dem **✕** und schick dir mit **Testtermin** oder **Testaufgabe** eine Probe. Erinnerungen können auch an [ein ntfy-Thema](notifications.md) gehen.
 
 ## Fehlerbehebung
 

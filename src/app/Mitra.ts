@@ -33,6 +33,7 @@ import { DialogKeyboardShortcuts } from '#features/commands/client/DialogKeyboar
 import { DialogSettings } from '#features/settings/client/DialogSettings.js'
 import { SettingRow } from '#features/settings/client/SettingRow.js'
 import { NotificationDestinationList } from '#features/notifications/client/NotificationDestinationList.js'
+import { DialogAddNotificationDestination } from '#features/notifications/client/DialogAddNotificationDestination.js'
 import { DialogNewAccessToken } from '#features/agents/client/DialogNewAccessToken.js'
 import { DialogAccessToken } from '#features/agents/client/DialogAccessToken.js'
 import { offerToolsToBrowserAgents } from '#features/agents/client/webMcp.js'
@@ -307,6 +308,7 @@ export class Mitra extends Application {
 			${SettingRow.styles}
 			${CustomCssEditor.styles}
 			${NotificationDestinationList.styles}
+			${DialogAddNotificationDestination.styles}
 			${DialogNewAccessToken.styles}
 			${DialogAccessToken.styles}
 			${LocalePreview.styles}

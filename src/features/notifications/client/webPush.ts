@@ -24,7 +24,7 @@ async function subscribe(): Promise<PushSubscription> {
 	const { endpoint, keys } = subscription.toJSON()
 	await AddNotificationDestination.call({
 		destination: new WebPush({
-			endpoint: endpoint!,
+			endpoint: new URL(endpoint!),
 			keys: { p256dh: keys!.p256dh!, auth: keys!.auth! },
 			timeZone: TimeZone.parse(TimeZone.deviceId),
 			locale: String(Localizer.locales.current),
@@ -66,7 +66,7 @@ export async function currentEndpoint(): Promise<string | undefined> {
 /** Also unsubscribes this browser when it is the destination removed. */
 export async function removeDestination(destination: NotificationDestination) {
 	await RemoveNotificationDestination.call({ id: destination.id })
-	if (await currentEndpoint() === destination.endpoint) {
+	if (await currentEndpoint() === destination.endpoint.href) {
 		const registration = await navigator.serviceWorker.getRegistration()
 		await (await registration?.pushManager.getSubscription())?.unsubscribe()
 	}
