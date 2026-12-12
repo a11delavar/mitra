@@ -13,10 +13,10 @@ describe('TrackRoutine', () => {
 	it('tracks every routine at first, stops for one that is only a schedule, and tracks it again', async () => {
 		const { routineId } = await dailyRoutine(server, 'Standup')
 		const listed = async () => (await ListRoutines.call({ last: 1 })).find(each => each.id === routineId)!
-		assert.equal((await listed()).tracked, true)
+		assert.equal((await listed()).trackedIn(server.source), true)
 		await TrackRoutine.call({ id: routineId, tracked: false })
 		assert.equal((await routine(server, routineId))!.untracked, 1)
-		assert.equal((await listed()).tracked, false)
+		assert.equal((await listed()).trackedIn(server.source), false)
 		await TrackRoutine.call({ id: routineId, tracked: true })
 		assert.equal((await routine(server, routineId))!.untracked, null)
 	})

@@ -54,6 +54,16 @@ describe('RoutineStore', () => {
 		assert.deepEqual(RoutineStore.visible.map(each => each.id), ['meds'])
 	})
 
+	it('tracks a routine only where both its person and its calendar keep it up, wherever its streak shows', () => {
+		const calendars = home()
+		Calendars.adopt([calendars])
+		const [meds, rent, swim] = adopt(routine('meds'), routine('rent'), routine('swim', { sourceId: 'hidden' }))
+		rent!.untrack()
+		assert.deepEqual([meds, rent, swim].map(each => RoutineStore.tracks(each!)), [true, false, true])
+		calendars.sources[0]!.routinesDisabled = true
+		assert.deepEqual([meds, rent, swim].map(each => RoutineStore.tracks(each!)), [false, false, true])
+	})
+
 	it('offers the tick and Cancelled only where the calendar lets them be written', () => {
 		Calendars.adopt([
 			home(),

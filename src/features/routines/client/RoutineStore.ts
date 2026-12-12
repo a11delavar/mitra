@@ -128,6 +128,11 @@ export class RoutineStore extends Controller {
 		return !!(dates?.next ?? dates?.last(1)[0])?.entry.type.isTask
 	}
 
+	/** Whether a routine's streak and how it goes are read, as its calendar and the person have it. */
+	static tracks(routine: Routine) {
+		return routine.trackedIn(Calendars.getSource(routine.sourceId))
+	}
+
 	/** The calendars whose routines the tab shows: those in sight that keep them. */
 	private static get calendarsShown() {
 		return new Set(Calendars.visible.filter(source => !source.routinesDisabled).map(source => source.id))

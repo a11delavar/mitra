@@ -104,9 +104,12 @@ export class Routine extends Entity {
 		this.dissolved = undefined
 	}
 
-	/** Whether it is kept up, so its streak and how it goes are read; a schedule of the person's is not. */
-	get tracked() {
-		return !this.untracked
+	/**
+	 * Whether it is kept up in `source`, its calendar, so its streak and how it goes are read: neither a schedule of the
+	 * person's nor of a calendar whose routines they hid. The one reading of it, so nothing asks the routine alone.
+	 */
+	trackedIn(source: Pick<Source, 'routinesDisabled'> | undefined) {
+		return !this.untracked && !source?.routinesDisabled
 	}
 
 	/** Its streak and how it goes are read, as they are for every routine at first. */

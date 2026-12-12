@@ -8,6 +8,7 @@ import { viewIn, zones } from '#features/entries/server/viewers.testing.js'
 import { CreateEntry } from '#features/entries/server/CreateEntry.js'
 import { SettleHomeTimeZone } from '#features/time/server/SettleHomeTimeZone.js'
 import { OperationServer } from '#infrastructure/operations/OperationServer.testing.js'
+import { SetSourceRoutines } from '#features/sources/server/SetSourceRoutines.js'
 import { TrackRoutine } from './TrackRoutine.js'
 
 /** A routine as the tool answers it. */
@@ -64,6 +65,16 @@ describe('GetRoutines', () => {
 		const routine = await routineOf('Pay the bills')
 		assert.deepEqual([routine.tracked, routine.kept, routine.of, routine.slips], [false, undefined, undefined, undefined])
 		assert.equal(routine.occurrences.filter(occurrence => occurrence.status === 'missed').length, 4)
+	})
+
+	it('tells no kept counts for a routine of a calendar whose routines are hidden, and counts again once they show', async () => {
+		await weekly('Water the plants', EntryType.Task)
+		await SetSourceRoutines.call({ id: server.source.id, disabled: true })
+		const hidden = await routineOf('Water the plants')
+		await SetSourceRoutines.call({ id: server.source.id, disabled: false })
+		const shown = await routineOf('Water the plants')
+		assert.deepEqual([hidden.tracked, hidden.kept, hidden.of, hidden.slips], [false, undefined, undefined, undefined])
+		assert.deepEqual([shown.tracked, shown.kept, shown.of], [true, 0, 4])
 	})
 
 	it('reads an override another app renamed and ticked off as one of its recurring entry\'s dates', async () => {

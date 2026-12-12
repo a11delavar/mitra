@@ -5,8 +5,8 @@ import { RoutineStore } from './RoutineStore.js'
 
 /**
  * A routine's streak at a glance, wherever its name is: a flame in its calendar's colour and how many dates it kept in a row,
- * a grey flame alone once the last was missed, nothing for one untracked, before one settled or where the tab has not
- * read its dates.
+ * a grey flame alone once the last was missed, nothing for one untracked or of a calendar whose routines are hidden,
+ * before one settled or where the tab has not read its dates.
  */
 @component('mitra-routine-flame')
 export class RoutineFlame extends Component {
@@ -14,9 +14,9 @@ export class RoutineFlame extends Component {
 
 	readonly routines = new RoutineStore(this)
 
-	/** Its streak, of a routine tracked: one its person keeps to as a schedule shows none. */
+	/** Its streak, of a routine tracked: one kept to as a schedule, or of a calendar whose routines are hidden, shows none. */
 	private get streak() {
-		return !this.routine?.tracked ? undefined : RoutineStore.datesOf(this.routine)?.streaks.at(-1)
+		return !this.routine || !RoutineStore.tracks(this.routine) ? undefined : RoutineStore.datesOf(this.routine)?.streaks.at(-1)
 	}
 
 	static override get styles() {

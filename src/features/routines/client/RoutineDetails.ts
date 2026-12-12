@@ -115,7 +115,7 @@ export class RoutineDetails extends Component {
 
 	/** Tracks how it goes, or stops for a routine that is only a schedule; the menu stays open on its checkbox. */
 	private readonly handleTrack = async () => {
-		await TrackRoutine.call({ id: this.routine!.id, tracked: !this.routine!.tracked }).catch(reportSaveError)
+		await TrackRoutine.call({ id: this.routine!.id, tracked: !!this.routine!.untracked }).catch(reportSaveError)
 		await RoutineStore.refresh()
 	}
 
@@ -548,7 +548,7 @@ export class RoutineDetails extends Component {
 									</mitra-menu-item>
 								`}
 								<hr>
-								<mitra-menu-item type="checkbox" ?selected=${routine.tracked} @click=${this.handleTrack}>${t('Track how it goes')}</mitra-menu-item>
+								<mitra-menu-item type="checkbox" ?selected=${!routine.untracked} @click=${this.handleTrack}>${t('Track how it goes')}</mitra-menu-item>
 								<mitra-menu-item icon="circle-off" @click=${this.handleDissolve}>${t('Not a routine')}</mitra-menu-item>
 							</mitra-menu>
 						</mitra-popover-container>
@@ -574,7 +574,7 @@ export class RoutineDetails extends Component {
 						</div>
 					`}
 					${this.yearTemplate}
-					${!routine.tracked ? html.nothing : this.statsTemplate}
+					${!RoutineStore.tracks(routine) ? html.nothing : this.statsTemplate}
 				</div>
 			</mitra-popover>
 		`
