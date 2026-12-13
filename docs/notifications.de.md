@@ -5,6 +5,8 @@ description: Sende deine Erinnerungen an ntfy oder Apprise.
 
 Neben den Browsern, die deine [Erinnerungen](reminders.md) anzeigen, kann Mitra sie an einen Dienst senden, den du selbst betreibst oder schon nutzt: ein [ntfy](https://ntfy.sh)-Thema oder eine [Apprise](https://github.com/caronc/apprise-api)-API. So erreichen Erinnerungen eine eigene Benachrichtigungskette oder ein Telefon, auf dem Mitra nicht installiert ist.
 
+Um deinen Automatisierungen zu sagen, wann Erinnerungen fällig werden und sich Einträge ändern, füge stattdessen einen [Webhook](webhooks.md) hinzu.
+
 ## Einen Dienst hinzufügen
 
 Öffne **Einstellungen → Benachrichtigungen**, wähle unter **Geräte und Dienste** **Hinzufügen** und dann den Dienst. Gib seine Adresse ein und wähle **Hinzufügen**. Mitra schickt sofort eine Test-Erinnerung, sodass die Liste gleich zeigt, ob sie angekommen ist.

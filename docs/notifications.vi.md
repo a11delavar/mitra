@@ -5,6 +5,8 @@ description: Gửi lời nhắc của bạn đến ntfy hoặc Apprise.
 
 Ngoài các trình duyệt hiển thị [lời nhắc](reminders.md) của bạn, Mitra có thể gửi chúng đến một dịch vụ bạn tự vận hành hoặc đang dùng: một chủ đề [ntfy](https://ntfy.sh) hoặc một API [Apprise](https://github.com/caronc/apprise-api). Nhờ vậy lời nhắc đến được chuỗi thông báo của riêng bạn, hoặc một điện thoại chưa cài Mitra.
 
+Để báo cho các tự động hóa khi lời nhắc đến hạn và các mục thay đổi, hãy thêm một [webhook](webhooks.md).
+
 ## Thêm dịch vụ
 
 Mở **Cài đặt → Thông báo**, chọn **Thêm** trong **Thiết bị và dịch vụ**, rồi chọn dịch vụ. Nhập địa chỉ của nó và chọn **Thêm**. Mitra gửi ngay một lời nhắc thử, để danh sách cho thấy ngay nó đã đến hay chưa.

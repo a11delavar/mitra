@@ -5,6 +5,8 @@ description: Invia i tuoi promemoria a ntfy o Apprise.
 
 Oltre ai browser che mostrano i tuoi [promemoria](reminders.md), Mitra può inviarli a un servizio che gestisci o che usi già: un argomento [ntfy](https://ntfy.sh) o un'API [Apprise](https://github.com/caronc/apprise-api). Così i promemoria raggiungono una tua catena di notifiche, o un telefono su cui Mitra non è installato.
 
+Per avvisare le tue automazioni quando scadono promemoria e cambiano voci, aggiungi invece un [webhook](webhooks.md).
+
 ## Aggiungere un servizio
 
 Apri **Impostazioni → Notifiche**, scegli **Aggiungi** in **Dispositivi e servizi** e poi il servizio. Inserisci il suo indirizzo e scegli **Aggiungi**. Mitra invia subito un promemoria di prova, così l'elenco mostra all'istante se è arrivato.

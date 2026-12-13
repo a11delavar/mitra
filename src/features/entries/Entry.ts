@@ -1,4 +1,5 @@
 import { DateTime } from '@3mo/date-time'
+import type { EntityManager } from '@mikro-orm/core'
 import { converter } from '@a11d/converter'
 import { MarkdownLinks } from '#design/MarkdownLinks.js'
 import { Source, Color } from '#features/sources'
@@ -11,7 +12,7 @@ import { TimeZone } from '#features/time/TimeZone.js'
 import { EntryTimeZone } from '#features/time/EntryTimeZone.js'
 import { Routine } from '#features/routines/Routine.js'
 import type { OwnedField } from '#integrations'
-import { model, Entity, identity, equality, entity, primaryKey, property, enum as enumType, unique, manyToOne, children, include, instant } from '#infrastructure/model'
+import { model, Entity, DomainEvent, domainEvent, identity, equality, entity, primaryKey, property, enum as enumType, unique, manyToOne, children, include, instant } from '#infrastructure/model'
 import { type Validatable, ValidationError } from '#infrastructure/validation'
 import { ScheduleDefaults } from './ScheduleDefaults.js'
 import { EntryType, type EntryTypeValue } from './EntryType.js'
@@ -55,6 +56,18 @@ export interface EntryData {
 export type EntryClock = { readonly allDay?: boolean | null, readonly timeZone?: unknown }
 
 export const MINIMUM_DURATION_MINUTES = 15
+
+/** Something the user did to an entry. */
+export abstract class EntryEvent extends DomainEvent {
+	constructor(readonly entry: Entry) {
+		super()
+	}
+}
+
+@domainEvent('entry.created') export class EntryCreated extends EntryEvent { }
+@domainEvent('entry.updated') export class EntryUpdated extends EntryEvent { }
+@domainEvent('entry.deleted') export class EntryDeleted extends EntryEvent { }
+@domainEvent('task.completed') export class TaskCompleted extends EntryEvent { }
 
 @model('Entry')
 @entity()
@@ -740,6 +753,12 @@ export class Entry extends Entity implements Validatable {
 		const allowed = [...(this.partOfSeries ? [] : ['type']), ...(occurrence ? ['recurrence'] : [])]
 		const moved = Object.assign(this.clone(), { sourceId: target.id, source: target })
 		return ![...moved.validate()].some(error => !error.fields.some(field => allowed.includes(field)))
+	}
+
+	/** Deletes it from its calendar, as the user asked. */
+	async delete(em: EntityManager) {
+		await this.source.integration.deleteEntry(em, this)
+		this.dispatch(new EntryDeleted(this))
 	}
 
 	/** What `patch` does to this entry, the entry itself rather than one of its occurrences. The copy keeps the calendar, unless the patch moves it. */

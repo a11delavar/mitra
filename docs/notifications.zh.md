@@ -5,6 +5,8 @@ description: 把提醒发送到 ntfy 或 Apprise。
 
 除了显示[提醒](reminders.md)的浏览器，Mitra 还能把提醒发送到你自己运行或已经在用的服务：一个 [ntfy](https://ntfy.sh) 主题，或一个 [Apprise](https://github.com/caronc/apprise-api) API。这样，提醒就能进入你自己的通知流程，或者送到没有安装 Mitra 的手机上。
 
+如果想在提醒到期和条目变化时通知你的自动化，请改为添加一个 [Webhook](webhooks.md)。
+
 ## 添加服务
 
 打开**设置 → 通知**，在**设备和服务**下选择**添加**，再选择服务。填写地址，然后选择**添加**。Mitra 会立刻发送一条测试提醒，列表马上就会显示它是否送达。

@@ -1,5 +1,5 @@
 ---
-title: Subtarefas melhores, TickTick, agrupamento próprio de calendários e um configurador avançado de região
+title: Editor de Markdown ao vivo, subtarefas melhores, TickTick, agrupamento próprio de calendários, serviços de notificação e webhooks
 ---
 O Mitra 0.9 ainda está sendo planejado. Ele junta os trabalhos maiores e mostra o que pode ser feito em seguida, deixa a barra lateral seguir o seu jeito de pensar e escreve as datas como você as lê.
 
@@ -46,8 +46,15 @@ Conecte a sua conta do TickTick, e a sua Caixa de entrada e as suas listas ficam
 
 Documentação: [TickTick](../../docs/integrations/ticktick.md)
 
-## Notificações onde você está
-Os lembretes chegam às ferramentas que você já usa, como ntfy, Apprise ou o seu próprio webhook.
+## Serviços de notificação e webhooks
+Os lembretes chegam ao seu celular pelo ntfy, ou pelo Telegram, Gotify, e-mail e os muitos outros serviços com que o Apprise conversa, sem o Mitra instalado nele. Um webhook avisa as suas próprias automações, como o Home Assistant, quando um lembrete vence e quando você cria, altera ou exclui uma entrada ou conclui uma tarefa, e cada requisição vai assinada para que dê para saber que ela veio do seu Mitra.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
+	<img src="notifications-light.webp" alt="As configurações abertas em Notificações: os lembretes padrão, depois um tópico do ntfy e um chat da família pelo Apprise em Dispositivos e serviços, e então dois webhooks, um para o Home Assistant e outro que só fica sabendo das tarefas concluídas">
+</picture>
+
+Documentação: [Serviços de notificação](../../docs/notifications.md)
 
 ## Mais idiomas
 O Mitra agora fala japonês, coreano e vietnamita, cada um totalmente traduzido, incluindo a documentação e o site. O japonês e o coreano aparecem em fontes feitas para eles.

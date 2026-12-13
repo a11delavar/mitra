@@ -5,6 +5,8 @@ description: Stuur je herinneringen naar ntfy of Apprise.
 
 Naast de browsers die je [herinneringen](reminders.md) tonen, kan Mitra ze naar een dienst sturen die je zelf draait of al gebruikt: een [ntfy](https://ntfy.sh)-onderwerp of een [Apprise](https://github.com/caronc/apprise-api)-API. Zo bereiken herinneringen je eigen meldingsketen, of een telefoon waarop Mitra niet is geïnstalleerd.
 
+Wil je je automatiseringen laten weten wanneer herinneringen afgaan en items veranderen, voeg dan een [webhook](webhooks.md) toe.
+
 ## Een dienst toevoegen
 
 Open **Instellingen → Meldingen**, kies **Toevoegen** onder **Apparaten en diensten** en daarna de dienst. Vul het adres in en kies **Toevoegen**. Mitra stuurt meteen een testherinnering, zodat de lijst direct laat zien of die is aangekomen.

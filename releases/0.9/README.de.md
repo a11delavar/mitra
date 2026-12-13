@@ -1,5 +1,5 @@
 ---
-title: Bessere Teilaufgaben, TickTick, eigene Kalendergruppen und ein erweiterter Gebietsschema-Baukasten
+title: Live-Markdown-Editor, bessere Teilaufgaben, TickTick, eigene Kalendergruppen, Benachrichtigungsdienste und Webhooks
 ---
 Mitra 0.9 ist noch in Planung. Es bringt größere Vorhaben zusammen und zeigt, was sich als Nächstes erledigen lässt, lässt die Seitenleiste deiner Denkweise folgen und schreibt Daten so, wie du sie liest.
 
@@ -46,8 +46,15 @@ Verbinde dein TickTick-Konto, und dein Eingang und deine Listen stehen auf derse
 
 Doku: [TickTick](../../docs/integrations/ticktick.md)
 
-## Benachrichtigungen dort, wo du bist
-Erinnerungen erreichen die Werkzeuge, die du schon nutzt, etwa ntfy, Apprise oder deinen eigenen Webhook.
+## Benachrichtigungsdienste und Webhooks
+Erinnerungen erreichen dein Telefon über ntfy oder über Telegram, Gotify, E-Mail und die vielen anderen Dienste, mit denen Apprise spricht, ohne dass Mitra dort installiert ist. Ein Webhook sagt deinen eigenen Automatisierungen, etwa Home Assistant, wann eine Erinnerung fällig wird und wann du einen Eintrag erstellst, änderst oder löschst oder eine Aufgabe erledigst. Jede Anfrage ist signiert, damit sich erkennen lässt, dass sie von deinem Mitra kommt.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
+	<img src="notifications-light.webp" alt="Die Einstellungen, offen bei Benachrichtigungen: die Standarderinnerungen, darunter unter Geräte und Dienste ein ntfy-Thema und ein Familienchat über Apprise, dann zwei Webhooks, einer für Home Assistant und einer, der nur von erledigten Aufgaben erfährt">
+</picture>
+
+Doku: [Benachrichtigungsdienste](../../docs/notifications.md)
 
 ## Mehr Sprachen
 Mitra spricht jetzt Japanisch, Koreanisch und Vietnamesisch, jede Sprache vollständig übersetzt, die Dokumentation und die Website eingeschlossen. Japanisch und Koreanisch stehen in Schriften, die für sie gemacht sind.

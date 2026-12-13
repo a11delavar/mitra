@@ -76,10 +76,7 @@ export class GetOverview extends Operation<Parameters> {
 			.sort((a, b) => startOf(a) - startOf(b))
 
 		const parts = Map.groupBy(occurrences.slice(0, maximumEntries), occurrence => partOf(occurrence, start, end, zone))
-		const part = (name: Part) => (parts.get(name) ?? []).map(occurrence => {
-			const { overrides: _, ...entry } = JSON.parse(JSON.stringify(occurrence.entry)) as Record<string, unknown>
-			return { ...entry, start: occurrence.start, end: occurrence.end, due: occurrence.due, ...occurrence.recurring ? { occurrence: occurrence.storedRecurrenceId } : {} }
-		})
+		const part = (name: Part) => (parts.get(name) ?? []).map(occurrence => occurrence.toJSON())
 		return {
 			entries: part('entries'),
 			availability: part('availability'),

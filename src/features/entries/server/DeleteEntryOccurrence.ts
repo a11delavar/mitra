@@ -37,7 +37,7 @@ export class DeleteEntryOccurrence extends Operation<Parameters, void> {
 		}
 		const occurrence = entry.occurrences.existing(this.parameters.occurrence)
 		if (scope === EntryOccurrenceChangeScope.All) {
-			await entry.source.integration.deleteEntry(em, entry)
+			await entry.delete(em)
 		} else {
 			await occurrence.delete(scope).save(em, entry.source.integration)
 		}

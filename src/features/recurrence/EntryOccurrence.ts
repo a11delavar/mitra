@@ -41,6 +41,15 @@ export class EntryOccurrence {
 		return this.recurrenceId && new Date(Entry.storedDay(this.recurrenceId, this.recurringEntry ?? this.entry)!.valueOf())
 	}
 
+	/**
+	 * As the API writes one: its entry with this date's start, end and due, and for a repeating one the original start
+	 * that names the date (`occurrence`), which changing or deleting this one alone takes. The overrides stay with the series.
+	 */
+	toJSON() {
+		const { overrides: _, ...entry } = JSON.parse(JSON.stringify(this.entry)) as Record<string, unknown>
+		return { ...entry, start: this.start, end: this.end, due: this.due, ...this.recurring ? { occurrence: this.storedRecurrenceId } : {} }
+	}
+
 	/** Whether a rule gave it. */
 	get recurring() {
 		return !!this.recurrenceId

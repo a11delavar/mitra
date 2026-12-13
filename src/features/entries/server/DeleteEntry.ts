@@ -23,7 +23,7 @@ export class DeleteEntry extends Operation<Parameters, void> {
 		if (!entry.deletable) {
 			throw new ValidationError('Entries in this calendar cannot be deleted from mitra')
 		}
-		await entry.source.integration.deleteEntry(em, entry)
+		await entry.delete(em)
 		await em.flush()
 		this.logger.debug(`Deleted entry ${entry.id} "${entry.heading}"`)
 	}

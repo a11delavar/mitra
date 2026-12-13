@@ -1,5 +1,5 @@
 ---
-title: サブタスクの改善、TickTick、カレンダーの自由なグループ化、高度なロケールビルダー
+title: ライブMarkdownエディタ、サブタスクの改善、TickTick、カレンダーの自由なグループ化、通知サービスとWebhook
 ---
 Mitra 0.9はまだ計画中です。大きな作業をひとまとまりにして次にできることを示し、サイドバーをあなたの考え方に合わせ、日付をあなたの読み方で書きます。
 
@@ -46,8 +46,15 @@ TickTickのアカウントを接続すると、インボックスと各リスト
 
 ドキュメント：[TickTick](../../docs/integrations/ticktick.md)
 
-## あなたのいる場所への通知
-リマインダーが、ntfy、Apprise、独自のwebhookなど、すでに使っているツールに届きます。
+## 通知サービスとWebhook
+リマインダーが、ntfyを通じて、またはTelegram、Gotify、メールなどAppriseが対応する多くのサービスを通じて、Mitraをインストールしていない電話にも届きます。Webhookは、リマインダーの時刻が来たときや、項目を作成・変更・削除したとき、タスクを完了したときに、Home Assistantなど自分の自動化に知らせます。各リクエストには署名が付くので、自分のMitraから来たことを確かめられます。
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
+	<img src="notifications-light.webp" alt="通知を開いた設定画面。既定のリマインダー、その下のデバイスとサービスにntfyのトピックとApprise経由の家族チャット、さらにWebhookが2つあり、1つはHome Assistant用、もう1つは完了したタスクだけを受け取ります">
+</picture>
+
+ドキュメント：[通知サービス](../../docs/notifications.md)
 
 ## 対応言語の追加
 Mitraは日本語、韓国語、ベトナム語に対応しました。どの言語もドキュメントとウェブサイトまで含めてすべて翻訳されています。日本語と韓国語はそれぞれのために作られた書体で表示されます。

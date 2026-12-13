@@ -1,6 +1,8 @@
 import webpush from 'web-push'
 import { fetch } from 'undici'
+import type { EntityClass } from '@mikro-orm/core'
 import type { User } from '#features/identity'
+import type { Webhook } from '#features/webhooks/Webhook.js'
 import type { ReminderNotification } from '#features/reminders/ReminderNotification.js'
 import { createLogger } from '#infrastructure/logging/Logger.js'
 import { orm } from '#infrastructure/database/orm.js'
@@ -9,7 +11,6 @@ import { environment } from '#infrastructure/server/Environment.js'
 import { instanceOrigin } from '#infrastructure/http/instanceUrl.js'
 import { OutboundAgent, RefusedAddress } from '#infrastructure/http/outbound.js'
 import { type WebPush } from '../WebPush.js'
-import { NotificationDestination } from '../NotificationDestination.js'
 import { type ServiceNotificationDestination, type NotificationRequest } from '../ServiceNotificationDestination.js'
 
 interface VapidKeys {
@@ -20,7 +21,7 @@ interface VapidKeys {
 /**
  * Sends notifications to a user's destinations. Each destination says what it is sent and the notifier how: a browser
  * through Web Push, signed with the instance's own keys, made once and kept; a service of the user's own by an HTTP
- * request, retried until the notification's deadline. A reminder after its event is worse than none, so unlike Standard
+ * request, as a webhook is sent what it hears of, retried until the deadline. A reminder after its event is worse than none, so unlike Standard
  * Webhooks' schedule of days, the retries end with the reminder's grace. They are held in memory, as push is; the
  * reminder notifier's watermark bounds what a restart replays.
  */
@@ -103,7 +104,7 @@ export class Notifier {
 	 * without holding up the caller, and each attempt is noted on the destination, as people wiring a pipeline need to see
 	 * it fail.
 	 */
-	send(destination: ServiceNotificationDestination, request: NotificationRequest, deadline: number) {
+	send(destination: ServiceNotificationDestination | Webhook, request: NotificationRequest, deadline: number) {
 		const attempt = async (index: number): Promise<string | undefined> => {
 			const error = await Notifier.attempt(request)
 			await this.note(destination, error)
@@ -147,10 +148,10 @@ export class Notifier {
 	}
 
 	/** Noted at once, as a retry outlives the request that started it. */
-	private async note(destination: ServiceNotificationDestination, error: { message: string } | undefined) {
+	private async note(destination: ServiceNotificationDestination | Webhook, error: { message: string } | undefined) {
 		destination.delivered(error?.message)
 		try {
-			await orm.em.fork().nativeUpdate(NotificationDestination, { id: destination.id }, {
+			await orm.em.fork().nativeUpdate(destination.constructor as EntityClass<{ id: string, lastError?: string | null, lastDeliveredAt?: Date | null }>, { id: destination.id }, {
 				lastError: destination.lastError ?? null,
 				lastDeliveredAt: destination.lastDeliveredAt ?? null,
 			})

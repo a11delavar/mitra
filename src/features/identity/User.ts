@@ -5,6 +5,7 @@ import { Source, SourceGroup } from '#features/sources'
 import { Entry, EntryType, EntryStatus } from '#features/entries'
 import { EntryRelation, EntryRelations, RelationGraph } from '#features/relations'
 import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
+import { Webhook } from '#features/webhooks/Webhook.js'
 import { UserSettings } from '#features/settings/UserSettings.js'
 import { ReminderDefaults } from '#features/reminders/ReminderDefaults.js'
 import { UserTimeZones } from '#features/time/UserTimeZones.js'
@@ -286,6 +287,15 @@ export class User {
 
 	getNotificationDestination(em: EntityManager, id: string) {
 		return em.findOneOrFail(NotificationDestination, { id, userId: this.id }, { failHandler: () => new NotFoundError('No such notification destination') })
+	}
+
+	/** The user's webhooks, the oldest first. */
+	getWebhooks(em: EntityManager) {
+		return em.find(Webhook, { userId: this.id }, { orderBy: { createdAt: 'asc' } })
+	}
+
+	getWebhook(em: EntityManager, id: string) {
+		return em.findOneOrFail(Webhook, { id, userId: this.id }, { failHandler: () => new NotFoundError('No such webhook') })
 	}
 
 	getAccessTokens(em: EntityManager) {

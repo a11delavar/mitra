@@ -90,6 +90,8 @@ declare global {
 		"${status}. Click for options": unknown
 		"${status}. Click to toggle, Alt-click for options": unknown
 		"A configuration saved on the API, or leave empty and give Apprise URLs": unknown
+		"A reminder comes due": unknown
+		"A task is completed": unknown
 		"About": unknown
 		"About every ${count:pluralityNumber} days": unknown
 		"About every ${count:pluralityNumber} weeks": unknown
@@ -131,6 +133,9 @@ declare global {
 		"Alt+click to show only this one": unknown
 		"Alt+click to show the previously visible ones": unknown
 		"Amount": unknown
+		"An entry is changed": unknown
+		"An entry is created": unknown
+		"An entry is deleted": unknown
 		"Any CalDAV server, like Nextcloud, Fastmail or Radicale": unknown
 		"Any calendar link (webcal:// or .ics)": unknown
 		"App-Specific Password": unknown
@@ -217,6 +222,7 @@ declare global {
 		"Copy participants' emails": unknown
 		"Copy the address": unknown
 		"Copy the code": unknown
+		"Copy the secret": unknown
 		"Copy the token": unknown
 		"Copy this token now: it is shown only once.": unknown
 		"Copy to ${name}": unknown
@@ -225,6 +231,7 @@ declare global {
 		"CopyVersion.Keywords": unknown
 		"Could not load your access tokens.": unknown
 		"Could not load your devices.": unknown
+		"Could not load your webhooks.": unknown
 		"Create": unknown
 		"Create and move entries right on the grid. Every change syncs back to its source.": unknown
 		"Create Entry": unknown
@@ -365,6 +372,7 @@ declare global {
 		"Hold Shift to choose a run of days": unknown
 		"Home": unknown
 		"hours": unknown
+		"How to check a signature": unknown
 		"How to connect": unknown
 		"How to restyle Mitra": unknown
 		"Ics.UrlHint": unknown
@@ -480,6 +488,7 @@ declare global {
 		"No matching entries": unknown
 		"No release notes available": unknown
 		"No routine": unknown
+		"No webhook hears from Mitra yet.": unknown
 		"None": unknown
 		"Not a routine": unknown
 		"Not a routine?": unknown
@@ -628,6 +637,7 @@ declare global {
 		"ShowPreviouslyVisibleSources.Keywords": unknown
 		"ShowRoutines.Keywords": unknown
 		"Sign out": unknown
+		"Signing secret": unknown
 		"since ${date}": unknown
 		"Since ${date}": unknown
 		"Site URL": unknown
@@ -658,6 +668,7 @@ declare global {
 		"Tasks": unknown
 		"Tasks with a time only": unknown
 		"Tasks without a date land here. Drag one onto the calendar to schedule it": unknown
+		"Tell your automations when reminders come due and entries change": unknown
 		"Tempo": unknown
 		"Tempo API Token": unknown
 		"Tempo.TokenHint": unknown
@@ -743,6 +754,9 @@ declare global {
 		"View on GitHub": unknown
 		"Views": unknown
 		"Visibility": unknown
+		"Webhook": unknown
+		"Webhooks": unknown
+		"WebhooksSetting.Keywords": unknown
 		"Week": unknown
 		"Week ${week:number}": unknown
 		"Week View": unknown
@@ -764,7 +778,9 @@ declare global {
 		"Year View": unknown
 		"YearView.Keywords": unknown
 		"Yesterday": unknown
+		"Your entries' titles, times and places go to this address.": unknown
 		"Your entries' titles, times and places go to this service.": unknown
+		"Your webhook can check each request against this secret. Copy it now: it is shown only once.": unknown
 		"Zoom the view": unknown
 	}
 }

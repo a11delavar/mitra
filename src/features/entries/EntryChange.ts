@@ -4,7 +4,7 @@ import type { RelationGraph } from '#features/relations'
 import { OrganizerOnly } from '#features/participants/OrganizerOnly.js'
 import type { EntryOccurrenceChangeScope } from '#features/recurrence'
 import type { Validatable } from '#infrastructure/validation'
-import { type Entry } from './Entry.js'
+import { type Entry, EntryCreated, EntryUpdated, TaskCompleted } from './Entry.js'
 import { type EntryPatch } from './EntryPatch.js'
 
 export interface EntryChangeContext {
@@ -63,15 +63,30 @@ export class EntryChange implements Validatable<EntryChangeContext> {
 
 	/** Writes the edit, fitted to its calendar, a new or re-created entry into the calendar it goes to. Answers with the entry as it now stands. */
 	async save(em: EntityManager): Promise<Entry> {
-		const { entry, edited, from, to } = this
+		const { entry, edited, to } = this
 		edited.fit()
 		if (!entry) {
-			return to.integration.createEntry(em, edited)
+			const created = await to.integration.createEntry(em, edited)
+			created.dispatch(new EntryCreated(created))
+			return created
 		}
-		if (!this.recreates) {
+		const completes = edited.type.isTask && edited.done && !entry.done
+		let saved = entry
+		if (this.recreates) {
+			saved = await this.recreate(em, entry)
+		} else {
 			await to.integration.updateEntry(em, entry, edited)
-			return entry
 		}
+		saved.dispatch(new EntryUpdated(saved))
+		if (completes) {
+			saved.dispatch(new TaskCompleted(saved))
+		}
+		return saved
+	}
+
+	/** Writes the edit as a new entry in the calendar it goes to, in place of `entry`. */
+	private recreate(em: EntityManager, entry: Entry) {
+		const { edited, from, to } = this
 		// A copy, so its files are rows of their own before the provider is written: its ATTACH lines name their ids, and the old rows go with `entry`.
 		const recreated = Object.assign(edited.copy(), {
 			id: crypto.randomUUID(),

@@ -5,6 +5,8 @@ description: Wysyłaj przypomnienia do ntfy lub Apprise.
 
 Oprócz przeglądarek, które pokazują twoje [przypomnienia](reminders.md), Mitra może wysyłać je do usługi, którą prowadzisz albo której już używasz: do tematu [ntfy](https://ntfy.sh) lub do API [Apprise](https://github.com/caronc/apprise-api). Tak przypomnienia trafiają do twojego własnego łańcucha powiadomień albo na telefon, na którym Mitra nie jest zainstalowana.
 
+Aby powiadamiać swoje automatyzacje, gdy nadchodzą przypomnienia i zmieniają się wpisy, dodaj [webhook](webhooks.md).
+
 ## Dodawanie usługi
 
 Otwórz **Ustawienia → Powiadomienia**, wybierz **Dodaj** w sekcji **Urządzenia i usługi**, a potem usługę. Wpisz jej adres i wybierz **Dodaj**. Mitra od razu wysyła przypomnienie testowe, więc lista od razu pokazuje, czy dotarło.

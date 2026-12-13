@@ -5,9 +5,11 @@ import { createLogger } from '#infrastructure/logging/Logger.js'
 import { localizeIn } from '#infrastructure/i18n/dictionaries.js'
 import { State } from '#infrastructure/database/State.js'
 import { BackgroundJob } from '#infrastructure/server/BackgroundJob.js'
-import { DueReminder } from '../Reminders.js'
+import { DueReminder, ReminderDue } from '../Reminders.js'
+import { domainEvents } from '#infrastructure/database/DomainEvents.js'
 import { NotificationDestination } from '#features/notifications/NotificationDestination.js'
 import { Notifier } from '#features/notifications/server/Notifier.js'
+import { Webhook } from '#features/webhooks/Webhook.js'
 
 const MINUTE = 60_000
 
@@ -58,18 +60,19 @@ export class ReminderNotifier extends Notifier {
 		const until = new Date(now.getTime() + ReminderNotifier.interval)
 
 		const em = this.orm.em.fork()
-		// Only those with a destination are reminded, each where theirs was seen last.
+		// Only those a reminder reaches are reminded, a device or service of theirs or a webhook hearing of it, each where theirs was seen last.
 		const destinations = Map.groupBy(await em.find(NotificationDestination, {}, { orderBy: { lastSeenAt: 'desc' } }), destination => destination.userId)
+		const webhooks = Map.groupBy((await em.find(Webhook, {})).filter(webhook => webhook.hears(ReminderDue)), webhook => webhook.userId)
 		let scheduled = 0
-		for (const user of await em.find(User, { id: { $in: [...destinations.keys()] } })) {
-			const zone = destinations.get(user.id)!.find(destination => destination.timeZone)?.timeZone
+		for (const user of await em.find(User, { id: { $in: [...new Set([...destinations.keys(), ...webhooks.keys()])] } })) {
+			const zone = [...destinations.get(user.id) ?? [], ...webhooks.get(user.id) ?? []].find(reader => reader.timeZone)?.timeZone
 			for (const reminder of await DueReminder.of(em, user, watermark, until, zone)) {
 				const key = `${reminder.occurrence.key}|${reminder.minutes}|${reminder.fireAt}`
 				if (this.dispatched.has(key)) {
 					continue
 				}
 				this.dispatched.set(key, reminder.fireAt)
-				this.schedule(user, reminder, now.getTime())
+				this.schedule(user, reminder, now.getTime(), destinations.has(user.id))
 				scheduled++
 			}
 		}
@@ -84,13 +87,16 @@ export class ReminderNotifier extends Notifier {
 		}
 	}
 
-	/** Notifies at the reminder's exact time. */
-	private schedule(user: User, reminder: DueReminder, now: number) {
+	/** Notifies at the reminder's exact time, the user's devices and services where they have some, and tells whoever else listens. */
+	private schedule(user: User, reminder: DueReminder, now: number, notifies: boolean) {
 		const { occurrence: { entry }, minutes, fireAt } = reminder
 		const notification = reminder.notification()
 		const send = () => {
 			this.logger.info(`Reminder: "${entry.heading}" ${minutes ? `in ${TimeSpan.fromMinutes(minutes).formatAsWholeUnit(localizeIn('en'))}` : 'now'}`)
-			this.notify(user, notification).catch(error => this.logger.warn('Reminder delivery failed:', error instanceof Error ? error.message : error))
+			if (notifies) {
+				this.notify(user, notification).catch(error => this.logger.warn('Reminder delivery failed:', error instanceof Error ? error.message : error))
+			}
+			domainEvents.dispatch(new ReminderDue(user.id, notification))
 		}
 		const delay = fireAt - now
 		if (delay <= 0) {

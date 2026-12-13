@@ -163,6 +163,7 @@ const sections = [
 			{ slug: 'attachments' },
 			{ slug: 'reminders' },
 			{ slug: 'notifications' },
+			{ slug: 'webhooks' },
 			{ slug: 'location' },
 			// The app around the features, last.
 			{ slug: 'settings' },

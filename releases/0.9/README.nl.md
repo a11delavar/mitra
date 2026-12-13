@@ -1,5 +1,5 @@
 ---
-title: Betere subtaken, TickTick, eigen agendagroepen en een uitgebreide landinstellingenbouwer
+title: Live Markdown-editor, betere subtaken, TickTick, eigen agendagroepen, meldingsdiensten en webhooks
 ---
 Mitra 0.9 wordt nog gepland. Het brengt grotere klussen samen en laat zien wat er nu kan, laat de zijbalk je eigen manier van denken volgen en schrijft datums zoals jij ze leest.
 
@@ -46,8 +46,15 @@ Verbind je TickTick-account, en je Inbox en lijsten staan op dezelfde tijdlijn a
 
 Documentatie: [TickTick](../../docs/integrations/ticktick.md)
 
-## Meldingen waar jij bent
-Herinneringen bereiken de tools die je al gebruikt, zoals ntfy, Apprise of je eigen webhook.
+## Meldingsdiensten en webhooks
+Herinneringen bereiken je telefoon via ntfy, of via Telegram, Gotify, e-mail en de vele andere diensten waarmee Apprise praat, zonder dat Mitra daar geïnstalleerd is. Een webhook laat je eigen automatiseringen, zoals Home Assistant, weten wanneer een herinnering afgaat en wanneer je een item maakt, wijzigt of verwijdert of een taak afrondt. Elk verzoek is ondertekend, zodat te zien is dat het van jouw Mitra komt.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
+	<img src="notifications-light.webp" alt="Instellingen open op Meldingen: de standaardherinneringen, dan een ntfy-onderwerp en een familiechat via Apprise onder Apparaten en diensten, dan twee webhooks, een voor Home Assistant en een die alleen afgeronde taken doorkrijgt">
+</picture>
+
+Documentatie: [Meldingsdiensten](../../docs/notifications.md)
 
 ## Meer talen
 Mitra spreekt nu Japans, Koreaans en Vietnamees, elk volledig vertaald, de documentatie en de website inbegrepen. Japans en Koreaans staan in lettertypen die voor hen gemaakt zijn.

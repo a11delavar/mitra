@@ -5,6 +5,8 @@ description: Envie seus lembretes para o ntfy ou o Apprise.
 
 Além dos navegadores que mostram seus [lembretes](reminders.md), o Mitra pode enviá-los a um serviço que você mantém ou já usa: um tópico do [ntfy](https://ntfy.sh) ou uma API do [Apprise](https://github.com/caronc/apprise-api). É assim que os lembretes chegam a uma cadeia de notificações sua, ou a um celular onde o Mitra não está instalado.
 
+Para avisar as suas automações quando lembretes chegarem e entradas mudarem, adicione um [webhook](webhooks.md).
+
 ## Adicionar um serviço
 
 Abra **Configurações → Notificações**, escolha **Adicionar** em **Dispositivos e serviços** e depois o serviço. Preencha o endereço e escolha **Adicionar**. O Mitra envia na hora um lembrete de teste, para a lista mostrar logo se ele chegou.

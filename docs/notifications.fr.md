@@ -5,6 +5,8 @@ description: Envoyez vos rappels vers ntfy ou Apprise.
 
 En plus des navigateurs qui affichent vos [rappels](reminders.md), Mitra peut les envoyer à un service que vous hébergez ou utilisez déjà : un sujet [ntfy](https://ntfy.sh) ou une API [Apprise](https://github.com/caronc/apprise-api). C'est ainsi que les rappels rejoignent votre propre chaîne de notifications, ou un téléphone où Mitra n'est pas installé.
 
+Pour prévenir vos automatisations quand des rappels arrivent et que des entrées changent, ajoutez plutôt un [webhook](webhooks.md).
+
 ## Ajouter un service
 
 Ouvrez **Paramètres → Notifications**, choisissez **Ajouter** sous **Appareils et services**, puis le service. Saisissez son adresse et choisissez **Ajouter**. Mitra envoie aussitôt un rappel de test, pour que la liste montre tout de suite s'il est arrivé.

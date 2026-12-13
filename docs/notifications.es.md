@@ -5,6 +5,8 @@ description: Envía tus recordatorios a ntfy o Apprise.
 
 Además de los navegadores que muestran tus [recordatorios](reminders.md), Mitra puede enviarlos a un servicio que gestionas o ya usas: un tema de [ntfy](https://ntfy.sh) o una API de [Apprise](https://github.com/caronc/apprise-api). Así los recordatorios llegan a tu propia cadena de notificaciones, o a un teléfono donde Mitra no está instalado.
 
+Para avisar a tus automatizaciones cuando venzan recordatorios y cambien entradas, añade en su lugar un [webhook](webhooks.md).
+
 ## Añadir un servicio
 
 Abre **Ajustes → Notificaciones**, elige **Añadir** en **Dispositivos y servicios** y luego el servicio. Escribe su dirección y elige **Añadir**. Mitra envía enseguida un recordatorio de prueba, así que la lista muestra al momento si ha llegado.

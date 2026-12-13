@@ -1,5 +1,5 @@
 ---
-title: 더 나아진 하위 작업, TickTick, 사용자 지정 캘린더 그룹, 고급 로캘 빌더
+title: 라이브 Markdown 편집기, 더 나아진 하위 작업, TickTick, 사용자 지정 캘린더 그룹, 알림 서비스와 웹훅
 ---
 Mitra 0.9는 아직 계획 중입니다. 큰 작업을 한데 모아 다음에 할 수 있는 일을 보여 주고, 사이드바를 생각하는 방식대로 정리할 수 있게 하며, 날짜를 읽는 방식 그대로 표기합니다.
 
@@ -33,7 +33,7 @@ Mitra 0.9는 아직 계획 중입니다. 큰 작업을 한데 모아 다음에 �
 
 <picture>
 	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
-	<img src="blocked-warning-light.webp" alt="다른 작업을 기다리는 작업 위에 뜬 "아직 막혀 있음" 질문과 "모두 완료로 표시", "이것만"">
+	<img src="blocked-warning-light.webp" alt="다른 작업을 기다리는 작업 위에 뜬 ‘아직 막혀 있음’ 질문과 ‘모두 완료로 표시’, ‘이것만’">
 </picture>
 
 ## TickTick
@@ -46,8 +46,15 @@ TickTick 계정을 연결하면 받은 편지함과 목록이 일정과 같은 �
 
 문서: [TickTick](../../docs/integrations/ticktick.md)
 
-## 내가 있는 곳으로 오는 알림
-알림이 ntfy, Apprise, 직접 만든 웹훅처럼 이미 쓰고 있는 도구로 전달됩니다.
+## 알림 서비스와 웹훅
+알림이 ntfy를 통해, 또는 Telegram, Gotify, 이메일 등 Apprise가 연결하는 여러 서비스를 통해 Mitra가 설치되지 않은 휴대폰에도 전달됩니다. 웹훅은 알림 시간이 되었을 때, 그리고 항목을 만들거나 바꾸거나 삭제했을 때나 작업을 완료했을 때 Home Assistant 같은 내 자동화에 알려 줍니다. 모든 요청에는 서명이 붙어 있어 내 Mitra에서 왔는지 확인할 수 있습니다.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
+	<img src="notifications-light.webp" alt="알림 화면이 열린 설정. 기본 알림, 그 아래 기기 및 서비스에 ntfy 토픽과 Apprise를 통한 가족 채팅, 이어서 웹훅 두 개가 있습니다. 하나는 Home Assistant용이고, 다른 하나는 완료된 작업만 받습니다">
+</picture>
+
+문서: [알림 서비스](../../docs/notifications.md)
 
 ## 더 많은 언어
 이제 Mitra를 일본어, 한국어, 베트남어로 쓸 수 있습니다. 각 언어는 문서와 웹사이트까지 모두 번역되어 있습니다. 일본어와 한국어는 각 언어를 위해 만들어진 글꼴로 표시됩니다.

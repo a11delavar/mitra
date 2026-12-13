@@ -4,12 +4,21 @@ import type { User } from '#features/identity'
 import { EntryOccurrences, type EntryOccurrence } from '#features/recurrence'
 import type { TimeZone } from '#features/time/TimeZone.js'
 import { ReminderNotification } from './ReminderNotification.js'
+import { DomainEvent, domainEvent } from '#infrastructure/model'
 
 /**
  * Due reminders: when each fires, and the notification it sends.
  */
 
 const MINUTE = 60_000
+
+/** A reminder that came due, as its owner's devices and services are told of it. */
+@domainEvent('reminder.due')
+export class ReminderDue extends DomainEvent {
+	constructor(readonly userId: string, readonly notification: ReminderNotification) {
+		super()
+	}
+}
 
 export class DueReminder {
 	/** How far a stored floating time or all-day date, its wall clock as if in UTC, may lie from its instant. */
@@ -83,6 +92,6 @@ export class DueReminder {
 				...occurrence.recurring ? { master: occurrence.recurringEntryId } : undefined,
 				...occurrence.recurrenceId ? { recurrenceId: occurrence.recurrenceId.getTime() } : undefined,
 			},
-		})
+		}, undefined, occurrence)
 	}
 }

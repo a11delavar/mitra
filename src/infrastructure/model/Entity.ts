@@ -1,5 +1,6 @@
 import { equals } from '@a11d/equals'
 import { createMetadataDecorator } from '@a11d/metadata'
+import type { DomainEvent } from './DomainEvent.js'
 
 /** What a field is to its entity: part of what tells it apart, or part of what makes two equal. A field with neither role is bookkeeping. */
 export type EntityFieldRole = 'identity' | 'equality'
@@ -17,6 +18,9 @@ export const equality = () => roles.equality(true)
 export const carried = (key: string) => carriage(key)
 
 type Init<Self> = new (init: Partial<Self>) => Self
+
+/** The events each entity dispatched and nobody took yet: kept off the entity, so neither its JSON, a copy nor the ORM sees them. */
+const dispatched = new WeakMap<Entity, Array<DomainEvent>>()
 
 const valuesOf = (entity: object) => entity as Record<string, unknown>
 
@@ -108,6 +112,18 @@ export abstract class Entity {
 	/** Makes this one equal to `other`, keeping its own identity and bookkeeping. */
 	equate(other: this): this {
 		return Object.assign(this, this.taken(other, this.fields('equality'), nested => nested.clone()))
+	}
+
+	/** Dispatches what was just done to it, to its subscribers once the change is written (`DomainEvents`). */
+	dispatch(event: DomainEvent) {
+		dispatched.set(this, [...dispatched.get(this) ?? [], event])
+	}
+
+	/** The events it dispatched since last asked, which it then forgets. */
+	pullEvents() {
+		const events = dispatched.get(this) ?? []
+		dispatched.delete(this)
+		return events
 	}
 
 	/** The given fields of `source`, each as a copy takes it: deep through the fields of equality, the rest {@link bookkept}, and a carried member with its key. */

@@ -5,6 +5,8 @@ description: Send your reminders to ntfy or Apprise.
 
 Besides the browsers that show your [reminders](reminders.md), Mitra can send them to a service you run or use already: an [ntfy](https://ntfy.sh) topic, or an [Apprise](https://github.com/caronc/apprise-api) API. That's how reminders reach a notification pipeline of your own, or a phone where Mitra isn't installed.
 
+To tell your automations when reminders come due and entries change, add a [webhook](webhooks.md) instead.
+
 ## Add a service
 
 Open **Settings → Notifications**, choose **Add** under **Devices and services**, and pick the service. Fill in its address and choose **Add**. Mitra sends a test reminder straight away, so the list shows at once whether it arrived.

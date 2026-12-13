@@ -34,6 +34,9 @@ import { DialogSettings } from '#features/settings/client/DialogSettings.js'
 import { SettingRow } from '#features/settings/client/SettingRow.js'
 import { NotificationDestinationList } from '#features/notifications/client/NotificationDestinationList.js'
 import { DialogAddNotificationDestination } from '#features/notifications/client/DialogAddNotificationDestination.js'
+import { WebhookList } from '#features/webhooks/client/WebhookList.js'
+import { DialogAddWebhook } from '#features/webhooks/client/DialogAddWebhook.js'
+import { DialogWebhookSecret } from '#features/webhooks/client/DialogWebhookSecret.js'
 import { DialogNewAccessToken } from '#features/agents/client/DialogNewAccessToken.js'
 import { DialogAccessToken } from '#features/agents/client/DialogAccessToken.js'
 import { offerToolsToBrowserAgents } from '#features/agents/client/webMcp.js'
@@ -309,6 +312,9 @@ export class Mitra extends Application {
 			${CustomCssEditor.styles}
 			${NotificationDestinationList.styles}
 			${DialogAddNotificationDestination.styles}
+			${WebhookList.styles}
+			${DialogAddWebhook.styles}
+			${DialogWebhookSecret.styles}
 			${DialogNewAccessToken.styles}
 			${DialogAccessToken.styles}
 			${LocalePreview.styles}

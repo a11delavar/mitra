@@ -1,5 +1,5 @@
 ---
-title: Better subtasks, TickTick, custom calendar grouping and an advanced locale builder
+title: Live Markdown editor, better subtasks, TickTick, custom calendar grouping, notification services and webhooks
 ---
 Mitra 0.9 is still being planned. It brings bigger pieces of work together and shows what can be done next, lets the sidebar follow the way you think, and writes dates the way you read them.
 
@@ -46,8 +46,15 @@ Connect your TickTick account, and your Inbox and lists sit on the same timeline
 
 Docs: [TickTick](../../docs/integrations/ticktick.md)
 
-## Notifications where you are
-Reminders reach the tools you already use, such as ntfy, Apprise or your own webhook.
+## Notification services and webhooks
+Reminders reach your phone through ntfy, or Telegram, Gotify, email and the many other services Apprise talks to, with no Mitra installed there. A webhook tells your own automations, such as Home Assistant, when a reminder comes due and when you create, change or delete an entry or complete a task, each request signed so it can be told to come from your Mitra.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
+	<img src="notifications-light.webp" alt="Settings open on Notifications: the default reminders, then an ntfy topic and a family chat through Apprise under Devices and services, then two webhooks, one for Home Assistant and one hearing only completed tasks">
+</picture>
+
+Docs: [Notification services](../../docs/notifications.md)
 
 ## More languages
 Mitra now speaks Japanese, Korean and Vietnamese, each fully translated, including the docs and the website. Japanese and Korean are set in typefaces made for them.

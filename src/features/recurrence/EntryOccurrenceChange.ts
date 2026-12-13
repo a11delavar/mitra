@@ -1,5 +1,5 @@
 import { type EntityManager } from '@mikro-orm/core'
-import type { Entry } from '#features/entries'
+import { type Entry, EntryCreated, EntryDeleted, EntryUpdated, TaskCompleted } from '#features/entries'
 import type { Integration } from '#integrations'
 
 /** Which of an entry's occurrences an edit or delete through one of them reaches. */
@@ -37,17 +37,38 @@ export class EntryOccurrenceChange {
 		}
 		if (removed) {
 			await from.deleteEntry(em, entry)
+			entry.dispatch(new EntryDeleted(entry))
 			return entry
+		}
+		// Done here, where the recurring entry was not: a detached occurrence ticked off, or the rule from it on.
+		const wasDone = entry.done
+		const dispatchCompleted = (made: Entry) => {
+			if (made.type.isTask && made.done && !wasDone) {
+				made.dispatch(new TaskCompleted(made))
+			}
 		}
 		if (excluded) {
 			await from.excludeOccurrence(em, entry, excluded)
 		}
 		if (rewritten && rewritten.sourceId !== entry.sourceId) {
-			return to.recreate(em, rewritten, entry, from)
+			const recreated = await to.recreate(em, rewritten, entry, from)
+			recreated.dispatch(new EntryUpdated(recreated))
+			dispatchCompleted(recreated)
+			return recreated
 		}
 		if (rewritten) {
 			await from.updateEntry(em, entry, rewritten)
 		}
-		return created ? to.createEntry(em, created) : entry
+		if (excluded || rewritten) {
+			entry.dispatch(new EntryUpdated(entry))
+			dispatchCompleted(entry)
+		}
+		if (!created) {
+			return entry
+		}
+		const made = await to.createEntry(em, created)
+		made.dispatch(new EntryCreated(made))
+		dispatchCompleted(made)
+		return made
 	}
 }

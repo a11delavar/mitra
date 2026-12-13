@@ -5,6 +5,7 @@
 
 import { TimeZone } from '#features/time/TimeZone.js'
 import { localizeIn } from '#infrastructure/i18n/dictionaries.js'
+import type { EntryOccurrence } from '#features/recurrence/EntryOccurrence.js'
 
 const MINUTE = 60_000
 
@@ -74,11 +75,16 @@ export class ReminderNotification {
 
 	static readonly snoozeMinutes = 10
 
-	constructor(readonly facts: ReminderFacts, readonly links?: ReminderLinks) { }
+	constructor(
+		readonly facts: ReminderFacts,
+		readonly links?: ReminderLinks,
+		/** The occurrence it reminds of, for a reader that takes the whole entry (a webhook); never sent to a browser, as Web Push caps a message near 4 KB. */
+		readonly occurrence?: EntryOccurrence,
+	) { }
 
 	/** The same notification, with the links the server makes for readers outside the browser. */
 	linked(links: ReminderLinks | undefined) {
-		return new ReminderNotification(this.facts, links)
+		return new ReminderNotification(this.facts, links, this.occurrence)
 	}
 
 	/**

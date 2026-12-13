@@ -8,6 +8,7 @@ import { NotificationDestination } from '#features/notifications/NotificationDes
 import { WebPush } from '#features/notifications/WebPush.js'
 import { Ntfy } from '#features/notifications/Ntfy.js'
 import { Apprise } from '#features/notifications/Apprise.js'
+import { Webhook } from '#features/webhooks/Webhook.js'
 import { Session } from '#features/identity/server/Session.js'
 import { File } from '#features/files/File.js'
 import { Routine } from '#features/routines/Routine.js'
@@ -17,13 +18,14 @@ import { MitraCalendar, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, 
 import { Demo } from '#integrations/demo/Demo.js'
 import { children } from '#infrastructure/model'
 import { State } from './State.js'
+import { domainEvents } from './DomainEvents.js'
 import { migrations, nameOf } from './migrations/index.js'
 
 /** ORM configuration shared between runtime (orm.ts) and migration CLI. */
 export function ormConfig(dbName: string) {
 	return defineConfig({
-		entities: [User, Identity, Integration, MitraCalendar, Demo, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, TickTick, Tempo, SourceGroup, Source, Entry, EntryRelation, NotificationDestination, WebPush, Ntfy, Apprise, Session, AccessToken, File, EntryFile, Routine, State],
-		subscribers: [children.subscriber, RoutineSubscriber],
+		entities: [User, Identity, Integration, MitraCalendar, Demo, CalDAV, GoogleCalendar, AppleCalendar, IcsSubscription, Notion, Todoist, TickTick, Tempo, SourceGroup, Source, Entry, EntryRelation, NotificationDestination, WebPush, Ntfy, Apprise, Webhook, Session, AccessToken, File, EntryFile, Routine, State],
+		subscribers: [children.subscriber, RoutineSubscriber, domainEvents],
 		dbName,
 		extensions: [Migrator],
 		migrations: {

@@ -9,7 +9,7 @@ import type { ReminderNotification } from '#features/reminders/ReminderNotificat
 import type { Notifier } from './server/Notifier.js'
 
 /** A BCP 47 tag every Intl formatter takes, as one they refuse would throw at each of its reminders. */
-const locale = z.string().refine(tag => {
+export const localeTag = z.string().refine(tag => {
 	try {
 		return Intl.getCanonicalLocales(tag).length === 1
 	} catch {
@@ -50,7 +50,7 @@ export abstract class NotificationDestination {
 	@property({ type: TimeZone.Mapper, nullable: true }) timeZone?: TimeZone
 
 	/** The app's locale where it was added (a BCP 47 tag), which its notifications are written and formatted in. */
-	@validation(locale.nullish())
+	@validation(localeTag.nullish())
 	@property({ type: 'string', nullable: true }) locale?: string
 
 	@converter(instant)

@@ -30,6 +30,7 @@ import { Migration20261128170000_NotificationDestinationKinds } from './Migratio
 import { Migration20261128170100_DeliveryStatus } from './Migration20261128170100_DeliveryStatus.js'
 import { Migration20261212010557_NotificationDestinations } from './Migration20261212010557_NotificationDestinations.js'
 import { Migration20261212020000_AppriseTag } from './Migration20261212020000_AppriseTag.js'
+import { Migration20261213001912_Webhooks } from './Migration20261213001912_Webhooks.js'
 /** A migration's name as its file spells it, which keys the log: esbuild renames a class that refers to itself (`_Migration…`). */
 export const nameOf = (migration: Constructor<Migration>) => migration.name.replace(/^_/, '')
 
@@ -68,4 +69,5 @@ export const migrations: Array<Constructor<Migration>> = [
 	Migration20261128170100_DeliveryStatus,
 	Migration20261212010557_NotificationDestinations,
 	Migration20261212020000_AppriseTag,
+	Migration20261213001912_Webhooks,
 ]
