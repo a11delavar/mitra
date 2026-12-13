@@ -16,7 +16,7 @@ Trang này nói về trình chỉnh sửa mục: phần đầu, các hàng bên 
 
 Nhấp vào một mục để mở trình chỉnh sửa bên cạnh nó. Để tạo mục mới, nhấn <kbd>C</kbd> hoặc **Tạo** ở đầu trang. Mục mới bắt đầu vào giờ tròn kế tiếp, kéo dài một giờ và được đưa vào [lịch mặc định](calendars.md#where-new-entries-land) của bạn. Trong [chế độ xem tuần](views/week.md), bạn cũng có thể kéo qua khoảng thời gian trống.
 
-Mọi thay đổi được lưu ngay khi bạn thực hiện. Đóng trình chỉnh sửa bằng nút **✕**, hoặc bằng cách nhấp ra ngoài. Trên màn hình hẹp, chẳng hạn điện thoại, trình chỉnh sửa trượt lên từ cạnh dưới như một bảng.
+Mọi thay đổi hiện ngay trên lịch, và mục được lưu một lần khi trình chỉnh sửa đóng: bằng nút **✕**, phím <kbd>Esc</kbd>, nhấp ra ngoài, mở một mục khác hoặc rời trang. Nhờ vậy, lịch nào gửi email báo thay đổi cho người tham gia cũng chỉ gửi một bản cập nhật cho mọi chỉnh sửa của bạn. Trên màn hình hẹp, chẳng hạn điện thoại, trình chỉnh sửa trượt lên từ cạnh dưới như một bảng.
 
 ## Phần đầu
 

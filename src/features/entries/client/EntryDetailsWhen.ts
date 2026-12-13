@@ -58,10 +58,10 @@ export class EntryDetailsWhen extends Component {
 		this.requestUpdate()
 		this.change.dispatch()
 		this.reveal.dispatch(entry)
-		// A new span can land the entry on another day or lane, where a new segment renders it; once that has
-		// rendered, it opens the editor again rather than letting it close with the old one.
+		// A new span can land the entry on another day or lane, where a new segment renders it, and the editor
+		// opens again there rather than closing with the old one.
 		if (!entry.partOfSeries) {
-			setTimeout(() => entry.id ? EntryEditorIntent.requestOpen(entry.id) : EntryEditorIntent.openDraft(entry))
+			EntryEditorIntent.reopen(entry)
 		}
 	}
 

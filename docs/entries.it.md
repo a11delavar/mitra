@@ -16,7 +16,7 @@ Questa pagina riguarda l'editor delle voci: la sua intestazione, le righe sotto 
 
 Clicca una voce per aprire il suo editor accanto a essa. Per crearne una, premi <kbd>C</kbd> oppure **Crea** in cima alla pagina. La nuova voce inizia all'ora piena successiva, dura un'ora e va nel tuo [calendario predefinito](calendars.md#where-new-entries-land). Nella [vista settimanale](views/week.md) puoi anche trascinare su un intervallo di tempo libero.
 
-Ogni modifica viene salvata mentre la fai. Chiudi l'editor con la sua **✕**, oppure cliccando fuori da esso. Su uno schermo stretto, come un telefono, l'editor sale dal basso come un pannello.
+Ogni modifica compare subito nel calendario, e la voce viene salvata una volta sola quando l'editor si chiude: con la sua **✕**, con <kbd>Esc</kbd>, cliccando fuori, aprendo un'altra voce o lasciando la pagina. Un calendario che avvisa i partecipanti via email delle modifiche invia così un solo aggiornamento per tutte le tue modifiche. Su uno schermo stretto, come un telefono, l'editor sale dal basso come un pannello.
 
 ## L'intestazione
 

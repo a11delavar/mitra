@@ -16,7 +16,7 @@ Esta página trata do editor de entradas: o seu cabeçalho, as linhas abaixo del
 
 Clique em uma entrada para abrir o seu editor ao lado dela. Para criar uma, pressione <kbd>C</kbd> ou **Criar** no topo da página. A nova entrada começa na próxima hora cheia, dura uma hora e vai para o seu [calendário padrão](calendars.md#where-new-entries-land). Na [vista semanal](views/week.md), você também pode arrastar sobre um intervalo vazio.
 
-Cada alteração é salva à medida que você a faz. Feche o editor com o seu **✕**, ou clicando fora dele. Em uma tela estreita, como a de um celular, o editor sobe pela parte inferior como uma folha.
+Cada alteração aparece no calendário assim que você a faz, e o item é salvo uma única vez quando o editor fecha: com o seu **✕**, com <kbd>Esc</kbd>, clicando fora dele, abrindo outro item ou saindo da página. Assim, um calendário que avisa os participantes das alterações por e-mail envia uma só atualização para todas as suas edições. Em uma tela estreita, como a de um celular, o editor sobe pela parte inferior como uma folha.
 
 ## O cabeçalho
 

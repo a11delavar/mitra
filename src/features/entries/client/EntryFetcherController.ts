@@ -89,6 +89,15 @@ export class EntryFetcherController extends Controller {
 		}
 	}
 
+	/** A tab out of sight can be frozen or discarded without another word, so what the editor holds is saved now. */
+	@eventListener({ target: window, type: 'pagehide' })
+	@eventListener({ target: document, type: 'visibilitychange' })
+	protected leave(e: Event) {
+		if (e.type === 'pagehide' || document.visibilityState === 'hidden') {
+			EntryEditorIntent.flush()
+		}
+	}
+
 	/** Reconnects SSE and refetches on visibility or connectivity recovery if stale. */
 	@eventListener({ target: document, type: 'visibilitychange' })
 	@eventListener({ target: window, type: 'online' })

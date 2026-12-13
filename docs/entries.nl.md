@@ -16,7 +16,7 @@ Op deze pagina lees je over de editor van een item: de kop, de regels daaronder 
 
 Klik op een item om de editor ernaast te openen. Wil je een nieuw item maken, druk dan op <kbd>C</kbd> of op **Maken** bovenaan de pagina. Het nieuwe item begint op het volgende hele uur, duurt een uur en komt in je [standaardagenda](calendars.md#where-new-entries-land). In de [weekweergave](views/week.md) kun je ook over lege tijd slepen.
 
-Elke wijziging wordt meteen opgeslagen. Sluit de editor met de **✕** of door ernaast te klikken. Op een smal scherm, zoals een telefoon, schuift de editor als een paneel van onderen omhoog.
+Elke wijziging is meteen in de agenda te zien, en het item wordt één keer opgeslagen als de editor sluit: met de **✕**, met <kbd>Esc</kbd>, door ernaast te klikken, een ander item te openen of de pagina te verlaten. Een agenda die deelnemers wijzigingen mailt, stuurt zo één update voor al je bewerkingen. Op een smal scherm, zoals een telefoon, schuift de editor als een paneel van onderen omhoog.
 
 ## De kop
 

@@ -16,7 +16,7 @@ Cette page présente l'éditeur d'entrée : son en-tête, les lignes qui le sui
 
 Cliquez sur une entrée pour ouvrir son éditeur à côté. Pour en créer une, appuyez sur <kbd>C</kbd> ou sur **Créer** en haut de la page. La nouvelle entrée commence à l'heure pleine suivante, dure une heure et va dans votre [agenda par défaut](calendars.md#where-new-entries-land). Dans la [vue semaine](views/week.md), vous pouvez aussi faire glisser sur un créneau vide.
 
-Chaque modification est enregistrée au fur et à mesure. Fermez l'éditeur avec son **✕**, ou en cliquant en dehors. Sur un écran étroit, comme celui d'un téléphone, l'éditeur remonte depuis le bas sous forme de feuille.
+Chaque modification apparaît aussitôt dans le calendrier, et l'entrée est enregistrée une seule fois à la fermeture de l'éditeur : avec son **✕**, <kbd>Échap</kbd>, un clic en dehors, l'ouverture d'une autre entrée ou en quittant la page. Un calendrier qui prévient les participants par e-mail n'envoie ainsi qu'une mise à jour pour toutes vos modifications. Sur un écran étroit, comme celui d'un téléphone, l'éditeur remonte depuis le bas sous forme de feuille.
 
 ## L'en-tête
 

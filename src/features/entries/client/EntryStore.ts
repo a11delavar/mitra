@@ -12,7 +12,7 @@ import { PendingEntries } from './PendingEntries.js'
 import { EntryLenses } from './EntryLenses.js'
 
 export const reportSaveError = (error: unknown) =>
-	console.error('Persisting the entry failed. The edit is kept locally and retried on the next change:', error)
+	console.error('Persisting the entry failed. The edit is kept locally and retried with its next save:', error)
 
 /** Central client store and persistence coordinator for entries. */
 export class EntryStore extends Controller {
@@ -23,7 +23,12 @@ export class EntryStore extends Controller {
 	private static readonly inflight = new Map<Entry, Promise<void>>()
 
 	/** What a gesture lays over the stored entries: the draft, a drag's preview and the entry it holds, copies on their way. */
-	static readonly pending = new PendingEntries({ moved: (...entries) => EntryStore.notifyMoved(...entries), changed: () => EntryStore.notify() })
+	static readonly pending = new PendingEntries({
+		moved: (...entries) => EntryStore.notifyMoved(...entries),
+		changed: () => EntryStore.notify(),
+		// Its editor saves it only on closing, which a new draft does not wait for: saved here, and shown on its way as a copy is.
+		displaced: draft => void EntryStore.pending.holding(draft, () => EntryStore.commit(draft)).catch(reportSaveError),
+	})
 
 	/** What keeps occurrences off every surface, as the hide-done setting does; search and rollups still see them. */
 	static readonly lenses = new EntryLenses()
@@ -266,6 +271,12 @@ export class EntryStore extends Controller {
 			this.inflight.set(entry, run)
 		}
 		return run
+	}
+
+	/** Whether saving `entry` now would ask how far its change reaches, which a page out of sight cannot. */
+	static asksScope(entry: Entry) {
+		return !!entry.recurringEntryId && this.tracks(entry) && this.isDirty(entry) && !this.ruleChanged(entry)
+			&& !entry.editsOnlyThisOccurrence(this.canonicalById.get(entry.id!))
 	}
 
 	/** Whether the entry's rule differs from its canonical. A rule edit is series-wide by definition,

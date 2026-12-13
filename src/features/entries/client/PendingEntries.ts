@@ -4,6 +4,8 @@ import { type Entry } from '../Entry.js'
 interface PendingEntriesObserver {
 	moved(...entries: ReadonlyArray<Entry | undefined>): void
 	changed(): void
+	/** A draft something was typed into is about to give way to another, while it is still the draft. */
+	displaced(draft: Entry): void
 }
 
 /**
@@ -37,6 +39,9 @@ export class PendingEntries {
 
 	upsertDraft(entry: Entry) {
 		const previous = this.currentDraft
+		if (previous && previous !== entry && !previous.blank) {
+			this.observer.displaced(previous)
+		}
 		this.currentDraft = entry
 		this.observer.moved(previous, entry)
 	}

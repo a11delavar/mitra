@@ -17,6 +17,11 @@ export class ApiError extends HttpError {
 	}
 }
 
+/** Whether the page is on its way out: a navigation fires `pagehide` while the page still counts as visible. */
+let leaving = false
+globalThis.addEventListener?.('pagehide', () => leaving = true, { capture: true })
+globalThis.addEventListener?.('pageshow', () => leaving = false)
+
 /** Include session credentials with API requests for auth proxy compatibility. */
 @apiAuthenticator()
 export class CookieAuthenticator implements ApiAuthenticator {
@@ -25,6 +30,8 @@ export class CookieAuthenticator implements ApiAuthenticator {
 	isAuthenticated() { return true }
 	processRequest(request: RequestInit) {
 		request.credentials = 'include'
+		// What a page sends as it goes away outlives it, as the save of an open editor must; a keepalive body is capped at 64 KiB.
+		request.keepalive = (leaving || globalThis.document?.visibilityState === 'hidden') && (typeof request.body !== 'string' || request.body.length < 60_000)
 		return request
 	}
 }

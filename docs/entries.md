@@ -16,7 +16,7 @@ This page covers the entry editor: its header, the rows below it, and the descri
 
 Click an entry to open its editor beside it. To create one, press <kbd>C</kbd> or **Create** at the top of the page. The new entry starts at the next full hour, lasts an hour, and goes to your [default calendar](calendars.md#where-new-entries-land). In the [week view](views/week.md), you can also drag across empty time.
 
-Every change is saved as you make it. Close the editor with its **✕**, or by clicking outside it. On a narrow screen, such as a phone, the editor slides up from the bottom as a sheet.
+Every change shows in the calendar as you make it, and the entry is saved once when the editor closes: with its **✕**, <kbd>Esc</kbd>, a click outside it, or by opening another entry or leaving the page. A calendar that emails participants about changes therefore sends one update for all your edits. On a narrow screen, such as a phone, the editor slides up from the bottom as a sheet.
 
 ## The header
 

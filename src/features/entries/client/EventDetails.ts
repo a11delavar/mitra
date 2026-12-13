@@ -68,14 +68,8 @@ export class EntryDetailsComponent extends Component {
 		this.popoverElement?.hide()
 	}
 
-	private readonly handleChange = () => {
-		return EntryStore.commit(this.segment!.entry)
-	}
-
-	private readonly handleInPlaceEdit = () => {
-		EntryStore.notify()
-		this.handleChange().catch(reportSaveError)
-	}
+	/** A field changed the entry: every view shows it at once, and it is saved once the editor lets go of it (EntryEditorIntent). */
+	private readonly handleChange = () => EntryStore.notify()
 
 	private readonly handleDelete = async (bypass: boolean) => {
 		const entry = this.segment!.entry
@@ -524,11 +518,11 @@ export class EntryDetailsComponent extends Component {
 		const entry = this.segment!.entry
 		return html`
 			<div class="title-row">
-				<mitra-entry-status .entry=${entry} @change=${this.handleInPlaceEdit}></mitra-entry-status>
+				<mitra-entry-status .entry=${entry} @change=${this.handleChange}></mitra-entry-status>
 				<input class="title field" placeholder=${t('Title')}
 					?readonly=${!entry.canEdit('heading')}
 					?data-struck=${entry.closed}
-					${this.bind('entry.heading', 'input')} @change=${this.handleChange}>
+					${this.bind('entry.heading', 'input')}>
 			</div>
 		`
 	}
@@ -552,11 +546,11 @@ export class EntryDetailsComponent extends Component {
 		const entry = this.segment!.entry
 		const groups = [
 			// Rendered for an UNDATED entry too, where it shows just the way in (see EntryDetailsWhen).
-			[html`<mitra-entry-details-when .entry=${entry} @change=${this.handleInPlaceEdit}></mitra-entry-details-when>`, this.routineTemplate],
+			[html`<mitra-entry-details-when .entry=${entry} @change=${this.handleChange}></mitra-entry-details-when>`, this.routineTemplate],
 			[this.locationTemplate, this.participantsTemplate, this.hyperlinksTemplate, this.attachmentsTemplate, this.descriptionTemplate],
 			[
 				!EntryDetailsSharing.applies(entry) ? html.nothing : html`
-					<mitra-entry-details-sharing .entry=${entry} @change=${this.handleInPlaceEdit}></mitra-entry-details-sharing>
+					<mitra-entry-details-sharing .entry=${entry} @change=${this.handleChange}></mitra-entry-details-sharing>
 				`,
 				this.remindersTemplate,
 			],
@@ -573,10 +567,8 @@ export class EntryDetailsComponent extends Component {
 			entry.type = e.detail
 			EntryStore.notify()
 			// The type decides what draws the entry (a chip or availability), and the editor closes with the old one, so
-			// whatever draws it next opens it again: asked once that has rendered, or the departing chip claims it. By the
-			// entry itself, since converting re-creates it under a new id.
-			setTimeout(() => EntryEditorIntent.openDraft(entry))
-			this.handleChange().catch(reportSaveError)
+			// whatever draws it next opens it again. By the entry itself, since converting re-creates it under a new id.
+			EntryEditorIntent.reopen(entry, () => EntryEditorIntent.openDraft(entry))
 		}
 		return html`
 			<span class="entry-type field">
@@ -596,7 +588,6 @@ export class EntryDetailsComponent extends Component {
 			}
 			entry.migrateTo(source)
 			EntryStore.notify()
-			this.handleChange().catch(reportSaveError)
 		}
 		const entry = this.segment!.entry
 		return !this.segment?.entry.source?.name ? html.nothing : html`
@@ -718,7 +709,6 @@ export class EntryDetailsComponent extends Component {
 
 		this.segment.entry.color = color ?? undefined
 		EntryStore.notify()
-		this.handleChange().catch(() => void 0)
 	}
 
 	private get remindersTemplate() {
@@ -737,7 +727,6 @@ export class EntryDetailsComponent extends Component {
 				${this.segment!.entry.editable ? html`
 					<mitra-markdown-editor placeholder=${t('Description')}
 						${this.bind('entry.description', 'edit')}
-						@change=${this.handleChange}
 					></mitra-markdown-editor>
 				` : html`
 					<div class="rendered">

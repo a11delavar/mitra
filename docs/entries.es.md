@@ -16,7 +16,7 @@ Esta página trata del editor de entradas: su cabecera, las filas de debajo y la
 
 Haz clic en una entrada para abrir su editor a su lado. Para crear una, pulsa <kbd>C</kbd> o **Crear** en la parte superior de la página. La nueva entrada empieza en la siguiente hora en punto, dura una hora y va a tu [calendario predeterminado](calendars.md#where-new-entries-land). En la [vista semanal](views/week.md) también puedes arrastrar por un tramo vacío.
 
-Cada cambio se guarda al hacerlo. Cierra el editor con su **✕**, o haciendo clic fuera de él. En una pantalla estrecha, como un teléfono, el editor sube desde abajo como una hoja.
+Cada cambio se ve en el calendario mientras lo haces, y la entrada se guarda una sola vez al cerrar el editor: con su **✕**, con <kbd>Esc</kbd>, haciendo clic fuera de él, abriendo otra entrada o saliendo de la página. Así, un calendario que avisa por correo a los participantes de los cambios envía una sola actualización por todas tus ediciones. En una pantalla estrecha, como un teléfono, el editor sube desde abajo como una hoja.
 
 ## La cabecera
 

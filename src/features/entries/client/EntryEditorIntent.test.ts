@@ -1,7 +1,7 @@
-import { beforeEach, describe, it } from 'node:test'
+import { afterEach, beforeEach, describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { DateTime } from '@3mo/date-time'
-import { Recurrence, RecurrenceFrequency } from '#features/recurrence'
+import { DateTime, DateTimeRange } from '@3mo/date-time'
+import { Recurrence, RecurrenceFrequency, EntryOccurrenceChangeScope } from '#features/recurrence'
 import { Entry } from '../Entry.js'
 import { EntryType } from '../EntryType.js'
 import { EntryEditorIntent } from './EntryEditorIntent.js'
@@ -167,6 +167,148 @@ describe('EntryEditorIntent', () => {
 			EntryEditorIntent.setEditing(draft, true)
 			assert.equal(EntryEditorIntent.holds(shown(draft)), true)
 			assert.equal(EntryEditorIntent.target, undefined)
+		})
+	})
+
+	describe('saving what the editor changed', () => {
+		const persistence = EntryStore.persistence
+		const resolveScope = EntryStore.resolveScope
+		let saves: Array<string>
+
+		beforeEach(() => {
+			saves = []
+			const saved = (kind: string) => (entry: Entry) => (saves.push(`${kind} ${entry.heading}`), Promise.resolve(Object.assign(entry.clone(), { id: entry.id ?? 'new' })))
+			EntryStore.persistence = { ...persistence, create: saved('create'), update: saved('update'), editOccurrence: occurrence => saved('occurrence')(occurrence.entry) }
+			EntryStore.resolveScope = resolveScope
+		})
+
+		afterEach(() => {
+			EntryStore.persistence = persistence
+			EntryStore.resolveScope = resolveScope
+		})
+
+		const settled = () => new Promise<void>(resolve => setTimeout(resolve))
+
+		/** An entry the store holds with its editor open on it. */
+		const editing = (init?: Partial<Entry>) => {
+			EntryStore.applyServerEntries([entry(init)])
+			const held = EntryStore.entries.find(each => each.id === (init?.id ?? 'a'))!
+			EntryEditorIntent.setEditing(held, true)
+			return held
+		}
+
+		it('saves nothing while the editor is open, however many fields change', () => {
+			const held = editing()
+			held.heading = 'Daily'
+			held.location = 'Room 1'
+			held.location = 'Room 12'
+			assert.deepEqual(saves, [])
+		})
+
+		it('saves once as the editor closes, and nothing where nothing changed', () => {
+			const held = editing()
+			held.heading = 'Daily'
+			held.location = 'Room 12'
+			EntryEditorIntent.setEditing(held, false)
+			assert.deepEqual(saves, ['update Daily'])
+
+			const untouched = editing({ id: 'b' })
+			EntryEditorIntent.setEditing(untouched, false)
+			assert.deepEqual(saves, ['update Daily'])
+		})
+
+		it('saves as another entry takes the editor, before the first has closed', () => {
+			const held = editing()
+			held.heading = 'Daily'
+			editing({ id: 'b', heading: 'Lunch' })
+			assert.deepEqual(saves, ['update Daily'])
+		})
+
+		it('keeps the edit open while the editor follows the entry to where it renders next', async () => {
+			const held = editing()
+			held.start = day.add({ days: 1, hours: 9 })
+			EntryEditorIntent.reopen(held)
+			// The chip of the old day goes, and its editor with it.
+			EntryEditorIntent.setEditing(held, false)
+			await settled()
+			assert.deepEqual(saves, [])
+			assert.equal(EntryEditorIntent.shouldOpen(shown(held)), true)
+
+			EntryEditorIntent.setEditing(held, true)
+			EntryEditorIntent.consume()
+			held.heading = 'Daily'
+			assert.deepEqual(saves, [])
+			EntryEditorIntent.setEditing(held, false)
+			assert.deepEqual(saves, ['update Daily'])
+		})
+
+		it('saves an entry that was to open again and renders nowhere', async () => {
+			const held = editing()
+			held.heading = 'Daily'
+			EntryEditorIntent.reopen(held)
+			EntryEditorIntent.setEditing(held, false)
+			await settled()
+			EntryEditorIntent.settle([])
+			assert.deepEqual(saves, ['update Daily'])
+		})
+
+		it('creates a draft once it closes, and never a blank one', () => {
+			const draft = entry({ id: undefined, heading: '' })
+			EntryStore.pending.upsertDraft(draft)
+			EntryEditorIntent.openDraft(draft)
+			EntryEditorIntent.setEditing(draft, true)
+			EntryEditorIntent.consume()
+			draft.heading = 'Dentist'
+			assert.deepEqual(saves, [])
+			EntryEditorIntent.setEditing(draft, false)
+			assert.deepEqual(saves, ['create Dentist'])
+
+			const blank = entry({ id: undefined, heading: '' })
+			EntryStore.pending.upsertDraft(blank)
+			EntryEditorIntent.setEditing(blank, true)
+			EntryEditorIntent.setEditing(blank, false)
+			assert.deepEqual(saves, ['create Dentist'])
+		})
+
+		it('saves a draft something was typed into as another draft takes its place', async () => {
+			const draft = entry({ id: undefined, heading: 'Dentist' })
+			EntryStore.pending.upsertDraft(draft)
+			EntryEditorIntent.setEditing(draft, true)
+			EntryStore.pending.upsertDraft(entry({ id: undefined, heading: '' }))
+			assert.deepEqual(saves, ['create Dentist'])
+			await settled()
+			assert.equal(EntryStore.entries.filter(each => each === draft).length, 1)
+			// Its editor closing afterwards finds nothing left to save.
+			EntryEditorIntent.setEditing(draft, false)
+			assert.deepEqual(saves, ['create Dentist'])
+		})
+
+		it('saves what was changed so far as the page goes out of sight, and the rest on closing', async () => {
+			const held = editing()
+			held.heading = 'Daily'
+			EntryEditorIntent.flush()
+			assert.deepEqual(saves, ['update Daily'])
+			await settled()
+			EntryEditorIntent.setEditing(held, false)
+			assert.deepEqual(saves, ['update Daily'])
+		})
+
+		it('asks how far an occurrence\'s change reaches on closing, never of a page out of sight', async () => {
+			const asked = new Array<string>()
+			EntryStore.resolveScope = (_entry, intent) => (asked.push(intent), Promise.resolve(EntryOccurrenceChangeScope.All))
+			const recurring = entry({ recurrence: new Recurrence({ freq: RecurrenceFrequency.Daily }) })
+			EntryStore.applyServerEntries([recurring], new DateTimeRange(day, day.add({ days: 3 })))
+			const held = EntryStore.editable(EntryStore.occurrences[1]!)
+			EntryEditorIntent.setEditing(held, true)
+			held.heading = 'Daily'
+
+			EntryEditorIntent.flush()
+			await settled()
+			assert.deepEqual([asked, saves], [[], []])
+
+			EntryEditorIntent.setEditing(held, false)
+			await settled()
+			assert.deepEqual([asked, saves], [['edit'], ['occurrence Daily']])
 		})
 	})
 })

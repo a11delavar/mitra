@@ -16,7 +16,7 @@ Ta strona opisuje edytor wpisu: jego nagłówek, wiersze pod nim i opis.
 
 Kliknij wpis, a obok niego otworzy się jego edytor. Aby utworzyć wpis, naciśnij <kbd>C</kbd> albo **Utwórz** u góry strony. Nowy wpis zaczyna się o najbliższej pełnej godzinie, trwa godzinę i trafia do twojego [domyślnego kalendarza](calendars.md#where-new-entries-land). W [widoku tygodnia](views/week.md) możesz też przeciągnąć po pustym czasie.
 
-Każda zmiana zapisuje się od razu. Zamknij edytor przyciskiem **✕** albo kliknięciem poza nim. Na wąskim ekranie, na przykład na telefonie, edytor wysuwa się od dołu jako panel.
+Każdą zmianę od razu widać w kalendarzu, a wpis zapisuje się raz, gdy edytor się zamyka: przyciskiem **✕**, klawiszem <kbd>Esc</kbd>, kliknięciem poza nim, otwarciem innego wpisu albo opuszczeniem strony. Kalendarz, który powiadamia uczestników o zmianach e-mailem, wysyła więc jedną aktualizację za wszystkie Twoje zmiany. Na wąskim ekranie, na przykład na telefonie, edytor wysuwa się od dołu jako panel.
 
 ## Nagłówek
 

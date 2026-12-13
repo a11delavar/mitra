@@ -16,7 +16,7 @@ Diese Seite behandelt den Eintragseditor: seine Kopfzeile, die Zeilen darunter u
 
 Klick auf einen Eintrag, um seinen Editor daneben zu öffnen. Um einen zu erstellen, drück <kbd>C</kbd> oder **Erstellen** oben auf der Seite. Der neue Eintrag beginnt zur nächsten vollen Stunde, dauert eine Stunde und landet in deinem [Standardkalender](calendars.md#where-new-entries-land). In der [Wochenansicht](views/week.md) kannst du auch über freie Zeit ziehen.
 
-Jede Änderung wird beim Machen gespeichert. Schließ den Editor mit seinem **✕** oder indem du außerhalb klickst. Auf einem schmalen Bildschirm, etwa einem Handy, fährt der Editor als Sheet von unten hoch.
+Jede Änderung zeigt sich sofort im Kalender, gespeichert wird der Eintrag einmal, wenn der Editor schließt: mit seinem **✕**, mit <kbd>Esc</kbd>, mit einem Klick daneben, indem du einen anderen Eintrag öffnest oder die Seite verlässt. Ein Kalender, der Teilnehmenden Änderungen per E-Mail meldet, schickt so ein Update für alle deine Änderungen. Auf einem schmalen Bildschirm, etwa einem Handy, fährt der Editor als Sheet von unten hoch.
 
 ## Die Kopfzeile
 
