@@ -122,6 +122,7 @@ declare global {
 		"AddIntegration.Keywords": unknown
 		"Address": unknown
 		"Administration": unknown
+		"Advanced": unknown
 		"After": unknown
 		"AI": unknown
 		"AI connectors": unknown
@@ -153,7 +154,7 @@ declare global {
 		"Atlassian Account E-mail": unknown
 		"Atlassian API Token": unknown
 		"Attachments": unknown
-		"Automatic (${region})": unknown
+		"Automatic": unknown
 		"Availability": unknown
 		"Availability leaves the week view. It stays in its calendars, and busy availability still shows as busy to others.": unknown
 		"Back": unknown
@@ -193,6 +194,7 @@ declare global {
 		"Clear filter": unknown
 		"Clear selection": unknown
 		"click": unknown
+		"Clock": unknown
 		"close": unknown
 		"Close": unknown
 		"Close out the subtasks that are still open": unknown
@@ -285,6 +287,7 @@ declare global {
 		"Demo.Hint": unknown
 		"Description": unknown
 		"Devices and services": unknown
+		"Digits": unknown
 		"Docs: ${page}": unknown
 		"Documentation": unknown
 		"Does not repeat": unknown
@@ -334,6 +337,7 @@ declare global {
 		"Everything travels intact": unknown
 		"Expand": unknown
 		"Features": unknown
+		"First day of the week": unknown
 		"Flatten into single entries": unknown
 		"Flattening writes out a year of occurrences as separate entries. They stop repeating, and links pointing at the series are left behind.": unknown
 		"Forward": unknown
@@ -567,6 +571,7 @@ declare global {
 		"read-only": unknown
 		"Refactors": unknown
 		"Refresh": unknown
+		"Region": unknown
 		"Related to": unknown
 		"Releases": unknown
 		"Reload to finish updating": unknown
@@ -638,6 +643,7 @@ declare global {
 		"ShowRoutines.Keywords": unknown
 		"Sign out": unknown
 		"Signing secret": unknown
+		"Simplified": unknown
 		"since ${date}": unknown
 		"Since ${date}": unknown
 		"Site URL": unknown

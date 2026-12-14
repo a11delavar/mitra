@@ -9,20 +9,45 @@ export class AppLocale {
 	/** Where @3mo/localization stores the tag. */
 	private static readonly stored = deviceStorage<string>('Localizer.Language')
 
-	/** The region chosen in the app, unless the browser's is in force. */
-	static get chosenRegion(): string | undefined {
+	/** The tag this device keeps, unless the browser's is in force. */
+	static get selected(): string | undefined {
 		try {
-			const tag = AppLocale.stored.read()
-			return tag ? new Intl.Locale(tag).region : undefined
+			return AppLocale.stored.read()
 		} catch {
 			return undefined
 		}
 	}
 
-	/** The region a language reads as while none is chosen: the browser's first preference naming one, as @3mo/localization adopts it, else the language's likeliest. */
+	/** The region chosen in the app, unless the browser's is in force. */
+	private static get chosenRegion() {
+		const tag = AppLocale.selected
+		return tag ? new Intl.Locale(tag).region : undefined
+	}
+
+	/** The language the browser's first preference names, which is in force while none is chosen. */
+	static get browserLanguage() {
+		return new Intl.Locale(navigator.languages[0] ?? 'en').language
+	}
+
+	/** The tag chosen in the app: the language, the region where one is chosen, and the tag's `-u-` preferences. */
+	static get chosen() {
+		const current = Localizer.locales.current
+		return AppLocale.with(String(current), current.language, AppLocale.chosenRegion)
+	}
+
+	/** `tag` in `language`, written as in `region` or with none, keeping its `-u-` preferences. */
+	static with(tag: string, language: string, region: string | undefined) {
+		const locale = new Intl.Locale(tag)
+		return String(new Intl.Locale(`${language}${region ? `-${region}` : ''}${String(locale).slice(locale.baseName.length)}`))
+	}
+
+	/**
+	 * The region a language reads as while none is chosen: that of the browser's first preference in the language
+	 * naming one, as @3mo/localization adopts it, else where the engine writes the language without one.
+	 */
 	static automaticRegionOf(language: string): string {
-		const preference = navigator.languages.find(tag => tag.startsWith(`${language}-`))
-		return new Intl.Locale(preference ?? language).maximize().region ?? '001'
+		const preference = navigator.languages.map(tag => new Intl.Locale(tag)).find(preference => preference.language === language && preference.region)
+		return preference?.region ?? new Intl.Locale(language).maximize().region ?? '001'
 	}
 
 	/** Regions that are no country: the world, Europe and Latin America, each with a variant of some languages. */
@@ -52,12 +77,5 @@ export class AppLocale {
 			AppLocale.regionsByLanguage.set(language, regions)
 		}
 		return regions
-	}
-
-	/** Runs the app in `language`, read as in `region` or as the browser has it, keeping the tag's `-u-` preferences. */
-	static set(language: string, region: string | undefined) {
-		const current = Localizer.locales.current
-		const preferences = String(current).slice(current.baseName.length)
-		Localizer.locales.current = `${language}${region ? `-${region}` : ''}${preferences}`
 	}
 }

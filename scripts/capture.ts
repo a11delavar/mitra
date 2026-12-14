@@ -300,6 +300,8 @@ export function startChrome(port: number, profileDir: string, locale = capturedA
 		'--force-color-profile=srgb',
 		'--font-render-hinting=none',
 		`--lang=${locale}`,
+		// What the browser prefers, which a language left on "Automatic" follows.
+		`--accept-lang=${locale}`,
 		'about:blank',
 	], { stdio: ['ignore', 'ignore', 'ignore'] })
 }
@@ -406,18 +408,17 @@ export async function detail(page: Devtools, size: { width: number, height: numb
 }
 
 /**
- * Loads the app fresh in the given theme and language and waits until the calendar has drawn its entries. The language
- * goes through storage, as the theme does: a `?lang=` parameter is gone by the reload, since the page rewrites its URL
- * from its own state. Every open states it, so one scene's Persian never reaches the next. English is stored as the
- * captures' full locale: a bare language would take its region from the browser, and with it the week's first day.
+ * Loads the app fresh in the given theme and language and waits until the calendar has drawn its entries. English is
+ * left on "Automatic", which follows the browser's European English; another language or locale is the account's, as a
+ * reader chooses it (a `?lang=` parameter is gone by the reload, since the page rewrites its URL from its own state).
+ * Every open states it, so one scene's Persian never reaches the next.
  */
-export async function open(page: Devtools, origin: string, theme: Theme, { availability = false, language = 'en', locale = localeOf(language) } = {}) {
+export async function open(page: Devtools, origin: string, theme: Theme, { availability = false, language = 'en', locale = undefined as string | undefined } = {}) {
 	await page.send('Page.navigate', { url: origin })
 	await waitFor(() => page.evaluate<boolean>('return !!document.querySelector("mitra-page-calendar")'), 'the app to boot')
-	await showAvailability(page, availability)
+	await chooseForAccount(page, availability, locale ?? (language === 'en' ? undefined : language))
 	await page.evaluate(`
 		localStorage.setItem('Mitra.Appearance.Theme', ${JSON.stringify(JSON.stringify(theme))})
-		localStorage.setItem('Localizer.Language', ${JSON.stringify(JSON.stringify(locale))})
 		// Zoom the day grid past "the whole day at once" so entries read at their working size,
 		// what the app opens on at a comfortable window, rather than the squeezed 24-hour fit.
 		localStorage.setItem('Mitra.WeekZoom', '2')
@@ -753,10 +754,14 @@ export async function aroundHomeOffice(page: Devtools, language = 'en'): Promise
 	return { ...rect, width: Math.min(rect.width, viewport.width - rect.x) }
 }
 
-/** Every capture but the availability guide's shows the calendar with availability off, the setting a reader may not use. */
-export async function showAvailability(page: Devtools, shown: boolean) {
+/**
+ * The account's settings, written whole: the capture's locale, none for "Automatic", and availability off but in the
+ * availability guide, as it is a setting a reader may not use.
+ */
+async function chooseForAccount(page: Devtools, availability: boolean, locale: string | undefined) {
+	const settings = { ...locale ? { locale } : {}, ...availability ? {} : { hideAvailability: true } }
 	await page.evaluate(`
-		await fetch('/api/user/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ settings: ${shown ? '{}' : '{ hideAvailability: true }'} }) })
+		await fetch('/api/user/settings', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ settings: ${JSON.stringify(settings)} }) })
 	`)
 }
 

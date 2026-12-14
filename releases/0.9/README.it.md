@@ -1,5 +1,5 @@
 ---
-title: Editor Markdown in tempo reale, attività secondarie migliori, TickTick, raggruppamento personalizzato dei calendari, servizi di notifica e webhook
+title: Editor Markdown in tempo reale, attività secondarie migliori, TickTick, servizi di notifica e webhook
 ---
 Mitra 0.9 è ancora in fase di pianificazione. Riunisce i lavori più grandi e mostra cosa si può fare dopo, lascia che la barra laterale segua il tuo modo di pensare e scrive le date come le leggi tu.
 
@@ -22,8 +22,13 @@ Raggruppa i calendari nella barra laterale a modo tuo, accanto al raggruppamento
 	<img src="calendar-groups-light.webp" alt="La barra laterale con Personal e Hobbies in cima, poi un gruppo Career e un gruppo Family che riunisce Partner e School, da un account condiviso, con Upkeep, e Nuovo gruppo e il pulsante di raggruppamento in fondo all'elenco, con il suo menu aperto su Personalizzato">
 </picture>
 
-## Configuratore avanzato delle impostazioni locali
-Scegli più di una lingua e una regione: il calendario in cui sono scritte le tue date, le cifre, il primo giorno della settimana e l'orologio. Un secondo calendario, come quello persiano, può comparire accanto alle tue date, e puoi impostare a mano il tuo fuso orario attuale.
+## Impostazioni locali avanzate
+Mitra scrive le date come fanno la tua lingua e la tua regione, e ora puoi cambiare ogni parte da sola. Apri **Avanzate** sotto la lingua per scegliere la regione, il calendario, un orologio a 12 o 24 ore, il giorno in cui inizia la tua settimana e le cifre. Ogni opzione mostra un esempio, così vedi cosa ottieni prima di sceglierla.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="Le impostazioni aperte su Generali: la vista avanzata della lingua, una riga per regione, calendario, orologio, primo giorno della settimana e cifre, e sotto la data, il fine settimana, i numeri e i nomi dei fusi orari che ne risultano">
+</picture>
 
 ## Attività che si possono fare ora
 Pianificazione elenca in una sezione a parte le attività aperte che nessun'altra attività aperta blocca, così è chiaro su cosa puoi lavorare subito.

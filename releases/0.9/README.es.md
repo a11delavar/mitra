@@ -1,5 +1,5 @@
 ---
-title: Editor de Markdown en vivo, mejores subtareas, TickTick, agrupación propia de calendarios, servicios de notificación y webhooks
+title: Editor de Markdown en vivo, mejores subtareas, TickTick, servicios de notificación y webhooks
 ---
 Mitra 0.9 todavía se está planificando. Reúne los trabajos más grandes y muestra qué se puede hacer a continuación, deja que la barra lateral siga tu forma de pensar y escribe las fechas como tú las lees.
 
@@ -22,8 +22,13 @@ Agrupa los calendarios de la barra lateral a tu manera, junto a la agrupación p
 	<img src="calendar-groups-light.webp" alt="La barra lateral con Personal y Hobbies arriba, luego un grupo Career y un grupo Family que reúne Partner y School, de una cuenta compartida, con Upkeep, y Nuevo grupo y el botón de agrupación al final de la lista, con su menú abierto en Personalizado">
 </picture>
 
-## Configurador avanzado de configuración regional
-Elige algo más que un idioma y una región: el calendario en el que se escriben tus fechas, los dígitos, el primer día de la semana y el reloj. Un segundo calendario, como el persa, puede mostrarse junto a tus fechas, y puedes fijar a mano tu zona horaria actual.
+## Configuración regional avanzada
+Mitra escribe las fechas como lo hacen tu idioma y tu región, y ahora puedes cambiar cada parte por separado. Abre **Avanzado** bajo el idioma para elegir la región, el calendario, un reloj de 12 o 24 horas, el día en que empieza tu semana y los dígitos. Cada opción muestra un ejemplo, así ves lo que obtienes antes de elegirlo.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="Los ajustes abiertos en General: la vista avanzada del idioma, con una fila para la región, el calendario, el reloj, el primer día de la semana y los dígitos, y debajo la fecha, el fin de semana, los números y los nombres de zonas horarias que resultan">
+</picture>
 
 ## Tareas que se pueden hacer ya
 Planificación reúne en una sección propia las tareas abiertas que ninguna otra tarea abierta bloquea, así queda claro en qué puedes trabajar ahora mismo.

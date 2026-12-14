@@ -1,5 +1,5 @@
 ---
-title: Edytor Markdown na żywo, lepsze podzadania, TickTick, własne grupowanie kalendarzy, usługi powiadomień i webhooki
+title: Edytor Markdown na żywo, lepsze podzadania, TickTick, usługi powiadomień i webhooki
 ---
 Mitra 0.9 jest wciąż planowana. Łączy większe przedsięwzięcia i pokazuje, co można zrobić dalej, pozwala pasku bocznemu podążać za twoim sposobem myślenia i zapisuje daty tak, jak je czytasz.
 
@@ -22,8 +22,13 @@ Grupuj kalendarze na pasku bocznym po swojemu, obok grupowania według integracj
 	<img src="calendar-groups-light.webp" alt="Pasek boczny z kalendarzami Personal i Hobbies na górze, potem grupa Career i grupa Family, która łączy Partner i School ze wspólnego konta z Upkeep, a na końcu listy Nowa grupa i przycisk grupowania, z otwartym menu i wybraną opcją Własne">
 </picture>
 
-## Zaawansowany kreator ustawień regionalnych
-Wybierz więcej niż język i region: kalendarz, w którym zapisywane są twoje daty, cyfry, pierwszy dzień tygodnia i zegar. Obok twoich dat może być widoczny drugi kalendarz, na przykład perski, a swoją bieżącą strefę czasową możesz ustawić ręcznie.
+## Zaawansowane ustawienia regionalne
+Mitra zapisuje daty tak, jak robią to twój język i region, a teraz możesz zmienić każdą część osobno. Otwórz **Zaawansowane** pod językiem, aby wybrać region, kalendarz, zegar 12- lub 24-godzinny, dzień, od którego zaczyna się twój tydzień, i cyfry. Każda opcja pokazuje przykład, więc widzisz efekt, zanim wybierzesz.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="Ustawienia otwarte na stronie Ogólne: zaawansowany widok języka z wierszem dla regionu, kalendarza, zegara, pierwszego dnia tygodnia i cyfr, a niżej data, weekend, liczby i nazwy stref czasowych, które z nich wynikają">
+</picture>
 
 ## Zadania, które można zrobić teraz
 Planowanie wymienia w osobnej sekcji otwarte zadania, których nie blokuje żadne inne otwarte zadanie, więc od razu wiadomo, nad czym możesz pracować.

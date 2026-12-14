@@ -1,5 +1,5 @@
 ---
-title: Editor de Markdown ao vivo, subtarefas melhores, TickTick, agrupamento próprio de calendários, serviços de notificação e webhooks
+title: Editor de Markdown ao vivo, subtarefas melhores, TickTick, serviços de notificação e webhooks
 ---
 O Mitra 0.9 ainda está sendo planejado. Ele junta os trabalhos maiores e mostra o que pode ser feito em seguida, deixa a barra lateral seguir o seu jeito de pensar e escreve as datas como você as lê.
 
@@ -22,8 +22,13 @@ Agrupe os calendários da barra lateral do seu jeito, ao lado do agrupamento por
 	<img src="calendar-groups-light.webp" alt="A barra lateral com Personal e Hobbies no topo, depois um grupo Career e um grupo Family que reúne Partner e School, de uma conta compartilhada, com Upkeep, e Novo grupo e o botão de agrupamento no fim da lista, com o menu aberto em Personalizado">
 </picture>
 
-## Configurador avançado de região
-Escolha mais do que um idioma e uma região: o calendário em que as suas datas são escritas, os dígitos, o primeiro dia da semana e o relógio. Um segundo calendário, como o persa, pode aparecer ao lado das suas datas, e você pode definir à mão o seu fuso horário atual.
+## Região avançada
+O Mitra escreve as datas como o seu idioma e a sua região fazem, e agora você pode mudar cada parte separadamente. Abra **Avançado** abaixo do idioma para escolher a região, o calendário, um relógio de 12 ou 24 horas, o dia em que a sua semana começa e os dígitos. Cada opção mostra um exemplo, então você vê o resultado antes de escolher.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="As configurações abertas em Geral: a visão avançada do idioma, com uma linha para a região, o calendário, o relógio, o primeiro dia da semana e os dígitos, e abaixo a data, o fim de semana, os números e os nomes de fusos horários que resultam deles">
+</picture>
 
 ## Tarefas que dá para fazer agora
 Planeamento lista numa seção própria as tarefas abertas que nenhuma outra tarefa aberta bloqueia, então fica claro no que você pode trabalhar agora mesmo.

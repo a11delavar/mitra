@@ -139,3 +139,19 @@ still('notifications', async ({ browser, open, origin, language }) => {
 	await waitFor(() => browser.evaluate<boolean>('return document.querySelectorAll("mitra-webhook-list li").length >= 2 && document.querySelectorAll("mitra-notification-destination-list li").length >= 2'), 'the services and webhooks')
 	return aroundOpenDialog(browser, 28)
 })
+
+/** Settings open on General, the language's Advanced view open: each format a row of its own, then what they give. */
+still('locale-builder', async ({ browser, open, language }) => {
+	const ui = (english: string) => appText(english, language)
+	await open()
+	await press(browser, ...keys.comma())
+	await click(browser, `[...document.querySelectorAll("mitra-dialog-settings nav button.page")].find(button => button.textContent.trim() === ${JSON.stringify(ui('General'))})`)
+	await waitFor(() => browser.evaluate<boolean>('return !!document.querySelector("mitra-locale-preview .more")'), 'the language preview')
+	// The device remembers the view, so the second theme finds it open.
+	if (!await browser.evaluate<boolean>('return !!document.querySelector("mitra-locale-preview .choices[data-open]")')) {
+		await click(browser, 'document.querySelector("mitra-locale-preview .more")')
+	}
+	await waitFor(() => browser.evaluate<boolean>('return !!document.querySelector("mitra-locale-preview .choices[data-open]")'), 'the Advanced view')
+	await bringIntoView(browser, '[...document.querySelectorAll("mitra-dialog-settings mitra-locale-preview")]')
+	return aroundOpenDialog(browser, 28)
+})

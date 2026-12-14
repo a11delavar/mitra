@@ -1,5 +1,5 @@
 ---
-title: Trình soạn thảo Markdown trực tiếp, công việc con tốt hơn, TickTick, nhóm lịch tùy chỉnh, dịch vụ thông báo và webhook
+title: Trình soạn thảo Markdown trực tiếp, công việc con tốt hơn, TickTick, dịch vụ thông báo và webhook
 ---
 Mitra 0.9 vẫn đang được lên kế hoạch. Phiên bản này ghép những phần việc lớn hơn lại với nhau và cho thấy việc gì có thể làm tiếp theo, để thanh bên đi theo cách bạn suy nghĩ, và viết ngày tháng theo cách bạn đọc.
 
@@ -22,8 +22,13 @@ Nhóm các lịch trên thanh bên theo cách của riêng bạn, bên cạnh c�
 	<img src="calendar-groups-light.webp" alt="Thanh bên với Personal và Hobbies ở trên, rồi nhóm Career và nhóm Family gom Partner và School từ một tài khoản dùng chung cùng Upkeep, cuối danh sách là Nhóm mới và nút nhóm, menu của nút đang mở ở Tùy chỉnh">
 </picture>
 
-## Trình dựng vùng nâng cao
-Chọn nhiều hơn một ngôn ngữ và khu vực: loại lịch dùng để viết ngày tháng, chữ số, ngày đầu tuần và đồng hồ. Một lịch thứ hai, như lịch Ba Tư, có thể hiện bên cạnh ngày tháng của bạn, và bạn có thể tự đặt múi giờ hiện tại.
+## Vùng nâng cao
+Mitra viết ngày tháng theo cách của ngôn ngữ và khu vực bạn dùng, và giờ đây bạn có thể đổi từng phần riêng. Mở **Nâng cao** bên dưới ngôn ngữ để chọn khu vực, loại lịch, đồng hồ 12 hay 24 giờ, ngày bắt đầu tuần và chữ số. Mỗi lựa chọn đều có ví dụ, nên bạn thấy kết quả trước khi chọn.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="Phần Cài đặt mở ở trang Chung: chế độ nâng cao của ngôn ngữ với một hàng cho khu vực, lịch, đồng hồ, ngày đầu tuần và chữ số, và bên dưới nữa là ngày tháng, cuối tuần, con số và tên múi giờ mà chúng tạo ra">
+</picture>
 
 ## Công việc có thể làm ngay
 Kế hoạch liệt kê trong một phần riêng các công việc còn mở mà không công việc mở nào khác chặn, để thấy rõ bạn có thể làm gì ngay bây giờ.

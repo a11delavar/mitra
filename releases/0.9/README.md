@@ -1,5 +1,5 @@
 ---
-title: Live Markdown editor, better subtasks, TickTick, custom calendar grouping, notification services and webhooks
+title: Live Markdown editor, better subtasks, TickTick, notification services and webhooks
 ---
 Mitra 0.9 is still being planned. It brings bigger pieces of work together and shows what can be done next, lets the sidebar follow the way you think, and writes dates the way you read them.
 
@@ -22,8 +22,13 @@ Group the calendars in the sidebar your own way, beside grouping them by integra
 	<img src="calendar-groups-light.webp" alt="The sidebar with Personal and Hobbies on top, then a Career group and a Family group that gathers a shared account's Partner and School calendars with Upkeep, and New group and the grouping button at the list's end, its Group by menu open on Custom">
 </picture>
 
-## Advanced locale builder
-Choose more than a language and region: the calendar your dates are written in, the digits, the first day of the week and the clock. A second calendar, such as the Persian one, can show beside your dates, and you can set your current time zone by hand.
+## Advanced locale
+Mitra writes dates the way your language and region do, and now you can change each part on its own. Open **Advanced** under the language to pick the region, the calendar, a 12- or 24-hour clock, the day your week starts and the digits. Every option shows an example, so you see what you get before you pick it.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="Settings open on General: the Language's Advanced view, a row each for the region, calendar, clock, first day of the week and digits, and below them the date, weekend, numbers and time zone names they give">
+</picture>
 
 ## Tasks that can be done now
 Planning lists the open tasks no other open task blocks in a section of their own, so it's clear what you can work on right now.

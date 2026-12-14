@@ -1,5 +1,5 @@
 ---
-title: 实时 Markdown 编辑器、更好的子任务、TickTick、自定义日历分组、通知服务和 Webhook
+title: 实时 Markdown 编辑器、更好的子任务、TickTick、通知服务和 Webhook
 ---
 Mitra 0.9 仍在规划中。它把更大的工作汇聚到一起并展示接下来能做什么，让侧边栏顺着你的思路组织，并按你阅读的方式书写日期。
 
@@ -22,8 +22,13 @@ Mitra 0.9 仍在规划中。它把更大的工作汇聚到一起并展示接下�
 	<img src="calendar-groups-light.webp" alt="侧边栏顶部是 Personal 和 Hobbies，下面是 Career 分组，以及把共享账户的 Partner 和 School 与 Upkeep 放在一起的 Family 分组，列表末尾是新建分组和分组按钮，其菜单已打开并选中自定义">
 </picture>
 
-## 高级区域设置构建器
-可以选择的不只是语言和地区，还有书写日期所用的历法、数字、每周的第一天和时钟。第二种历法，例如波斯历，可以显示在你的日期旁边，你也可以手动设置当前时区。
+## 高级区域设置
+Mitra 按你的语言和地区书写日期，现在你可以单独调整每一部分。打开语言下方的**高级**，即可选择地区、历法、12 或 24 小时制、每周从哪天开始以及数字。每个选项都附有示例，选之前就能看到效果。
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="设置打开在“通用”页：语言的高级视图，地区、历法、时钟、每周的第一天和数字各占一行，再往下是由它们得出的日期、周末、数字和时区名称">
+</picture>
 
 ## 现在就能做的任务
 规划会把没有被其他未完成任务阻塞的未完成任务单独列在一个分区里，让你清楚现在可以着手做什么。

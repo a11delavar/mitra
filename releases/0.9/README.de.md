@@ -1,5 +1,5 @@
 ---
-title: Live-Markdown-Editor, bessere Teilaufgaben, TickTick, eigene Kalendergruppen, Benachrichtigungsdienste und Webhooks
+title: Live-Markdown-Editor, bessere Teilaufgaben, TickTick, Benachrichtigungsdienste und Webhooks
 ---
 Mitra 0.9 ist noch in Planung. Es bringt größere Vorhaben zusammen und zeigt, was sich als Nächstes erledigen lässt, lässt die Seitenleiste deiner Denkweise folgen und schreibt Daten so, wie du sie liest.
 
@@ -22,8 +22,13 @@ Gruppiere die Kalender in der Seitenleiste auf deine eigene Weise, neben der Gru
 	<img src="calendar-groups-light.webp" alt="Die Seitenleiste mit Personal und Hobbies oben, darunter die Gruppe Career und die Gruppe Family, die Partner und School aus einem geteilten Konto mit Upkeep vereint, am Ende der Liste Neue Gruppe und der Gruppierungsknopf, sein Menü offen mit Eigene Gruppen gewählt">
 </picture>
 
-## Erweiterter Gebietsschema-Baukasten
-Wähle mehr als Sprache und Region: den Kalender, in dem deine Daten geschrieben werden, die Ziffern, den ersten Tag der Woche und die Uhr. Ein zweiter Kalender, etwa der persische, kann neben deinen Daten erscheinen, und du kannst deine aktuelle Zeitzone von Hand festlegen.
+## Erweitertes Gebietsschema
+Mitra schreibt Daten so, wie es deine Sprache und Region tun, und jetzt kannst du jeden Teil einzeln ändern. Öffne **Erweitert** unter der Sprache und wähle die Region, den Kalender, eine 12- oder 24-Stunden-Uhr, den Tag, mit dem deine Woche beginnt, und die Ziffern. Jede Option zeigt ein Beispiel, so siehst du vor dem Wählen, was du bekommst.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="Die Einstellungen auf „Allgemein“: die erweiterte Ansicht der Sprache mit je einer Zeile für Region, Kalender, Uhr, ersten Tag der Woche und Ziffern, und darunter Datum, Wochenende, Zahlen und Zeitzonennamen, die sich daraus ergeben">
+</picture>
 
 ## Aufgaben, die jetzt möglich sind
 Die Planung führt die offenen Aufgaben, die keine andere offene Aufgabe blockiert, in einem eigenen Abschnitt, sodass klar ist, woran du gerade arbeiten kannst.

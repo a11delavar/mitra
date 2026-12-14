@@ -2,11 +2,13 @@ import { html, live } from '@a11d/lit'
 import { Localizer, type LanguageCode } from '@3mo/localization'
 import { ChoiceSetting, setting, userStorage, type SettingStorage } from '#features/settings/client/Setting.js'
 import { AppLocale } from './AppLocale.js'
-import './LocalePreview.js'
+import { automaticOption } from './LocalePreview.js'
 
 /**
- * The locale the app runs in, chosen as a language and, folded under it, the region it is written in: `en`, which reads
- * as the browser writes English, or `en-GB`. Applies at once, without a reload.
+ * The locale the app runs in, chosen as a language, with the region it is written in and each format chosen in the
+ * preview's advanced view: `en`, which reads as the browser writes English, `en-GB`, or `en-GB-u-fw-sun`. Unchosen
+ * (`''`, "Automatic"), each device reads as its browser does.
+ * Applies at once, without a reload.
  */
 @setting()
 export class LocaleSetting extends ChoiceSetting<string> {
@@ -18,25 +20,19 @@ export class LocaleSetting extends ChoiceSetting<string> {
 	 */
 	static rememberLinkedLanguage() {
 		if (new URLSearchParams(location.search).has('lang') && LocaleSetting.languages.includes(Localizer.locales.current.language as LanguageCode)) {
-			Localizer.locales.current = Localizer.locales.current
+			const linked = Localizer.locales.current
+			Localizer.locales.current = linked
+			void LocaleSetting.account.write(String(linked))
 		}
 	}
 
 	private static readonly account = userStorage('locale')
 
-	/** The language and region this device shows, the region only where one is chosen. */
-	private static get shown() {
-		const { language } = Localizer.locales.current
-		const region = AppLocale.chosenRegion
-		return region ? `${language}-${region}` : language
-	}
-
-	/** A device shows the language and region chosen for the account, which are chosen once for every device. */
+	/** A device shows the locale chosen for the account, its preferences included, and with none, its browser's. */
 	static followAccount() {
 		const chosen = LocaleSetting.account.read()
-		if (chosen && chosen !== LocaleSetting.shown) {
-			const locale = new Intl.Locale(chosen)
-			AppLocale.set(locale.language, locale.region)
+		if (chosen ? chosen !== AppLocale.chosen : AppLocale.selected !== undefined) {
+			Localizer.locales.current = chosen
 		}
 	}
 
@@ -50,68 +46,63 @@ export class LocaleSetting extends ChoiceSetting<string> {
 	readonly icon = 'languages'
 	readonly keywords = t('LocaleSetting.Keywords')
 	readonly page = 'general'
-	readonly fallback = 'en'
+	/** "Automatic": each device's browser. */
+	readonly fallback = ''
 
-	// Kept on the account, so every device and the agents read the one choice; until there is one, the browser's language.
+	// Kept on the account, so every device and the agents read the one choice.
 	protected readonly storage: SettingStorage<string> = {
-		read: () => LocaleSetting.account.read() ?? LocaleSetting.shown,
+		read: () => LocaleSetting.account.read(),
 		write: async value => {
-			const locale = new Intl.Locale(value ?? this.fallback)
-			AppLocale.set(locale.language, locale.region)
+			Localizer.locales.current = value
 			await LocaleSetting.account.write(value)
 		},
 	}
 
+	/** The tag in force: the one chosen, else the browser's. */
+	private get tag() {
+		return this.value || AppLocale.chosen
+	}
+
+	/** "Automatic", then each language in its own name. */
 	override get options() {
-		return LocaleSetting.languages.map(code => ({ value: code as string, label: LocaleSetting.label(code) }))
+		return [
+			{ value: '', label: String(t('Automatic')) },
+			...LocaleSetting.languages.map(code => ({ value: code as string, label: LocaleSetting.label(code) })),
+		]
 	}
 
-	/** The palette switches the language alone, keeping a chosen region the new one is written in (English in Germany). */
+	/** `language`, keeping the region of the tag where the language is written there (English in Germany) and its preferences; none is "Automatic". */
+	private setLanguage(language: string) {
+		if (!language) {
+			return this.set('')
+		}
+		const { region } = new Intl.Locale(this.tag)
+		return this.set(AppLocale.with(this.tag, language, region && AppLocale.regionsOf(language).includes(region) ? region : undefined))
+	}
+
+	/** The palette switches the language alone, keeping its region where it can. */
 	override get verbs() {
-		const { language } = Localizer.locales.current
-		const region = AppLocale.chosenRegion
-		return LocaleSetting.languages
-			.filter(code => code !== language)
-			.map(code => ({
-				heading: `${this.heading}: ${LocaleSetting.label(code)}`,
-				apply: () => this.set(region && AppLocale.regionsOf(code).includes(region) ? `${code}-${region}` : code),
-			}))
+		const language = this.value && new Intl.Locale(this.value).language
+		return this.options
+			.filter(option => option.value !== language)
+			.map(option => ({ heading: `${this.heading}: ${option.label}`, apply: () => this.setLanguage(option.value) }))
 	}
 
-	/** Each language and its regions, named in the app's language. */
-	private get trees() {
-		const locale = Localizer.locales.current
-		return LocaleSetting.languages.map(language => {
-			const name = LocaleSetting.label(language)
-			return {
-				language: language as string,
-				name,
-				automatic: String(t('Automatic (${region})', { region: AppLocale.regionName(AppLocale.automaticRegionOf(language), locale) })),
-				regions: AppLocale.regionsOf(language)
-					.map(region => ({ value: `${language}-${region}`, name: AppLocale.regionName(region, locale) }))
-					.sort((a, b) => a.name.localeCompare(b.name, locale.baseName)),
-			}
-		})
-	}
-
+	/** The language alone; the region is a choice of the advanced view, beside the other formats. */
 	override get control() {
 		return html`
-			<mitra-select label=${this.heading} .value=${live(this.value)} @change=${(e: CustomEvent<string>) => void this.set(e.detail)}>
-				${this.trees.map(tree => html`
-					<mitra-option-tree>
-						<mitra-option slot="header" .value=${tree.language} label=${tree.name}>
-							${tree.name}<span slot="detail">${tree.automatic}</span>
-						</mitra-option>
-						${tree.regions.map(region => html`
-							<mitra-option .value=${region.value} label=${`${tree.name} · ${region.name}`}>${region.name}</mitra-option>
-						`)}
-					</mitra-option-tree>
-				`)}
+			<mitra-select label=${this.heading} .value=${live(this.value && new Intl.Locale(this.value).language)} @change=${(e: CustomEvent<string>) => void this.setLanguage(e.detail)}>
+				${automaticOption(LocaleSetting.label(AppLocale.browserLanguage as LanguageCode), !this.value)}
+				${this.options.filter(option => option.value).map(option => html`<mitra-option .value=${option.value}>${option.label}</mitra-option>`)}
 			</mitra-select>
 		`
 	}
 
 	override get details() {
-		return html`<mitra-locale-preview locale=${String(Localizer.locales.current)}></mitra-locale-preview>`
+		return html`
+			<mitra-locale-preview .value=${this.tag}
+				@change=${(e: CustomEvent<string>) => void this.set(e.detail)}
+			></mitra-locale-preview>
+		`
 	}
 }
