@@ -21,6 +21,10 @@ export class RoutinesTab extends Component {
 
 	static override get styles() {
 		return css`
+			@keyframes routines-loading {
+				to { opacity: 0.6; }
+			}
+
 			mitra-routines {
 				display: flex;
 				flex-direction: column;
@@ -142,6 +146,13 @@ export class RoutinesTab extends Component {
 					}
 				}
 
+				/* Shown only once a fetch lasts: a quick one fills the tab before it would flicker. */
+				> mitra-progress {
+					block-size: 0.125rem;
+					opacity: 0;
+					animation: routines-loading 0.2s 0.4s forwards;
+				}
+
 				> .empty {
 					flex: 1;
 					display: flex;
@@ -179,7 +190,7 @@ export class RoutinesTab extends Component {
 	protected override get template() {
 		const sections = RoutineStore.sections
 		const dissolved = RoutineStore.visibleDissolved
-		return !RoutineStore.loaded ? html.nothing : html`
+		return !RoutineStore.loaded ? html`<mitra-progress aria-label=${t('Loading the routines')}></mitra-progress>` : html`
 			${!sections.length ? html`
 				<div class="empty">
 					<mitra-icon icon="activity"></mitra-icon>

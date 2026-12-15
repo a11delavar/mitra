@@ -709,6 +709,7 @@
 	"${count:number} of ${total:number}": "${count:number} من ${total:number}",
 	"${count:number} of ${total:number} kept": "${count:number} من ${total:number} منجزة",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "يظهر هنا ما تفعله باستمرار: عنصر متكرر، أو أربعة عناصر بالعنوان نفسه.",
+	"Loading the routines": "جارٍ تحميل الروتين",
 	"Done today": "أُنجز اليوم",
 	"Show in calendar": "عرض في التقويم",
 	"Since ${date}": "منذ ${date}",

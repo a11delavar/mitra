@@ -475,6 +475,7 @@
 	"${count:number} of ${total:number}": "${count:number} از ${total:number}",
 	"${count:number} of ${total:number} kept": "${count:number} از ${total:number} انجام شد",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "کارهایی که مدام انجام می‌دهید اینجا نشان داده می‌شوند: موردی تکرارشونده، یا چهار مورد با عنوان یکسان.",
+	"Loading the routines": "در حال بارگذاری روتین‌ها",
 	"Done today": "امروز انجام شد",
 	"Show in calendar": "نمایش در تقویم",
 	"Since ${date}": "از ${date}",

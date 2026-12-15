@@ -542,6 +542,7 @@
 	"${count:number} of ${total:number}": "${total:number}件中${count:number}件",
 	"${count:number} of ${total:number} kept": "${total:number}件中${count:number}件達成",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "続けていることがここに表示されます：繰り返す項目、または同じタイトルの4件の項目。",
+	"Loading the routines": "ルーティンを読み込み中",
 	"Done today": "今日完了",
 	"Show in calendar": "カレンダーに表示",
 	"Since ${date}": "${date}から",

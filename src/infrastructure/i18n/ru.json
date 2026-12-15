@@ -661,6 +661,7 @@
 	"${count:number} of ${total:number}": "${count:number} из ${total:number}",
 	"${count:number} of ${total:number} kept": "${count:number} из ${total:number} выполнено",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "Здесь появляется то, что вы делаете регулярно: повторяющаяся запись или четыре записи с одним названием.",
+	"Loading the routines": "Загрузка регулярных дел",
 	"Done today": "Сделано сегодня",
 	"Show in calendar": "Показать в календаре",
 	"Since ${date}": "С ${date}",

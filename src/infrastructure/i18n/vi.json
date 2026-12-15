@@ -542,6 +542,7 @@
 	"${count:number} of ${total:number}": "${count:number}/${total:number}",
 	"${count:number} of ${total:number} kept": "Giữ được ${count:number}/${total:number}",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "Những gì bạn làm đều đặn sẽ hiện ở đây: một mục lặp lại, hoặc bốn mục cùng một tiêu đề.",
+	"Loading the routines": "Đang tải thói quen",
 	"Done today": "Hôm nay đã xong",
 	"Show in calendar": "Hiện trên lịch",
 	"Since ${date}": "Từ ${date}",

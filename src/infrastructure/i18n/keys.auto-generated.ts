@@ -414,6 +414,7 @@ declare global {
 		"Leave the originals here and add a copy over there": unknown
 		"Leave them here": unknown
 		"Light": unknown
+		"Loading the routines": unknown
 		"LocaleSetting.Keywords": unknown
 		"Location": unknown
 		"Make attendance optional": unknown

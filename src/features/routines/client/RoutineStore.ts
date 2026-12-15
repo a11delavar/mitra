@@ -50,6 +50,8 @@ export class RoutineStore extends Controller {
 			if (value && (!RoutineStore.dates || RoutineStore.outdated)) {
 				void RoutineStore.refresh()
 			}
+			// The tab stays in the page while away: what was fetched before it is read shows only once it draws again.
+			RoutineStore.hosts.forEach(host => host.requestUpdate())
 		}
 	}
 
@@ -57,6 +59,38 @@ export class RoutineStore extends Controller {
 	static get loaded() {
 		return RoutineStore.showing && !!RoutineStore.dates
 	}
+
+	private static prefetched = false
+
+	/** Forgets everything fetched, as a fresh page has nothing. */
+	static reset() {
+		RoutineStore.routines = new Map()
+		RoutineStore.entries = undefined
+		RoutineStore.dates = undefined
+		RoutineStore.dissolved = []
+		RoutineStore.outdated = false
+		RoutineStore.prefetched = false
+		RoutineStore.retryDelay = 1_000
+	}
+
+	/**
+	 * Fetches the routines' entries once, when the browser is idle after the calendar came, so the tab opens with them
+	 * rather than empty. Kept fresh only while read: the tab fetches again on coming back once the entries changed.
+	 */
+	static prefetch() {
+		if (!RoutineStore.prefetched && !RoutineStore.dates) {
+			RoutineStore.prefetched = true
+			const fetch = () => void RoutineStore.refresh()
+			if ('requestIdleCallback' in globalThis) {
+				requestIdleCallback(fetch, { timeout: 5_000 })
+			} else {
+				setTimeout(fetch, 1_000)
+			}
+		}
+	}
+
+	/** How long until a failed fetch is tried again while the tab waits for it, doubling up to half a minute. */
+	private static retryDelay = 1_000
 
 	/** What `GET /routines/entries` is asked: a year back, which the detail's grid shows, as every rule comes whole. */
 	static get query() {
@@ -92,8 +126,16 @@ export class RoutineStore extends Controller {
 					RoutineStore.dissolved = dissolved
 					RoutineStore.adopt(routines, entries)
 				} while (RoutineStore.again)
+				RoutineStore.retryDelay = 1_000
 			} catch (error) {
 				console.warn('Fetching the routines failed:', error)
+				// The tab waiting with nothing to show tries again on its own, rather than staying empty until it is left.
+				setTimeout(() => {
+					if (RoutineStore.showing && !RoutineStore.dates) {
+						void RoutineStore.refresh()
+					}
+				}, RoutineStore.retryDelay)
+				RoutineStore.retryDelay = Math.min(RoutineStore.retryDelay * 2, 30_000)
 			} finally {
 				RoutineStore.pending = undefined
 			}

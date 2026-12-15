@@ -1,4 +1,4 @@
-import { describe, it, beforeEach } from 'node:test'
+import { describe, it, beforeEach, mock } from 'node:test'
 import assert from 'node:assert/strict'
 import { DateTime, DateTimeRange } from '@3mo/date-time'
 import { Entry, EntryStatus, EntryType } from '#features/entries'
@@ -11,6 +11,7 @@ import { GoogleCalendar } from '#integrations/google/GoogleCalendar.js'
 import { Routine } from '../Routine.js'
 import { RoutineCadence } from '../RoutineCadence.js'
 import { Recurrence } from '#features/recurrence'
+import { ListDissolvedRoutines, ListRoutineEntries, ListRoutines } from '#operations'
 import { RoutineStore } from './RoutineStore.js'
 
 describe('RoutineStore', () => {
@@ -114,5 +115,28 @@ describe('RoutineStore', () => {
 		assert.equal(new Routine().frequency(Recurrence.fromRRule('FREQ=DAILY')), 'Every day')
 		assert.equal(new Routine({ cadence: new RoutineCadence(35) }).frequency(), 'About every 5 weeks')
 		assert.equal(new Routine({ cadence: new RoutineCadence(2.3) }).frequency(), 'About every 2 days')
+	})
+	it('tries a failed fetch again on its own while the tab waits for it', async () => {
+		mock.timers.enable({ apis: ['setTimeout'] })
+		let failing = true
+		const lists = mock.method(ListRoutines, 'call', () => failing ? Promise.reject(new Error('offline')) : Promise.resolve([]))
+		mock.method(ListRoutineEntries, 'call', () => Promise.resolve([]))
+		mock.method(ListDissolvedRoutines, 'call', () => Promise.resolve([]))
+		mock.method(console, 'warn', () => { })
+		try {
+			RoutineStore.reset()
+			RoutineStore.showing = true
+			await new Promise(resolve => setImmediate(resolve))
+			assert.equal(RoutineStore.loaded, false)
+			failing = false
+			mock.timers.tick(1_000)
+			await new Promise(resolve => setImmediate(resolve))
+			assert.equal(lists.mock.callCount(), 2)
+			assert.equal(RoutineStore.loaded, true)
+		} finally {
+			RoutineStore.showing = false
+			mock.restoreAll()
+			mock.timers.reset()
+		}
 	})
 })

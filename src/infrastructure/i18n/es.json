@@ -457,6 +457,7 @@
 	"${count:number} of ${total:number}": "${count:number} de ${total:number}",
 	"${count:number} of ${total:number} kept": "${count:number} de ${total:number} cumplidas",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "Lo que haces una y otra vez aparece aquí: una entrada que se repite, o cuatro entradas con el mismo título.",
+	"Loading the routines": "Cargando las rutinas",
 	"Done today": "Hecho hoy",
 	"Show in calendar": "Mostrar en el calendario",
 	"Since ${date}": "Desde ${date}",

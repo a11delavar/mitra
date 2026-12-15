@@ -541,6 +541,7 @@
 	"${count:number} of ${total:number}": "${count:number} van ${total:number}",
 	"${count:number} of ${total:number} kept": "${count:number} van ${total:number} gedaan",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "Wat je steeds weer doet, verschijnt hier: een terugkerend item, of vier items met dezelfde titel.",
+	"Loading the routines": "Routines laden",
 	"Done today": "Vandaag gedaan",
 	"Show in calendar": "In agenda tonen",
 	"Since ${date}": "Sinds ${date}",

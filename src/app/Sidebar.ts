@@ -55,7 +55,7 @@ export class Sidebar extends Component {
 		Sidebar.keptTab.write(tab)
 	}
 
-	// The routines' entries are fetched only while their tab is read.
+	// The routines' entries are kept fresh only while their tab is read.
 	protected override willUpdate(changed: Map<PropertyKey, unknown>) {
 		super.willUpdate?.(changed)
 		if (changed.has('tab')) {

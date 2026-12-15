@@ -542,6 +542,7 @@
 	"${count:number} of ${total:number}": "${count:number} / ${total:number}",
 	"${count:number} of ${total:number} kept": "${total:number} 次中完成 ${count:number} 次",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "你经常做的事会显示在这里：一个重复条目，或四个同名条目。",
+	"Loading the routines": "正在加载例行事项",
 	"Done today": "今天已完成",
 	"Show in calendar": "在日历中显示",
 	"Since ${date}": "自 ${date} 起",

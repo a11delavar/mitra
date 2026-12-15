@@ -51,6 +51,7 @@ export class EntryFetcherController extends Controller {
 			}
 			EntryStore.applyServerEntries(entries, window)
 			EntryEditorIntent.settle(EntryStore.occurrences)
+			RoutineStore.prefetch()
 		},
 	})
 

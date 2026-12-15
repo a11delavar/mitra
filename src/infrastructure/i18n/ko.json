@@ -542,6 +542,7 @@
 	"${count:number} of ${total:number}": "${total:number}회 중 ${count:number}회",
 	"${count:number} of ${total:number} kept": "${total:number}회 중 ${count:number}회 지킴",
 	"What you keep doing shows up here: an entry that repeats, or four entries with one title.": "꾸준히 하는 일이 여기에 표시됩니다. 반복되는 항목이나 같은 제목의 항목 네 개가 해당합니다.",
+	"Loading the routines": "루틴을 불러오는 중",
 	"Done today": "오늘 완료",
 	"Show in calendar": "캘린더에서 보기",
 	"Since ${date}": "${date}부터",
