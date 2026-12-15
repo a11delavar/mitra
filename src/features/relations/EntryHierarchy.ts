@@ -51,6 +51,14 @@ export class EntryHierarchy {
 		return this.graph.getBlockers(this.entry.uid)
 	}
 
+	/**
+	 * What must be given a date before it can be: its predecessors that are open one-off tasks without a start. Placing
+	 * needs only where they end, so a planned one, done or not, holds nothing back, nor does an event or a repeating task.
+	 */
+	get unplannedPredecessors() {
+		return this.predecessors.filter(entry => entry.type.isTask && entry.open && !entry.occurrences.recurring && !entry.start)
+	}
+
 	/** The ancestors that completing this one completes, deepest first. */
 	get completedAncestors() {
 		return this.graph.getAncestorsCompletedBy(this.entry.uid)

@@ -27,7 +27,7 @@ The title, the description, the date, reminders and the status sync both ways:
 | Subtask | A [subtask](../subtasks.md) |
 | Won't Do | **Cancelled** |
 
-A task without a date waits in the **Unscheduled** list of the [Planning tab](../planning.md#the-planning-tab). Tasks you completed in the last twelve weeks come along when you connect, and every completion after that.
+A task without a date waits in the [Planning tab](../planning.md#the-planning-tab). Tasks you completed in the last twelve weeks come along when you connect, and every completion after that.
 
 A TickTick task has one date, so it's a moment in Mitra, or a single day: it has no end, [estimate](../planning.md#set-an-estimate) or [due date](../planning.md#set-a-due-date). A time either stays the [same time everywhere](../time-zones.md#same-time-everywhere), if it's floating in TickTick, or keeps its time zone.
 

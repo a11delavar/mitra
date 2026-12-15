@@ -34,20 +34,23 @@ Przykład: prezentację trzeba oddać, zanim w środę o 14:00 zacznie się spot
 
 Na karcie **Planowanie** w panelu bocznym planujesz: niezaplanowane zadania czekają tam, aż wyznaczysz im czas. Otwórz panel boczny i przejdź na kartę **Planowanie**. Możesz też przejść tu z karty **Kalendarze**, przesuwając w bok dwoma palcami po touchpadzie albo jednym palcem po ekranie dotykowym.
 
-Karta zawiera dwie listy:
+Karta zawiera trzy listy:
 
-- **Niezaplanowane** obejmuje wszystkie niezaplanowane zadania. Dopóki nie [ułożysz ich we własnej kolejności](#put-tasks-in-order), najpierw są zadania z terminem, od najbliższego. Pozostałe idą za nimi alfabetycznie, a gotowe zadania przesuwają się na dół.
 - **Zaległe** obejmuje zadania, z którymi masz zaległości. Zobacz [zaległe zadania](#overdue-tasks).
+- **Do zaplanowania** obejmuje niezaplanowane zadania, które możesz zaplanować teraz: każde zadanie, na które czekają, ma już datę. Dopóki nie [ułożysz ich we własnej kolejności](#put-tasks-in-order), najpierw są zadania z terminem, od najbliższego. Pozostałe idą za nimi alfabetycznie.
+- **Oczekujące** obejmuje niezaplanowane zadania, które następują po zadaniu bez daty (zobacz [zależności](dependencies.md)). Gdy nadasz temu zadaniu datę, przechodzą do listy **Do zaplanowania**, więc możesz zaplanować cały łańcuch za jednym razem.
 
-Liczba na karcie obejmuje obie listy, więc także na karcie **Kalendarze** widzisz, ile na ciebie czeka. Kliknij zadanie, aby je otworzyć, tak samo jak w widokach.
+Gotowe zadania nie wymagają planowania, więc znikają z karty.
+
+Liczba na karcie obejmuje wszystkie trzy listy, więc także na karcie **Kalendarze** widzisz, ile na ciebie czeka. Kliknij zadanie, aby je otworzyć, tak samo jak w widokach.
 
 Aby zanotować zadanie na później, naciśnij **Dodaj zadanie** na dole karty. Wystarczy podać tytuł. Zadanie trafia do twojego [domyślnego kalendarza](calendars.md#where-new-entries-land), a jeśli ten nie obsługuje zadań, do pierwszego kalendarza, który je obsługuje.
 
 ## Ułóż zadania w kolejności
 
-Przeciągnij zadanie w górę lub w dół listy **Niezaplanowane**, aby zmienić jego miejsce. Kolejność zostaje zapisana, a zadanie zachowuje swoje miejsce także po przeniesieniu do innego kalendarza.
+Przeciągnij zadanie w górę lub w dół listy **Do zaplanowania** lub **Oczekujące**, aby zmienić jego miejsce. Kolejność zostaje zapisana, a zadanie zachowuje swoje miejsce także po przeniesieniu do innego kalendarza.
 
-Twoja kolejność ma pierwszeństwo przed terminami. Nowe zadania pojawiają się pod zadaniami, które masz już ułożone, a gotowe zadania zostają na dole.
+Twoja kolejność ma pierwszeństwo przed terminami. Nowe zadania pojawiają się pod zadaniami, które masz już ułożone.
 
 Kolejność przechowuje sama aplikacja Mitra, więc inne aplikacje jej nie widzą.
 
@@ -91,7 +94,7 @@ Widok przechodzi do tego dnia, a zadanie zostaje otwarte, więc od razu możesz 
 
 Cofnięcie zaplanowania usuwa zaplanowany czas zadania i odsyła je z powrotem na kartę Planowanie. Można to zrobić na dwa sposoby:
 
-- **Przeciągnij** zadanie z widoku i upuść je na liście **Niezaplanowane**.
+- **Przeciągnij** zadanie z widoku i upuść je na liście **Do zaplanowania** lub **Oczekujące**. Trafi na tę, która pasuje.
 - **Otwórz zadanie i naciśnij ✕** obok daty rozpoczęcia. Otworzy się karta Planowanie, a zadanie pozostanie otwarte.
 
 Zadanie zachowuje termin, a długość zaplanowanego czasu staje się jego szacowanym czasem. Przypomnienia zostają, jeśli zadanie ma termin, do którego mogą odliczać. W przeciwnym razie zostają usunięte.
@@ -113,7 +116,7 @@ Zadanie znika z listy, gdy oznaczysz je jako gotowe. Możesz też przesunąć je
 
 Niektóre zadania mają termin, który wciąż wraca, na przykład zapłata czynszu do 1. dnia każdego miesiąca. Nadaj takiemu zadaniu termin i ustaw powtarzanie.
 
-Lista **Niezaplanowane** pokazuje tylko najbliższe wystąpienie, więc nie zapełnia się wszystkimi miesiącami naraz. Gdy je zaplanujesz, zaplanowane zostaje tylko zadanie z tego miesiąca, a na jego miejsce na liście wchodzi zadanie z następnego.
+Karta Planowanie pokazuje tylko najbliższe wystąpienie, więc nie zapełnia się wszystkimi miesiącami naraz. Gdy je zaplanujesz, zaplanowane zostaje tylko zadanie z tego miesiąca, a na jego miejsce na liście wchodzi zadanie z następnego.
 
 Zadania cykliczne nigdy nie są zaległe.
 

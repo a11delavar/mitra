@@ -34,20 +34,23 @@ Par exemple, une présentation est due au début de la réunion de planification
 
 L'onglet **Planification** de la barre latérale est l'endroit où vous planifiez : vos tâches non planifiées y attendent que vous les planifiiez. Ouvrez la barre latérale et passez à **Planification**. Vous pouvez aussi balayer latéralement depuis **Agendas**, avec deux doigts sur un pavé tactile ou un doigt sur un écran tactile.
 
-L'onglet a deux listes :
+L'onglet a trois listes :
 
-- **Non planifié** contient chaque tâche non planifiée. Tant que vous ne les [mettez pas en ordre](#put-tasks-in-order), les tâches avec une échéance viennent en premier, la plus proche en haut. Les autres suivent par ordre alphabétique, et les tâches terminées passent en bas.
 - **En retard** contient les tâches sur lesquelles vous avez pris du retard. Voir [tâches en retard](#overdue-tasks).
+- **Prêtes** contient les tâches non planifiées que vous pouvez planifier maintenant : chaque tâche qu'elles attendent a déjà une date. Tant que vous ne les [mettez pas en ordre](#put-tasks-in-order), les tâches avec une échéance viennent en premier, la plus proche en haut. Les autres suivent par ordre alphabétique.
+- **En attente** contient les tâches non planifiées qui viennent après une tâche sans date, voir [dépendances](dependencies.md). Donnez une date à cette tâche, et elles passent dans **Prêtes** : vous pouvez ainsi planifier toute une chaîne d'un coup.
 
-Le nombre sur l'onglet compte les deux listes, donc vous voyez aussi combien de tâches attendent depuis l'onglet **Agendas**. Cliquez sur une tâche pour l'ouvrir, comme dans les vues.
+Les tâches terminées n'ont plus besoin d'être planifiées, donc elles quittent l'onglet.
+
+Le nombre sur l'onglet compte les trois listes, donc vous voyez aussi combien de tâches attendent depuis l'onglet **Agendas**. Cliquez sur une tâche pour l'ouvrir, comme dans les vues.
 
 Pour noter une tâche pour plus tard, appuyez sur **Ajouter une tâche** en bas de l'onglet. Elle ne demande qu'un titre. La tâche va dans votre [agenda par défaut](calendars.md#where-new-entries-land), ou dans le premier agenda qui peut contenir des tâches si votre agenda par défaut ne le peut pas.
 
 ## Mettre les tâches en ordre
 
-Faites glisser une tâche vers le haut ou le bas de la liste **Non planifié** pour la réorganiser. L'ordre est enregistré, et une tâche garde sa place quand elle passe dans un autre agenda.
+Faites glisser une tâche vers le haut ou le bas de la liste **Prêtes** ou **En attente** pour la réorganiser. L'ordre est enregistré, et une tâche garde sa place quand elle passe dans un autre agenda.
 
-Votre ordre prime sur les échéances. Les nouvelles tâches apparaissent sous celles que vous avez placées, et les tâches terminées restent en bas.
+Votre ordre prime sur les échéances. Les nouvelles tâches apparaissent sous celles que vous avez placées.
 
 Mitra conserve l'ordre lui-même, donc les autres applications ne le voient pas.
 
@@ -91,7 +94,7 @@ La vue se déplace vers ce jour, et la tâche reste ouverte, donc vous pouvez aj
 
 Déplanifier retire la planification d'une tâche et la renvoie dans l'onglet Planification. Il y a deux façons de le faire :
 
-- **Faites glisser** la tâche hors de la vue et déposez-la sur la liste **Non planifié**.
+- **Faites glisser** la tâche hors de la vue et déposez-la sur la liste **Prêtes** ou **En attente**. Elle arrive dans celle qui lui correspond.
 - **Ouvrez la tâche et appuyez sur le ✕** à côté de sa date de début. L'onglet Planification s'ouvre, avec la tâche toujours ouverte.
 
 La tâche conserve son échéance, et la durée de sa planification devient son estimation. Ses rappels restent si elle a une échéance à laquelle ils peuvent se rapporter, et sont supprimés sinon.
@@ -113,7 +116,7 @@ Une tâche quitte la liste quand vous la marquez comme terminée. Vous pouvez au
 
 Certaines tâches sont dues encore et encore, comme payer le loyer avant le 1er de chaque mois. Donnez une échéance à la tâche et faites-la répéter.
 
-La liste **Non planifié** n'affiche que la prochaine, pour ne pas se remplir de tous les mois à la fois. Quand vous la planifiez, seule la tâche de ce mois est planifiée, et celle du mois prochain prend sa place dans la liste.
+L'onglet Planification n'affiche que la prochaine, pour ne pas se remplir de tous les mois à la fois. Quand vous la planifiez, seule la tâche de ce mois est planifiée, et celle du mois prochain prend sa place dans la liste.
 
 Les tâches récurrentes ne sont jamais en retard.
 

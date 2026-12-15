@@ -34,20 +34,23 @@ Por exemplo, uma apresentação vence quando começa a reunião de planejamento 
 
 A aba **Planeamento** da barra lateral é onde você planeia: as suas tarefas sem agendamento esperam ali até você agendá-las. Abra a barra lateral e mude para **Planeamento**. Você também pode deslizar para o lado a partir de **Calendários**, com dois dedos em um trackpad ou um dedo em uma tela sensível ao toque.
 
-A aba tem duas listas:
+A aba tem três listas:
 
-- **Sem agendamento** contém todas as tarefas sem agendamento. Até você [colocá-las em ordem](#put-tasks-in-order), as tarefas com data de vencimento vêm primeiro, a mais próxima no topo. As restantes vêm em ordem alfabética, e as tarefas concluídas vão para o fim.
 - **Em atraso** contém as tarefas em que você ficou para trás. Veja as [tarefas em atraso](#overdue-tasks).
+- **Prontas** contém as tarefas sem agendamento que você pode agendar agora: toda tarefa pela qual elas esperam já tem uma data. Até você [colocá-las em ordem](#put-tasks-in-order), as tarefas com data de vencimento vêm primeiro, a mais próxima no topo. As restantes vêm em ordem alfabética.
+- **Em espera** contém as tarefas sem agendamento que vêm depois de uma tarefa sem data, veja [dependências](dependencies.md). Dê uma data a essa tarefa e elas passam para **Prontas**, assim você planeja uma cadeia inteira de uma só vez.
 
-O número na aba conta as duas listas, de modo que você vê quanto está esperando também a partir da aba **Calendários**. Clique em uma tarefa para abri-la, como faria nas vistas.
+As tarefas concluídas não precisam mais ser agendadas, por isso saem da aba.
+
+O número na aba conta as três listas, de modo que você vê quanto está esperando também a partir da aba **Calendários**. Clique em uma tarefa para abri-la, como faria nas vistas.
 
 Para anotar uma tarefa para mais tarde, pressione **Adicionar tarefa** na parte inferior da aba. Ela só pede um título. A tarefa vai para o seu [calendário padrão](calendars.md#where-new-entries-land), ou para o primeiro calendário que pode guardar tarefas se o seu padrão não puder.
 
 ## Colocar as tarefas em ordem
 
-Arraste uma tarefa para cima ou para baixo na lista **Sem agendamento** para reordená-la. A ordem é salva, e uma tarefa mantém o seu lugar quando passa para outro calendário.
+Arraste uma tarefa para cima ou para baixo na lista **Prontas** ou **Em espera** para reordená-la. A ordem é salva, e uma tarefa mantém o seu lugar quando passa para outro calendário.
 
-A sua ordem vem antes das datas de vencimento. As novas tarefas aparecem abaixo das que você colocou, e as tarefas concluídas ficam no fim.
+A sua ordem vem antes das datas de vencimento. As novas tarefas aparecem abaixo das que você colocou.
 
 O Mitra guarda a ordem por conta própria, por isso os outros aplicativos não a veem.
 
@@ -91,7 +94,7 @@ A vista vai para esse dia, e a tarefa continua aberta, de modo que você pode aj
 
 Desagendar remove o agendamento de uma tarefa e a devolve à aba Planeamento. Há duas formas de fazê-lo:
 
-- **Arraste** a tarefa para fora da vista e solte-a na lista **Sem agendamento**.
+- **Arraste** a tarefa para fora da vista e solte-a na lista **Prontas** ou **Em espera**. Ela vai para a que lhe cabe.
 - **Abra a tarefa e pressione o ✕** ao lado da sua data de início. A aba Planeamento se abre, com a tarefa ainda aberta.
 
 A tarefa mantém a sua data de vencimento, e a duração do seu agendamento se torna a sua estimativa. Os seus lembretes permanecem se ela tiver uma data de vencimento para a qual contar, e são removidos caso contrário.
@@ -113,7 +116,7 @@ Uma tarefa sai da lista quando você a marca como concluída. Você também pode
 
 Algumas tarefas vencem uma e outra vez, como pagar o aluguel até o dia 1 de cada mês. Dê à tarefa uma data de vencimento e configure-a para se repetir.
 
-A lista **Sem agendamento** mostra apenas a próxima, para não se encher com todos os meses de uma vez. Quando você a agenda, apenas a tarefa desse mês é agendada, e a do mês seguinte ocupa o seu lugar na lista.
+A aba Planeamento mostra apenas a próxima, para não se encher com todos os meses de uma vez. Quando você a agenda, apenas a tarefa desse mês é agendada, e a do mês seguinte ocupa o seu lugar na lista.
 
 As tarefas recorrentes nunca estão em atraso.
 

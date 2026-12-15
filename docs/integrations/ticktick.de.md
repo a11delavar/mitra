@@ -27,7 +27,7 @@ Titel, Beschreibung, Datum, Erinnerungen und Status werden in beide Richtungen s
 | Unteraufgabe | Eine [Teilaufgabe](../subtasks.md) |
 | Wird nicht erledigt | **Abgebrochen** |
 
-Eine Aufgabe ohne Datum wartet in der Liste **Ohne Termin** im [Tab Planung](../planning.md#the-planning-tab). Aufgaben, die du in den letzten zwölf Wochen erledigt hast, kommen beim Verbinden mit, und danach jede Erledigung.
+Eine Aufgabe ohne Datum wartet im [Tab Planung](../planning.md#the-planning-tab). Aufgaben, die du in den letzten zwölf Wochen erledigt hast, kommen beim Verbinden mit, und danach jede Erledigung.
 
 Eine TickTick-Aufgabe hat ein Datum, deshalb ist sie in Mitra ein Zeitpunkt oder ein einzelner Tag: Sie hat kein Ende, keine [Schätzung](../planning.md#set-an-estimate) und kein [Fälligkeitsdatum](../planning.md#set-a-due-date). Eine Uhrzeit bleibt entweder [überall dieselbe](../time-zones.md#same-time-everywhere), wenn sie in TickTick schwebend ist, oder behält ihre Zeitzone.
 

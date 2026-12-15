@@ -27,7 +27,7 @@ Le titre, la description, la date, les rappels et le statut sont synchronisés d
 | Sous-tâche | Une [sous-tâche](../subtasks.md) |
 | Ne sera pas fait | **Annulé** |
 
-Une tâche sans date attend dans la liste **Non planifié** de l'[onglet Planification](../planning.md#the-planning-tab). Les tâches que vous avez terminées ces douze dernières semaines arrivent à la connexion, puis chaque achèvement par la suite.
+Une tâche sans date attend dans l'[onglet Planification](../planning.md#the-planning-tab). Les tâches que vous avez terminées ces douze dernières semaines arrivent à la connexion, puis chaque achèvement par la suite.
 
 Une tâche TickTick a une seule date : dans Mitra, c'est donc un instant ou un seul jour, sans fin, ni [estimation](../planning.md#set-an-estimate), ni [date d'échéance](../planning.md#set-a-due-date). Une heure reste soit [la même partout](../time-zones.md#same-time-everywhere), si elle est flottante dans TickTick, soit garde son fuseau horaire.
 

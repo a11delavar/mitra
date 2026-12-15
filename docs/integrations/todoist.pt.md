@@ -27,7 +27,7 @@ O título, a descrição e a conclusão são sincronizados nos dois sentidos, as
 | Prazo | A sua [data de vencimento](../planning.md#set-a-due-date) |
 | Subtarefa | Uma [subtarefa](../subtasks.md) |
 
-Uma tarefa sem data espera na lista **Sem agendamento** da [aba Planeamento](../planning.md#the-planning-tab). As tarefas que você concluiu nas últimas doze semanas chegam quando você conecta, e depois cada conclusão.
+Uma tarefa sem data espera na [aba Planeamento](../planning.md#the-planning-tab). As tarefas que você concluiu nas últimas doze semanas chegam quando você conecta, e depois cada conclusão.
 
 O Todoist guarda um horário como flutuante, o mesmo em qualquer relógio onde você estiver, ou fixo em um fuso horário. O Mitra mantém os dois como são: um horário flutuante continua [o mesmo em todo lugar](../time-zones.md#same-time-everywhere), e um fixo mantém o seu fuso.
 

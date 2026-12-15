@@ -27,7 +27,7 @@ Titolo, descrizione, data, promemoria e stato si sincronizzano in entrambe le di
 | Sottoattività | Un'[attività secondaria](../subtasks.md) |
 | Non farò | **Annullato** |
 
-Un'attività senza data aspetta nell'elenco **Non pianificate** della [scheda Pianificazione](../planning.md#the-planning-tab). Le attività che hai completato nelle ultime dodici settimane arrivano quando ti colleghi, e dopo ogni completamento.
+Un'attività senza data aspetta nella [scheda Pianificazione](../planning.md#the-planning-tab). Le attività che hai completato nelle ultime dodici settimane arrivano quando ti colleghi, e dopo ogni completamento.
 
 Un'attività TickTick ha una sola data, quindi in Mitra è un momento, o un singolo giorno: non ha fine, [stima](../planning.md#set-an-estimate) né [data di scadenza](../planning.md#set-a-due-date). Un orario resta [lo stesso ovunque](../time-zones.md#same-time-everywhere), se in TickTick è fluttuante, oppure mantiene il suo fuso orario.
 

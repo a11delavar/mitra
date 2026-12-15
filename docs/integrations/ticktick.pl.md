@@ -27,7 +27,7 @@ Tytuł, opis, data, przypomnienia i status synchronizują się w obie strony:
 | Podzadanie | [Podzadanie](../subtasks.md) |
 | Nie zrobię | **Anulowane** |
 
-Zadanie bez daty czeka na liście **Niezaplanowane** na [karcie Planowanie](../planning.md#the-planning-tab). Zadania ukończone w ciągu ostatnich dwunastu tygodni trafiają do aplikacji Mitra przy łączeniu, a potem każde kolejne ukończenie.
+Zadanie bez daty czeka na [karcie Planowanie](../planning.md#the-planning-tab). Zadania ukończone w ciągu ostatnich dwunastu tygodni trafiają do aplikacji Mitra przy łączeniu, a potem każde kolejne ukończenie.
 
 Zadanie w TickTick ma jedną datę, więc w aplikacji Mitra jest momentem albo pojedynczym dniem: nie ma końca, [szacowanego czasu](../planning.md#set-an-estimate) ani [terminu](../planning.md#set-a-due-date). Godzina pozostaje [wszędzie taka sama](../time-zones.md#same-time-everywhere), jeśli w TickTick jest pływająca, albo zachowuje swoją strefę czasową.
 

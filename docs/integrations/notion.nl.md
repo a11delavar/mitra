@@ -37,7 +37,7 @@ De eigenschap Date bepaalt waar Mitra de taak plaatst: die datum is dus het tijd
 
 ## Wat er synchroniseert
 
-De titel, de status en de datum synchroniseren in beide richtingen, als datums voor de hele dag of met tijden. Tijden zie je in je eigen tijdzone. Een taak zonder datum wacht in de lijst **Niet ingepland** op het [tabblad Planning](../planning.md#the-planning-tab).
+De titel, de status en de datum synchroniseren in beide richtingen, als datums voor de hele dag of met tijden. Tijden zie je in je eigen tijdzone. Een taak zonder datum wacht op het [tabblad Planning](../planning.md#the-planning-tab).
 
 De beschrijving van een taak is de inhoud van zijn Notion-pagina, geschreven in Markdown, met takenlijstjes, callouts en afbeeldingen. Bewerk je de beschrijving in Mitra, dan vervangt Mitra alleen wat de beschrijving toont. Embeds, subpagina's en gesynchroniseerde blokken blijven ongewijzigd in Notion staan, en Mitra toont ze niet. Een afbeelding die je in Notion hebt toegevoegd, toont Mitra wel, en ze blijft ongewijzigd in Notion staan. Na een bewerking vanuit Mitra komt ze wel boven de tekst te staan, omdat andere apps in Notion alleen tekst mogen toevoegen na wat Notion bewaart.
 

@@ -27,7 +27,7 @@ Titolo, descrizione e completamento si sincronizzano in entrambe le direzioni, e
 | Scadenza | La sua [data di scadenza](../planning.md#set-a-due-date) |
 | Sotto-attività | Un'[attività secondaria](../subtasks.md) |
 
-Un'attività senza data aspetta nell'elenco **Non pianificate** della [scheda Pianificazione](../planning.md#the-planning-tab). Le attività che hai completato nelle ultime dodici settimane arrivano quando ti colleghi, e dopo ogni completamento.
+Un'attività senza data aspetta nella [scheda Pianificazione](../planning.md#the-planning-tab). Le attività che hai completato nelle ultime dodici settimane arrivano quando ti colleghi, e dopo ogni completamento.
 
 Todoist tiene un orario o fluttuante, lo stesso su ogni orologio ovunque tu sia, o fisso in un fuso orario. Mitra li tiene entrambi come sono: un orario fluttuante resta [lo stesso ovunque](../time-zones.md#same-time-everywhere), e uno fisso mantiene il suo fuso.
 

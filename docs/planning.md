@@ -34,20 +34,23 @@ For example, a presentation is due when Wednesday's planning meeting starts at 1
 
 The sidebar's **Planning** tab is where you plan: your unscheduled tasks wait there until you schedule them. Open the sidebar and switch to **Planning**. You can also swipe sideways from **Calendars**, with two fingers on a trackpad or one finger on a touch screen.
 
-The tab has two lists:
+The tab has three lists:
 
-- **Unscheduled** holds every unscheduled task. Until you [put them in order](#put-tasks-in-order), tasks with a due date come first, the soonest at the top. The rest follow in alphabetical order, and finished tasks move to the bottom.
 - **Overdue** holds the tasks you've fallen behind on. See [overdue tasks](#overdue-tasks).
+- **Ready** holds the unscheduled tasks you can plan now: every task they wait for already has a date. Until you [put them in order](#put-tasks-in-order), tasks with a due date come first, the soonest at the top. The rest follow in alphabetical order.
+- **Waiting** holds the unscheduled tasks that come after a task without a date, see [dependencies](dependencies.md). Give that task a date, and they move to **Ready**, so you can plan a whole chain in one go.
 
-The number on the tab counts both lists, so you can see how much is waiting from the **Calendars** tab too. Click a task to open it, as you would in the views.
+Finished tasks need no planning, so they leave the tab.
+
+The number on the tab counts all three lists, so you can see how much is waiting from the **Calendars** tab too. Click a task to open it, as you would in the views.
 
 To note down a task for later, press **Add Task** at the bottom of the tab. It only asks for a title. The task goes to your [default calendar](calendars.md#where-new-entries-land), or to the first calendar that can hold tasks if your default can't.
 
 ## Put tasks in order
 
-Drag a task up or down the **Unscheduled** list to reorder it. The order is saved, and a task keeps its place when it moves to another calendar.
+Drag a task up or down the **Ready** or **Waiting** list to reorder it. The order is saved, and a task keeps its place when it moves to another calendar.
 
-Your order comes before due dates. New tasks appear below the ones you've placed, and finished tasks stay at the bottom.
+Your order comes before due dates. New tasks appear below the ones you've placed.
 
 Mitra keeps the order itself, so other apps don't see it.
 
@@ -91,7 +94,7 @@ The view moves to that day, and the task stays open, so you can adjust its times
 
 Unscheduling removes a task's schedule and returns it to the Planning tab. There are two ways to do it:
 
-- **Drag** the task out of the view and drop it on the **Unscheduled** list.
+- **Drag** the task out of the view and drop it on the **Ready** or **Waiting** list. It lands in the one that fits.
 - **Open the task and press the ✕** beside its start date. The Planning tab opens, with the task still open.
 
 The task keeps its due date, and the length of its schedule becomes its estimate. Its reminders stay if it has a due date for them to count down to, and are removed otherwise.
@@ -113,7 +116,7 @@ A task leaves the list when you mark it done. You can also give it a later due d
 
 Some tasks are due again and again, such as paying the rent by the 1st of every month. Give the task a due date and set it to repeat.
 
-The **Unscheduled** list shows only the next one, so it doesn't fill up with every month at once. When you schedule it, only that month's task is scheduled, and next month's takes its place in the list.
+The Planning tab shows only the next one, so it doesn't fill up with every month at once. When you schedule it, only that month's task is scheduled, and next month's takes its place in the list.
 
 Repeating tasks are never overdue.
 

@@ -27,7 +27,7 @@ The title, the description and completion sync both ways, and so do the dates:
 | Deadline | Its [due date](../planning.md#set-a-due-date) |
 | Sub-task | A [subtask](../subtasks.md) |
 
-A task without a date waits in the **Unscheduled** list of the [Planning tab](../planning.md#the-planning-tab). Tasks you completed in the last twelve weeks come along when you connect, and every completion after that.
+A task without a date waits in the [Planning tab](../planning.md#the-planning-tab). Tasks you completed in the last twelve weeks come along when you connect, and every completion after that.
 
 Todoist keeps a time either floating, the same on every clock wherever you are, or fixed in a time zone. Mitra keeps both as they are: a floating time stays the [same time everywhere](../time-zones.md#same-time-everywhere), and a fixed one keeps its zone.
 

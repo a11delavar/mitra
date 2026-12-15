@@ -27,7 +27,7 @@ El título, la descripción y la finalización se sincronizan en ambas direccion
 | Fecha límite | Su [fecha de vencimiento](../planning.md#set-a-due-date) |
 | Subtarea | Una [subtarea](../subtasks.md) |
 
-Una tarea sin fecha espera en la lista **Sin programar** de la [pestaña Planificación](../planning.md#the-planning-tab). Las tareas que completaste en las últimas doce semanas llegan al conectar, y después cada finalización.
+Una tarea sin fecha espera en la [pestaña Planificación](../planning.md#the-planning-tab). Las tareas que completaste en las últimas doce semanas llegan al conectar, y después cada finalización.
 
 Todoist guarda una hora como flotante, la misma en cualquier reloj estés donde estés, o fija en una zona horaria. Mitra conserva ambas tal como son: una hora flotante sigue siendo [la misma en todas partes](../time-zones.md#same-time-everywhere), y una fija conserva su zona.
 

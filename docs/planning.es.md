@@ -34,20 +34,23 @@ Por ejemplo, una presentación vence cuando empieza la reunión de planificació
 
 La pestaña **Planificación** de la barra lateral es donde planificas: tus tareas sin programar esperan allí hasta que las programas. Abre la barra lateral y cambia a **Planificación**. También puedes deslizar hacia un lado desde **Calendarios**, con dos dedos en un trackpad o con un dedo en una pantalla táctil.
 
-La pestaña tiene dos listas:
+La pestaña tiene tres listas:
 
-- **Sin programar** contiene todas las tareas sin programar. Hasta que las [pongas en orden](#put-tasks-in-order), las tareas con fecha de vencimiento van primero, la más próxima arriba. El resto siguen en orden alfabético, y las tareas terminadas pasan al final.
 - **Vencidas** contiene las tareas en las que vas con retraso. Consulta [tareas vencidas](#overdue-tasks).
+- **Listas** contiene las tareas sin programar que puedes planificar ahora: cada tarea a la que esperan ya tiene fecha. Hasta que las [pongas en orden](#put-tasks-in-order), las tareas con fecha de vencimiento van primero, la más próxima arriba. El resto siguen en orden alfabético.
+- **En espera** contiene las tareas sin programar que van después de una tarea sin fecha, consulta [dependencias](dependencies.md). Dale una fecha a esa tarea y pasan a **Listas**, así puedes planificar toda una cadena de una vez.
 
-El número de la pestaña cuenta ambas listas, así que también puedes ver cuánto está esperando desde la pestaña **Calendarios**. Haz clic en una tarea para abrirla, como harías en las vistas.
+Las tareas terminadas no necesitan planificación, así que salen de la pestaña.
+
+El número de la pestaña cuenta las tres listas, así que también puedes ver cuánto está esperando desde la pestaña **Calendarios**. Haz clic en una tarea para abrirla, como harías en las vistas.
 
 Para anotar una tarea para más tarde, pulsa **Añadir tarea** en la parte inferior de la pestaña. Solo pide un título. La tarea va a tu [calendario predeterminado](calendars.md#where-new-entries-land), o al primer calendario que pueda contener tareas si el tuyo no puede.
 
 ## Poner las tareas en orden
 
-Arrastra una tarea hacia arriba o hacia abajo en la lista **Sin programar** para reordenarla. El orden se guarda, y una tarea conserva su lugar cuando pasa a otro calendario.
+Arrastra una tarea hacia arriba o hacia abajo en la lista **Listas** o **En espera** para reordenarla. El orden se guarda, y una tarea conserva su lugar cuando pasa a otro calendario.
 
-Tu orden va antes que las fechas de vencimiento. Las tareas nuevas aparecen debajo de las que has colocado, y las tareas terminadas se quedan al final.
+Tu orden va antes que las fechas de vencimiento. Las tareas nuevas aparecen debajo de las que has colocado.
 
 Mitra guarda el orden por sí mismo, así que otras aplicaciones no lo ven.
 
@@ -91,7 +94,7 @@ La vista se desplaza a ese día, y la tarea sigue abierta, así que puedes ajust
 
 Desprogramar quita la programación de una tarea y la devuelve a la pestaña Planificación. Hay dos maneras de hacerlo:
 
-- **Arrastra** la tarea fuera de la vista y suéltala en la lista **Sin programar**.
+- **Arrastra** la tarea fuera de la vista y suéltala en la lista **Listas** o **En espera**. Cae en la que le corresponde.
 - **Abre la tarea y pulsa la ✕** junto a su fecha de inicio. Se abre la pestaña Planificación, con la tarea aún abierta.
 
 La tarea conserva su fecha de vencimiento, y la duración de su programación pasa a ser su estimación. Sus recordatorios se mantienen si tiene una fecha de vencimiento hacia la que contar, y se quitan en caso contrario.
@@ -113,7 +116,7 @@ Una tarea sale de la lista cuando la marcas como hecha. También puedes darle un
 
 Algunas tareas vencen una y otra vez, como pagar el alquiler antes del día 1 de cada mes. Da a la tarea una fecha de vencimiento y configúrala para que se repita.
 
-La lista **Sin programar** muestra solo la siguiente, para que no se llene con todos los meses a la vez. Cuando la programas, solo se programa la tarea de ese mes, y la del mes siguiente ocupa su lugar en la lista.
+La pestaña Planificación muestra solo la siguiente, para que no se llene con todos los meses a la vez. Cuando la programas, solo se programa la tarea de ese mes, y la del mes siguiente ocupa su lugar en la lista.
 
 Las tareas recurrentes nunca están vencidas.
 

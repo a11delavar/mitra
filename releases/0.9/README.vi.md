@@ -1,7 +1,7 @@
 ---
-title: Trình soạn thảo Markdown trực tiếp, công việc con tốt hơn, TickTick, dịch vụ thông báo và webhook
+title: Trình soạn thảo Markdown trực tiếp, dịch vụ thông báo và webhook, nhóm lịch và TickTick
 ---
-Mitra 0.9 vẫn đang được lên kế hoạch. Phiên bản này ghép những phần việc lớn hơn lại với nhau và cho thấy việc gì có thể làm tiếp theo, để thanh bên đi theo cách bạn suy nghĩ, và viết ngày tháng theo cách bạn đọc.
+Mitra 0.9 vẫn đang được lên kế hoạch. Phiên bản này mang đến trình soạn thảo Markdown trực tiếp, gửi lời nhắc của bạn đến bất cứ đâu bạn muốn, để thanh bên đi theo cách bạn suy nghĩ, và viết ngày tháng theo cách bạn đọc.
 
 ## Trình soạn thảo Markdown trực tiếp
 Mô tả của một mục giờ là một trình soạn thảo duy nhất: tiêu đề, danh sách, liên kết, hộp chú thích và bảng hiện ra đã định dạng ngay khi bạn viết, và chỉ dòng bạn đang ở mới hiện Markdown của nó. Đánh dấu một mục trong danh sách kiểm tra ngay tại chỗ, và in đậm hoặc in nghiêng chữ bằng Ctrl+B và Ctrl+I (⌘B và ⌘I trên Mac).
@@ -11,8 +11,15 @@ Mô tả của một mục giờ là một trình soạn thảo duy nhất: tiê
 	<img src="markdown-description-light.webp" alt="Mô tả của một công việc có tiêu đề, danh sách kiểm tra, hộp chú thích và bảng, một dòng đang hiện Markdown của nó">
 </picture>
 
-## Công việc con tốt hơn
-Các công việc con của một mục dùng chung một làn trong chế độ xem tháng và năm, nên một dự án hiện ra như một đường, với các công việc con ngắn được gộp vào. Bảng lồng các công việc con dưới công việc cha, và chế độ xem năm có thể ẩn chúng. Tiến độ của một công việc tính từng công việc con theo kích thước của nó, nên một việc dài có trọng số lớn hơn một việc nhanh, và một sự kiện cho thấy tiến độ của các công việc bên dưới nó. Một công việc con không có hạn riêng sẽ lấy hạn của công việc cha.
+## Dịch vụ thông báo và webhook
+Lời nhắc đến điện thoại của bạn qua ntfy, hoặc qua Telegram, Gotify, email và nhiều dịch vụ khác mà Apprise kết nối được, mà không cần cài Mitra trên đó. Webhook báo cho các tự động hóa của riêng bạn, như Home Assistant, khi một lời nhắc đến hạn và khi bạn tạo, thay đổi hoặc xóa một mục hay hoàn thành một công việc; mỗi yêu cầu đều có chữ ký để biết nó đến từ Mitra của bạn.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
+	<img src="notifications-light.webp" alt="Cài đặt mở ở Thông báo: các lời nhắc mặc định, rồi một chủ đề ntfy và một nhóm chat gia đình qua Apprise trong Thiết bị và dịch vụ, rồi hai webhook, một cho Home Assistant và một chỉ nhận các công việc đã xong">
+</picture>
+
+Tài liệu: [Dịch vụ thông báo](../../docs/notifications.md)
 
 ## Nhóm lịch tùy chỉnh
 Nhóm các lịch trên thanh bên theo cách của riêng bạn, bên cạnh cách nhóm theo tích hợp, và ẩn hoặc hiện cả một nhóm cùng lúc. Kéo lịch từ bất kỳ tích hợp nào vào một nhóm, và chúng giữ nguyên thứ tự dù bạn nhóm theo cách nào.
@@ -22,23 +29,20 @@ Nhóm các lịch trên thanh bên theo cách của riêng bạn, bên cạnh c�
 	<img src="calendar-groups-light.webp" alt="Thanh bên với Personal và Hobbies ở trên, rồi nhóm Career và nhóm Family gom Partner và School từ một tài khoản dùng chung cùng Upkeep, cuối danh sách là Nhóm mới và nút nhóm, menu của nút đang mở ở Tùy chỉnh">
 </picture>
 
-## Vùng nâng cao
-Mitra viết ngày tháng theo cách của ngôn ngữ và khu vực bạn dùng, và giờ đây bạn có thể đổi từng phần riêng. Mở **Nâng cao** bên dưới ngôn ngữ để chọn khu vực, loại lịch, đồng hồ 12 hay 24 giờ, ngày bắt đầu tuần và chữ số. Mỗi lựa chọn đều có ví dụ, nên bạn thấy kết quả trước khi chọn.
-
-<picture>
-	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
-	<img src="locale-builder-light.webp" alt="Phần Cài đặt mở ở trang Chung: chế độ nâng cao của ngôn ngữ với một hàng cho khu vực, lịch, đồng hồ, ngày đầu tuần và chữ số, và bên dưới nữa là ngày tháng, cuối tuần, con số và tên múi giờ mà chúng tạo ra">
-</picture>
-
-## Công việc có thể làm ngay
-Kế hoạch liệt kê trong một phần riêng các công việc còn mở mà không công việc mở nào khác chặn, để thấy rõ bạn có thể làm gì ngay bây giờ.
-
 ## Cảnh báo với công việc bị chặn
 Đánh dấu một công việc vẫn còn chờ việc khác, Mitra sẽ hỏi bạn trước. Việc kia cũng đã xong và bạn chỉ quên đánh dấu? **Đánh dấu tất cả là đã xong** đóng cả hai cùng lúc. Cố ý làm không theo thứ tự? **Chỉ việc này** chỉ hoàn thành công việc này. Mitra không bao giờ cản bạn, chỉ đảm bảo đó không phải là sơ suất.
 
 <picture>
 	<source media="(prefers-color-scheme: dark)" srcset="blocked-warning-dark.webp">
 	<img src="blocked-warning-light.webp" alt="Câu hỏi Vẫn bị chặn phía trên một công việc đang chờ việc khác, với Đánh dấu tất cả là đã xong và Chỉ việc này">
+</picture>
+
+## Vùng nâng cao
+Mitra viết ngày tháng theo cách của ngôn ngữ và khu vực bạn dùng, và giờ đây bạn có thể đổi từng phần riêng. Mở **Nâng cao** bên dưới ngôn ngữ để chọn khu vực, loại lịch, đồng hồ 12 hay 24 giờ, ngày bắt đầu tuần và chữ số. Mỗi lựa chọn đều có ví dụ, nên bạn thấy kết quả trước khi chọn.
+
+<picture>
+	<source media="(prefers-color-scheme: dark)" srcset="locale-builder-dark.webp">
+	<img src="locale-builder-light.webp" alt="Phần Cài đặt mở ở trang Chung: chế độ nâng cao của ngôn ngữ với một hàng cho khu vực, lịch, đồng hồ, ngày đầu tuần và chữ số, và bên dưới nữa là ngày tháng, cuối tuần, con số và tên múi giờ mà chúng tạo ra">
 </picture>
 
 ## TickTick
@@ -50,16 +54,6 @@ Kết nối tài khoản TickTick của bạn, và Hộp thư đến cùng các 
 </picture>
 
 Tài liệu: [TickTick](../../docs/integrations/ticktick.md)
-
-## Dịch vụ thông báo và webhook
-Lời nhắc đến điện thoại của bạn qua ntfy, hoặc qua Telegram, Gotify, email và nhiều dịch vụ khác mà Apprise kết nối được, mà không cần cài Mitra trên đó. Webhook báo cho các tự động hóa của riêng bạn, như Home Assistant, khi một lời nhắc đến hạn và khi bạn tạo, thay đổi hoặc xóa một mục hay hoàn thành một công việc; mỗi yêu cầu đều có chữ ký để biết nó đến từ Mitra của bạn.
-
-<picture>
-	<source media="(prefers-color-scheme: dark)" srcset="notifications-dark.webp">
-	<img src="notifications-light.webp" alt="Cài đặt mở ở Thông báo: các lời nhắc mặc định, rồi một chủ đề ntfy và một nhóm chat gia đình qua Apprise trong Thiết bị và dịch vụ, rồi hai webhook, một cho Home Assistant và một chỉ nhận các công việc đã xong">
-</picture>
-
-Tài liệu: [Dịch vụ thông báo](../../docs/notifications.md)
 
 ## Thêm ngôn ngữ
 Mitra giờ đã nói tiếng Nhật, tiếng Hàn và tiếng Việt, mỗi ngôn ngữ đều được dịch đầy đủ, kể cả tài liệu và trang web. Tiếng Nhật và tiếng Hàn được hiển thị bằng phông chữ dành riêng cho chúng.

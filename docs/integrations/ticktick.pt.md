@@ -27,7 +27,7 @@ O título, a descrição, a data, os lembretes e o estado são sincronizados nos
 | Subtarefa | Uma [subtarefa](../subtasks.md) |
 | Não farei | **Cancelado** |
 
-Uma tarefa sem data espera na lista **Sem agendamento** da [aba Planeamento](../planning.md#the-planning-tab). As tarefas que você concluiu nas últimas doze semanas chegam quando você conecta, e depois cada conclusão.
+Uma tarefa sem data espera na [aba Planeamento](../planning.md#the-planning-tab). As tarefas que você concluiu nas últimas doze semanas chegam quando você conecta, e depois cada conclusão.
 
 Uma tarefa do TickTick tem uma única data, então no Mitra ela é um momento, ou um único dia: não tem fim, [estimativa](../planning.md#set-an-estimate) nem [data de vencimento](../planning.md#set-a-due-date). Um horário continua [o mesmo em todo lugar](../time-zones.md#same-time-everywhere), se for flutuante no TickTick, ou mantém o seu fuso horário.
 

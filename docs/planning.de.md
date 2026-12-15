@@ -34,20 +34,23 @@ Ein Beispiel: Eine Präsentation ist fällig, wenn am Mittwoch um 14 Uhr die Pla
 
 Im Tab **Planung** der Seitenleiste planst du: Deine Aufgaben ohne Termin warten dort, bis du sie einplanst. Öffne die Seitenleiste und wechsle zu **Planung**. Du kannst auch von **Kalender** aus zur Seite wischen, mit zwei Fingern auf dem Trackpad oder einem Finger auf dem Touchscreen.
 
-Der Tab hat zwei Listen:
+Der Tab hat drei Listen:
 
-- **Ohne Termin** enthält jede Aufgabe ohne Termin. Solange du sie nicht [in eine Reihenfolge bringst](#put-tasks-in-order), stehen Aufgaben mit Fälligkeitsdatum zuerst, die früheste oben. Die übrigen folgen alphabetisch, und erledigte Aufgaben rutschen nach unten.
 - **Überfällig** enthält die Aufgaben, mit denen du im Rückstand bist. Siehe [überfällige Aufgaben](#overdue-tasks).
+- **Bereit** enthält die Aufgaben ohne Termin, die du jetzt einplanen kannst: Jede Aufgabe, auf die sie warten, hat schon ein Datum. Solange du sie nicht [in eine Reihenfolge bringst](#put-tasks-in-order), stehen Aufgaben mit Fälligkeitsdatum zuerst, die früheste oben. Die übrigen folgen alphabetisch.
+- **Wartend** enthält die Aufgaben ohne Termin, die nach einer Aufgabe ohne Datum kommen, siehe [Abhängigkeiten](dependencies.md). Gib dieser Aufgabe ein Datum, und sie wechseln zu **Bereit**, so planst du eine ganze Kette in einem Zug.
 
-Die Zahl am Tab zählt beide Listen, sodass du auch im Tab **Kalender** siehst, wie viel wartet. Klick eine Aufgabe an, um sie zu öffnen, wie in den Ansichten.
+Erledigte Aufgaben brauchen keine Planung, darum verlassen sie den Tab.
+
+Die Zahl am Tab zählt alle drei Listen, sodass du auch im Tab **Kalender** siehst, wie viel wartet. Klick eine Aufgabe an, um sie zu öffnen, wie in den Ansichten.
 
 Um dir eine Aufgabe für später zu notieren, drück unten im Tab auf **Aufgabe hinzufügen**. Gefragt wird nur nach einem Titel. Die Aufgabe landet in deinem [Standardkalender](calendars.md#where-new-entries-land) oder im ersten Kalender, der Aufgaben aufnehmen kann, falls dein Standardkalender das nicht kann.
 
 ## Aufgaben in eine Reihenfolge bringen
 
-Zieh eine Aufgabe in der Liste **Ohne Termin** nach oben oder unten, um sie zu verschieben. Die Reihenfolge wird gespeichert, und eine Aufgabe behält ihren Platz, wenn sie in einen anderen Kalender wechselt.
+Zieh eine Aufgabe in der Liste **Bereit** oder **Wartend** nach oben oder unten, um sie zu verschieben. Die Reihenfolge wird gespeichert, und eine Aufgabe behält ihren Platz, wenn sie in einen anderen Kalender wechselt.
 
-Deine Reihenfolge geht den Fälligkeitsdaten vor. Neue Aufgaben erscheinen unter denen, die du schon platziert hast, und erledigte Aufgaben bleiben unten.
+Deine Reihenfolge geht den Fälligkeitsdaten vor. Neue Aufgaben erscheinen unter denen, die du schon platziert hast.
 
 Die Reihenfolge verwaltet Mitra selbst, andere Apps sehen sie nicht.
 
@@ -91,7 +94,7 @@ Die Ansicht springt zu diesem Tag, und die Aufgabe bleibt geöffnet, sodass du i
 
 Beim Ausplanen verliert eine Aufgabe ihren Termin und kehrt in den Tab Planung zurück. Dafür gibt es zwei Wege:
 
-- **Zieh** die Aufgabe aus der Ansicht und lass sie auf der Liste **Ohne Termin** fallen.
+- **Zieh** die Aufgabe aus der Ansicht und lass sie auf der Liste **Bereit** oder **Wartend** fallen. Sie landet in der passenden.
 - **Öffne die Aufgabe und drück auf das ✕** neben ihrem Startdatum. Der Tab Planung öffnet sich, die Aufgabe bleibt geöffnet.
 
 Die Aufgabe behält ihr Fälligkeitsdatum, und die Länge ihres Termins wird zu ihrer Schätzung. Ihre Erinnerungen bleiben, wenn es ein Fälligkeitsdatum gibt, auf das sie herunterzählen können, andernfalls werden sie entfernt.
@@ -113,7 +116,7 @@ Eine Aufgabe verlässt die Liste, wenn du sie als erledigt markierst. Du kannst 
 
 Manche Aufgaben werden immer wieder fällig, etwa die Miete bis zum 1. jedes Monats. Gib der Aufgabe ein Fälligkeitsdatum und lass sie sich wiederholen.
 
-Die Liste **Ohne Termin** zeigt nur die nächste, damit sie nicht mit allen Monaten auf einmal vollläuft. Wenn du sie einplanst, wird nur die Aufgabe dieses Monats eingeplant, und die des nächsten Monats rückt in die Liste nach.
+Der Tab Planung zeigt nur die nächste, damit er nicht mit allen Monaten auf einmal vollläuft. Wenn du sie einplanst, wird nur die Aufgabe dieses Monats eingeplant, und die des nächsten Monats rückt in die Liste nach.
 
 Wiederkehrende Aufgaben sind nie überfällig.
 

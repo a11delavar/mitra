@@ -37,7 +37,7 @@ A propriedade Date é onde o Mitra coloca a tarefa, então ela é o agendamento 
 
 ## O que é sincronizado
 
-O título, o estado e a data são sincronizados nos dois sentidos, como datas de dia todo ou com horário. Os horários aparecem no seu próprio fuso horário. Uma tarefa sem data espera na lista **Sem agendamento** da [aba Planeamento](../planning.md#the-planning-tab).
+O título, o estado e a data são sincronizados nos dois sentidos, como datas de dia todo ou com horário. Os horários aparecem no seu próprio fuso horário. Uma tarefa sem data espera na [aba Planeamento](../planning.md#the-planning-tab).
 
 A descrição de uma tarefa é o corpo da página dela no Notion, escrito em Markdown, incluindo listas de tarefas, callouts e imagens. Quando você edita a descrição no Mitra, o Mitra substitui apenas o que a descrição mostra. Incorporações, subpáginas e blocos sincronizados permanecem no Notion como estão, e o Mitra não os mostra. Uma imagem que você adicionou no Notion aparece no Mitra e permanece no Notion como está; depois de uma edição feita no Mitra, ela passa para cima do texto, porque o Notion só deixa outros apps acrescentarem texto depois do que ele mantém.
 

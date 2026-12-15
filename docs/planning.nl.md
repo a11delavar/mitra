@@ -34,20 +34,23 @@ Een voorbeeld: een presentatie moet klaar zijn als woensdag om 14:00 het plannin
 
 In het tabblad **Planning** van de zijbalk plan je: je niet-ingeplande taken wachten daar tot je ze inplant. Open de zijbalk en ga naar **Planning**. Je kunt ook vanaf **Agenda's** opzij vegen, met twee vingers op een trackpad of met één vinger op een touchscreen.
 
-Het tabblad heeft twee lijsten:
+Het tabblad heeft drie lijsten:
 
-- **Niet ingepland** bevat alle taken die nog niet zijn ingepland. Zolang je ze niet [zelf op volgorde zet](#put-tasks-in-order), staan taken met een vervaldatum bovenaan, de eerstvolgende eerst. Daarna volgt de rest op alfabetische volgorde, en afgeronde taken zakken naar onderen.
 - **Achterstallig** bevat de taken waarmee je achterloopt. Zie [achterstallige taken](#overdue-tasks).
+- **Inplanbaar** bevat de niet-ingeplande taken die je nu kunt inplannen: elke taak waarop ze wachten heeft al een datum. Zolang je ze niet [zelf op volgorde zet](#put-tasks-in-order), staan taken met een vervaldatum bovenaan, de eerstvolgende eerst. Daarna volgt de rest op alfabetische volgorde.
+- **Wachtend** bevat de niet-ingeplande taken die na een taak zonder datum komen, zie [afhankelijkheden](dependencies.md). Geef die taak een datum, en ze gaan naar **Inplanbaar**, zo plan je een hele reeks in één keer.
 
-Het getal op het tabblad telt beide lijsten op, zodat je ook vanuit het tabblad **Agenda's** ziet hoeveel er wacht. Klik op een taak om hem te openen, net als in de weergaven.
+Afgeronde taken hoeven niet meer ingepland te worden, dus ze verdwijnen van het tabblad.
+
+Het getal op het tabblad telt alle drie de lijsten op, zodat je ook vanuit het tabblad **Agenda's** ziet hoeveel er wacht. Klik op een taak om hem te openen, net als in de weergaven.
 
 Wil je een taak noteren voor later, druk dan onderaan het tabblad op **Taak toevoegen**. Je hoeft alleen een titel in te vullen. De taak komt in je [standaardagenda](calendars.md#where-new-entries-land), of in de eerste agenda die taken kan bevatten als je standaardagenda dat niet kan.
 
 ## Taken op volgorde zetten
 
-Sleep een taak omhoog of omlaag in de lijst **Niet ingepland** om de volgorde te veranderen. De volgorde wordt bewaard, en een taak houdt zijn plek als je hem naar een andere agenda verplaatst.
+Sleep een taak omhoog of omlaag in de lijst **Inplanbaar** of **Wachtend** om de volgorde te veranderen. De volgorde wordt bewaard, en een taak houdt zijn plek als je hem naar een andere agenda verplaatst.
 
-Jouw volgorde gaat voor vervaldatums. Nieuwe taken verschijnen onder de taken die je al een plek hebt gegeven, en afgeronde taken blijven onderaan.
+Jouw volgorde gaat voor vervaldatums. Nieuwe taken verschijnen onder de taken die je al een plek hebt gegeven.
 
 Mitra bewaart de volgorde zelf, dus andere apps zien hem niet.
 
@@ -91,7 +94,7 @@ De weergave springt naar die dag en de taak blijft open, zodat je de tijden mete
 
 Als je een taak uit de agenda haalt, verliest hij zijn tijdvak en gaat hij terug naar het tabblad Planning. Dat kan op twee manieren:
 
-- **Slepen**: sleep de taak uit de weergave en zet hem neer op de lijst **Niet ingepland**.
+- **Slepen**: sleep de taak uit de weergave en zet hem neer op de lijst **Inplanbaar** of **Wachtend**. Hij komt in de lijst die past.
 - **Open de taak en druk op de ✕** naast de startdatum. Het tabblad Planning gaat open, met de taak nog steeds geopend.
 
 De taak houdt zijn vervaldatum, en de lengte van het tijdvak wordt de geschatte duur. Herinneringen blijven staan als er een vervaldatum is om naartoe af te tellen, en verdwijnen anders.
@@ -113,7 +116,7 @@ Een taak verdwijnt uit de lijst zodra je hem als klaar markeert. Je kunt hem ook
 
 Sommige taken moeten steeds opnieuw af zijn, zoals de huur, die je elke maand uiterlijk op de 1e betaalt. Geef de taak een vervaldatum en laat hem herhalen.
 
-De lijst **Niet ingepland** toont alleen de eerstvolgende, zodat hij niet volloopt met alle maanden tegelijk. Als je die inplant, wordt alleen de taak van die maand ingepland, en neemt die van volgende maand zijn plek in de lijst in.
+Het tabblad Planning toont alleen de eerstvolgende, zodat het niet volloopt met alle maanden tegelijk. Als je die inplant, wordt alleen de taak van die maand ingepland, en neemt die van volgende maand zijn plek in de lijst in.
 
 Terugkerende taken zijn nooit achterstallig.
 

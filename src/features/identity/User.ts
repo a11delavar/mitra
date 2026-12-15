@@ -251,6 +251,9 @@ export class User {
 			_type: EntryType.Task,
 			$or: [{ status: null }, { status: { $nin: [EntryStatus.Done, EntryStatus.Cancelled] } }],
 		} as unknown as FilterQuery<Entry>
+		// The backlog reaches today even when the window lies in the past, a day on, as the browser's today may run ahead of
+		// this clock: it narrows what comes to what is overdue.
+		const before = new Date(Math.max(start?.valueOf() ?? 0, Date.now() + 24 * 60 * 60 * 1000))
 		return {
 			$or: [
 				{ recurrence: { $ne: null } },
@@ -258,7 +261,7 @@ export class User {
 				{ end: { $gte: start, $lte: end } },
 				{ start: { $lte: start }, end: { $gte: end } },
 				{ start: null },
-				{ $and: [openTask, { $or: [{ due: { $lt: start } }, { end: { $lt: start } }, { end: null, start: { $lt: start } }] }] },
+				{ $and: [openTask, { $or: [{ due: { $lt: before } }, { end: { $lt: before } }, { end: null, start: { $lt: before } }] }] },
 			],
 		}
 	}

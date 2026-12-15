@@ -34,20 +34,23 @@ Ví dụ, một bài thuyết trình đến hạn khi cuộc họp kế hoạch 
 
 Tab **Kế hoạch** của thanh bên là nơi bạn lập kế hoạch: các công việc chưa lên lịch chờ ở đó cho đến khi bạn lên lịch. Mở thanh bên và chuyển sang **Kế hoạch**. Bạn cũng có thể vuốt ngang từ **Lịch**, bằng hai ngón trên bàn di chuột hoặc một ngón trên màn hình cảm ứng.
 
-Tab có hai danh sách:
+Tab có ba danh sách:
 
-- **Chưa lên lịch** chứa mọi công việc chưa lên lịch. Cho đến khi bạn [sắp xếp thứ tự](#put-tasks-in-order), công việc có hạn chót đứng đầu, việc gần nhất ở trên cùng. Phần còn lại theo thứ tự bảng chữ cái, và công việc đã xong chuyển xuống cuối.
 - **Quá hạn** chứa những công việc bạn đã chậm. Xem [công việc quá hạn](#overdue-tasks).
+- **Sẵn sàng** chứa những công việc chưa lên lịch mà bạn có thể lên kế hoạch ngay: mọi công việc chúng chờ đều đã có ngày. Cho đến khi bạn [sắp xếp thứ tự](#put-tasks-in-order), công việc có hạn chót đứng đầu, việc gần nhất ở trên cùng. Phần còn lại theo thứ tự bảng chữ cái.
+- **Đang chờ** chứa những công việc chưa lên lịch đứng sau một công việc chưa có ngày, xem [phụ thuộc](dependencies.md). Đặt ngày cho công việc đó, chúng sẽ chuyển sang **Sẵn sàng**, nhờ vậy bạn có thể lên kế hoạch cả một chuỗi trong một lần.
 
-Con số trên tab đếm cả hai danh sách, nên bạn cũng thấy được có bao nhiêu việc đang chờ từ tab **Lịch**. Nhấp vào một công việc để mở nó, như trong các chế độ xem.
+Công việc đã xong không cần lên kế hoạch nữa, nên chúng rời khỏi tab.
+
+Con số trên tab đếm cả ba danh sách, nên bạn cũng thấy được có bao nhiêu việc đang chờ từ tab **Lịch**. Nhấp vào một công việc để mở nó, như trong các chế độ xem.
 
 Để ghi lại một công việc cho sau này, nhấn **Thêm công việc** ở cuối tab. Nó chỉ hỏi tiêu đề. Công việc được đưa vào [lịch mặc định](calendars.md#where-new-entries-land) của bạn, hoặc vào lịch đầu tiên có thể chứa công việc nếu lịch mặc định không chứa được.
 
 ## Sắp xếp thứ tự công việc
 
-Kéo một công việc lên hoặc xuống trong danh sách **Chưa lên lịch** để sắp xếp lại. Thứ tự được lưu, và công việc giữ nguyên vị trí khi chuyển sang lịch khác.
+Kéo một công việc lên hoặc xuống trong danh sách **Sẵn sàng** hoặc **Đang chờ** để sắp xếp lại. Thứ tự được lưu, và công việc giữ nguyên vị trí khi chuyển sang lịch khác.
 
-Thứ tự của bạn được ưu tiên hơn hạn chót. Công việc mới xuất hiện bên dưới những việc bạn đã sắp xếp, và công việc đã xong ở lại cuối danh sách.
+Thứ tự của bạn được ưu tiên hơn hạn chót. Công việc mới xuất hiện bên dưới những việc bạn đã sắp xếp.
 
 Mitra tự giữ thứ tự này, nên các ứng dụng khác không thấy nó.
 
@@ -91,7 +94,7 @@ Chế độ xem chuyển đến ngày đó, và công việc vẫn mở, nên b�
 
 Bỏ lịch là xóa lịch trình của công việc và đưa nó về tab Kế hoạch. Có hai cách:
 
-- **Kéo** công việc ra khỏi chế độ xem và thả vào danh sách **Chưa lên lịch**.
+- **Kéo** công việc ra khỏi chế độ xem và thả vào danh sách **Sẵn sàng** hoặc **Đang chờ**. Nó sẽ vào danh sách phù hợp.
 - **Mở công việc và nhấn ✕** bên cạnh ngày bắt đầu. Tab Kế hoạch mở ra, với công việc vẫn đang mở.
 
 Công việc giữ hạn chót, và độ dài lịch trình của nó trở thành ước tính. Lời nhắc của nó được giữ nếu có hạn chót để đếm ngược tới, và bị xóa nếu không.
@@ -113,7 +116,7 @@ Một công việc rời khỏi danh sách khi bạn đánh dấu nó đã xong.
 
 Một số công việc đến hạn hết lần này đến lần khác, chẳng hạn trả tiền nhà trước ngày 1 hằng tháng. Hãy đặt hạn chót cho công việc và cho nó lặp lại.
 
-Danh sách **Chưa lên lịch** chỉ hiển thị lần kế tiếp, để không bị đầy bởi mọi tháng cùng lúc. Khi bạn lên lịch, chỉ công việc của tháng đó được lên lịch, và công việc của tháng sau thế chỗ nó trong danh sách.
+Tab Kế hoạch chỉ hiển thị lần kế tiếp, để không bị đầy bởi mọi tháng cùng lúc. Khi bạn lên lịch, chỉ công việc của tháng đó được lên lịch, và công việc của tháng sau thế chỗ nó trong danh sách.
 
 Công việc lặp lại không bao giờ quá hạn.
 

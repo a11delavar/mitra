@@ -27,7 +27,7 @@ Le titre, la description et l'achèvement sont synchronisés dans les deux sens,
 | Échéance | Sa [date d'échéance](../planning.md#set-a-due-date) |
 | Sous-tâche | Une [sous-tâche](../subtasks.md) |
 
-Une tâche sans date attend dans la liste **Non planifié** de l'[onglet Planification](../planning.md#the-planning-tab). Les tâches que vous avez terminées ces douze dernières semaines arrivent à la connexion, puis chaque achèvement par la suite.
+Une tâche sans date attend dans l'[onglet Planification](../planning.md#the-planning-tab). Les tâches que vous avez terminées ces douze dernières semaines arrivent à la connexion, puis chaque achèvement par la suite.
 
 Todoist garde une heure soit flottante, la même sur toutes les horloges où que vous soyez, soit fixée dans un fuseau horaire. Mitra garde les deux telles quelles : une heure flottante reste [la même partout](../time-zones.md#same-time-everywhere), et une heure fixe garde son fuseau.
 

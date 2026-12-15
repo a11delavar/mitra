@@ -552,10 +552,15 @@ export class Demo extends MitraCalendar {
 
 		// ---- Unscheduled -------------------------------------------------------------------------
 
-		// How long each takes is all a planner needs; one is owed by a date.
-		workTask({ heading: t('Draft the hiring plan'), estimate: 120 })
+		// How long each takes is all a planner needs; one is owed by a date. Two wait for a task before them to get a date
+		// first, so Planning lists them as waiting.
+		const hiringPlan = workTask({ heading: t('Draft the hiring plan'), estimate: 120 })
+		const jobOpening = workTask({ heading: t('Post the job opening'), estimate: 30 })
+		relate(jobOpening, RelationType.FinishToStart, hiringPlan)
 		workTask({ heading: t('Reply to the vendor quote'), status: EntryStatus.Doing, estimate: 30 })
-		personalTask({ heading: t('Renew the passport') })
+		const passport = personalTask({ heading: t('Renew the passport') })
+		const flights = personalTask({ heading: t('Book the flights'), estimate: 60 })
+		relate(flights, RelationType.FinishToStart, passport)
 		uniTask({ heading: t('Pick a thesis topic'), allDay: true, due: allDayStart(nextWeekMonday, 11), estimate: 2 * 24 * 60 })
 	}
 }

@@ -27,7 +27,7 @@ Tiêu đề, mô tả, ngày, lời nhắc và trạng thái được đồng b�
 | Công việc con | Một [công việc con](../subtasks.md) |
 | Không làm | **Đã hủy** |
 
-Một công việc không có ngày sẽ nằm chờ trong danh sách **Chưa lên lịch** của [tab Kế hoạch](../planning.md#the-planning-tab). Các công việc bạn đã hoàn thành trong mười hai tuần qua được đưa vào khi bạn kết nối, và mọi lần hoàn thành sau đó.
+Một công việc không có ngày sẽ nằm chờ trong [tab Kế hoạch](../planning.md#the-planning-tab). Các công việc bạn đã hoàn thành trong mười hai tuần qua được đưa vào khi bạn kết nối, và mọi lần hoàn thành sau đó.
 
 Một công việc TickTick chỉ có một ngày, nên trong Mitra nó là một thời điểm, hoặc một ngày duy nhất: nó không có giờ kết thúc, [ước tính](../planning.md#set-an-estimate) hay [hạn chót](../planning.md#set-a-due-date). Một giờ hoặc vẫn là [cùng một giờ ở mọi nơi](../time-zones.md#same-time-everywhere), nếu nó là giờ trôi nổi trong TickTick, hoặc giữ nguyên múi giờ của nó.
 

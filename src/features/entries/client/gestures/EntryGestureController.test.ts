@@ -10,7 +10,7 @@ globalThis.customElements ??= { define() { }, get() { } } as unknown as CustomEl
 globalThis.matchMedia ??= (() => ({ matches: false })) as unknown as typeof matchMedia
 const { host: owner } = await import('@a11d/lit')
 const { EntryGestureController } = await import('./EntryGestureController.js')
-globalThis.document ??= { querySelector: () => null } as unknown as Document
+globalThis.document ??= { querySelector: () => null, querySelectorAll: () => [] } as unknown as Document
 globalThis.window ??= Object.assign(new EventTarget(), { location: new URL('http://localhost/') }) as unknown as Window & typeof globalThis
 globalThis.requestAnimationFrame ??= (callback => setTimeout(callback, 0)) as typeof requestAnimationFrame
 globalThis.cancelAnimationFrame ??= (handle => clearTimeout(handle)) as typeof cancelAnimationFrame

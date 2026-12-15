@@ -395,7 +395,7 @@ export class EntryDetailsWhen extends Component {
 		return start || this.startShown
 			? this.momentTemplate({
 				kind: 'start', icon: 'clock-arrow-right', label: t('Start date'), value: start, handleChange: this.handleStartChange, defaultTime: ScheduleDefaults.current.startClock,
-				remove: !start || !this.entry.unschedulable ? undefined : { label: t('Remove the date'), title: t('Remove the date. The task moves to Unscheduled'), handler: this.removeStart },
+				remove: !start || !this.entry.unschedulable ? undefined : { label: t('Remove the date'), title: t('Remove the date. The task goes back to Planning'), handler: this.removeStart },
 			})
 			: this.entry.editable ? this.placeholderTemplate('start', 'clock-arrow-right', t('Start date'), this.addStart)
 				: html`

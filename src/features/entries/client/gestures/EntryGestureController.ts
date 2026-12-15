@@ -45,10 +45,17 @@ export class EntryGestureController extends Controller {
 		return !entry.start ? undefined : { date: entry.start.dayStart, minute: Math.round((entry.start.valueOf() - entry.start.dayStart.valueOf()) / 60_000) }
 	}
 
+	/** The box around every visible element `selector` matches, as Planning's two unscheduled lists make one drop target. */
 	private static boxOf(selector: string) {
-		const element = document.querySelector(selector)
-		const box = element && EntryGestureController.visibleBox(element)
-		return box && box.width > 0 && box.height > 0 ? box : undefined
+		const boxes = [...document.querySelectorAll(selector)]
+			.map(element => EntryGestureController.visibleBox(element))
+			.filter(box => box.width > 0 && box.height > 0)
+		if (!boxes.length) {
+			return undefined
+		}
+		const left = Math.min(...boxes.map(box => box.left))
+		const top = Math.min(...boxes.map(box => box.top))
+		return new DOMRect(left, top, Math.max(...boxes.map(box => box.right)) - left, Math.max(...boxes.map(box => box.bottom)) - top)
 	}
 
 	private static visibleBox(element: Element) {

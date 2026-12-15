@@ -27,7 +27,7 @@ Mitra 通过 TickTick 管理任务。你的收集箱和每个 TickTick 清单都
 | 子任务 | 一个[子任务](../subtasks.md) |
 | 已放弃 | **已取消** |
 
-没有日期的任务会留在[规划标签页](../planning.md#the-planning-tab)的**未安排**列表中。连接时会带来你过去十二周完成的任务，之后的每次完成也会同步过来。
+没有日期的任务会留在[规划标签页](../planning.md#the-planning-tab)中。连接时会带来你过去十二周完成的任务，之后的每次完成也会同步过来。
 
 TickTick 任务只有一个日期，所以它在 Mitra 中是一个时刻，或者某一天：它没有结束时间、[预估时长](../planning.md#set-an-estimate)和[截止日期](../planning.md#set-a-due-date)。时间如果在 TickTick 中是浮动的，就保持[各地时间相同](../time-zones.md#same-time-everywhere)，否则保留它的时区。
 

@@ -27,7 +27,7 @@ Mitra 通过 Todoist 管理任务。你的每个 Todoist 项目都会在 Mitra �
 | 最后期限 | 它的[截止日期](../planning.md#set-a-due-date) |
 | 子任务 | 一个[子任务](../subtasks.md) |
 
-没有日期的任务会留在[规划标签页](../planning.md#the-planning-tab)的**未安排**列表中。连接时会带来你过去十二周完成的任务，之后的每次完成也会同步过来。
+没有日期的任务会留在[规划标签页](../planning.md#the-planning-tab)中。连接时会带来你过去十二周完成的任务，之后的每次完成也会同步过来。
 
 Todoist 中的时间要么是浮动的，无论你在哪里，每个时钟上都一样；要么固定在某个时区。Mitra 原样保留两者：浮动的时间在 Mitra 中[各地时间相同](../time-zones.md#same-time-everywhere)，固定的时间保留它的时区。
 

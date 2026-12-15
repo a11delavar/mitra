@@ -27,7 +27,7 @@ Tytuł, opis i ukończenie synchronizują się w obie strony, podobnie jak daty:
 | Deadline | Jego [termin](../planning.md#set-a-due-date) |
 | Podzadanie | [Podzadanie](../subtasks.md) |
 
-Zadanie bez daty czeka na liście **Niezaplanowane** na [karcie Planowanie](../planning.md#the-planning-tab). Zadania ukończone w ciągu ostatnich dwunastu tygodni trafiają do aplikacji Mitra przy łączeniu, a potem każde kolejne ukończenie.
+Zadanie bez daty czeka na [karcie Planowanie](../planning.md#the-planning-tab). Zadania ukończone w ciągu ostatnich dwunastu tygodni trafiają do aplikacji Mitra przy łączeniu, a potem każde kolejne ukończenie.
 
 Todoist przechowuje godzinę albo jako pływającą, czyli taką samą na każdym zegarze, gdziekolwiek jesteś, albo jako przypisaną do strefy czasowej. Mitra zachowuje obie takie, jakie są: pływająca godzina pozostaje [wszędzie taka sama](../time-zones.md#same-time-everywhere), a przypisana zachowuje swoją strefę.
 

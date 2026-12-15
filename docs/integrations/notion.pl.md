@@ -37,7 +37,7 @@ Właściwość Date określa, gdzie Mitra umieszcza zadanie, więc to ona jest z
 
 ## Co jest synchronizowane
 
-Tytuł, status i data synchronizują się w obie strony, zarówno jako daty całodniowe, jak i z godziną. Godziny są wyświetlane w twojej strefie czasowej. Zadanie bez daty czeka na liście **Niezaplanowane** na [karcie Planowanie](../planning.md#the-planning-tab).
+Tytuł, status i data synchronizują się w obie strony, zarówno jako daty całodniowe, jak i z godziną. Godziny są wyświetlane w twojej strefie czasowej. Zadanie bez daty czeka na [karcie Planowanie](../planning.md#the-planning-tab).
 
 Opis zadania to treść jego strony w Notion zapisana w formacie Markdown, łącznie z listami do zrobienia, objaśnieniami (callouts) i obrazami. Gdy edytujesz opis w aplikacji Mitra, zastępowana jest tylko ta część strony, którą pokazuje opis. Osadzone treści, podstrony i bloki synchronizowane zostają w Notion bez zmian, a Mitra ich nie pokazuje. Obraz dodany w Notion jest widoczny w aplikacji Mitra i zostaje w Notion bez zmian; po edycji w aplikacji Mitra przesuwa się nad tekst, bo Notion pozwala innym aplikacjom dopisywać tekst tylko za tym, co zachowuje.
 

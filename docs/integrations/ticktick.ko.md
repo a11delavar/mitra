@@ -27,7 +27,7 @@ TickTick 계정은 둘 이상 연결할 수 있습니다. 노트 목록과 보�
 | 하위 작업 | [하위 작업](../subtasks.md) |
 | 하지 않음 | **취소됨** |
 
-날짜가 없는 작업은 [계획 탭](../planning.md#the-planning-tab)의 **날짜 미정** 목록에서 기다립니다. 최근 12주 안에 완료한 작업은 연결할 때 함께 들어오고, 그 뒤의 완료는 모두 들어옵니다.
+날짜가 없는 작업은 [계획 탭](../planning.md#the-planning-tab)에서 기다립니다. 최근 12주 안에 완료한 작업은 연결할 때 함께 들어오고, 그 뒤의 완료는 모두 들어옵니다.
 
 TickTick 작업에는 날짜가 하나뿐이므로, Mitra에서는 한 시점이거나 하루입니다. 종료, [예상 시간](../planning.md#set-an-estimate), [마감일](../planning.md#set-a-due-date)은 없습니다. 시각은 TickTick에서 부동 시각이면 [어디서나 같은 시각](../time-zones.md#same-time-everywhere)으로 남고, 그렇지 않으면 시간대를 유지합니다.
 

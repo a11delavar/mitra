@@ -34,20 +34,23 @@ Per esempio, una presentazione scade quando inizia la riunione di pianificazione
 
 La scheda **Pianificazione** della barra laterale è il posto dove pianifichi: le tue attività non pianificate aspettano lì finché non le pianifichi. Apri la barra laterale e passa a **Pianificazione**. Puoi anche scorrere di lato partendo da **Calendari**, con due dita su un trackpad o con un dito su uno schermo touch.
 
-La scheda ha due elenchi:
+La scheda ha tre elenchi:
 
-- **Non pianificate** contiene ogni attività non pianificata. Finché non le [metti in ordine](#put-tasks-in-order), le attività con una data di scadenza vengono per prime, la più vicina in cima. Le altre seguono in ordine alfabetico, e le attività finite scendono in fondo.
 - **Scadute** contiene le attività su cui sei rimasto indietro. Vedi [attività scadute](#overdue-tasks).
+- **Pronte** contiene le attività non pianificate che puoi pianificare adesso: ogni attività che aspettano ha già una data. Finché non le [metti in ordine](#put-tasks-in-order), le attività con una data di scadenza vengono per prime, la più vicina in cima. Le altre seguono in ordine alfabetico.
+- **In attesa** contiene le attività non pianificate che vengono dopo un'attività senza data, vedi [dipendenze](dependencies.md). Dai una data a quell'attività e passano in **Pronte**, così puoi pianificare un'intera catena in una volta.
 
-Il numero sulla scheda conta entrambi gli elenchi, così puoi vedere quanto c'è in attesa anche dalla scheda **Calendari**. Clicca un'attività per aprirla, come faresti nelle viste.
+Le attività finite non hanno bisogno di pianificazione, quindi lasciano la scheda.
+
+Il numero sulla scheda conta tutti e tre gli elenchi, così puoi vedere quanto c'è in attesa anche dalla scheda **Calendari**. Clicca un'attività per aprirla, come faresti nelle viste.
 
 Per annotare un'attività per dopo, premi **Aggiungi attività** in fondo alla scheda. Chiede solo un titolo. L'attività va nel tuo [calendario predefinito](calendars.md#where-new-entries-land), o nel primo calendario che può contenere attività se il tuo predefinito non può.
 
 ## Mettere le attività in ordine
 
-Trascina un'attività su o giù nell'elenco **Non pianificate** per riordinarla. L'ordine viene salvato, e un'attività mantiene il suo posto quando passa a un altro calendario.
+Trascina un'attività su o giù nell'elenco **Pronte** o **In attesa** per riordinarla. L'ordine viene salvato, e un'attività mantiene il suo posto quando passa a un altro calendario.
 
-Il tuo ordine viene prima delle date di scadenza. Le nuove attività compaiono sotto quelle che hai collocato, e le attività finite restano in fondo.
+Il tuo ordine viene prima delle date di scadenza. Le nuove attività compaiono sotto quelle che hai collocato.
 
 Mitra tiene l'ordine per sé, quindi le altre app non lo vedono.
 
@@ -91,7 +94,7 @@ La vista si sposta su quel giorno, e l'attività resta aperta, così puoi regola
 
 Rimuovere dalla pianificazione toglie la pianificazione di un'attività e la riporta nella scheda Pianificazione. Ci sono due modi per farlo:
 
-- **Trascina** l'attività fuori dalla vista e rilasciala sull'elenco **Non pianificate**.
+- **Trascina** l'attività fuori dalla vista e rilasciala sull'elenco **Pronte** o **In attesa**. Finisce in quello giusto.
 - **Apri l'attività e premi la ✕** accanto alla sua data di inizio. Si apre la scheda Pianificazione, con l'attività ancora aperta.
 
 L'attività mantiene la sua data di scadenza, e la durata della sua pianificazione diventa la sua stima. I suoi promemoria restano se ha una data di scadenza a cui fare il conto alla rovescia, e vengono rimossi altrimenti.
@@ -113,7 +116,7 @@ Un'attività lascia l'elenco quando la segni come fatta. Puoi anche darle una da
 
 Alcune attività scadono ancora e ancora, come pagare l'affitto entro il 1° di ogni mese. Dai all'attività una data di scadenza e impostala per ripetersi.
 
-L'elenco **Non pianificate** mostra solo la prossima, così non si riempie con tutti i mesi insieme. Quando la pianifichi, viene pianificata solo l'attività di quel mese, e quella del mese successivo prende il suo posto nell'elenco.
+La scheda Pianificazione mostra solo la prossima, così non si riempie con tutti i mesi insieme. Quando la pianifichi, viene pianificata solo l'attività di quel mese, e quella del mese successivo prende il suo posto nell'elenco.
 
 Le attività ricorrenti non sono mai scadute.
 

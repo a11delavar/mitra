@@ -37,7 +37,7 @@ Thuộc tính Date là nơi Mitra đặt công việc, nên nó chính là lịc
 
 ## Những gì được đồng bộ
 
-Tiêu đề, trạng thái và ngày được đồng bộ hai chiều, dưới dạng ngày cả ngày hoặc có giờ. Giờ được hiển thị theo múi giờ của bạn. Công việc không có ngày sẽ chờ trong danh sách **Chưa lên lịch** của [tab Kế hoạch](../planning.md#the-planning-tab).
+Tiêu đề, trạng thái và ngày được đồng bộ hai chiều, dưới dạng ngày cả ngày hoặc có giờ. Giờ được hiển thị theo múi giờ của bạn. Công việc không có ngày sẽ chờ trong [tab Kế hoạch](../planning.md#the-planning-tab).
 
 Mô tả của công việc là nội dung trang Notion của nó, được viết dưới dạng Markdown, bao gồm danh sách việc cần làm, callout và hình ảnh. Khi bạn sửa mô tả trong Mitra, Mitra chỉ thay thế phần mà mô tả hiển thị. Embed, trang con và synced block vẫn nằm nguyên trong Notion, và Mitra không hiển thị chúng. Hình ảnh bạn thêm trong Notion được hiển thị trong Mitra và giữ nguyên trong Notion; sau khi sửa từ Mitra, nó chuyển lên phía trên văn bản, vì Notion chỉ cho các ứng dụng khác thêm văn bản sau phần nó giữ lại.
 

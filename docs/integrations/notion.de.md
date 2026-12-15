@@ -37,7 +37,7 @@ Die Date-Eigenschaft ist der Ort, an dem Mitra die Aufgabe platziert, sie ist al
 
 ## Was synchronisiert wird
 
-Titel, Status und Datum werden in beide Richtungen synchronisiert, als ganztägige Daten oder mit Uhrzeit. Uhrzeiten erscheinen in deiner eigenen Zeitzone. Eine Aufgabe ohne Datum wartet in der Liste **Ohne Termin** im [Tab Planung](../planning.md#the-planning-tab).
+Titel, Status und Datum werden in beide Richtungen synchronisiert, als ganztägige Daten oder mit Uhrzeit. Uhrzeiten erscheinen in deiner eigenen Zeitzone. Eine Aufgabe ohne Datum wartet im [Tab Planung](../planning.md#the-planning-tab).
 
 Die Beschreibung einer Aufgabe ist der Inhalt ihrer Notion-Seite, als Markdown geschrieben, einschließlich To-do-Listen, Callouts und Bildern. Wenn du die Beschreibung in Mitra bearbeitest, ersetzt Mitra nur, was die Beschreibung zeigt. Einbettungen, Unterseiten und synchronisierte Blöcke bleiben in Notion unverändert, und Mitra zeigt sie nicht an. Ein Bild, das du in Notion eingefügt hast, zeigt Mitra an, und es bleibt in Notion, wie es ist; nach einer Bearbeitung aus Mitra rückt es über den Text, denn Notion lässt andere Apps Text nur hinter dem anfügen, was es behält.
 

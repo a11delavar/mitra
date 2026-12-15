@@ -196,6 +196,21 @@ describe('GET /entries carries the overdue backlog in every window', () => {
 		assert.ok(found.includes(dueOnly.id))
 	})
 
+	it('reaches tasks that fell overdue after a window in the past', async () => {
+		const em = orm.em.fork()
+		const { user, source } = await seedUser(em, 'since', 'anything')
+		const day = 24 * 60 * 60 * 1000
+		const lastWeek = task(source.id, 'Last week', { start: new Date(Date.now() - 7 * day) as never, end: new Date(Date.now() - 7 * day + 60 * 60 * 1000) as never })
+		const nextWeek = task(source.id, 'Next week', { start: new Date(Date.now() + 7 * day) as never, end: new Date(Date.now() + 7 * day + 60 * 60 * 1000) as never })
+		em.persist([lastWeek, nextWeek])
+		await em.flush()
+
+		const found = (await windowedEntries(em, user, new Date(Date.now() - 60 * day), new Date(Date.now() - 30 * day))).map(entry => entry.id)
+
+		assert.ok(found.includes(lastWeek.id))
+		assert.ok(!found.includes(nextWeek.id))
+	})
+
 	it('leaves settled tasks and bygone events where they are', async () => {
 		const em = orm.em.fork()
 		const { user, source } = await seedUser(em, 'settled', 'anything')

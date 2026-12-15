@@ -27,7 +27,7 @@ De titel, de beschrijving, de datum, herinneringen en de status synchroniseren i
 | Subtaak | Een [subtaak](../subtasks.md) |
 | Niet doen | **Geannuleerd** |
 
-Een taak zonder datum wacht in de lijst **Niet ingepland** op het [tabblad Planning](../planning.md#the-planning-tab). Taken die je de afgelopen twaalf weken hebt afgerond, komen mee als je verbinding maakt, en daarna elke taak die je afrondt.
+Een taak zonder datum wacht op het [tabblad Planning](../planning.md#the-planning-tab). Taken die je de afgelopen twaalf weken hebt afgerond, komen mee als je verbinding maakt, en daarna elke taak die je afrondt.
 
 Een TickTick-taak heeft één datum, dus in Mitra is het een moment, of één dag: hij heeft geen einde, [geschatte duur](../planning.md#set-an-estimate) of [vervaldatum](../planning.md#set-a-due-date). Een tijd blijft [overal dezelfde tijd](../time-zones.md#same-time-everywhere) als hij in TickTick zwevend is, of houdt zijn tijdzone.
 

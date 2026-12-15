@@ -27,7 +27,7 @@ Tiêu đề, mô tả và trạng thái hoàn thành được đồng bộ theo 
 | Hạn chót | [Hạn chót](../planning.md#set-a-due-date) của nó |
 | Công việc con | Một [công việc con](../subtasks.md) |
 
-Một công việc không có ngày sẽ nằm chờ trong danh sách **Chưa lên lịch** của [tab Kế hoạch](../planning.md#the-planning-tab). Các công việc bạn đã hoàn thành trong mười hai tuần qua được đưa vào khi bạn kết nối, và mọi lần hoàn thành sau đó.
+Một công việc không có ngày sẽ nằm chờ trong [tab Kế hoạch](../planning.md#the-planning-tab). Các công việc bạn đã hoàn thành trong mười hai tuần qua được đưa vào khi bạn kết nối, và mọi lần hoàn thành sau đó.
 
 Todoist giữ một thời điểm theo hai kiểu: thời gian trôi nổi, giống nhau trên mọi đồng hồ dù bạn ở đâu, hoặc cố định theo một múi giờ. Mitra giữ cả hai như vốn có: thời gian trôi nổi vẫn là [cùng một giờ ở mọi nơi](../time-zones.md#same-time-everywhere), và thời gian cố định giữ nguyên múi giờ của nó.
 

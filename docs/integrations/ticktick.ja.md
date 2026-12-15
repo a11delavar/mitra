@@ -27,7 +27,7 @@ TickTick アカウントは複数接続できます。ノートのリストと�
 | Subtask | [サブタスク](../subtasks.md) |
 | Won't Do | **キャンセル** |
 
-日付のないタスクは[計画タブ](../planning.md#the-planning-tab)の **日付未定** リストで待ちます。接続時には過去 12 週間に完了したタスクも取り込まれ、その後の完了もすべて同期されます。
+日付のないタスクは[計画タブ](../planning.md#the-planning-tab)で待ちます。接続時には過去 12 週間に完了したタスクも取り込まれ、その後の完了もすべて同期されます。
 
 TickTick のタスクは日付を 1 つしか持たないため、Mitra では時点か 1 日になります。終了、[見積もり](../planning.md#set-an-estimate)、[期日](../planning.md#set-a-due-date)はありません。時刻は、TickTick でフローティングなら[どこでも同じ時刻](../time-zones.md#same-time-everywhere)のまま、そうでなければそのタイムゾーンを保ちます。
 

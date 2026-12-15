@@ -27,7 +27,7 @@ Titel, Beschreibung und Erledigung werden in beide Richtungen synchronisiert, eb
 | Deadline | Ihr [Fälligkeitsdatum](../planning.md#set-a-due-date) |
 | Unteraufgabe | Eine [Teilaufgabe](../subtasks.md) |
 
-Eine Aufgabe ohne Datum wartet in der Liste **Ohne Termin** im [Tab Planung](../planning.md#the-planning-tab). Aufgaben, die du in den letzten zwölf Wochen erledigt hast, kommen beim Verbinden mit, und danach jede Erledigung.
+Eine Aufgabe ohne Datum wartet im [Tab Planung](../planning.md#the-planning-tab). Aufgaben, die du in den letzten zwölf Wochen erledigt hast, kommen beim Verbinden mit, und danach jede Erledigung.
 
 Todoist hält eine Uhrzeit entweder schwebend, also auf jeder Uhr gleich, wo du auch bist, oder fest in einer Zeitzone. Mitra behält beides, wie es ist: Eine schwebende Uhrzeit bleibt [überall dieselbe](../time-zones.md#same-time-everywhere), und eine feste behält ihre Zone.
 

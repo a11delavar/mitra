@@ -27,7 +27,7 @@ De titel, de beschrijving en de afronding synchroniseren in beide richtingen, en
 | Deadline | Zijn [vervaldatum](../planning.md#set-a-due-date) |
 | Subtaak | Een [subtaak](../subtasks.md) |
 
-Een taak zonder datum wacht in de lijst **Niet ingepland** op het [tabblad Planning](../planning.md#the-planning-tab). Taken die je de afgelopen twaalf weken hebt afgerond, komen mee als je verbinding maakt, en daarna elke taak die je afrondt.
+Een taak zonder datum wacht op het [tabblad Planning](../planning.md#the-planning-tab). Taken die je de afgelopen twaalf weken hebt afgerond, komen mee als je verbinding maakt, en daarna elke taak die je afrondt.
 
 Todoist houdt een tijd zwevend, op elke klok hetzelfde waar je ook bent, of vast in een tijdzone. Mitra laat beide zoals ze zijn: een zwevende tijd blijft [overal dezelfde tijd](../time-zones.md#same-time-everywhere), en een vaste tijd houdt zijn tijdzone.
 

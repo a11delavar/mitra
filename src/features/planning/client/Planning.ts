@@ -11,16 +11,20 @@ import type { EntryOccurrence } from '#features/recurrence'
 import type { EntrySegmentComponent } from '#features/entries/client/EventSegment.js'
 
 /**
- * The two lists of tasks awaiting a decision: the ones whose day has passed, and the ones that never
- * got a day. Neither is bounded by the window the calendar is showing.
+ * The lists of tasks awaiting a decision: the ones whose day has passed, and the open ones that never got a day,
+ * split by whether they can be given one now or wait for a task before them to get its own. None is bounded by the window the calendar is showing.
  */
 @component('mitra-planning')
 export class Planning extends Component {
 	readonly store = new EntryStore(this)
-	private readonly reorder = new ReorderabilityController(this, { handleReorder: (from, to) => this.commitReorder(from, to) })
+	/** One per list, each keeping its own order: a task moves between them only as a task before it gets or loses a date. */
+	private readonly reorders = {
+		ready: new ReorderabilityController(this, { handleReorder: (from, to) => Planning.commitReorder(Planning.ready, from, to) }),
+		waiting: new ReorderabilityController(this, { handleReorder: (from, to) => Planning.commitReorder(Planning.waiting, from, to) }),
+	}
 
 	/** The unscheduled chip a reorder has hold of, so the gesture can carry on as a scheduling drag. */
-	private held?: { occurrence: EntryOccurrence, bounds: DOMRect }
+	private held?: { occurrence: EntryOccurrence, list: keyof Planning['reorders'], bounds: DOMRect }
 
 	/**
 	 * Open tasks whose day has gone by, most overdue first. A drag's ghost belongs to the grid it is
@@ -33,27 +37,40 @@ export class Planning extends Component {
 			.sort((a, b) => a.lastDay!.valueOf() - b.lastDay!.valueOf())
 	}
 
-	/** Visible unscheduled tasks matching current lens filters: open before finished, in the manual order,
-	 * with tasks not placed yet after the placed ones, the soonest due first, then by title. A task not saved yet
-	 * comes last of the open ones, beside the button that added it: ordered by what is typed into it, its row
-	 * would move under the editor, which a move closes. */
+	/** Visible open unscheduled tasks matching current lens filters, in the manual order, with tasks not placed yet after the
+	 * placed ones, the soonest due first, then by title. A finished one needs no planning. A task not saved yet comes last,
+	 * beside the button that added it: ordered by what is typed into it, its row would move under the editor, which a move closes. */
 	static get unscheduled(): ReadonlyArray<EntryOccurrence> {
 		return EntryStore.shown
-			.filter(occurrence => !occurrence.scheduled)
-			.sort((a, b) => Number(a.entry.closed) - Number(b.entry.closed)
-				|| Number(!a.entry.persisted) - Number(!b.entry.persisted)
+			.filter(occurrence => !occurrence.scheduled && occurrence.entry.open)
+			.sort((a, b) => Number(!a.entry.persisted) - Number(!b.entry.persisted)
 				|| EntryRank.compare(a.entry.rank, b.entry.rank)
 				|| (a.due?.valueOf() ?? Infinity) - (b.due?.valueOf() ?? Infinity)
 				|| (a.entry.heading || '').localeCompare(b.entry.heading || ''))
 	}
 
-	/** What the tab badge counts: everything either list is asking the user to decide about. */
+	/** The unscheduled tasks ready to be planned: every task before them has a date, or needs none. */
+	static get ready(): ReadonlyArray<EntryOccurrence> {
+		return Planning.unscheduled.filter(occurrence => !Planning.isWaiting(occurrence))
+	}
+
+	/** The unscheduled tasks waiting for a task before them to be planned first, as each has to go after its end. */
+	static get waiting(): ReadonlyArray<EntryOccurrence> {
+		return Planning.unscheduled.filter(Planning.isWaiting)
+	}
+
+	/** A task not saved yet stays ready, so a predecessor added in its editor does not move its row out from under it. */
+	private static isWaiting({ entry }: EntryOccurrence) {
+		return entry.persisted && entry.hierarchy.unplannedPredecessors.length > 0
+	}
+
+	/** What the tab badge counts: everything the lists are asking the user to decide about. */
 	static get pending() {
 		return Planning.overdue.length + Planning.unscheduled.length
 	}
 
 	private static reorderable({ entry }: EntryOccurrence) {
-		return entry.open && entry.persisted
+		return entry.persisted
 	}
 
 	static get canAdd() {
@@ -84,18 +101,18 @@ export class Planning extends Component {
 		if (!segment || !occurrence?.entry.persisted) {
 			return
 		}
-		// Closed tasks, overdue ones, and a list too short to reorder go straight to scheduling.
+		// Overdue tasks, and a list too short to reorder, go straight to scheduling.
 		const section = (e.currentTarget as HTMLElement).closest('section')!
-		if (section.classList.contains('unscheduled') && Planning.reorderable(occurrence) && Planning.unscheduled.filter(Planning.reorderable).length >= 2) {
-			this.held = { occurrence, bounds: section.getBoundingClientRect() }
+		const list = section.classList.contains('ready') ? 'ready' : section.classList.contains('waiting') ? 'waiting' : undefined
+		if (list && Planning.reorderable(occurrence) && Planning[list].filter(Planning.reorderable).length >= 2) {
+			this.held = { occurrence, list, bounds: section.getBoundingClientRect() }
 			return
 		}
 		EntryGestureController.beginExternal(EntryStore.editable(occurrence), this, e)
 	}
 
-	/** `from` and `to` index into {@link unscheduled}. */
-	private commitReorder(from: number, to: number) {
-		const occurrences = Planning.unscheduled
+	/** `from` and `to` index into `occurrences`, the list reordered. */
+	private static commitReorder(occurrences: ReadonlyArray<EntryOccurrence>, from: number, to: number) {
 		const moved = occurrences[from]
 		if (!moved || from === to) {
 			return
@@ -115,7 +132,7 @@ export class Planning extends Component {
 			return
 		}
 		this.held = undefined
-		this.reorder.abandon()
+		this.reorders[held.list].abandon()
 		EntryGestureController.beginExternal(EntryStore.editable(held.occurrence), this, e, { held: true })
 	}
 
@@ -140,18 +157,18 @@ export class Planning extends Component {
 				min-block-size: 0;
 				gap: 1.25rem;
 
-				/* The backlog never takes the whole column: the list below is also the unschedule
-				   drop target, which has to stay worth aiming at. */
+				/* Each list takes its rows, the last the rest of the column. The backlog never takes the whole
+				   column: the lists below it are also the unschedule drop target, which has to stay worth aiming at. */
+				> section:last-child {
+					flex-grow: 1;
+				}
+
 				> .overdue {
-					flex: 0 1 auto;
 					max-block-size: 50%;
 				}
 
-				> .unscheduled {
-					flex: 1;
-				}
-
 				> section {
+					flex: 0 1 auto;
 					display: flex;
 					flex-direction: column;
 					min-block-size: 0;
@@ -251,7 +268,8 @@ export class Planning extends Component {
 
 	protected override get template() {
 		const overdue = Planning.overdue
-		const unscheduled = Planning.unscheduled
+		const ready = Planning.ready
+		const waiting = Planning.waiting
 		return html`
 			${!overdue.length ? html.nothing : html`
 				<section class="overdue">
@@ -267,25 +285,37 @@ export class Planning extends Component {
 					</div>
 				</section>
 			`}
-			<section class="unscheduled">
-				${this.headerTemplate(t('Unscheduled'), unscheduled.length)}
-				${!unscheduled.length ? html`
-					<div class="empty">
-						<mitra-icon icon="goal"></mitra-icon>
-						<span>${t('Tasks without a date land here. Drag one onto the calendar to schedule it')}</span>
-					</div>
-				` : html`
-					<div class="entries" @pointerdown=${this.handlePointerDown}>
-						<ul>
-							${repeat(unscheduled, occurrence => EntrySegments.for(occurrence)[0]!.id, (occurrence, index) => html`
-								<li ${this.reorder.item({ index, disabled: !Planning.reorderable(occurrence) })}>
-									<mitra-entry-segment dated .segment=${EntrySegments.for(occurrence)[0]}></mitra-entry-segment>
-								</li>
-							`)}
-						</ul>
-					</div>
-				`}
-			</section>
+			${ready.length || !waiting.length ? html`
+				<section class="unscheduled ready">
+					${this.headerTemplate(t('Ready'), ready.length)}
+					${!ready.length ? html`
+						<div class="empty">
+							<mitra-icon icon="goal"></mitra-icon>
+							<span>${t('Tasks without a date land here. Drag one onto the calendar to schedule it')}</span>
+						</div>
+					` : this.reorderableTemplate(ready, this.reorders.ready)}
+				</section>
+			` : html.nothing}
+			${!waiting.length ? html.nothing : html`
+				<section class="unscheduled waiting">
+					${this.headerTemplate(t('Waiting'), waiting.length)}
+					${this.reorderableTemplate(waiting, this.reorders.waiting)}
+				</section>
+			`}
+		`
+	}
+
+	private reorderableTemplate(occurrences: ReadonlyArray<EntryOccurrence>, reorder: ReorderabilityController) {
+		return html`
+			<div class="entries" @pointerdown=${this.handlePointerDown}>
+				<ul>
+					${repeat(occurrences, occurrence => EntrySegments.for(occurrence)[0]!.id, (occurrence, index) => html`
+						<li ${reorder.item({ index, disabled: !Planning.reorderable(occurrence) })}>
+							<mitra-entry-segment dated .segment=${EntrySegments.for(occurrence)[0]}></mitra-entry-segment>
+						</li>
+					`)}
+				</ul>
+			</div>
 		`
 	}
 
