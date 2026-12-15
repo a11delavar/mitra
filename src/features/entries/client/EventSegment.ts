@@ -106,6 +106,7 @@ export class EntrySegmentComponent extends Component {
 		this.title = !this.routine ? '' : [entry.heading, recurring.recurrence?.format(recurring.start ?? recurring.due)].filter(Boolean).join(' · ')
 		this.toggleAttribute('dragging', this.store.pending.isDragging(entry) || this.store.pending.isPreview(entry))
 		this.toggleAttribute('drag-source', this.store.pending.isDragSource(entry))
+		this.setAttribute('data-type', entry.type.value)
 		this.setAttribute('data-status', entry.effectiveStatus.code)
 		if (entry.type.isTask) {
 			if (entry.progress !== undefined) {

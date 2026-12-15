@@ -1,7 +1,16 @@
 ---
 title: Editor de Markdown ao vivo, serviços de notificação e webhooks, agrupamento de calendários e TickTick
 ---
-O Mitra 0.9 ainda está sendo planejado. Ele traz um editor de Markdown ao vivo, manda os seus lembretes para onde você quiser, deixa a barra lateral seguir o seu jeito de pensar e escreve as datas como você as lê.
+O Mitra 0.9 deixa as descrições mais fáceis de escrever e os lembretes mais fáceis de receber. A barra lateral agora agrupa os calendários do jeito que você pensa neles, o Mitra pergunta antes de você marcar uma tarefa que ainda está bloqueada, e as datas seguem a sua região até nos dígitos. Ele também fala japonês, coreano e vietnamita.
+
+## Por que o Mitra
+Último lançamento do ano (gregoriano)!
+
+O Mitra começou no início deste ano com a vontade de ter um calendário que não pedisse para escolher entre ser capaz e pertencer a você. Ao longo dos meses desde então, ele se tornou o calendário que eu sempre quis ter. É calmo de abrir toda manhã, confiável o bastante para deixar de pensar nele, e hoje em dia é também o lugar onde os próprios lançamentos do Mitra são planejados.
+
+Olhando para onde ele começou há alguns meses e onde está agora, tenho orgulho de quão longe chegou. Obrigado a todos que o usaram, relataram bugs, participaram das discussões e enviaram pull requests. Há muita coisa planejada para o próximo ano, então vamos fazer dele um bom ano.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Editor de Markdown ao vivo
 A descrição de uma entrada agora é um único editor: títulos, listas, links, destaques e tabelas aparecem formatados enquanto você escreve, e só a linha em que você está mostra o seu Markdown. Marque um item da lista de verificação ali mesmo, e deixe o texto em negrito ou itálico com Ctrl+B e Ctrl+I (⌘B e ⌘I no Mac).

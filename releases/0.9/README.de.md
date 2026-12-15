@@ -1,7 +1,16 @@
 ---
 title: Live-Markdown-Editor, Benachrichtigungsdienste und Webhooks, Kalendergruppen und TickTick
 ---
-Mitra 0.9 ist noch in Planung. Es bringt einen Live-Markdown-Editor, schickt deine Erinnerungen dorthin, wo du sie haben willst, lässt die Seitenleiste deiner Denkweise folgen und schreibt Daten so, wie du sie liest.
+Mit Mitra 0.9 lassen sich Beschreibungen leichter schreiben und Erinnerungen leichter empfangen. Die Seitenleiste gruppiert Kalender jetzt so, wie du über sie denkst, Mitra fragt erst nach, bevor du eine Aufgabe abhakst, die noch blockiert ist, und Daten folgen deinem Gebietsschema bis hin zu den Ziffern. Außerdem spricht Mitra jetzt Japanisch, Koreanisch und Vietnamesisch.
+
+## Warum Mitra
+Letztes Release des (gregorianischen) Jahres!
+
+Mitra begann früher in diesem Jahr aus dem Wunsch nach einem Kalender, bei dem man sich nicht entscheiden muss, ob er viel kann oder einem selbst gehört. In den Monaten seither ist es zu dem Kalender geworden, den ich mir immer gewünscht habe. Es ist ruhig, ihn jeden Morgen zu öffnen, verlässlich genug, um nicht weiter darüber nachdenken zu müssen, und inzwischen der Ort, an dem Mitras eigene Releases geplant werden.
+
+Wenn ich darauf zurückblicke, wo es vor ein paar Monaten angefangen hat und wo es heute steht, bin ich stolz darauf, wie weit es gekommen ist. Danke an alle, die es genutzt, Fehler gemeldet, sich an den Diskussionen beteiligt und Pull Requests beigesteuert haben. Für das kommende Jahr ist noch einiges geplant, also machen wir es zu einem guten.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Live-Markdown-Editor
 Die Beschreibung eines Eintrags ist jetzt ein einziger Editor: Überschriften, Listen, Links, Hinweisboxen und Tabellen sehen schon beim Schreiben formatiert aus, und nur die Zeile, in der du gerade bist, zeigt ihr Markdown. Hake einen Punkt der Checkliste direkt dort ab, wo er steht, und setze Text mit Strg+B und Strg+I fett oder kursiv (⌘B und ⌘I auf dem Mac).

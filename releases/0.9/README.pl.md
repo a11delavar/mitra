@@ -1,7 +1,16 @@
 ---
 title: Edytor Markdown na żywo, usługi powiadomień i webhooki, grupowanie kalendarzy i TickTick
 ---
-Mitra 0.9 jest wciąż planowana. Wnosi edytor Markdown na żywo, wysyła twoje przypomnienia tam, gdzie chcesz, pozwala pasku bocznemu podążać za twoim sposobem myślenia i zapisuje daty tak, jak je czytasz.
+Z Mitrą 0.9 łatwiej pisać opisy i odbierać przypomnienia. Pasek boczny grupuje teraz kalendarze tak, jak o nich myślisz, Mitra pyta, zanim odhaczysz zadanie, które wciąż jest zablokowane, a daty trzymają się twoich ustawień regionalnych aż po cyfry. Do tego Mitra mówi teraz po japońsku, koreańsku i wietnamsku.
+
+## Dlaczego Mitra
+Ostatnie wydanie roku (gregoriańskiego)!
+
+Mitra zaczęła się wcześniej w tym roku od pragnienia kalendarza, który nie każe wybierać między dużymi możliwościami a tym, że należy do ciebie. Przez kolejne miesiące stała się kalendarzem, jaki zawsze chciałem mieć. Spokojnie otwiera się go każdego ranka, jest wystarczająco niezawodny, by przestać o nim myśleć, a dziś jest też miejscem, w którym planowane są kolejne wydania samej Mitry.
+
+Patrząc na to, gdzie zaczynała kilka miesięcy temu i gdzie jest teraz, jestem dumny z tego, jak daleko zaszła. Dziękuję wszystkim, którzy z niej korzystali, zgłaszali błędy, dołączali do dyskusji i wysyłali pull requesty. Na nadchodzący rok zaplanowane jest jeszcze sporo, więc zróbmy z niego dobry rok.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Edytor Markdown na żywo
 Opis wpisu to teraz jeden edytor: nagłówki, listy, linki, ramki i tabele wyglądają na sformatowane już w trakcie pisania, a tylko wiersz, w którym jesteś, pokazuje swój Markdown. Odhacz punkt listy kontrolnej tam, gdzie stoi, a tekst pogrub lub pochyl skrótami Ctrl+B i Ctrl+I (⌘B i ⌘I na Macu).

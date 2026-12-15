@@ -1,7 +1,16 @@
 ---
 title: Editor Markdown in tempo reale, servizi di notifica e webhook, raggruppamento dei calendari e TickTick
 ---
-Mitra 0.9 è ancora in fase di pianificazione. Porta un editor Markdown in tempo reale, manda i tuoi promemoria dove vuoi tu, lascia che la barra laterale segua il tuo modo di pensare e scrive le date come le leggi tu.
+Mitra 0.9 rende le descrizioni più facili da scrivere e i promemoria più facili da ricevere. La barra laterale ora raggruppa i calendari come li pensi tu, Mitra ti chiede conferma prima che tu spunti un'attività ancora bloccata, e le date seguono le tue impostazioni locali fin nelle cifre. Inoltre Mitra ora parla giapponese, coreano e vietnamita.
+
+## Perché Mitra
+Ultima release dell'anno (gregoriano)!
+
+Mitra è nato all'inizio di quest'anno dal desiderio di un calendario che non ti chiedesse di scegliere tra essere capace e appartenerti. Nel corso dei mesi, è diventato il calendario che avevo sempre desiderato avere. È calmo da aprire ogni mattina, abbastanza affidabile da non doverci più pensare, e ormai anche il posto in cui vengono pianificate le stesse release di Mitra.
+
+Guardando a dove era partito pochi mesi fa e a dove si trova ora, sono orgoglioso di quanta strada abbia fatto. Grazie a chiunque lo abbia usato, abbia segnalato bug, partecipato alle discussioni e inviato pull request. C'è ancora molto in programma per l'anno che viene, quindi rendiamolo un buon anno.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Editor Markdown in tempo reale
 La descrizione di una voce ora è un unico editor: titoli, elenchi, link, riquadri e tabelle appaiono formattati mentre scrivi, e solo la riga in cui ti trovi mostra il suo Markdown. Spunta una voce della checklist proprio dove si trova, e rendi il testo grassetto o corsivo con Ctrl+B e Ctrl+I (⌘B e ⌘I su Mac).

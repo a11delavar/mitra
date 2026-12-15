@@ -1,7 +1,16 @@
 ---
 title: Un éditeur Markdown en direct, des services de notification et les webhooks, le regroupement des calendriers et TickTick
 ---
-Mitra 0.9 est encore en préparation. Il apporte un éditeur Markdown en direct, envoie vos rappels là où vous les voulez, laisse la barre latérale suivre votre façon de penser et écrit les dates comme vous les lisez.
+Mitra 0.9 rend les descriptions plus faciles à écrire et les rappels plus faciles à recevoir. La barre latérale regroupe désormais les calendriers comme vous les concevez, Mitra vous demande d'abord confirmation quand vous cochez une tâche encore bloquée, et les dates suivent vos paramètres régionaux jusqu'aux chiffres. Mitra parle aussi japonais, coréen et vietnamien.
+
+## Pourquoi Mitra
+Dernière version de l'année (grégorienne) !
+
+Mitra a commencé plus tôt cette année par l'envie d'un calendrier qui ne vous demande pas de choisir entre être capable et vous appartenir. Au fil des mois, il est devenu le calendrier que j'avais toujours rêvé d'avoir. Il est calme à ouvrir chaque matin, assez fiable pour ne plus avoir à y penser, et désormais l'endroit où les propres versions de Mitra sont planifiées.
+
+En regardant là où il a commencé il y a quelques mois et là où il en est aujourd'hui, je suis fier du chemin parcouru. Merci à toutes celles et ceux qui l'ont utilisé, signalé des bugs, participé aux discussions et envoyé des pull requests. Il reste encore beaucoup de choses prévues pour l'année à venir, alors faisons-en une bonne année.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Éditeur Markdown en direct
 La description d'une entrée est désormais un seul éditeur : les titres, les listes, les liens, les encadrés et les tableaux apparaissent mis en forme pendant que vous écrivez, et seule la ligne où vous êtes montre son Markdown. Cochez un élément d'une liste de contrôle là où il se trouve, et mettez du texte en gras ou en italique avec Ctrl+B et Ctrl+I (⌘B et ⌘I sur Mac).

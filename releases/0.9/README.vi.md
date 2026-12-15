@@ -1,7 +1,16 @@
 ---
 title: Trình soạn thảo Markdown trực tiếp, dịch vụ thông báo và webhook, nhóm lịch và TickTick
 ---
-Mitra 0.9 vẫn đang được lên kế hoạch. Phiên bản này mang đến trình soạn thảo Markdown trực tiếp, gửi lời nhắc của bạn đến bất cứ đâu bạn muốn, để thanh bên đi theo cách bạn suy nghĩ, và viết ngày tháng theo cách bạn đọc.
+Mitra 0.9 giúp viết mô tả dễ hơn và nhận lời nhắc thuận tiện hơn. Thanh bên giờ nhóm các lịch theo cách bạn nghĩ về chúng, Mitra hỏi bạn trước khi bạn đánh dấu một công việc vẫn còn bị chặn, và ngày tháng theo vùng của bạn đến tận từng chữ số. Mitra giờ còn nói được tiếng Nhật, tiếng Hàn và tiếng Việt.
+
+## Vì sao có Mitra
+Bản phát hành cuối cùng của năm (dương lịch)!
+
+Mitra bắt đầu vào đầu năm nay từ mong muốn có một ứng dụng lịch không buộc bạn phải chọn giữa việc đủ mạnh mẽ và việc thuộc về riêng mình. Qua những tháng kể từ đó, nó đã trở thành chiếc lịch mà tôi luôn mong có. Mở nó lên mỗi sáng thật nhẹ nhàng, đủ đáng tin cậy để không còn phải bận tâm, và đến nay cũng là nơi lên kế hoạch cho chính các bản phát hành của Mitra.
+
+Nhìn lại nơi nó bắt đầu vài tháng trước và vị trí hiện tại, tôi tự hào về chặng đường nó đã đi qua. Cảm ơn tất cả mọi người đã sử dụng, báo lỗi, tham gia thảo luận và gửi pull request. Vẫn còn rất nhiều điều được lên kế hoạch cho năm tới, vậy hãy cùng nhau làm nên một năm thật tốt đẹp.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Trình soạn thảo Markdown trực tiếp
 Mô tả của một mục giờ là một trình soạn thảo duy nhất: tiêu đề, danh sách, liên kết, hộp chú thích và bảng hiện ra đã định dạng ngay khi bạn viết, và chỉ dòng bạn đang ở mới hiện Markdown của nó. Đánh dấu một mục trong danh sách kiểm tra ngay tại chỗ, và in đậm hoặc in nghiêng chữ bằng Ctrl+B và Ctrl+I (⌘B và ⌘I trên Mac).

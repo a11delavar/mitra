@@ -7,7 +7,7 @@ Mitra 0.10 vẫn đang được lên kế hoạch. Phiên bản này tính lần
 Một công việc lặp lại có thể tính lần tiếp theo từ ngày bạn làm xong, chứ không phải ngày đã lên kế hoạch. Cắt tóc bốn tuần sau lần cắt trước, dù lần đó trễ đến đâu. Và khi bạn đổi một ngày trong một chuỗi lặp lại rồi di chuyển hoặc sao chép chuỗi đó, thay đổi ấy cũng đi theo.
 
 ## Công việc con tốt hơn
-Các công việc con của một mục dùng chung một làn trong chế độ xem tháng và năm, nên một dự án hiện ra như một đường, với các công việc con ngắn được gộp vào. Bảng lồng các công việc con dưới công việc cha, và chế độ xem năm có thể ẩn chúng. Tiến độ của một công việc tính từng công việc con theo công sức nó cần, nên một việc dài có trọng số lớn hơn một việc nhanh, và một sự kiện cho thấy tiến độ của các công việc bên dưới nó. Một công việc con không có hạn riêng sẽ lấy hạn của công việc cha. Và khi bạn ẩn công việc đã xong, những việc lớn bạn đã hoàn thành vẫn hiện ra trước mắt.
+Các công việc con của một mục dùng chung một làn trong chế độ xem tháng và năm, nên một dự án hiện ra như một đường, với các công việc con ngắn được gộp vào. Bảng lồng các công việc con dưới công việc cha, và chế độ xem năm có thể ẩn chúng. Tiến độ của một công việc tính từng công việc con theo công sức nó cần, nên một việc dài có trọng số lớn hơn một việc nhanh. Một công việc con không có hạn riêng sẽ lấy hạn của công việc cha. Và khi bạn ẩn công việc đã xong, những việc lớn bạn đã hoàn thành vẫn hiện ra trước mắt.
 
 ## Múi giờ riêng cho từng mốc thời gian
 Mỗi mốc thời gian có thể có múi giờ riêng: chuyến bay cất cánh theo giờ ghi trên vé ở một thành phố và hạ cánh theo giờ ghi trên vé ở một thành phố khác. Chỉ một công tắc là xem được mọi mốc thời gian theo đồng hồ của chính bạn.

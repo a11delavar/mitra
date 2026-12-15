@@ -1,7 +1,17 @@
 ---
 title: Live Markdown editor, notification services and webhooks, calendar grouping and TickTick
+date: 2026-12-15
 ---
-Mitra 0.9 is still being planned. It brings a live Markdown editor, sends your reminders wherever you want them, lets the sidebar follow the way you think, and writes dates the way you read them.
+Mitra 0.9 makes descriptions easier to write and reminders easier to receive. The sidebar now groups calendars the way you think about them, Mitra checks with you before you finish a task that's still blocked, and dates follow your locale down to the digits. It also speaks Japanese, Korean and Vietnamese.
+
+## Why Mitra
+Last release of (the Gregorian) year!
+
+Mitra began earlier this year from wanting a calendar that did not ask you to choose between being capable and belonging to you. Over the months since, it has become the calendar I always wished I had. It is calm to open every morning, dependable enough to stop thinking about, and by now the place where Mitra's own releases get planned.
+
+Looking back at where it started a few months ago and where it stands now, I am proud of how far it has come. Thank you to everyone who used it, reported bugs, joined the discussions and sent pull requests. There is plenty more planned for the year ahead, so let's make it a good one.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Live Markdown Editor
 An entry's description is one editor now: headings, lists, links, callouts and tables look formatted as you write, and only the line you're on shows its Markdown. Tick a checklist item right where it is, and make text bold or italic with Ctrl+B and Ctrl+I (⌘B and ⌘I on a Mac).
@@ -67,3 +77,5 @@ Mitra now speaks Japanese, Korean and Vietnamese, each fully translated, includi
 - [@a11delavar](https://github.com/a11delavar)
 - [@d8monx](https://github.com/d8monx)
 - [@Mugwort150](https://github.com/Mugwort150)
+- Joaquín Galé
+- [@Mugwort](https://github.com/Mugwort)

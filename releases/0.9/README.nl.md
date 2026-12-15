@@ -1,7 +1,16 @@
 ---
 title: Live Markdown-editor, meldingsdiensten en webhooks, agendagroepen en TickTick
 ---
-Mitra 0.9 wordt nog gepland. Het brengt een live Markdown-editor, stuurt je herinneringen waar je ze maar wilt hebben, laat de zijbalk je eigen manier van denken volgen en schrijft datums zoals jij ze leest.
+Met Mitra 0.9 schrijf je beschrijvingen makkelijker en ontvang je herinneringen eenvoudiger. De zijbalk groepeert agenda's nu zoals jij erover denkt, Mitra vraagt het eerst als je een taak afvinkt die nog geblokkeerd is, en datums volgen je landinstellingen tot in de cijfers. Ook spreekt Mitra nu Japans, Koreaans en Vietnamees.
+
+## Waarom Mitra
+Laatste release van het (gregoriaanse) jaar!
+
+Mitra begon eerder dit jaar vanuit het verlangen naar een agenda die je niet laat kiezen tussen veel kunnen en van jou blijven. In de maanden sindsdien is het de agenda geworden die ik altijd al had willen hebben. Hij is rustig om elke ochtend te openen, betrouwbaar genoeg om er niet meer over na te denken, en inmiddels ook de plek waar de eigen releases van Mitra worden gepland.
+
+Als ik terugkijk naar waar het een paar maanden geleden begon en waar het nu staat, ben ik trots op hoe ver het is gekomen. Dank aan iedereen die het heeft gebruikt, bugs heeft gemeld, mee heeft gediscussieerd en pull requests heeft gestuurd. Er staat nog genoeg op de planning voor het komende jaar, dus laten we er een goed jaar van maken.
+
+[@a11delavar](https://github.com/a11delavar)
 
 ## Live Markdown-editor
 De beschrijving van een item is nu één editor: koppen, lijsten, links, kaders en tabellen zien er opgemaakt uit terwijl je schrijft, en alleen de regel waarop je staat toont zijn Markdown. Vink een punt van een checklist af waar het staat, en maak tekst vet of cursief met Ctrl+B en Ctrl+I (⌘B en ⌘I op een Mac).

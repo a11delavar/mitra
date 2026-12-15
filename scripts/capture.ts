@@ -78,8 +78,8 @@ const captureCss = `
 		clip-path: inset(0 0 0 var(--capture-axis, 0px));
 	}
 
-	html[data-capture='events'] mitra-entry-segment:not([data-status]) { visibility: visible; }
-	html[data-capture='tasks'] mitra-entry-segment[data-status] { visibility: visible; }
+	html[data-capture='events'] mitra-entry-segment[data-type='event'] { visibility: visible; }
+	html[data-capture='tasks'] mitra-entry-segment[data-type='task'] { visibility: visible; }
 	html[data-capture='links'] mitra-entry-connections { visibility: visible; }
 
 	/* The availability guide's captures are about the windows; links between entries only distract there. */

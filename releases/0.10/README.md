@@ -7,7 +7,7 @@ Mitra 0.10 is still being planned. It counts the next time from when you actuall
 A repeating task can count its next time from the day you finished it, not the day it was planned. Get a haircut four weeks after the last one, however late that was. And when you change one date of a series and then move or copy the series, the change comes along.
 
 ## Better subtasks
-An entry's subtasks share a lane in the month and year views, so a project reads as one line, with its short subtasks folded into it. The table nests subtasks under their parent, and the year view can hide them. A task's progress weighs each subtask by its effort, so a long piece of work counts for more than a quick one, and an event shows the progress of the tasks under it. A subtask without a due date of its own takes its parent's. And when you hide finished tasks, the big things you finished stay in sight.
+An entry's subtasks share a lane in the month and year views, so a project reads as one line, with its short subtasks folded into it. The table nests subtasks under their parent, and the year view can hide them. A task's progress weighs each subtask by its effort, so a long piece of work counts for more than a quick one. A subtask without a due date of its own takes its parent's. And when you hide finished tasks, the big things you finished stay in sight.
 
 ## Time zones for each date
 Each date can have a time zone of its own: a flight leaves at the time on the ticket in one city and lands at the time on the ticket in another. One switch shows any date on your own clock.
