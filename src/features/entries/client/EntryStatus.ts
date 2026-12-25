@@ -3,6 +3,7 @@ import type { Slider, Menu } from '#design'
 import { hierarchy } from '#features/relations/client/Hierarchy.js'
 import { type Entry, type EntryRollup } from '../Entry.js'
 import { EntryStatus } from '../EntryStatus.js'
+import { DialOrbitController } from './DialOrbitController.js'
 import { EntryStore } from './EntryStore.js'
 
 /**
@@ -18,6 +19,7 @@ export class EntryStatusComponent extends Component {
 	@event() readonly change!: EventDispatcher
 
 	readonly store = new EntryStore(this, { entry: () => this.entry })
+	readonly dialOrbit = new DialOrbitController(this)
 
 	protected override createRenderRoot() { return this }
 
@@ -191,7 +193,8 @@ export class EntryStatusComponent extends Component {
 				}
 
 				&[data-status='doing'] > button.status-button svg .progress-stroke {
-					animation: dial-orbit 11s linear infinite;
+					/* Paused, as DialOrbitController moves it on. */
+					animation: dial-orbit 11s linear infinite paused;
 
 					@media (prefers-reduced-motion: reduce) {
 						animation: none;
