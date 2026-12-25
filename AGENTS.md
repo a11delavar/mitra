@@ -272,7 +272,8 @@
 
 ## Links
 - Derived, never stored: read from the description and single-link locations (`MarkdownLinks.of`/`sole`), excluding entry files (`EntryFiles.at`). The editor's Links row only reads; its `li` is always rendered (hidden when empty) so lit never rebuilds the textarea below.
-- One linkifier, `MarkdownLinks.marked`, renders and reads; never `marked.use()` (`NotionMarkdown` uses the global instance). `MarkdownLinks.allows` refuses `javascript:`, `data:`, `file:`.
+- One linkifier, `MarkdownLinks.marked`, renders and reads; never `marked.use()` (`NotionMarkdown` uses the global instance). `MarkdownLinks.allows` refuses `javascript:`, `data:`, `file:`. Whatever puts an address from an entry into an `href` asks it first.
+- **Raw HTML in a description is untrusted**: `MarkdownRenderer.html` is the one place it passes, every tag renamed to the component of its name (`<callout>` to `mitra-markdown-callout`, inert where there is none) and without attributes, as the result is set with `innerHTML`. Anyone's text can so make any `mitra-markdown-*` component, which therefore does nothing of consequence by appearing or from its content. Nothing the text holds reaches the output but escaped or through there.
 - `mitra-link` (`design/Link.ts`) names a bare address by host, meeting service or app (its own tables).
 
 ## Sidebar

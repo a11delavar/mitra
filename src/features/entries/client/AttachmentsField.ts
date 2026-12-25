@@ -1,4 +1,5 @@
-import { Component, component, html, css, property, state, event, query, repeat } from '@a11d/lit'
+import { Component, component, html, css, property, state, event, query, repeat, ifDefined } from '@a11d/lit'
+import { MarkdownLinks } from '#design'
 import { File } from '#features/files/File.js'
 import { uploadFile } from '#infrastructure/http/Api.js'
 import { session } from '#infrastructure/http/PageSession.js'
@@ -367,7 +368,7 @@ export class AttachmentsField extends Component {
 						<span class="size">${t('Uploading…')}</span>
 					</span>
 				` : html`
-					<a href=${file!.url()} target="_blank" rel="noopener noreferrer">
+					<a href=${ifDefined(MarkdownLinks.allows(file!.url()) ? file!.url() : undefined)} target="_blank" rel="noopener noreferrer">
 						<mitra-icon icon=${file!.icon}></mitra-icon>
 						<span class="name">${file!.displayName}</span>
 						${!size ? html.nothing : html`<span class="size">${size}</span>`}

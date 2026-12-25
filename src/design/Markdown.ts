@@ -25,6 +25,26 @@ export class MarkdownRenderer extends Renderer {
 	}
 
 	/**
+	 * All the raw HTML a description holds comes through here, whatever let it past the renaming in `render`. Its tags
+	 * keep their name alone, as any attribute may run code or lay the element over the app, and a `<` that opens no
+	 * whole tag is text, as it would take in what is rendered after it.
+	 */
+	override html({ text }: Tokens.HTML | Tokens.Tag) {
+		return text.replaceAll(/<(?:(\/?)([^\s/<>]+)[^<>]*>)?/g, (_, slash: string | undefined, name: string | undefined) => {
+			if (!name) {
+				return '&lt;'
+			}
+			const element = name.replaceAll(/[^a-zA-Z0-9-]/g, '')
+			return `<${slash}${/^([a-z]$|mitra-markdown-)/i.test(element) ? '' : 'mitra-markdown-'}${element}>`
+		})
+	}
+
+	/** Text is escaped even where marked takes it for the inside of a raw element, and would pass it on as written. */
+	override text(token: Tokens.Text | Tokens.Escape) {
+		return super.text('escaped' in token ? { ...token, escaped: false } : token)
+	}
+
+	/**
 	 * Links render as `mitra-link`, which shows where they lead; marked's own anchor carries the escaped
 	 * address. A bare address drops its words so the link names its destination. A scheme that would run code
 	 * renders its words alone.
@@ -79,11 +99,11 @@ export class MarkdownRenderer extends Renderer {
 	}
 
 	render(markdown: string) {
-		// Raw HTML is renamed into inert tags, under a prefix none of the description's own elements takes; an autolink
-		// (`<scheme:…>`, `<name@host>`) is Markdown, not a tag.
+		// A raw tag is renamed to the component of its name (`<callout>` to `mitra-markdown-callout`), which is inert where
+		// there is none; an autolink (`<scheme:…>`, `<name@host>`) is Markdown, not a tag.
 		markdown = markdown
-			.replaceAll(/<(?!\/|[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^\s<>]*>|[^\s<>@]+@[^\s<>]+>)(.)([^>]+)>/g, '<mitra-raw-$1$2>')
-			.replaceAll(/<\/(.*)>/g, '</mitra-raw-$1>')
+			.replaceAll(/<(?!\/|[a-zA-Z][a-zA-Z0-9+.-]{1,31}:[^\s<>]*>|[^\s<>@]+@[^\s<>]+>)(.)([^>]+)>/g, '<mitra-markdown-$1$2>')
+			.replaceAll(/<\/(.*)>/g, '</mitra-markdown-$1>')
 		return MarkdownLinks.marked.parse(markdown, { renderer: this, async: false })
 	}
 }

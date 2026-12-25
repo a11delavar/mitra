@@ -52,12 +52,17 @@ describe('MarkdownLinks', () => {
 		])
 	})
 
-	it('never makes a link of a scheme that runs code', () => {
+	it('never makes a link of a scheme that runs code', context => {
+		// A page has an address, against which one without a scheme is a link.
+		globalThis.location = { href: 'https://mitra.example.com/' } as Location
+		context.after(() => Reflect.deleteProperty(globalThis, 'location'))
 		assert.deepEqual(hrefs('javascript://%0aalert(1) _javascript://x'), [])
-		for (const href of ['javascript:alert(1)', 'JavaScript://x', 'data:text/html,x', 'file:///etc/passwd', 'vbscript:x']) {
+		for (const href of ['javascript:alert(1)', 'JavaScript://x', 'data:text/html,x', 'file:///etc/passwd', 'vbscript:x', 'javascript&#58;alert(1)', 'javascript&colon;alert(1)', 'java&Tab;script:alert(1)', '&#106;avascript:alert(1)', ' java\nscript:alert(1)']) {
 			assert.equal(MarkdownLinks.allows(href), false, href)
 		}
-		assert.equal(MarkdownLinks.allows('obsidian://open'), true)
+		for (const href of ['obsidian://open', 'https://example.com/?a=1&amp;b=2', 'mailto:r&d@example.com']) {
+			assert.equal(MarkdownLinks.allows(href), true, href)
+		}
 	})
 
 	it('tells bare addresses from written links', () => {

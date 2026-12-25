@@ -9,6 +9,10 @@ export class MarkdownLinks {
 	static readonly deniedSchemes = new Set(['javascript:', 'vbscript:', 'data:', 'blob:', 'file:', 'about:', 'chrome:', 'filesystem:'])
 
 	static allows(href: string) {
+		// An HTML reference in the scheme (`&#58;` for its colon) turns into the character it names once it is an attribute.
+		if (/^[^:/?#]*&/.test(href)) {
+			return false
+		}
 		const url = URL.parse(href, globalThis.location?.href)
 		return !!url && !MarkdownLinks.deniedSchemes.has(url.protocol)
 	}

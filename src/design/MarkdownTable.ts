@@ -57,10 +57,15 @@ export class MarkdownTable extends HTMLElement {
 		return css`
 			mitra-markdown-table {
 				--rule: color-mix(in srgb, var(--color-text) 10%, transparent);
-				display: grid;
-				grid-template-columns: repeat(var(--columns, 1), 0 auto) 0;
+				display: block;
 				margin: 0.8em 0;
 				font-size: 0.95em;
+
+				/* A raw <table> has no rows of ours: as a grid, its text would stand in the first gutter, a letter a line. */
+				&:has(> .row) {
+					display: grid;
+					grid-template-columns: repeat(var(--columns, 1), 0 auto) 0;
+				}
 
 				> .row {
 					display: grid;

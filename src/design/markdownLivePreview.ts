@@ -106,7 +106,8 @@ const written = Decoration.line({ class: 'written' })
 /** A list item's marker as written, where its rendered marker stands. */
 const listMark = Decoration.mark({ class: 'list-mark' })
 
-const link = (href: string) => Decoration.mark({ tagName: 'a', attributes: { href, title: href } })
+/** A scheme that would run code stays without its address, which the browser's own menu could still open. */
+const link = (href: string) => Decoration.mark({ tagName: 'a', attributes: MarkdownLinks.allows(href) ? { href, title: href } : { title: href } })
 
 /** The lines a selection touches while the editor has focus, which show their Markdown as written. */
 function activeLines(view: EditorView) {

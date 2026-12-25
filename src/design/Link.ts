@@ -1,6 +1,7 @@
 import { Component, component, css, html, property } from '@a11d/lit'
 import { ring } from './focusRing.css.js'
 import './Icon.js'
+import { MarkdownLinks } from './MarkdownLinks.js'
 
 /**
  * A link shown by what it leads to: a glyph for its kind, and its words, or for a link without words its
@@ -128,7 +129,7 @@ export class Link extends Component {
 
 	protected override get template() {
 		const url = URL.parse(this.href, location.href)
-		if (!url) {
+		if (!url || !MarkdownLinks.allows(this.href)) {
 			return html`<slot></slot>`
 		}
 		const { icon, label, title } = Link.appearanceOf(url)
