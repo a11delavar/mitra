@@ -653,7 +653,9 @@ declare global {
 		"Slipping": unknown
 		"Slips most on": unknown
 		"Snap to": unknown
+		"Snap to week start": unknown
 		"SnapSetting.Keywords": unknown
+		"SnapToWeekStartSetting.Keywords": unknown
 		"Snooze ${count} min": unknown
 		"Some are still blocked": unknown
 		"Sort ascending": unknown
@@ -778,6 +780,7 @@ declare global {
 		"What's New": unknown
 		"WhatsNew.Keywords": unknown
 		"When": unknown
+		"When the first day of a week is in view, it moves to the first column. With room for a whole week, the view moves week by week.": unknown
 		"Where new events and tasks are created": unknown
 		"Where your reminders arrive": unknown
 		"Workspace": unknown

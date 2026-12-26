@@ -18,6 +18,7 @@ import { CalendarDatesController } from './CalendarDatesController.js'
 import { CalendarScrollController } from './CalendarScrollController.js'
 import { DayDensityController } from './DayDensityController.js'
 import { DayWidthSetting } from './DayWidthSetting.js'
+import { SnapToWeekStartSetting } from './SnapToWeekStartSetting.js'
 import { PageState } from '#infrastructure/http/PageState.js'
 import { DueMark } from './DueMark.js'
 
@@ -35,8 +36,58 @@ export class Days extends Component {
 	private get metrics() {
 		const timeAxisWidth = this.hideTime ? 0 : this.timeAxisWidth
 		const columnWidth = (this.scrollWidth - timeAxisWidth) / this.days.length
-		const centerColumns = Math.floor((this.clientWidth - timeAxisWidth) / 2 / columnWidth)
-		return { columnWidth, centerColumns }
+		const columns = (this.clientWidth - timeAxisWidth) / columnWidth
+		// Snapping to week starts, the middle is at most a week's own: that of more columns lies in the week after.
+		const centerColumns = Math.min(Math.floor(columns / 2), SnapToWeekStartSetting.current ? Math.floor(this.navigatingDate.daysInWeek / 2) : Infinity)
+		return { columnWidth, centerColumns, columns: Math.round(columns) }
+	}
+
+	/** The first column `date` is shown from: the date in the middle or, snapping to week starts, its week's first day where the date is then in view. */
+	private leadingColumnOf(date: DateTime, { centerColumns, columns } = this.metrics) {
+		const column = Math.round((date.dayStart.valueOf() - this.days[0]!.dayStart.valueOf()) / 86_400_000)
+		const day = this.dayInWeekOf(column)
+		return SnapToWeekStartSetting.current && day < columns ? column - day : column - centerColumns
+	}
+
+	/**
+	 * The first column a view scrolled to `column` rests on, snapping to week starts: a week's first day in view takes the first
+	 * column, and with room for a whole week the nearer week does, as a day's own snapping takes the nearer day.
+	 */
+	private restingColumnOf(column: number, { columns } = this.metrics) {
+		const { daysInWeek } = this.navigatingDate
+		const day = this.dayInWeekOf(column)
+		const ahead = (daysInWeek - day) % daysInWeek
+		if (!SnapToWeekStartSetting.current) {
+			return column
+		}
+		if (columns >= daysInWeek && day < ahead) {
+			return column - day
+		}
+		return ahead < columns ? column + ahead : column
+	}
+
+	/** How many days into its week a column lies: the buffer's first column starts a week. */
+	private dayInWeekOf(column: number) {
+		const { daysInWeek } = this.navigatingDate
+		return (column % daysInWeek + daysInWeek) % daysInWeek
+	}
+
+	/**
+	 * The date a view scrolled to `offset` stands for: the navigating date where that is shown, so its own view reads back
+	 * as it, else the day in the middle of where the view rests.
+	 */
+	private dateAt(offset: number) {
+		const metrics = this.metrics
+		if (!this.days.length || !(metrics.columnWidth > 0)) {
+			return undefined
+		}
+		const leading = Math.round(offset / metrics.columnWidth)
+		const date = this.dates.navigatingDate
+		if (leading === this.leadingColumnOf(date, metrics)) {
+			return date
+		}
+		const middle = this.restingColumnOf(leading, metrics) + metrics.centerColumns
+		return this.days[Math.min(Math.max(0, middle), this.days.length - 1)]
 	}
 
 	private readonly scrolling: CalendarScrollController = new CalendarScrollController(this, this.dates, {
@@ -44,23 +95,18 @@ export class Days extends Component {
 		scroller: () => this,
 		ready: () => this.axisMeasured || this.hideTime,
 		offsetOf: date => {
-			const first = this.days[0]
-			const { columnWidth, centerColumns } = this.metrics
-			if (!first || !(columnWidth > 0)) {
-				return undefined
-			}
-			const index = Math.round((date.dayStart.valueOf() - first.dayStart.valueOf()) / 86_400_000)
-			return (index - centerColumns) * columnWidth
+			const metrics = this.metrics
+			return !this.days.length || !(metrics.columnWidth > 0) ? undefined : this.leadingColumnOf(date, metrics) * metrics.columnWidth
 		},
-		dateAt: offset => {
-			const { columnWidth, centerColumns } = this.metrics
-			if (!(columnWidth > 0)) {
-				return undefined
+		dateAt: offset => this.dateAt(offset),
+		// Asked on every scroll event, mostly of the date already shown: only a week's days sharing a view read the layout.
+		equivalent: (a, b) => {
+			if (a === b || !SnapToWeekStartSetting.current) {
+				return a === b || a.dayStart.equals(b.dayStart)
 			}
-			const centerColumn = Math.round(offset / columnWidth) + centerColumns
-			return this.days[Math.min(Math.max(0, centerColumn), this.days.length - 1)]
+			const metrics = this.metrics
+			return this.leadingColumnOf(a, metrics) === this.leadingColumnOf(b, metrics)
 		},
-		equivalent: (a, b) => a.dayStart.equals(b.dayStart),
 		// The zone lane anchors the date itself while it moves; an offset read meanwhile is a day the narrowing passed.
 		suspended: () => this.zoneLane.moving,
 		// Today is arrived at at the time it is now, any other day at its middle.
@@ -185,6 +231,10 @@ export class Days extends Component {
 			this.style.setProperty('--_ideal-day-width', dayWidth)
 			void this.scrolling.anchor()
 		}
+		if (this.snapsToWeekStart !== SnapToWeekStartSetting.current) {
+			this.snapsToWeekStart = SnapToWeekStartSetting.current
+			void this.scrolling.anchor()
+		}
 		this.style.setProperty('--_days-length', this.days.length.toString())
 		this.style.setProperty('--_tz-count', this.timeZoneColumns.length.toString())
 		this.toggleAttribute('data-alternative-zones', this.timeZoneColumns.length > 1)
@@ -193,6 +243,8 @@ export class Days extends Component {
 		// The header renders its names after this.
 		void this.querySelector('mitra-time-zone-header')?.updateComplete.then(() => this.measureLane())
 	}
+
+	private snapsToWeekStart = SnapToWeekStartSetting.current
 
 	private allDayPlacements = new Array<{ lane: number, start: number, end: number }>()
 
@@ -217,6 +269,27 @@ export class Days extends Component {
 		if (this.style.getPropertyValue('--_all-day-rows') !== rows) {
 			this.style.setProperty('--_all-day-rows', rows)
 			this.scrolling.relayout()
+		}
+	}
+
+	/**
+	 * Scrolling is the browser's own, snapping day by day. Snapping to week starts, a view it leaves elsewhere than it rests
+	 * (`restingColumnOf`) then glides there.
+	 */
+	@eventListener('scrollend')
+	protected handleScrollEnd() {
+		const metrics = this.metrics
+		// A notched wheel never snaps, so it scrolls freely here too.
+		if (!SnapToWeekStartSetting.current || !this.days.length || !(metrics.columnWidth > 0) || document.documentElement.dataset.scrollDevice === 'wheel') {
+			return
+		}
+		const leading = Math.round(Math.abs(this.scrollLeft) / metrics.columnWidth)
+		const date = this.dates.navigatingDate
+		const shown = this.leadingColumnOf(date, metrics)
+		const resting = this.restingColumnOf(leading, metrics)
+		// A view where its date was put stays, also where the date's week cannot lead.
+		if (leading !== shown && leading !== resting) {
+			this.scrolling.navigate(shown === resting ? date : this.days[resting + metrics.centerColumns] ?? date, { arrive: false })
 		}
 	}
 

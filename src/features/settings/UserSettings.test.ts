@@ -15,7 +15,8 @@ describe('UserSettings', () => {
 				defaultReminderMinutes: 60,
 				hideDoneTasks: true,
 				hideAvailability: true,
-			}), { defaultView: 'timeline', defaultDurationMinutes: 30, snapMinutes: 5, defaultReminderMinutes: 60, hideDoneTasks: true, hideAvailability: true })
+				snapToWeekStart: true,
+			}), { defaultView: 'timeline', defaultDurationMinutes: 30, snapMinutes: 5, defaultReminderMinutes: 60, hideDoneTasks: true, hideAvailability: true, snapToWeekStart: true })
 		})
 
 		it('drops a key it does not know, keeping the rest of the write', () => {
@@ -50,6 +51,7 @@ describe('UserSettings', () => {
 			assert.equal(UserSettings.sanitize({ defaultView: 7 }), undefined)
 			assert.equal(UserSettings.sanitize({ hideDoneTasks: 'yes' }), undefined)
 			assert.equal(UserSettings.sanitize({ hideAvailability: 1 }), undefined)
+			assert.equal(UserSettings.sanitize({ snapToWeekStart: 1 }), undefined)
 		})
 
 		it('keeps a lens turned back off, so the choice reads as made rather than never taken', () => {

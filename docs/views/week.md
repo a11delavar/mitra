@@ -14,6 +14,10 @@ The week view shows your days hour by hour, one column per day. Events and tasks
 
 All-day entries sit in the lane along the top. When entries overlap, they share the column side by side.
 
+The view shows as many days as fit, around the day you're on. **Day width** in [Settings](../settings.md), under **Calendar**, makes them wider or narrower.
+
+Turn on **Snap to week start** there if you'd rather read by the week: its first day takes the first column whenever it's in view. With room for a whole week, scrolling moves week by week. The first day of the week follows your [language](../settings.md#general).
+
 ## Create, move and resize
 
 Drag across empty time to create an entry, and drag an entry to move it or its edge to resize it. An entry you create in the all-day lane is all-day, and one you create below it has times. To switch it later, open it and press **All day** at the end of a date, which shows while you're on that row.

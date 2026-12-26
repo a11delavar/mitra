@@ -14,6 +14,8 @@ export class UserSettings {
 	snapMinutes?: number
 	/** How wide, in rem, the week view wants a day: each screen shows as many whole days as fit (at least one). */
 	dayWidth?: number
+	/** Whether the week view snaps to a week's first day, in view taking the first column. */
+	snapToWeekStart?: boolean
 	/** Lead time in minutes before an event's start for its default reminder (null = none). */
 	defaultReminderMinutes?: number | null
 	/** Lead time in minutes before a task's anchor for its default reminder (0 = at the time, null = none). */
@@ -54,6 +56,9 @@ export class UserSettings {
 		}
 		if (typeof incoming.dayWidth === 'number' && Number.isFinite(incoming.dayWidth) && incoming.dayWidth > 0) {
 			settings.dayWidth = incoming.dayWidth
+		}
+		if (typeof incoming.snapToWeekStart === 'boolean') {
+			settings.snapToWeekStart = incoming.snapToWeekStart
 		}
 		const reminderMinutes = (value: unknown) =>
 			value === null || (typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 28 * 24 * 60)

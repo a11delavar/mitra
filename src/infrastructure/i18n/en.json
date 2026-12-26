@@ -106,6 +106,7 @@
 	"CalendarGroupingSetting.Keywords": "group calendars grouping groups integration custom sidebar family headings order",
 	"DefaultViewSetting.Keywords": "view start startup default week month year timeline opens table",
 	"DayWidthSetting.Keywords": "day width wide narrow zoom columns how many days visible week",
+	"SnapToWeekStartSetting.Keywords": "whole full weeks week start begin first day align snap column seven 7 days monday sunday",
 	"HideDoneTasksSetting.Keywords": "hide done completed closed tasks finished declutter",
 	"HideCancelledSetting.Keywords": "hide cancelled called off tasks events declutter",
 	"LocaleSetting.Keywords": "language translation locale region english german french format country date time clock 24-hour 12-hour week start first day digits numerals arabic persian latin",
