@@ -91,7 +91,7 @@ export class DialogKeyboardShortcuts extends DialogComponent {
 					align-items: start;
 					gap: 1.25rem 2.5rem;
 					scrollbar-width: thin;
-					scrollbar-color: color-mix(in srgb, var(--color-text) 15%, transparent) transparent;
+					scrollbar-color: var(--color-border-strong) transparent;
 
 					h3 {
 						margin: 0 0 0.125rem;
@@ -136,8 +136,7 @@ export class DialogKeyboardShortcuts extends DialogComponent {
 							justify-content: center;
 							min-width: 1.375rem;
 							font-size: 0.6875rem;
-							color: color-mix(in srgb, var(--color-text) 65%, transparent);
-							border-color: color-mix(in srgb, var(--color-text) 10%, transparent);
+							color: var(--color-text-muted);
 							padding: 0.125rem 0.3125rem;
 						}
 					}

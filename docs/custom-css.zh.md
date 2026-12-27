@@ -10,9 +10,6 @@ Mitra 的外观就是普通的 CSS，你可以在上面加上自己的。隐藏�
   <img src="../assets/screenshots/custom-css-light.webp" alt="换上标志金色的 Mitra，设置里打开着实现这一效果的自定义 CSS 规则" />
 </picture>
 
-> [!WARNING]
-> 在 Mitra 1.0 之前，任何一次更新都可能改变你的规则所针对的元素、属性和变量。今天有效的规则，更新后可能失效，或者开始把某些东西藏起来。让你的样式表保持简短，每次更新后看一看 Mitra。
-
 ## 你自己的样式表
 
 打开 **设置 → 常规**，在 **自定义 CSS** 下面的输入框里写 CSS。Mitra 会边输入边应用，在你停下片刻后保存，并且它会跟着你的账号同步到你登录的每台设备和每个浏览器。
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` 先写浅色主题的颜色，再写深色主题的颜色。Mitra 用这些变量着色的地方都会跟着变，[已安装应用](install-app.md)的标题栏也不例外：
+`light-dark()` 先写浅色主题的颜色，再写深色主题的颜色。Mitra 用这些变量着色的地方都会跟着变，[已安装应用](install-app.md)的标题栏也不例外。[颜色](#colours)一节列出了全部变量。
+
+## 颜色
+
+Mitra 的灰色来自它的强调色：底色、卡片、线条和文字都带上一点它的色相。Mitra 自带的强调色是黑色或白色，没有色相，所以灰色是纯灰。两个数字为整个应用控制这一点：
+
+| 变量 | 作用 |
+| --- | --- |
+| `--color-tint` | 灰色带上多少强调色。默认为 `1`；设为 `0` 时，无论什么强调色，灰色都保持灰色 |
+| `--color-depth` | 深色主题中底色有多亮，`0` 为黑色。默认为 `0.155`；浅色主题不使用它 |
+
+以下是各个颜色，最后是圆角和字体：
 
 | 变量 | 它决定的颜色 |
 | --- | --- |
 | `--color-accent` | 今天、选中的内容、焦点环和主要按钮 |
-| `--color-background-seed` | 一切背后的底色；对话框从它派生出自己的底色 |
-| `--color-surface` | 各视图中的日子，以及放在底色上的东西，比如命令面板 |
+| `--color-background` | 一切背后的底色 |
+| `--color-surface` | 各视图中的日子 |
+| `--color-surface-raised` | 浮在页面之上的内容，比如菜单、条目的编辑器和命令面板 |
+| `--color-page` | 对话框的底色 |
+| `--color-rail` | 对话框中列出各页面的一侧，如**设置** |
+| `--color-card` | **设置**中的卡片 |
+| `--color-border` | 线条和边框 |
+| `--color-border-strong` | 更明显的线条，以及浮动内容的边框 |
+| `--color-fill` | 输入框和按钮，以及指针所在的行 |
+| `--color-fill-strong` | 指针所在的输入框和按钮 |
 | `--color-text` | 文字 |
 | `--color-text-muted` | 次要文字，比如提示和时间 |
 | `--color-error` | 错误和警告 |
+| `--color-success` | 已允许的内容，比如通知 |
 | `--border-radius` | 按钮、条目和大多数控件的圆角 |
 | `--font-family` | 文字的字体 |
+
+### 配方
+
+接近纯黑的深色主题：
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+让整个应用带上强调色的色调：
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+有强调色，但灰色保持灰色：
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### 较早的样式表
+
+为 Mitra 0.9 或更早版本编写的样式表可能需要改动：
+
+- `--color-background-seed` 已经不存在。想让深色主题更暗或更亮，设置 `--color-depth`；想让灰色带色调，设置 `--color-accent` 和 `--color-tint`。
+- `--color-surface` 现在只决定日子的颜色。浮在页面之上的内容使用 `--color-surface-raised`。
+- 你自己设置的灰色，比如 `--color-text`，不再影响条目的编辑器，因为它用条目自己的颜色生成灰色。`--color-tint` 和 `--color-depth` 仍然对它有效。
 
 ## 找到要针对的元素
 

@@ -28,7 +28,7 @@ export const scrollbar = unsafeCSS`
 
 	&::-webkit-scrollbar-thumb {
 		border-radius: 999px;
-		background: color-mix(in srgb, var(--color-text) 12%, transparent);
+		background: var(--color-border-strong);
 	}
 
 	&:hover::-webkit-scrollbar-thumb {
@@ -37,6 +37,6 @@ export const scrollbar = unsafeCSS`
 
 	@supports not selector(::-webkit-scrollbar-thumb) {
 		scrollbar-width: thin;
-		scrollbar-color: color-mix(in srgb, var(--color-text) 12%, transparent) transparent;
+		scrollbar-color: var(--color-border-strong) transparent;
 	}
 `

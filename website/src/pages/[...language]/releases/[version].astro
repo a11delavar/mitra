@@ -1,7 +1,10 @@
 ---
 import { languages, localized, withBase } from '../../../../site.mjs'
 import Icon from '../../../components/Icon.astro'
-import Dial from '../../../components/Dial.astro'
+import PageEdge from '../../../components/PageEdge.astro'
+import ReleaseNumeral from '../../../components/ReleaseNumeral.astro'
+import ReleasePath from '../../../components/ReleasePath.astro'
+import ReleaseTransition from '../../../components/ReleaseTransition.astro'
 import Site from '../../../layouts/Site.astro'
 import { Changelog, Release } from '../../../releases'
 import '../../../styles/releases.css'
@@ -27,6 +30,7 @@ const notesLanguage = release.translated ? undefined : languages[0]
 const english = `${withBase(`/releases/${release.version}/`)}`
 const intro = release.notes ? await release.render(release.notes.intro) : ''
 const letter = release.notes?.foreword
+const contributors = release.notes?.contributors ?? []
 const foreword = letter ? await release.render(letter.markdown) : ''
 const highlights = await Promise.all(release.highlights.map(async highlight => {
 	const named = highlight.capture && release.capture(highlight.capture)
@@ -34,32 +38,37 @@ const highlights = await Promise.all(release.highlights.map(async highlight => {
 	return { highlight, html: await release.render(highlight.markdown), capture, size: await capture?.size() }
 }))
 const rest = await Promise.all((release.notes?.rest ?? []).map(async section => ({ section, html: await release.render(section.markdown) })))
-// Every commit, the maintenance ones as one number: the heading is all a reader sees of the folded list.
-const everythingCounts = [
-	...release.counts.filter(count => !Release.maintenance.has(count.type)).map(count => release.countOf(count)),
-	...release.maintenanceCount ? [t('${count:pluralityNumber} maintenance changes', { count: release.maintenanceCount })] : [],
-].join(' · ')
+const neighbours = [
+	{ release: release.previous, relation: 'prev', label: t('Previous release') },
+	{ release: release.next, relation: 'next', label: t('Next release') },
+].flatMap(({ release, ...neighbour }) => release ? [{ release, ...neighbour }] : [])
 ---
 
 <Site title={`${release.name} | ${t('Mitra')}`} description={release.description} current="releases" languages={languages} translated={release.languages}>
 	<link slot="head" rel="alternate" type="application/rss+xml" title={t('Mitra releases')} href={withBase(localized('/releases.xml', release.language))} />
+	<ReleaseTransition slot="head" />
+	{/* In the head and no module: a page is revealed before its modules run. */}
+	<script slot="head" is:inline>
+		;(() => {
+			// The card leading to the page at the other end of a navigation travels to that release's head, or back from it, and
+			// only in view: from the list, a row would otherwise fly to its card at the end of another release.
+			const travel = url => {
+				for (const card of document.querySelectorAll('.card')) {
+					const { top, bottom } = card.getBoundingClientRect()
+					card.toggleAttribute('data-travels', !!url && card.pathname === new URL(url).pathname && top < innerHeight && bottom > 0)
+				}
+			}
+			addEventListener('pageswap', event => travel(event.activation?.entry.url))
+			addEventListener('pagereveal', () => travel(window.navigation?.activation?.from?.url))
+		})()
+	</script>
+	<ReleasePath slot="path" release={release} />
+	<PageEdge slot="edge" parts={release.parts} />
 	<article class="release release-notes" data-state={release.state}>
-		<header class="hero">
+		<header class="hero" id="top">
 			<a class="crumb" href={withBase(localized('/releases/', release.language))}><Icon name="arrow-left" size="0.9em" />{t('Releases')}</a>
 			{/* The same block as the row on the list, so the navigation moves it rather than reshapes it. */}
-			<div class="num">
-				<p class="numeral">
-					<span class="version" style={release.transition('version')}>{release.version}</span>
-					{/* Beside the numeral, which release it is to you (the `:latest` and `:dev` images); beneath it, when it ships. */}
-					{release.state === 'latest' && <b class="mark" style={release.transition('mark')}>{t('Latest')}</b>}
-					{release.state === 'draft' && <b class="mark" style={release.transition('mark')}>{t('Next')}</b>}
-				</p>
-				{release.date
-					? <time datetime={release.date} style={release.transition('date')}>{release.formatDate(release.date)}</time>
-					: release.state === 'draft'
-						? <small class="progress" style={release.transition('date')}><Dial />{t('in progress')}</small>
-						: <small style={release.transition('date')}>{t('planned')}</small>}
-			</div>
+			<ReleaseNumeral release={release} />
 			<div class="body" lang={notesLanguage}>
 				<h1 style={release.transition('title', 'text')}>{release.title}</h1>
 				{intro && <div class="intro" style={release.transition('intro', 'text')} set:html={intro} />}
@@ -95,7 +104,7 @@ const everythingCounts = [
 					<div class="prose" set:html={html} />
 				</div>
 				{capture && (
-					<figure class="shot" role="img" aria-label={capture.alt}>
+					<figure class="shot" role="img" aria-label={capture.alt} style={`--width: ${size?.width}; --height: ${size?.height}`}>
 						{/* Lazy either way: the browser fetches a lazy image, and plays an autoplaying film, as it comes into view. */}
 						{/* Each take links to its own file, so a capture opens at full size in a new tab. */}
 						{(['light', 'dark'] as const).map(theme => (
@@ -120,82 +129,106 @@ const everythingCounts = [
 			</section>
 		))}
 
-
-		{release.notes && release.notes.contributors.length > 0 && (
-			<section class="emitted" id="contributors">
-				<h2 class="title">{t('Contributors')}</h2>
-				<ul class="people">
-					{release.notes.contributors.map(person => (
-						<li>
-							<a href={person.url} rel="noreferrer">
-								{person.avatar
-									? <img src={person.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" />
-									: <span class="initial" aria-hidden="true">{person.name.replace(/^@/, '')[0]}</span>}
-								{person.name}
-							</a>
-							{person.role && <small>{person.role}</small>}
-						</li>
-					))}
-				</ul>
-			</section>
-		)}
-
-		{/* The changelog, by commit and in English: what a reader looks up rather than reads, so it closes the page, small. */}
-		{(release.patches.length > 0 || release.everything) && (
-			<section class="emitted changelog">
-				{release.patches.length > 0 && (
-					<section class="patches" id="patches">
-						<h2 class="title">{t('Patches')}</h2>
-						{release.patches.map(patch => (
-							<div class="patch">
-								<b>{patch.version}</b>
-								<span class="date">{patch.date && release.formatDate(patch.date)}</span>
-								<ul class="lines" lang={languages[0]}>
-									{patch.categories.flatMap(Changelog.linesOf).map(line => (
-										<li><span>{line.subject}</span>{line.url && <a class="hash" href={line.url} rel="noreferrer">{line.hash}</a>}</li>
-									))}
-								</ul>
-							</div>
-						))}
+		{/* The end, on the head's two columns. The commit list is read for troubleshooting, so it is the last row and starts folded. */}
+		{(contributors.length > 0 || release.patches.length > 0 || release.everything) && (
+			<div class="facts" id="facts">
+				{contributors.length > 0 && (
+					<section class="fact" id="contributors">
+						<h2>{t('Contributors')}</h2>
+						<ul class="people">
+							{contributors.map(person => (
+								<li>
+									<a href={person.url} rel="noreferrer">
+										{person.avatar
+											? <img src={person.avatar} alt="" width="22" height="22" loading="lazy" decoding="async" />
+											: <span class="initial" aria-hidden="true">{person.name.replace(/^@/, '')[0]}</span>}
+										{person.name}
+									</a>
+									{person.role && <small>{person.role}</small>}
+								</li>
+							))}
+						</ul>
 					</section>
 				)}
-
-				{release.everything && (
-					<details class="everything" id="everything">
-						<summary class="title"><Icon name="chevron-right" size="0.8em" /><h2>{t('Everything in ${version}', { version: release.version })}</h2> <small>{everythingCounts}</small></summary>
-						{release.listed.map(category => (
-							<div class="category" data-type={category.type}>
-								<h3 class="label">{release.labelOf(category)}</h3>
-								<ul class="lines" lang={languages[0]}>
-									{Changelog.linesOf(category).map(line => (
-										<li><span>{line.subject}</span>{line.url && <a class="hash" href={line.url} rel="noreferrer">{line.hash}</a>}</li>
-									))}
-								</ul>
-							</div>
-						))}
-						{release.maintenanceCount > 0 && (
-							<p class="maintenance" lang={release.language} set:html={t('Plus ${link} on GitHub: tests, builds and chores.', { link: `<a href="${release.commitsUrl}" rel="noreferrer">${t('${count:pluralityNumber} maintenance changes', { count: release.maintenanceCount })}</a>` })} />
-						)}
-					</details>
+				{release.patches.length > 0 && (
+					<section class="fact" id="patches">
+						<h2>{t('Patches')}</h2>
+						<div class="shipped">
+							{release.patches.map(patch => (
+								<>
+									<b>{patch.version}</b>
+									<time datetime={patch.date}>{patch.date && release.formatDate(patch.date)}</time>
+									<ul class="lines" lang={languages[0]}>
+										{patch.categories.flatMap(Changelog.linesOf).map(line => (
+											<li><span>{line.subject}</span>{line.url && <a class="hash" href={line.url} rel="noreferrer">{line.hash}</a>}</li>
+										))}
+									</ul>
+								</>
+							))}
+						</div>
+					</section>
 				)}
-			</section>
+				{release.everything && (
+					<section class="fact">
+						<h2>{t('Changes')}</h2>
+						<details class="everything" id="everything">
+							<summary><Icon name="chevron-right" size="0.8em" />{release.tally}</summary>
+							{release.listed.map(category => (
+								<div class="category" data-type={category.type}>
+									<h3 class="label">{release.labelOf(category)}</h3>
+									<ul class="lines" lang={languages[0]}>
+										{Changelog.linesOf(category).map(line => (
+											<li><span>{line.subject}</span>{line.url && <a class="hash" href={line.url} rel="noreferrer">{line.hash}</a>}</li>
+										))}
+									</ul>
+								</div>
+							))}
+							{release.maintenanceCount > 0 && (
+								<p class="maintenance" lang={release.language} set:html={t('Plus ${link} on GitHub: tests, builds and chores.', { link: `<a href="${release.commitsUrl}" rel="noreferrer">${t('${count:pluralityNumber} maintenance changes', { count: release.maintenanceCount })}</a>` })} />
+							)}
+						</details>
+					</section>
+				)}
+			</div>
 		)}
 	</article>
+	{/* Outside the article, whose state colours every numeral in it. */}
+	<nav class="turn" aria-label={t('Releases')}>
+		{neighbours.map(({ release, relation, label }) => (
+			<a class="card" href={release.url} rel={relation}>
+				<small>{relation === 'prev' && <Icon name="arrow-left" />}{label}{relation === 'next' && <Icon name="arrow-right" />}</small>
+				<ReleaseNumeral release={release} lit />
+				<span class="title" style={release.transition('title', 'text')} data-state={release.state} lang={release.translated ? undefined : languages[0]}>{release.title}</span>
+			</a>
+		))}
+	</nav>
 </Site>
 
 <script>
-	// Back to the list goes back in history when the list is where the reader came from: the browser restores where they
-	// were in it, which a fresh visit to its address would start from the top.
-	const crumb = document.querySelector<HTMLAnchorElement>('a.crumb')
-	crumb?.addEventListener('click', event => {
-		const list = new URL(crumb.href).pathname
-		const previous = window.navigation?.entries()[window.navigation.currentEntry!.index - 1]?.url
-		const came = previous ?? (history.length > 1 ? document.referrer : '')
-		if (came && new URL(came, location.href).pathname === list) {
-			event.preventDefault()
-			history.back()
+	// The ways back to the list, in the header and in the head, go back in history when the reader came from it: the browser
+	// restores where they were in it, which a fresh visit to its address would start from the top. The entries of this page's
+	// own sections lie between, so it goes to the last entry that is another page.
+	const list = document.querySelector<HTMLAnchorElement>('a.crumb')!.pathname
+	const isList = (address: string | null | undefined) => !!address && new URL(address, location.href).pathname === list
+	for (const link of document.querySelectorAll<HTMLAnchorElement>('.header a, a.crumb')) {
+		if (!isList(link.href)) {
+			continue
 		}
-	})
+		link.addEventListener('click', event => {
+			if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+				return
+			}
+			const { navigation } = window
+			const came = navigation?.entries().slice(0, navigation.currentEntry!.index).findLast(entry => !entry.url || new URL(entry.url).pathname !== location.pathname)
+			if (came && isList(came.url)) {
+				event.preventDefault()
+				navigation.traverseTo(came.key)
+			} else if (!navigation && !location.hash && history.length > 1 && isList(document.referrer)) {
+				event.preventDefault()
+				history.back()
+			}
+		})
+	}
 
 	// A heading's link button copies the address of its section, and says so with a check for a moment.
 	for (const button of document.querySelectorAll<HTMLButtonElement>('button.copy')) {
@@ -236,7 +269,7 @@ const everythingCounts = [
 		gap: clamp(4rem, 10vh, 7rem);
 		--release-heading: 1.5rem;
 		--release-section: 1.25rem;
-		--release-text: 1rem;
+		--release-text: var(--mitra-text);
 		--release-shot-height: min(34rem, 78vh);
 	}
 
@@ -244,8 +277,15 @@ const everythingCounts = [
 		margin-block-start: clamp(1rem, 5vh, 3.5rem);
 	}
 
-	.shot {
+	/* Sized before its capture loads, as a lazy image has no width until then: the page would grow under a jump to a part
+	 * further down. It is what the capture then takes: its own width, or less for the column or the height it may have. */
+	.highlight .shot {
+		inline-size: min(100%, var(--width) * 1px + 2px, var(--release-shot-height) * var(--width) / var(--height) + 2px);
 		box-shadow: var(--mitra-shadow-soft);
+
+		:is(img, video) {
+			inline-size: 100%;
+		}
 	}
 
 	/* Laid out as the list's row, on the list's column: the numeral's column, then the title's. */
@@ -285,41 +325,9 @@ const everythingCounts = [
 		color: var(--color-text);
 	}
 
-	.num {
-		display: grid;
-		align-content: start;
-		gap: 0.5rem;
-		/* On the numeral's baseline, which sits a little below the title's cap height. */
+	/* On the numeral's baseline, which sits a little below the title's cap height. */
+	.hero > :global(.num) {
 		padding-block-start: 0.2rem;
-	}
-
-	.numeral {
-		margin: 0;
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
-	}
-
-	.version {
-		font-size: 2rem;
-		font-weight: 650;
-		letter-spacing: -0.03em;
-		line-height: 1;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.numeral b {
-		font-size: 0.75rem;
-		font-weight: 600;
-	}
-
-	.num :is(time, small) {
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-size: 0.75rem;
-		color: var(--color-text-muted);
-		font-variant-numeric: tabular-nums;
 	}
 
 	.body {
@@ -334,8 +342,7 @@ const everythingCounts = [
 		color: var(--release-dev);
 	}
 
-	.note.planned,
-	[data-state='planned'] .version {
+	.note.planned {
 		color: var(--color-text-muted);
 	}
 
@@ -440,9 +447,215 @@ const everythingCounts = [
 		}
 	}
 
-	.emitted {
+	/* The end, on the hero's two columns: a label where the numeral stands, what it names where the title does. */
+	.facts {
 		inline-size: min(100%, var(--release-column));
 		margin-inline: auto;
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr);
+		gap: 1.25rem 1.5rem;
+		padding-block-start: 2.25rem;
+		border-block-start: 1px solid var(--mitra-border);
+		font-size: 0.9375rem;
+	}
+
+	.fact {
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-column: 1 / -1;
+		align-items: baseline;
+
+		> h2 {
+			font-size: 0.8125rem;
+			font-weight: 400;
+			letter-spacing: 0;
+			color: var(--color-text-muted);
+		}
+
+		.people {
+			gap: 0.6rem 1.25rem;
+
+			/* The names sit on the label's baseline, the pictures centred beside them. */
+			:is(li, a) {
+				align-items: baseline;
+				font-size: inherit;
+			}
+
+			a {
+				gap: 0.45rem;
+			}
+
+			:is(img, .initial) {
+				align-self: center;
+				inline-size: 1.375rem;
+				block-size: 1.375rem;
+				font-size: 0.6875rem;
+			}
+		}
+	}
+
+	.shipped {
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr);
+		gap: 0.6rem;
+		align-items: baseline;
+
+		b {
+			font-weight: 650;
+			font-variant-numeric: tabular-nums;
+		}
+
+		time {
+			font-size: 0.8125rem;
+			color: var(--color-text-muted);
+			font-variant-numeric: tabular-nums;
+		}
+
+		.lines li {
+			padding-block: 0.15rem;
+			border: 0;
+			font-size: 0.8125rem;
+			color: var(--color-text-muted);
+		}
+	}
+
+	.fact .everything {
+		.lines li {
+			font-size: 0.875rem;
+		}
+
+		/* Beside the first line of a count that wraps, not above it. */
+		> summary {
+			flex-wrap: nowrap;
+
+			> :global(.icon) {
+				align-self: start;
+				block-size: 1.6em;
+			}
+		}
+	}
+
+	/* The page turns at its end: the release before and the one after, each as its row of the list. */
+	.turn {
+		box-sizing: content-box;
+		max-inline-size: var(--release-column);
+		margin: 3rem auto 0;
+		padding-inline: var(--mitra-gutter);
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	/* After a highlight, as far as the next would be: a release in development has no end of its own yet. */
+	.release:not(:has(.facts)) + .turn {
+		margin-block-start: clamp(4rem, 10vh, 7rem);
+	}
+
+	.card {
+		display: grid;
+		align-content: start;
+		gap: 0.75rem;
+		padding: 1.25rem 1.4rem 1.4rem;
+		border: 1px solid var(--mitra-border);
+		border-radius: calc(var(--border-radius) * 3.5);
+		text-decoration: none;
+		transition: border-color 0.2s ease, background 0.2s ease;
+
+		&:hover {
+			border-color: var(--mitra-border-strong);
+			background: var(--mitra-fill);
+		}
+
+		/* The first release has none before it: the next keeps its side. */
+		&[rel='next'] {
+			grid-column: 2;
+		}
+
+		> small {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+			font-size: 0.75rem;
+			font-weight: 600;
+			color: var(--color-text-muted);
+		}
+
+		&[rel='next'] > small {
+			justify-content: space-between;
+		}
+
+		&:not([data-travels]) :global(*) {
+			view-transition-name: none !important;
+		}
+
+		:global(.num) {
+			grid-auto-flow: column;
+			justify-content: start;
+			align-items: baseline;
+			gap: 0.9rem;
+		}
+
+		:global(.version) {
+			font-size: 1.5rem;
+		}
+
+		.title {
+			/* As wide as its text, as the h1 it travels into. */
+			inline-size: fit-content;
+			font-weight: 600;
+			line-height: 1.35;
+			letter-spacing: -0.01em;
+			text-wrap: pretty;
+
+			&:is([data-state='draft'], [data-state='planned']) {
+				color: var(--color-text-muted);
+			}
+		}
+	}
+
+	/* Back and on, whichever way the language runs. */
+	:is(.crumb, .card > small) :global(.icon):dir(rtl) {
+		scale: -1 1;
+	}
+
+	/* A text no other page sent, as the intro beside a card's title, comes in with the page rather than ahead of it. */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(::view-transition-new(*.text):only-child) {
+			animation: arrive 200ms both;
+		}
+	}
+
+	@keyframes arrive {
+		from {
+			opacity: 0;
+		}
+	}
+
+	/* A highlight settles into place as it scrolls into view. */
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 2rem;
+		}
+	}
+
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			.highlight > * {
+				animation-name: rise;
+				animation-timing-function: linear;
+				animation-fill-mode: both;
+				animation-timeline: view();
+				animation-range: entry 0% cover 28%;
+			}
+		}
+	}
+
+	/* The header shows the way back where it has room for the path (ReleasePath). */
+	@media (width >= 63rem) {
+		.crumb {
+			display: none;
+		}
 	}
 
 	@media (width < 40rem) {
@@ -451,11 +664,25 @@ const everythingCounts = [
 			gap: 0.75rem;
 		}
 
-		.num {
-			grid-auto-flow: column;
-			justify-content: start;
-			align-items: baseline;
-			gap: 1rem;
+		.facts,
+		.turn {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.fact {
+			gap: 0.4rem;
+		}
+
+		.shipped {
+			grid-template-columns: auto minmax(0, 1fr);
+
+			.lines {
+				grid-column: 1 / -1;
+			}
+		}
+
+		.card[rel='next'] {
+			grid-column: auto;
 		}
 	}
 </style>

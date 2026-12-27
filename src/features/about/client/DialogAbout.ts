@@ -113,7 +113,7 @@ export class DialogAbout extends DialogComponent {
 					gap: 1.25rem;
 					min-block-size: 0;
 					padding: 0.875rem;
-					border-inline-end: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+					border-inline-end: 1px solid var(--color-border);
 					background: radial-gradient(ellipse 130% 22rem at 50% 4.5rem in oklab,
 						var(--gold),
 						color-mix(in oklab, var(--gold) 82%, transparent) 12%,
@@ -121,7 +121,7 @@ export class DialogAbout extends DialogComponent {
 						color-mix(in oklab, var(--gold) 38%, transparent) 40%,
 						color-mix(in oklab, var(--gold) 20%, transparent) 55%,
 						color-mix(in oklab, var(--gold) 8%, transparent) 72%,
-						transparent) no-repeat var(--mitra-dialog-rail);
+						transparent) no-repeat var(--color-rail);
 				}
 
 				/* The instance, typeset rather than boxed, under a shallow light in the mark's gold. */
@@ -225,7 +225,7 @@ export class DialogAbout extends DialogComponent {
 					min-block-size: 0;
 					overflow-y: auto;
 					padding-block-start: 0.75rem;
-					border-block-start: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+					border-block-start: 1px solid var(--color-border);
 					${scrollbar};
 
 					button {
@@ -288,7 +288,7 @@ export class DialogAbout extends DialogComponent {
 					flex-direction: column;
 					min-block-size: 0;
 					/* The captures sit on what they were taken on. */
-					background: var(--mitra-dialog-page);
+					background: var(--color-page);
 
 					.bar {
 						display: none;

@@ -37,7 +37,7 @@ La etiqueta decide con cuánta rapidez pasas a las nuevas versiones.
 | `0.6.0` | Exactamente esa versión. |
 | `dev` | El último commit de `main`, para probar cosas antes de que se publiquen. |
 
-Hasta la 1.0, una nueva versión menor (de 0.6 a 0.7) puede cambiar cosas en las que confías. Si prefieres elegir cuándo ocurre, usa `0.6` y avanza cuando estés listo. Todas las etiquetas aparecen en [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
+Una nueva versión menor (de 0.6 a 0.7) puede cambiar cosas en las que confías. Si prefieres elegir cuándo ocurre, usa `0.6` y avanza cuando estés listo. Todas las etiquetas aparecen en [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
 
 ## Actualiza Mitra
 

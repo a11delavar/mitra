@@ -175,7 +175,7 @@ export class Tabs extends Component {
 					gap: 2px;
 					flex-shrink: 0;
 					padding: 2px;
-					border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+					border: 1px solid var(--color-border);
 					border-radius: calc(var(--border-radius) + 3px);
 					animation: tabs-position linear both;
 					animation-timeline: --panels;

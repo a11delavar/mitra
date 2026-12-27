@@ -1,0 +1,114 @@
+---
+import type { Release } from '../releases'
+import Dial from './Dial.astro'
+
+// A release's version as a numeral: beside it which release it is to you (the `:latest` and `:dev` images), beneath it
+// when it ships. The list, a release's page and the cards at its end draw the same block, so a navigation between them
+// moves it in place.
+
+interface Props {
+	release: Release
+	/** Makes the numeral the way into the release. */
+	linked?: boolean
+	/** Has a slow light sweep through the numeral of the release in development. */
+	lit?: boolean
+}
+
+const { release, linked, lit } = Astro.props
+const { t } = release
+const Version = linked ? 'a' : 'span'
+---
+
+<div class="num" data-state={release.state} data-lit={lit}>
+	<p class="numeral">
+		<Version class="version" href={linked ? release.url : undefined} style={release.transition('version')}>{release.version}</Version>
+		{release.state === 'latest' && <b class="mark" style={release.transition('mark')}>{t('Latest')}</b>}
+		{release.state === 'draft' && <b class="mark" style={release.transition('mark')}>{t('Next')}</b>}
+	</p>
+	{release.date
+		? <time datetime={release.date} style={release.transition('date')}>{release.formatDate(release.date)}</time>
+		: release.state === 'draft'
+			? <small style={release.transition('date')}><Dial />{t('in progress')}</small>
+			: <small style={release.transition('date')}>{t('planned')}</small>}
+</div>
+
+<style>
+	.num {
+		display: grid;
+		align-content: start;
+		gap: 0.5rem;
+
+		&[data-state='latest'] :is(.version, .mark) {
+			color: var(--release-latest);
+		}
+
+		&[data-state='draft'] :is(.version, .mark) {
+			color: var(--release-dev);
+		}
+
+		&[data-state='planned'] .version {
+			color: var(--color-text-muted);
+		}
+
+		&[data-lit][data-state='draft'] .version {
+			color: transparent;
+			background: linear-gradient(100deg, var(--release-dev) 35%, color-mix(in srgb, var(--release-dev) 30%, transparent) 50%, var(--release-dev) 65%) 100% 0 / 300% 100%;
+			-webkit-background-clip: text;
+			background-clip: text;
+			animation: sweep 5s linear infinite;
+		}
+	}
+
+	.numeral {
+		margin: 0;
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
+	.version {
+		font-size: 2rem;
+		font-weight: 650;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+		text-decoration: none;
+	}
+
+	.mark {
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	:is(time, small) {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.75rem;
+		color: var(--color-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+
+	@keyframes sweep {
+		to {
+			background-position: -100% 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.num[data-lit][data-state='draft'] .version {
+			animation: none;
+			background: none;
+			color: var(--release-dev);
+		}
+	}
+
+	@media (width < 40rem) {
+		.num {
+			grid-auto-flow: column;
+			justify-content: start;
+			align-items: baseline;
+			gap: 1rem;
+		}
+	}
+</style>

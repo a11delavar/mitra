@@ -7,19 +7,21 @@ interface Props {
 	language: string
 	/** The page in each language it exists in, its own included. */
 	alternates: Array<{ language: string, href: string }>
+	/** Names the language whole on the button, where there is room, rather than by its code. */
+	named?: boolean
 }
 
 // A choice of where to go, never a stored preference: the address says the language, so a link always opens as sent.
 // Plain links, so search engines follow them from one language of a page to the others.
-const { language, alternates } = Astro.props
+const { language, alternates, named } = Astro.props
 const t = localize(language)
 ---
 
 {alternates.length > 1 && (
 	<div class="language">
-		<button type="button" popovertarget="languages" aria-label={t('Language')} title={t('Language')}>
+		<button type="button" popovertarget="languages" aria-label={t('Language')} title={t('Language')} data-named={named}>
 			<Icon name="languages" />
-			<span>{language.toUpperCase()}</span>
+			<span>{named ? languageName(language) : language.toUpperCase()}</span>
 		</button>
 		<nav id="languages" popover aria-label={t('Language')}>
 			{alternates.map(alternate => (
@@ -46,9 +48,9 @@ const t = localize(language)
 		gap: 0.375rem;
 		block-size: 2rem;
 		padding-inline: 0.5rem;
-		border: 1px solid var(--mitra-hairline);
+		border: 1px solid var(--mitra-border);
 		border-radius: var(--border-radius);
-		background: var(--mitra-wash);
+		background: var(--mitra-fill);
 		font: inherit;
 		font-size: 1rem;
 		color: var(--color-text-muted);
@@ -61,14 +63,27 @@ const t = localize(language)
 			letter-spacing: 0.02em;
 		}
 
+		&[data-named] {
+			gap: 0.4rem;
+			padding-inline: 0.65rem;
+			background: transparent;
+			font-size: 0.8125rem;
+
+			span {
+				font: inherit;
+				letter-spacing: 0;
+			}
+		}
+
 		&:hover,
 		&:focus-visible {
-			border-color: var(--mitra-hairline-strong);
+			border-color: var(--mitra-border-strong);
 			color: var(--color-text);
 		}
 	}
 
-	/* Below its button, flush with its end; without anchor positioning, under the header's end. */
+	/* Below its button, flush with its end, or above it at a page's end, or flush with its start where the button stands
+	   at the window's start; without anchor positioning, under the header's end. */
 	[popover] {
 		position: fixed;
 		inset: auto;
@@ -76,10 +91,12 @@ const t = localize(language)
 		inset-inline-end: 1rem;
 		margin: 0;
 		min-inline-size: 10rem;
+		max-block-size: calc(100dvh - 5rem);
+		overflow-y: auto;
 		padding: 0.25rem;
-		border: 1px solid var(--mitra-hairline);
+		border: 1px solid var(--mitra-border);
 		border-radius: var(--border-radius);
-		background: var(--color-surface);
+		background: var(--color-surface-raised);
 		box-shadow: 0 8px 24px color-mix(in srgb, black 18%, transparent);
 		color: var(--color-text);
 
@@ -93,6 +110,7 @@ const t = localize(language)
 			position-anchor: --languages;
 			inset-block-start: calc(anchor(end) + 0.375rem);
 			inset-inline-end: anchor(end);
+			position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
 		}
 	}
 
@@ -109,7 +127,7 @@ const t = localize(language)
 
 		&:hover,
 		&:focus-visible {
-			background: var(--mitra-wash);
+			background: var(--mitra-fill);
 			color: var(--color-text);
 			outline: none;
 		}

@@ -1,8 +1,7 @@
 ---
 import { base, languageOf, languages, localized, withBase } from '../../site.mjs'
-import Brand from '../components/Brand.astro'
-import NavLinks from '../components/NavLinks.astro'
 import SiteFooter from '../components/SiteFooter.astro'
+import SiteHeader from '../components/SiteHeader.astro'
 import { directionOf, localize } from '../i18n'
 import { linkPreview } from '../linkPreview'
 import '../styles/base.css'
@@ -10,14 +9,16 @@ import '../styles/base.css'
 interface Props {
 	title: string
 	description: string
-	current?: 'home' | 'docs' | 'releases'
+	current?: 'home' | 'releases'
 	/** The languages the page exists in, English first; a page shown in English for want of a translation counts. */
 	languages?: Array<string>
 	/** The languages the page is written in, which search engines are told of; the others point at the English page. */
 	translated?: Array<string>
+	/** Ends the page on the horizon, the footer beyond it. */
+	sunrise?: boolean
 }
 
-const { title, description, current = 'home', languages: existing = [languages[0]!], translated = existing } = Astro.props
+const { title, description, current = 'home', languages: existing = [languages[0]!], translated = existing, sunrise } = Astro.props
 const { language, path } = languageOf(Astro.url.pathname.slice(base.length))
 const t = localize(language)
 const url = (to: string) => new URL(withBase(localized(path, to)), Astro.site).href
@@ -66,16 +67,14 @@ const preview = await linkPreview(Astro.site)
 	</head>
 	<body>
 		<a class="skip" href="#main">{t('Skip to content')}</a>
-		<header class="header">
-			<div class="bar">
-				<Brand language={language} />
-				<NavLinks current={current} language={language} alternates={alternates} />
-			</div>
-		</header>
+		<SiteHeader current={current} language={language}>
+			<slot name="path" slot="path" />
+			<slot name="edge" slot="edge" />
+		</SiteHeader>
 		<main id="main">
 			<slot />
 		</main>
-		<SiteFooter language={language} />
+		<SiteFooter language={language} alternates={alternates} sunrise={sunrise} />
 
 		<style>
 			.skip {
@@ -85,7 +84,7 @@ const preview = await linkPreview(Astro.site)
 				inset-inline-start: 0.5rem;
 				padding: 0.5rem 0.75rem;
 				border-radius: var(--border-radius);
-				background: var(--color-surface);
+				background: var(--color-surface-raised);
 				color: var(--color-text);
 				text-decoration: none;
 				transform: translateY(-200%);
@@ -93,25 +92,6 @@ const preview = await linkPreview(Astro.site)
 
 			.skip:focus {
 				transform: none;
-			}
-
-			.header {
-				position: sticky;
-				inset-block-start: 0;
-				z-index: 5;
-				background: var(--mitra-glass);
-				backdrop-filter: blur(12px);
-				border-block-end: 1px solid var(--mitra-hairline);
-			}
-
-			.bar {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 1rem;
-				max-inline-size: var(--mitra-page);
-				margin-inline: auto;
-				padding: 0.75rem var(--mitra-gutter);
 			}
 		</style>
 	</body>

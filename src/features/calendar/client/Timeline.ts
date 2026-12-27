@@ -215,8 +215,8 @@ export class Timeline extends Component {
 				display: grid;
 				--day-width: max(1px, round(calc(100cqi / 180 * var(--timeline-zoom, 3)), 1px));
 				--row-height: 1.75rem;
-				--_rule: color-mix(in srgb, var(--color-text-muted) 12%, transparent);
-				--_rule-strong: color-mix(in srgb, var(--color-text-muted) 28%, transparent);
+				--_rule: var(--color-border);
+				--_rule-strong: var(--color-border-strong);
 				grid-template-columns: repeat(var(--_days-length, 1), var(--day-width));
 				grid-template-rows: auto auto 1fr;
 				min-height: 0;
@@ -369,7 +369,7 @@ export class Timeline extends Component {
 						border-block-end: 1px solid var(--_rule);
 
 						&:hover {
-							background-color: color-mix(in srgb, var(--color-text-muted) 6%, transparent);
+							background-color: var(--color-fill);
 						}
 
 						> .jump {
@@ -384,14 +384,13 @@ export class Timeline extends Component {
 							padding: 0;
 							font-size: 0.75rem;
 							color: var(--color-text-muted);
-							background-color: color-mix(in srgb, var(--color-text) 5%, var(--color-background));
-							border: 1px solid color-mix(in srgb, var(--color-text) 20%, var(--color-background));
+							background-color: var(--color-surface-raised);
+							border: 1px solid var(--color-border-strong);
 							border-radius: var(--border-radius);
 
 							&:hover {
 								color: var(--color-text);
-								background-color: color-mix(in srgb, var(--color-text) 12%, var(--color-background));
-								border-color: color-mix(in srgb, var(--color-text) 40%, var(--color-background));
+								border-color: var(--color-text-muted);
 							}
 
 							&.before {

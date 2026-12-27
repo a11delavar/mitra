@@ -161,7 +161,7 @@ export class TimeZoneHeader extends Component {
 					cursor: pointer;
 
 					&:hover {
-						background: color-mix(in srgb, var(--color-text) 8%, transparent);
+						background: var(--color-fill-strong);
 						color: var(--color-text);
 					}
 

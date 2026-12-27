@@ -38,7 +38,6 @@ export const viewport = { width: 1440, height: 900, scale: 2 }
 
 /** Crops from where the sidebar ends, so small contexts show the app near its real size. */
 export const details = {
-	week: { width: 960, height: 620 }, // the layered scene: wide and short
 	view: { width: 860, height: 900 }, // the views grid: read top to bottom
 	sidebar: { width: 860, height: 460 }, // the sidebar, with the week beside it for context
 	surface: { width: 860 }, // an open entry, with the calendar around it
@@ -57,36 +56,13 @@ const chromeCandidates = [
 export type Theme = 'light' | 'dark'
 export type View = 'week' | 'month' | 'year' | 'timeline' | 'table'
 
-/** Each layer hides the app and shows one part again; `visibility` keeps every frame on the same pixels. */
 const captureCss = `
 	/* A blinking caret stood in some captures of a focused field and not in others. */
 	* { caret-color: transparent !important; }
 
-	html[data-capture] mitra-application { visibility: hidden; }
-	html[data-capture] :is(mitra-entry-details, mitra-command-palette, dialog) { display: none !important; }
-
-	/* A base-select <select> paints through an ancestor's visibility: hidden; opacity moves nothing. */
-	html[data-capture]:not([data-capture='frame']) :is(mitra-sidebar, main > header) {
-		opacity: 0 !important;
-	}
-
-	html[data-capture='frame'] mitra-application { visibility: visible; }
-	html[data-capture='frame'] :is(mitra-entry-segment, mitra-entry-connections) { visibility: hidden; }
-
-	/* Columns scrolled under the sticky time axis would show through a layer that has no axis. */
-	html[data-capture]:not([data-capture='frame']) mitra-days {
-		clip-path: inset(0 0 0 var(--capture-axis, 0px));
-	}
-
-	html[data-capture='events'] mitra-entry-segment[data-type='event'] { visibility: visible; }
-	html[data-capture='tasks'] mitra-entry-segment[data-type='task'] { visibility: visible; }
-	html[data-capture='links'] mitra-entry-connections { visibility: visible; }
-
 	/* The availability guide's captures are about the windows; links between entries only distract there. */
 	html[data-scene='availability'] mitra-entry-connections { visibility: hidden; }
 `
-
-export const layers = ['frame', 'events', 'tasks', 'links'] as const
 
 // ── A very small CDP client ──────────────────────────────────────────────────────────────────
 
@@ -398,13 +374,14 @@ export async function aroundOpenDialog(page: Devtools, padding: number): Promise
 	}
 }
 
-/** A crop of the given size, starting where the sidebar ends. */
+/** A crop of the given size, starting where the sidebar ends: from the right where the page reads right to left. */
 export async function detail(page: Devtools, size: { width: number, height: number }): Promise<Clip> {
-	const left = await page.evaluate<number>(`
+	const x = await page.evaluate<number>(`
 		const main = document.querySelector('mitra-page-calendar main')
-		return Math.round(main.getBoundingClientRect().x)
+		const { left, right } = main.getBoundingClientRect()
+		return Math.round(getComputedStyle(main).direction === 'rtl' ? right - ${size.width} : left)
 	`)
-	return { x: left, y: 0, ...size }
+	return { x, y: 0, ...size }
 }
 
 /**
@@ -808,26 +785,6 @@ export async function aroundEditorWith(page: Devtools, hanging: string, padding:
 		width,
 		height,
 	}
-}
-
-/** Measured from `.axis`: its `.time` parent is `display: contents` and reports zero. */
-export async function measureAxis(page: Devtools) {
-	const width = await page.evaluate<number>(`
-		const axis = document.querySelector('mitra-days .axis') ?? document.querySelector('mitra-days .all-day-corner')
-		return axis ? Math.round(axis.getBoundingClientRect().width) : 0
-	`)
-	if (!width) {
-		throw new Error('No time axis found. The week view must be on screen before capturing layers.')
-	}
-	await page.evaluate(`document.documentElement.style.setProperty('--capture-axis', '${width}px')`)
-}
-
-export async function setLayer(page: Devtools, layer: string | null) {
-	await page.evaluate(`
-		document.documentElement.toggleAttribute('data-capture', ${JSON.stringify(!!layer)})
-		${layer ? `document.documentElement.setAttribute('data-capture', ${JSON.stringify(layer)})` : ''}
-		await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
-	`)
 }
 
 // ── Staging ──────────────────────────────────────────────────────────────────────────────────

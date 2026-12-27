@@ -1,0 +1,96 @@
+---
+import { localeOf, localize } from '../../i18n'
+import { SampleWeek } from '../../sampleWeek'
+import Icon from '../Icon.astro'
+import FeatureCard from './FeatureCard.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+
+// One hour, read in three places.
+const call = new Date('2026-10-01T14:00:00Z')
+const zones = [
+	{ name: t('Berlin'), zone: 'Europe/Berlin' },
+	{ name: t('New York'), zone: 'America/New_York' },
+	{ name: t('Tokyo'), zone: 'Asia/Tokyo' },
+].map(({ name, zone }) => ({
+	name,
+	time: new Intl.DateTimeFormat(localeOf(language), { timeStyle: 'short', timeZone: zone }).format(call),
+	hour: Number(new Intl.DateTimeFormat('en', { hour: 'numeric', hourCycle: 'h23', timeZone: zone }).format(call)),
+}))
+---
+
+<FeatureCard name="time-zones" title={t('Time zones')} text={t('Add a column for each time zone you work with. A time can also stay the same wherever you are.')}>
+	<div class="drawing" aria-hidden="true">
+		{zones.map(({ name, time, hour }) => (
+			<div class="zone">
+				<span>{name}</span>
+				<b>{time}</b>
+				<i class="day"><i style={`--hour: ${hour}`}></i></i>
+			</div>
+		))}
+		<div class="floating"><Icon name="globe" /> {t('Morning meds')} · {new SampleWeek(language).timeOf(7.5)} · {t('Same time everywhere')}</div>
+	</div>
+</FeatureCard>
+
+<style>
+	.drawing {
+		flex: 1;
+		display: grid;
+		align-content: center;
+		padding: 1.4rem 1.5rem 1.5rem;
+		font-size: 0.875rem;
+	}
+
+	.zone {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto 41%;
+		align-items: center;
+		gap: 1rem;
+		padding-block: 0.5rem;
+		border-block-end: 1px solid var(--mitra-border);
+
+		&:nth-last-child(2) {
+			border: 0;
+		}
+
+		span {
+			color: var(--color-text-muted);
+		}
+
+		b {
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+		}
+	}
+
+	.day {
+		position: relative;
+		block-size: 0.5rem;
+		border-radius: 1rem;
+		background: var(--color-fill-strong);
+
+		i {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--hour) / 24 * 100%);
+			inline-size: max(100% / 24, 0.5rem);
+			border-radius: 1rem;
+			background: var(--mitra-color-blue);
+		}
+	}
+
+	.floating {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-block-start: 0.7rem;
+		font-size: 0.8125rem;
+		color: var(--color-text-muted);
+	}
+</style>

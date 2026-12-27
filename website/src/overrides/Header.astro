@@ -1,75 +1,10 @@
 ---
 import Search from '@astrojs/starlight/components/Search.astro'
-import { base, languageOf, languages, localized } from '../../site.mjs'
-import Brand from '../components/Brand.astro'
-import NavLinks from '../components/NavLinks.astro'
+import SiteBar from '../components/SiteBar.astro'
 
-// Starlight's header with Mitra's brand and nav swapped in; its grid is kept because it aligns the
-// search field with the reading column. Every docs page exists in every language, untranslated ones showing English.
-
-const { lang } = Astro.locals.starlightRoute
-const { path } = languageOf(Astro.url.pathname.slice(base.length))
-const alternates = languages.map(language => ({ language, href: `${base}${localized(path, language)}` }))
+// The site's own bar inside Starlight's frame, with the search the docs add to it.
 ---
 
-<div class="header">
-	<div class="title-wrapper sl-flex">
-		<Brand language={lang} />
-	</div>
-	<div class="sl-flex print:hidden">
-		<Search />
-	</div>
-	<div class="sl-hidden md:sl-flex print:hidden right-group">
-		<NavLinks current="docs" language={lang} alternates={alternates} />
-	</div>
-</div>
-
-<style>
-	.header {
-		display: flex;
-		gap: var(--sl-nav-gap);
-		justify-content: space-between;
-		align-items: center;
-		height: 100%;
-	}
-
-	.title-wrapper {
-		overflow: clip;
-		padding: 0.25rem;
-		margin: -0.25rem;
-		min-width: 0;
-	}
-
-	.right-group {
-		gap: 1rem;
-		align-items: center;
-	}
-
-	@media (min-width: 50rem) {
-		:global(:root[data-has-sidebar]) {
-			--__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
-		}
-		:global(:root:not([data-has-toc])) {
-			--__toc-width: 0rem;
-		}
-		.header {
-			--__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
-			--__main-column-fr: calc(
-				(
-						100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
-							(2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
-							var(--sl-content-width)
-					) / 2
-			);
-			display: grid;
-			grid-template-columns:
-				minmax(
-					calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
-					auto
-				)
-				1fr
-				auto;
-			align-content: center;
-		}
-	}
-</style>
+<SiteBar current="docs" language={Astro.locals.starlightRoute.lang} docs>
+	<Search slot="search" />
+</SiteBar>

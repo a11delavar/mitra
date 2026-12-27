@@ -118,7 +118,7 @@ export class Select<T = unknown> extends Control {
 			}
 
 			[part=indicator] {
-				color: color-mix(in srgb, var(--color-text) 60%, transparent);
+				color: var(--color-text-muted);
 				opacity: var(--mitra-select-indicator-opacity, 1);
 				transition: opacity 0.15s ease, rotate 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
 			}

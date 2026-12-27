@@ -45,7 +45,7 @@ export class SidebarSource extends Component {
 				user-select: none;
 
 				&:hover {
-					background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
+					background-color: var(--color-fill);
 				}
 
 				${sidebarActions};

@@ -126,9 +126,8 @@ export class DialogSettings extends DialogComponent<SettingsParameters> {
 					display: flex;
 					flex-direction: column;
 					min-block-size: 0;
-					/* Unfilled: the setting cards carry the contrast, so the rail and the page are one ground. */
-					background: var(--mitra-dialog-page);
-					border-inline-end: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+					background: var(--color-rail);
+					border-inline-end: 1px solid var(--color-border);
 					padding: 0.625rem 0.375rem;
 
 					/* As far from the rail's edges as the pages' rows, which their list's inline padding sets in. */
@@ -144,7 +143,7 @@ export class DialogSettings extends DialogComponent<SettingsParameters> {
 						overflow-y: auto;
 						padding-inline: 0.25rem;
 						scrollbar-width: thin;
-						scrollbar-color: color-mix(in srgb, var(--color-text) 15%, transparent) transparent;
+						scrollbar-color: var(--color-border-strong) transparent;
 
 						> .page[data-instance] {
 							margin-block-start: auto;
@@ -198,11 +197,11 @@ export class DialogSettings extends DialogComponent<SettingsParameters> {
 					min-block-size: 0;
 					overflow-y: auto;
 					overscroll-behavior: contain;
-					background: var(--mitra-dialog-page);
+					background: var(--color-page);
 					padding-inline: var(--settings-padding);
 					padding-block-end: var(--settings-padding);
 					scrollbar-width: thin;
-					scrollbar-color: color-mix(in srgb, var(--color-text) 15%, transparent) transparent;
+					scrollbar-color: var(--color-border-strong) transparent;
 
 					> header {
 						display: flex;
@@ -211,7 +210,7 @@ export class DialogSettings extends DialogComponent<SettingsParameters> {
 						position: sticky;
 						inset-block-start: 0;
 						/* Positioned header sits over rows without explicit z-index to avoid clashing with close button */
-						background: var(--mitra-dialog-page);
+						background: var(--color-page);
 						padding-block: 1rem 0.875rem;
 						padding-inline-end: 2rem;
 

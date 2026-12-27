@@ -149,9 +149,7 @@ export class Sidebar extends Component {
 					flex-direction: column;
 					width: var(--sidebar-width);
 					height: 100%;
-					/* Mixed from the text colour, not --color-surface: surface is LIGHTER than the background
-					   in light mode, so that border read as a bevel, or as nothing at all. */
-					border-inline-end: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+					border-inline-end: 1px solid var(--color-border);
 					padding: 1.5rem var(--sidebar-inset) var(--sidebar-inset);
 					gap: 1rem;
 					overflow: hidden;
@@ -237,7 +235,7 @@ export class Sidebar extends Component {
 
 						.email {
 							font-size: 0.75rem;
-							color: color-mix(in srgb, var(--color-text) 65%, transparent);
+							color: var(--color-text-muted);
 							white-space: nowrap;
 							overflow: hidden;
 							text-overflow: ellipsis;
@@ -350,7 +348,7 @@ export class Sidebar extends Component {
 							border-radius: var(--border-radius);
 
 							&:hover {
-								background: color-mix(in srgb, var(--color-text) 8%, transparent);
+								background: var(--color-fill-strong);
 
 								.label {
 									opacity: 1;
@@ -522,7 +520,7 @@ export class Sidebar extends Component {
 					&:has(mitra-avatar) {
 						min-block-size: 2.25rem;
 						padding-block-start: 0.75rem;
-						border-block-start: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+						border-block-start: 1px solid var(--color-border);
 					}
 				}
 

@@ -12,7 +12,7 @@
 	--sl-color-gray-2: color-mix(in srgb, var(--color-text) 88%, var(--color-background));
 	--sl-color-gray-3: var(--color-text-muted);
 	--sl-color-gray-4: color-mix(in srgb, var(--color-text) 40%, var(--color-background));
-	--sl-color-gray-5: var(--mitra-hairline-strong);
+	--sl-color-gray-5: var(--mitra-border-strong);
 	--sl-color-gray-6: var(--color-surface);
 	--sl-color-black: var(--color-background);
 
@@ -25,11 +25,11 @@
 	--sl-color-bg: var(--color-background);
 	--sl-color-bg-nav: transparent;
 	--sl-color-bg-sidebar: var(--color-background);
-	--sl-color-bg-inline-code: var(--mitra-wash);
+	--sl-color-bg-inline-code: var(--mitra-fill);
 	--sl-color-bg-accent: var(--color-accent);
-	--sl-color-hairline: var(--mitra-hairline);
-	--sl-color-hairline-light: var(--mitra-hairline);
-	--sl-color-hairline-shade: var(--mitra-hairline);
+	--sl-color-hairline: var(--mitra-border);
+	--sl-color-hairline-light: var(--mitra-border);
+	--sl-color-hairline-shade: var(--mitra-border);
 	--sl-color-backdrop-overlay: color-mix(in srgb, var(--color-background) 70%, transparent);
 
 	/* The app's calendar colours, for anything of Starlight's own that picks a hue. */
@@ -43,21 +43,23 @@
 	--sl-shadow-md: 0 4px 16px rgb(0 0 0 / 0.12);
 	--sl-shadow-lg: var(--mitra-shadow-soft);
 
-	--sl-text-body: 1.0625rem;
+	--sl-text-body: var(--mitra-text);
 	--sl-text-body-sm: 0.875rem;
-	--sl-text-code: 0.875rem;
+	--sl-text-code: var(--mitra-text-code);
 	--sl-text-code-sm: 0.8125rem;
 	--sl-text-h1: 2.5rem;
 	--sl-text-h2: 1.5rem;
 	--sl-text-h3: 1.1875rem;
 	--sl-text-h4: 1rem;
 	--sl-text-h5: 0.9375rem;
-	--sl-line-height: 1.65;
+	--sl-line-height: var(--mitra-leading);
 	--sl-line-height-headings: 1.15;
 
 	--sl-content-width: var(--mitra-content);
 	--sl-sidebar-width: 17rem;
-	--sl-nav-height: 3.75rem;
+	/* The site's bar: its buttons' height between its padding, over its hairline. */
+	--sl-nav-height: calc(3.525rem + 1px);
+	--sl-nav-pad-y: 0.7rem;
 	--sl-nav-pad-x: var(--mitra-gutter);
 }
 
@@ -72,12 +74,17 @@ mobile-starlight-toc > nav {
 }
 
 .page > header.header {
-	border-block-end: 1px solid var(--mitra-hairline);
+	border-block-end: 1px solid var(--mitra-border);
 }
 
 .sidebar-pane {
 	background-color: var(--color-background);
-	border-inline-end: 1px solid var(--mitra-hairline);
+	border-inline-end: 1px solid var(--mitra-border);
+}
+
+/* The foot (overrides/Sidebar.astro) ends the pane, with nothing left under it. */
+.sidebar-content::after {
+	display: none;
 }
 
 /* Sidebar rows read like the app's: quiet muted group headings, a soft wash on the current page. */
@@ -103,7 +110,7 @@ mobile-starlight-toc > nav {
 		transition: background 0.15s ease, color 0.15s ease;
 
 		&:hover {
-			background: var(--mitra-wash);
+			background: var(--mitra-fill);
 			color: var(--color-text);
 		}
 
@@ -142,26 +149,6 @@ mobile-starlight-toc > nav {
 	}
 }
 
-/* Table of contents: a hairline rail, current heading marked by ink, not by a colour. */
-starlight-toc {
-	nav > ul > li a {
-		font-size: 0.8125rem;
-		color: var(--color-text-muted);
-		border-inline-start: 1px solid var(--mitra-hairline);
-		text-decoration: none;
-
-		&:hover {
-			color: var(--color-text);
-		}
-
-		&[aria-current='true'] {
-			color: var(--color-text);
-			font-weight: 600;
-			border-inline-start-color: var(--color-accent);
-		}
-	}
-}
-
 /* ── Reading column ─────────────────────────────────────────────────────────────────────────── */
 
 .sl-markdown-content {
@@ -177,7 +164,7 @@ starlight-toc {
 	.sl-heading-wrapper.level-h2:not(:first-child) {
 		margin-top: 2.75rem;
 		padding-top: 2rem;
-		border-top: 1px solid var(--mitra-hairline);
+		border-top: 1px solid var(--mitra-border);
 	}
 
 	.sl-heading-wrapper:is(.level-h3, .level-h4, .level-h5):not(:first-child) {
@@ -214,9 +201,9 @@ starlight-toc {
 
 	code:not(:where(.not-content *)) {
 		font-family: var(--mitra-font-mono);
-		font-size: 0.9em;
-		background: var(--mitra-wash);
-		border: 1px solid var(--mitra-hairline);
+		font-size: 0.875em;
+		background: var(--mitra-fill);
+		border: 1px solid var(--mitra-border);
 		border-radius: 4px;
 		padding: 0.1em 0.35em;
 	}
@@ -230,7 +217,7 @@ starlight-toc {
 		border-collapse: collapse;
 
 		:is(th, td) {
-			border-block-end: 1px solid var(--mitra-hairline);
+			border-block-end: 1px solid var(--mitra-border);
 			padding: 0.5rem 1rem 0.5rem 0;
 		}
 
@@ -245,20 +232,20 @@ starlight-toc {
 	}
 
 	:is(img, picture):not(:where(.not-content *)) {
-		border: 1px solid var(--mitra-hairline);
+		border: 1px solid var(--mitra-border);
 		border-radius: 10px;
 		background: var(--color-surface);
 		display: block;
 	}
 
 	blockquote:not(:where(.markdown-alert)) {
-		border-inline-start: 2px solid var(--mitra-hairline-strong);
+		border-inline-start: 2px solid var(--mitra-border-strong);
 		color: var(--color-text-muted);
 	}
 
 	hr {
 		border: none;
-		border-block-start: 1px solid var(--mitra-hairline);
+		border-block-start: 1px solid var(--mitra-border);
 	}
 }
 
@@ -270,23 +257,66 @@ starlight-toc {
 	}
 
 	pre {
-		border: 1px solid var(--mitra-hairline);
+		border: 1px solid var(--mitra-border);
 		background: var(--color-surface);
 	}
 
+	/* As the homepage's: no box of its own, its colours set in astro.config.mjs. */
 	.copy button {
-		background: var(--color-surface);
-		border: 1px solid var(--mitra-hairline);
+		border-radius: calc(var(--border-radius) * 1.5);
+		background: transparent;
 	}
 }
 
 /* ── Search ─────────────────────────────────────────────────────────────────────────────────── */
 
+/* A field of the bar's own height beside its buttons, the first to give way: it shrinks before anything else in the bar
+   does, down to its glyph alone. */
 site-search button[data-open-modal] {
-	border-radius: var(--border-radius);
-	border: 1px solid var(--mitra-hairline);
-	background: var(--mitra-wash);
+	border-radius: calc(var(--border-radius) * 2);
+	border: 1px solid var(--mitra-border);
+	background: var(--mitra-fill);
 	color: var(--color-text-muted);
+}
+
+@media (width >= 50rem) {
+	site-search {
+		display: block;
+		flex: 0 1000000 14rem;
+		min-inline-size: 2.125rem;
+		container-type: inline-size;
+	}
+
+	site-search button[data-open-modal] {
+		inline-size: 100%;
+		max-inline-size: none;
+		block-size: 2.125rem;
+	}
+
+	@container (width < 10rem) {
+		site-search button[data-open-modal] {
+			justify-content: center;
+			inline-size: 2.125rem;
+			margin-inline-start: auto;
+			padding: 0;
+
+			> :not(:first-child) {
+				display: none;
+			}
+		}
+	}
+}
+
+@media (width < 50rem) {
+	site-search {
+		display: block;
+		margin-inline-start: auto;
+	}
+
+	/* The site's own `kbd` rule is unlayered, so it outdoes the class Starlight hides the shortcut with on a phone. */
+	site-search button[data-open-modal] > kbd {
+		display: none;
+	}
 }
 
 /* ── Theme-paired screenshots (from `remarkDocsAssets`) ────────────────────────────────────── */

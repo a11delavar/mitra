@@ -1,0 +1,264 @@
+---
+import { languages } from '../../site.mjs'
+import { Release } from '../releases'
+import Icon from './Icon.astro'
+
+// Where the reader is, unfolding from the header's Releases link: the release, then the part of it being read. Each opens
+// a menu of its siblings. Where the header has no room for it, the release's head leads back to the list instead.
+
+interface Props {
+	release: Release
+}
+
+const { release } = Astro.props
+const { t } = release
+const [, ...parts] = release.parts
+---
+
+<span class="path">
+	<span class="separator" aria-hidden="true">/</span>
+	<button type="button" popovertarget="path-releases"><b data-state={release.state}>{release.version}</b><Icon name="chevron-down" /></button>
+	<nav id="path-releases" class="siblings" popover aria-label={t('Releases')}>
+		{Release.all(release.language).map(sibling => (
+			<a href={sibling.url} aria-current={sibling.version === release.version ? 'page' : undefined}>
+				<b data-state={sibling.state}>{sibling.version}</b>
+				<span lang={sibling.translated ? undefined : languages[0]}>{sibling.title}</span>
+			</a>
+		))}
+	</nav>
+	{parts.length > 0 && (
+		<span class="part">
+			<span class="separator" aria-hidden="true">/</span>
+			<button type="button" popovertarget="path-parts"><span class="reading"></span><Icon name="chevron-down" /></button>
+			<nav id="path-parts" class="siblings" popover aria-label={t('On this page')}>
+				{parts.map(part => <a href={`#${part.anchor}`} lang={part.language}>{part.name}</a>)}
+			</nav>
+		</span>
+	)}
+</span>
+
+<script>
+	import { PageParts } from '../pageParts'
+
+	const path = document.querySelector('.path')
+	const menu = document.getElementById('path-parts')
+	if (path && menu) {
+		const reading = path.querySelector<HTMLElement>('.reading')!
+		const links = [...menu.querySelectorAll('a')]
+		const parts = new PageParts(links)
+		let current: HTMLAnchorElement | undefined
+		parts.follow(() => {
+			const next = links[parts.reading]
+			if (next === current) {
+				return
+			}
+			current?.removeAttribute('aria-current')
+			next?.setAttribute('aria-current', 'true')
+			current = next
+			path.toggleAttribute('data-reading', !!next)
+			if (next) {
+				reading.textContent = next.textContent
+				reading.lang = next.lang
+			} else {
+				menu.hidePopover()
+			}
+		})
+		// A link into the page it is on leaves the menu open over where it leads.
+		menu.addEventListener('click', event => {
+			if ((event.target as Element).closest('a')) {
+				menu.hidePopover()
+			}
+		})
+	}
+</script>
+
+<style>
+	/* Shrinks before the links beside it do, down to an ellipsis in the part's name. */
+	:global(.menu):has(> .path) {
+		min-inline-size: 0;
+	}
+
+	.path {
+		anchor-scope: --path-releases, --path-parts;
+		min-inline-size: 0;
+	}
+
+	.path,
+	.part {
+		display: flex;
+		align-items: center;
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	.part {
+		min-inline-size: 0;
+		transition: opacity 0.3s ease, translate 0.3s var(--mitra-ease);
+
+		@starting-style {
+			opacity: 0;
+			translate: -0.5rem 0;
+		}
+
+		&:dir(rtl) {
+			@starting-style {
+				translate: 0.5rem 0;
+			}
+		}
+	}
+
+	.path:not([data-reading]) .part {
+		display: none;
+	}
+
+	.separator {
+		padding-inline: 0.1rem;
+		color: var(--color-text-muted);
+		opacity: 0.5;
+	}
+
+	button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		min-inline-size: 0;
+		padding: 0.35rem 0.55rem;
+		border: 0;
+		border-radius: calc(var(--border-radius) * 1.5);
+		background: none;
+		font: inherit;
+		color: var(--color-text);
+		cursor: pointer;
+		transition: background 0.15s ease;
+
+		&:hover,
+		&:has(+ :popover-open) {
+			background: var(--mitra-fill);
+		}
+
+		:global(.icon) {
+			font-size: 0.8rem;
+			opacity: 0.5;
+		}
+
+		&[popovertarget='path-releases'] {
+			anchor-name: --path-releases;
+			flex: none;
+		}
+
+		&[popovertarget='path-parts'] {
+			anchor-name: --path-parts;
+		}
+	}
+
+	.reading {
+		max-inline-size: 17rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	b {
+		font-weight: 650;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+
+		&[data-state='latest'] {
+			color: var(--release-latest);
+		}
+
+		&[data-state='draft'] {
+			color: var(--release-dev);
+		}
+
+		&[data-state='planned'] {
+			color: var(--color-text-muted);
+		}
+	}
+
+	/* Below its button, from its start; without anchor positioning, under the header's. */
+	.siblings {
+		position: fixed;
+		inset: auto;
+		inset-block-start: 3.5rem;
+		inset-inline-start: 1rem;
+		margin: 0;
+		min-inline-size: 15rem;
+		max-block-size: calc(100dvh - 5rem);
+		overflow-y: auto;
+		padding: 0.3rem;
+		border: 1px solid var(--mitra-border-strong);
+		border-radius: calc(var(--border-radius) * 2);
+		background: var(--color-surface-raised);
+		box-shadow: var(--mitra-shadow-soft);
+		color: var(--color-text);
+
+		&:popover-open {
+			display: grid;
+		}
+
+		a {
+			display: flex;
+			align-items: baseline;
+			gap: 0.7rem;
+			padding: 0.42rem 0.6rem;
+			border-radius: calc(var(--border-radius) * 1.5);
+			font-size: 0.84375rem;
+			font-weight: 400;
+			color: var(--color-text);
+			text-decoration: none;
+			white-space: nowrap;
+
+			&:hover,
+			&:focus-visible,
+			&[aria-current] {
+				background: var(--mitra-fill);
+			}
+
+			&:focus-visible {
+				outline-offset: -2px;
+			}
+		}
+
+		b {
+			min-inline-size: 2rem;
+		}
+
+		span {
+			max-inline-size: 21rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			color: var(--color-text-muted);
+		}
+	}
+
+	@supports (anchor-name: --path-releases) {
+		.siblings {
+			inset-block-start: calc(anchor(end) + 0.6rem);
+			inset-inline-start: anchor(start);
+			position-try-fallbacks: flip-inline;
+		}
+
+		#path-releases {
+			position-anchor: --path-releases;
+		}
+
+		#path-parts {
+			position-anchor: --path-parts;
+		}
+	}
+
+	/* The header runs out of room for the part's name, then for the path at all: beside the longest words (Russian) that is
+	 * a little before it folds its links into the menu. The release's head leads back from there (.crumb). */
+	@media (width < 72rem) {
+		.path[data-reading] .part {
+			display: none;
+		}
+	}
+
+	@media (width < 63rem) {
+		.path {
+			display: none;
+		}
+	}
+</style>

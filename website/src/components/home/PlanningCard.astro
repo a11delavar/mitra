@@ -1,0 +1,148 @@
+---
+import { localize } from '../../i18n'
+import { SampleWeek, type EntryColor } from '../../sampleWeek'
+import Icon from '../Icon.astro'
+import EntryChip from './EntryChip.astro'
+import FeatureCard from './FeatureCard.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+const week = new SampleWeek(language)
+
+const sections: Array<{ title: string, tasks: Array<{ heading: string, color: EntryColor, dragged?: boolean }> }> = [
+	{
+		title: t('Ready'),
+		tasks: [
+			{ heading: t('Write the report'), color: 'blue', dragged: true },
+			{ heading: t('Read chapter 4'), color: 'yellow' },
+			{ heading: t('Fix the bike'), color: 'grey' },
+		],
+	},
+	{ title: t('Waiting'), tasks: [{ heading: t('Send the report'), color: 'blue' }] },
+]
+---
+
+<FeatureCard name="planning" title={t('Planning')} text={t('Tasks without a date wait in Planning until you drag them into your week.')}>
+	<div class="drawing" aria-hidden="true">
+		<div class="list">
+			{sections.map(({ title, tasks }) => (
+				<div class="section">
+					<b>{title}</b>
+					{tasks.map(({ heading, color, dragged }) => (
+						<span class="task" data-dragged={dragged} style={`--color: var(--mitra-color-${color})`}><Icon name="square" /> {heading}</span>
+					))}
+				</div>
+			))}
+		</div>
+		<div class="day">
+			<b>{week.format(SampleWeek.today, 12, { weekday: 'long' })}</b>
+			<div class="hours">
+				<i class="slot"></i>
+				<EntryChip class="dragged" color="blue" task="open" heading={t('Write the report')} when={week.timeOf(13)} />
+			</div>
+		</div>
+	</div>
+</FeatureCard>
+
+<style>
+	.drawing {
+		flex: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 1rem;
+		padding: 1.4rem 1.5rem 1.5rem;
+	}
+
+	b {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		color: var(--color-text-muted);
+	}
+
+	.list {
+		display: grid;
+		align-content: start;
+		gap: 0.85rem;
+	}
+
+	.section {
+		display: grid;
+		gap: 0.35rem;
+
+		& + .section .task {
+			opacity: 0.6;
+		}
+	}
+
+	.task {
+		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.4rem 0.55rem 0.4rem 1rem;
+		border: 1px dashed transparent;
+		border-radius: calc(var(--border-radius) * 1.5);
+		background: var(--mitra-fill);
+		font-size: 0.78rem;
+		font-weight: 550;
+		line-height: 1.4;
+
+		&:dir(rtl) {
+			padding-inline: 1rem 0.55rem;
+		}
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset-block: 0.4rem;
+			inset-inline-start: 0.45rem;
+			inline-size: 3px;
+			border-radius: 2px;
+			background: var(--color);
+		}
+
+		:global(.icon) {
+			color: var(--color-text-muted);
+		}
+
+		/* The room it leaves in the list while it is dragged. */
+		&[data-dragged] {
+			border-color: var(--mitra-border-strong);
+			background: none;
+			opacity: 0.35;
+		}
+	}
+
+	.day {
+		display: grid;
+		grid-template-rows: auto minmax(9rem, 1fr);
+		gap: 0.35rem;
+	}
+
+	.hours {
+		position: relative;
+		border-radius: calc(var(--border-radius) * 2);
+		background: var(--color-background) repeating-linear-gradient(to bottom, transparent 0 calc(25% - 1px), var(--mitra-border) calc(25% - 1px) 25%);
+	}
+
+	.slot {
+		position: absolute;
+		inset: 26% 0.5rem auto 0.3rem;
+		block-size: 46%;
+		border: 1px dashed color-mix(in oklab, var(--mitra-color-blue) 70%, transparent);
+		border-radius: calc(var(--border-radius) * 1.25);
+		background: color-mix(in oklab, var(--mitra-color-blue) 8%, transparent);
+	}
+
+	.hours :global(.dragged) {
+		position: absolute;
+		inset-block-start: 34%;
+		inset-inline: -1.6rem -0.4rem;
+		rotate: -2.5deg;
+		box-shadow: 0 14px 30px -8px light-dark(rgb(70 50 10 / 0.17), rgb(0 0 0 / 0.6));
+	}
+</style>

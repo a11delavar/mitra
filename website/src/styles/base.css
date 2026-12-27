@@ -1,4 +1,4 @@
-/* Adds only what a web page needs on top of src/design; states no colour of its own. */
+/* Adds only what a web page needs on top of src/design. The light is the one colour of its own. */
 
 /* As the app's fonts.css: each face covers only its script's range, so a page fetches Vazirmatn only where Persian is. */
 @import '@fontsource-variable/inter';
@@ -13,10 +13,15 @@
 	--mitra-font: 'Inter Variable', 'Inter', 'Vazirmatn Variable', ui-sans-serif, system-ui, sans-serif;
 	--mitra-font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
 
-	/* A wash of the ink, not --color-border: that equals the surface and vanishes on an open page. */
-	--mitra-hairline: color-mix(in srgb, var(--color-text) 8%, transparent);
-	--mitra-hairline-strong: color-mix(in srgb, var(--color-text) 14%, transparent);
-	--mitra-wash: color-mix(in srgb, var(--color-text) 4%, transparent);
+	/* What is read at length, and code, the same in the docs, a release's notes and on the homepage. */
+	--mitra-text: 1rem;
+	--mitra-text-code: 0.8125rem;
+	--mitra-leading: 1.6;
+
+	--mitra-border: var(--color-border);
+	--mitra-border-strong: var(--color-border-strong);
+	--mitra-fill: var(--color-fill);
+	--mitra-selected: color-mix(in oklab, var(--color-accent) 15%, transparent);
 
 	/* For every bar the page scrolls under (see AGENTS.md before adding one). */
 	--mitra-glass: color-mix(in srgb, var(--color-background) 82%, transparent);
@@ -31,8 +36,27 @@
 	/* Always armed: the app gates the ring on JS modality tracking; here :focus-visible suffices. */
 	--focus-ring-color: var(--color-accent);
 
+	/* The mark's light: gold, with rose and violet at its far edges. Light only, never ink or a button's ground. */
+	--mitra-sun: oklch(0.84 0.13 78);
+	--mitra-rose: oklch(0.72 0.15 8);
+	--mitra-violet: oklch(0.62 0.19 300);
+	--mitra-glow: 1; /* how strong it shines */
+	--mitra-hues: 1; /* how strong the rose and violet are beside the gold */
+	/* The stretch of a page on screen, lit on a line of its parts: a release's header edge, the docs' contents. */
+	--mitra-range: light-dark(oklch(from var(--mitra-sun) 0.7 c h), color-mix(in oklab, var(--mitra-sun) 85%, white));
+	--mitra-range-glow: 0 0 10px 1px color-mix(in oklab, var(--mitra-sun) calc(65% * var(--mitra-glow)), transparent);
+
 	accent-color: var(--color-accent);
-	scrollbar-color: color-mix(in srgb, var(--color-text) 15%, transparent) transparent;
+	scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* On paper it is a softer amber, the rose and violet kept but quiet. */
+:root[data-theme='light'] {
+	--mitra-sun: oklch(0.76 0.15 68);
+	--mitra-rose: oklch(0.72 0.16 8);
+	--mitra-violet: oklch(0.66 0.18 300);
+	--mitra-glow: 0.5;
+	--mitra-hues: 1.5;
 }
 
 /* As the app: Han characters read in Noto Sans SC on Chinese pages alone, in Noto Sans JP on Japanese ones, in Noto Sans KR on Korean ones. */
@@ -67,8 +91,8 @@ body {
 	margin: 0;
 	background: var(--color-background);
 	color: var(--color-text);
-	font-size: 1rem;
-	line-height: 1.6;
+	font-size: var(--mitra-text);
+	line-height: var(--mitra-leading);
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 }
@@ -115,6 +139,30 @@ body {
 	border-radius: var(--border-radius);
 }
 
+/* The page's column, for a section whose light runs to the window's edges. */
+.column {
+	max-inline-size: var(--mitra-page);
+	margin-inline: auto;
+	padding-inline: var(--mitra-gutter);
+}
+
+/* A line of light along the top edge of what stands out, brightest in the middle. */
+.rim {
+	position: relative;
+
+	&::before {
+		content: '';
+		position: absolute;
+		z-index: 1;
+		inset-block-start: -1px;
+		inset-inline: 12%;
+		block-size: 1px;
+		background: linear-gradient(90deg in oklab, transparent, color-mix(in oklab, var(--mitra-sun) 80%, white) 50%, transparent);
+		opacity: 0.8;
+		pointer-events: none;
+	}
+}
+
 kbd {
 	display: inline-flex;
 	align-items: center;
@@ -123,8 +171,8 @@ kbd {
 	font-size: 0.75em;
 	font-weight: 600;
 	color: color-mix(in srgb, var(--color-text) 65%, transparent);
-	background: var(--mitra-wash);
-	border: 1px solid var(--mitra-hairline);
+	background: var(--mitra-fill);
+	border: 1px solid var(--mitra-border);
 	border-radius: 4px;
 	padding: 0.125rem 0.375rem;
 }

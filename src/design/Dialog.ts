@@ -87,27 +87,18 @@ export class Dialog extends Component {
 
 			:host {
 				display: contents;
-				--color-background: light-dark(
-					var(--color-background-seed),
-					color-mix(in srgb, var(--color-background-seed), white 4.5%)
-				);
-				/* A dialog of two panes (Settings, About): a rail a shade off the app's ground, beside a page on the
-				   app's own canvas, white in the light. */
-				--mitra-dialog-rail: light-dark(
-					var(--color-background-seed),
-					color-mix(in srgb, var(--color-background-seed), white 2.5%)
-				);
-				--mitra-dialog-page: light-dark(var(--color-surface), var(--color-background-seed));
 			}
 
 			dialog {
 				${fieldChromeRestored};
 				margin: auto;
 				outline: none;
+				/* What is drawn on it takes its page for the ground. */
+				--color-background: var(--color-page);
 				background: var(--color-background);
 				backdrop-filter: blur(12px);
 				color: var(--color-text);
-				border: var(--border);
+				border: 1px solid var(--color-border-strong);
 				border-radius: calc(var(--border-radius) * 3.5);
 				--mitra-dialog-padding: 1.25rem;
 				padding: var(--mitra-dialog-padding);

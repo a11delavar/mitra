@@ -1,4 +1,5 @@
 import { Component, component, css, html, repeat } from '@a11d/lit'
+import { entryGround, entryInk } from '#features/entries/client/entryColors.css.js'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { RoutineStore, type RoutineSection } from './RoutineStore.js'
 import './RoutineRow.js'
@@ -130,8 +131,8 @@ export class RoutinesTab extends Component {
 							padding: 0.15rem 0.25rem 0.15rem 0.6rem;
 							border-radius: var(--border-radius);
 							border-inline-start: 3px solid var(--mitra-entry-segment-color);
-							background: color-mix(in srgb, var(--mitra-entry-segment-color) 10%, var(--color-background));
-							color: color-mix(in srgb, var(--mitra-entry-segment-color) 45%, var(--color-text));
+							background: color-mix(in oklab, ${entryGround} 40%, var(--color-background));
+							color: ${entryInk};
 							font-size: 0.8125rem;
 							font-weight: 500;
 

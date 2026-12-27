@@ -10,9 +10,6 @@ Het uiterlijk van Mitra is gewone CSS, en je kunt je eigen CSS eroverheen leggen
   <img src="../assets/screenshots/custom-css-light.webp" alt="Mitra in het goud van zijn logo, met de regel onder Eigen CSS die dat doet open in de instellingen" />
 </picture>
 
-> [!WARNING]
-> Tot Mitra 1.0 kan elke update de elementen, attributen en variabelen veranderen waar je regels op mikken. Een regel die vandaag werkt, kan na een update niet meer werken of iets gaan verbergen. Houd je stylesheet kort en bekijk Mitra na elke update.
-
 ## Je eigen stylesheet
 
 Open **Instellingen → Algemeen** en typ CSS in het vak onder **Eigen CSS**. Mitra past het toe terwijl je typt, slaat het op een moment nadat je stopt, en het volgt je account naar elk apparaat en elke browser waarop je inlogt.
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` neemt de kleur voor het lichte thema en daarna die voor het donkere. Alles wat Mitra met deze variabelen kleurt, volgt mee, ook de titelbalk van de [geïnstalleerde app](install-app.md):
+`light-dark()` neemt de kleur voor het lichte thema en daarna die voor het donkere. Alles wat Mitra met deze variabelen kleurt, volgt mee, ook de titelbalk van de [geïnstalleerde app](install-app.md). [Kleuren](#colours) noemt ze allemaal.
+
+## Kleuren
+
+De grijstinten van Mitra komen van de accentkleur: de ondergrond, de kaarten, de lijnen en de tekst nemen elk een beetje van haar tint over. De accentkleur waarmee Mitra komt is zwart of wit en heeft geen tint, dus zijn de grijstinten puur. Twee getallen regelen dit voor de hele app:
+
+| Variabele | Wat hij doet |
+| --- | --- |
+| `--color-tint` | Hoeveel van de accentkleur de grijstinten overnemen. Standaard `1`; met `0` blijven ze grijs bij elke accentkleur |
+| `--color-depth` | Hoe licht de ondergrond is in het donkere thema, vanaf `0` voor zwart. Standaard `0.155`; het lichte thema gebruikt hem niet |
+
+Dit zijn de kleuren zelf, met de hoeken en het lettertype aan het eind:
 
 | Variabele | Wat hij kleurt |
 | --- | --- |
 | `--color-accent` | Vandaag, wat geselecteerd is, focusringen en de hoofdknoppen |
-| `--color-background-seed` | De ondergrond achter alles; dialogen leiden die van hen hiervan af |
-| `--color-surface` | De dagen in de weergaven, en wat op de ondergrond ligt, zoals het opdrachtenpalet |
+| `--color-background` | De ondergrond achter alles |
+| `--color-surface` | De dagen in de weergaven |
+| `--color-surface-raised` | Wat boven de pagina zweeft, zoals menu's, de editor van een item en het opdrachtenpalet |
+| `--color-page` | De ondergrond van een dialoogvenster |
+| `--color-rail` | De zijkant van een dialoogvenster met de lijst van zijn pagina's, zoals in **Instellingen** |
+| `--color-card` | De kaarten in **Instellingen** |
+| `--color-border` | Lijnen en randen |
+| `--color-border-strong` | Sterkere lijnen, en de rand om wat zweeft |
+| `--color-fill` | Velden en knoppen, en een rij onder de aanwijzer |
+| `--color-fill-strong` | Velden en knoppen onder de aanwijzer |
 | `--color-text` | Tekst |
 | `--color-text-muted` | Bijkomende tekst, zoals hints en tijden |
 | `--color-error` | Fouten en waarschuwingen |
+| `--color-success` | Wat is toegestaan, zoals meldingen |
 | `--border-radius` | De hoeken van knoppen, items en de meeste bedieningselementen |
 | `--font-family` | Het lettertype van de tekst |
+
+### Recepten
+
+Een donker thema dat bijna zwart is:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+De hele app in een tint van haar accentkleur:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+Een accentkleur, met grijstinten die grijs blijven:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### Een ouder stylesheet
+
+Een stylesheet dat voor Mitra 0.9 of eerder is geschreven, heeft misschien een aanpassing nodig:
+
+- `--color-background-seed` bestaat niet meer. Stel voor een donkerder of lichter donker thema `--color-depth` in, en voor getinte grijstinten `--color-accent` en `--color-tint`.
+- `--color-surface` kleurt nu alleen de dagen. Wat boven de pagina zweeft, neemt `--color-surface-raised`.
+- Een grijstint die je zelf instelt, zoals `--color-text`, bereikt de editor van een item niet meer: die maakt zijn grijstinten van de eigen kleur van het item. `--color-tint` en `--color-depth` bereiken hem wel.
 
 ## Vinden waar je op mikt
 

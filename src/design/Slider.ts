@@ -80,12 +80,12 @@ export class Slider extends Control {
 				outline: none;
 				--_track: linear-gradient(to right,
 					var(--color-accent) var(--_percent),
-					color-mix(in srgb, var(--color-text) 15%, transparent) var(--_percent));
+					var(--color-border-strong) var(--_percent));
 
 				&:dir(rtl) {
 					--_track: linear-gradient(to left,
 						var(--color-accent) var(--_percent),
-						color-mix(in srgb, var(--color-text) 15%, transparent) var(--_percent));
+						var(--color-border-strong) var(--_percent));
 				}
 
 				&::-webkit-slider-runnable-track {

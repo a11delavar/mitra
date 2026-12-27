@@ -171,8 +171,8 @@ export class Radio extends SelectionItem {
 				block-size: 1.125rem;
 				border: 1px solid transparent;
 				border-radius: 50%;
-				background: color-mix(in srgb, var(--color-text) 6%, transparent);
-				transition: background-color 0.15s ease, box-shadow 0.15s ease;
+				background: var(--color-fill-strong);
+				transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 
 				&::before {
 					content: "";
@@ -186,7 +186,7 @@ export class Radio extends SelectionItem {
 			}
 
 			:host(:hover) [part=radio] {
-				${activated};
+				border-color: var(--color-border-strong);
 			}
 
 			:host([selected]) [part=radio] {

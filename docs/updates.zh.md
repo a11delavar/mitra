@@ -37,7 +37,7 @@ environment:
 | `0.6.0` | 正好是这个版本。 |
 | `dev` | `main` 分支上的最新提交，适合在新功能正式发布前抢先试用。 |
 
-在 1.0 之前，新的次版本（比如从 0.6 到 0.7）可能会改变你所依赖的功能。如果你想自己决定何时升级，就使用 `0.6`，等准备好了再切换。所有标签都列在 [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra) 上。
+新的次版本（比如从 0.6 到 0.7）可能会改变你所依赖的功能。如果你想自己决定何时升级，就使用 `0.6`，等准备好了再切换。所有标签都列在 [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra) 上。
 
 ## 更新 Mitra
 

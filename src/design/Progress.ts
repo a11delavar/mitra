@@ -24,7 +24,7 @@ export class Progress extends Component {
 				display: block;
 				block-size: 0.25rem;
 				border-radius: 999px;
-				background: color-mix(in srgb, var(--color-text) 12%, transparent);
+				background: var(--color-fill-strong);
 				overflow: clip;
 			}
 

@@ -65,4 +65,9 @@ export function directionOf(language: string) {
 	return locale.getTextInfo?.().direction ?? 'ltr'
 }
 
+/** The locale dates and times are written in: British English reads the day before the month, as the rest of Europe does. */
+export function localeOf(language: string) {
+	return language === languages[0] ? 'en-GB' : language
+}
+
 export { languages }

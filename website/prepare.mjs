@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
-import { base, docsBase } from './site.mjs'
+import { base, docsBase, repository } from './site.mjs'
 import { emitTokens } from './tools/tokens.mjs'
 
 // Wires the repo's single sources (../docs, ../assets, ../src/design) into where Astro expects
@@ -79,6 +79,22 @@ for (const entry of fs.readdirSync(path.join(repoRoot, 'src/integrations'), { wi
 
 // A module, not a runtime read: components are bundled, so `import.meta` paths point into dist.
 const { version } = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
-write('src/generated/meta.json', `${JSON.stringify({ version }, null, '\t')}\n`)
+write('src/generated/meta.json', `${JSON.stringify({ version, stars: await countStars() }, null, '\t')}\n`)
 
 await emitTokens()
+
+/** The repository's stars as of this build, so no visitor's browser asks GitHub. Without an answer the page shows none. */
+async function countStars() {
+	try {
+		const response = await fetch(`https://api.github.com/repos/${new URL(repository).pathname.slice(1)}`, {
+			headers: {
+				'User-Agent': 'mitra-website',
+				...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
+			},
+			signal: AbortSignal.timeout(5000),
+		})
+		return response.ok ? (await response.json()).stargazers_count : null
+	} catch {
+		return null
+	}
+}

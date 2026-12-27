@@ -1,7 +1,9 @@
 ---
 import { languages, localized, withBase } from '../../../../site.mjs'
-import Dial from '../../../components/Dial.astro'
 import Icon from '../../../components/Icon.astro'
+import PageEdge from '../../../components/PageEdge.astro'
+import ReleaseNumeral from '../../../components/ReleaseNumeral.astro'
+import ReleaseTransition from '../../../components/ReleaseTransition.astro'
 import Site from '../../../layouts/Site.astro'
 import { Release } from '../../../releases'
 import { localize } from '../../../i18n'
@@ -25,6 +27,8 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 
 <Site title={`${t('Releases')} | ${t('Mitra')}`} description={t('What changed in each version of Mitra, written for the people who use it.')} current="releases" languages={languages}>
 	<link slot="head" rel="alternate" type="application/rss+xml" title={t('Mitra releases')} href={withBase(localized('/releases.xml', language))} />
+	<ReleaseTransition slot="head" />
+	<PageEdge slot="edge" parts={rows.map(({ release }) => ({ anchor: release.version, name: release.name }))} />
 	<section class="releases">
 		<header class="lead">
 			<h1>{t('Releases')} <a class="feed" href={withBase(localized('/releases.xml', language))} aria-label={t('RSS feed')} title={t('RSS feed')}><Icon name="rss" /></a></h1>
@@ -32,20 +36,8 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 		</header>
 		<ol class="list">
 			{rows.map(({ release, intro }) => (
-				<li class="release" data-state={release.state}>
-					<div class="num">
-						<p class="numeral">
-							<a class="version" href={release.url} style={release.transition('version')}>{release.version}</a>
-							{/* Beside the numeral, which release it is to you (the `:latest` and `:dev` images); beneath it, when it ships. */}
-							{release.state === 'latest' && <b style={release.transition('mark')}>{t('Latest')}</b>}
-							{release.state === 'draft' && <b style={release.transition('mark')}>{t('Next')}</b>}
-						</p>
-						{release.date
-							? <time datetime={release.date} style={release.transition('date')}>{release.formatDate(release.date)}</time>
-							: release.state === 'draft'
-								? <small class="progress" style={release.transition('date')}><Dial />{t('in progress')}</small>
-								: <small style={release.transition('date')}>{t('planned')}</small>}
-					</div>
+				<li class="release" id={release.version} data-state={release.state}>
+					<ReleaseNumeral release={release} linked lit />
 					<div class="body" lang={release.translated ? undefined : languages[0]}>
 						{release.notes?.title && <h2 style={release.transition('title', 'text')}><a href={release.url}>{release.notes.title}</a></h2>}
 						{intro && <div class="intro" style={release.transition('intro', 'text')} set:html={intro} />}
@@ -72,7 +64,7 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 <style>
 	.releases {
 		/* The column a release's page centres its hero and its lists on too, so a row and the hero share their x. */
-		max-inline-size: var(--release-column);
+		max-inline-size: calc(var(--release-column) + 2 * var(--mitra-gutter));
 		margin-inline: auto;
 		padding: clamp(3rem, 8vh, 5rem) var(--mitra-gutter) 0;
 	}
@@ -112,7 +104,7 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-block-start: 1px solid var(--mitra-hairline);
+		border-block-start: 1px solid var(--mitra-border);
 	}
 
 	/* The whole row opens the release: its version link stretches over it, and the row's own links sit above that. */
@@ -122,9 +114,9 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 		grid-template-columns: 7rem minmax(0, 1fr);
 		gap: 1.5rem;
 		padding-block: 2rem;
-		border-block-end: 1px solid var(--mitra-hairline);
+		border-block-end: 1px solid var(--mitra-border);
 
-		.version::after {
+		:global(.version)::after {
 			content: '';
 			position: absolute;
 			inset: 0;
@@ -144,65 +136,10 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 			}
 		}
 
-		&:has(.version:hover) h2 a {
+		&:global(:has(.version:hover)) h2 a {
 			text-decoration: underline;
 			text-underline-offset: 3px;
 		}
-	}
-
-	/* The numeral, its mark beside it, its date beneath: the same block heads the release's page, so they travel in place. */
-	.num {
-		display: grid;
-		align-content: start;
-		gap: 0.5rem;
-	}
-
-	.numeral {
-		margin: 0;
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
-	}
-
-	.version {
-		font-size: 2rem;
-		font-weight: 650;
-		letter-spacing: -0.03em;
-		line-height: 1;
-		font-variant-numeric: tabular-nums;
-		text-decoration: none;
-	}
-
-	.numeral b {
-		font-size: 0.75rem;
-		font-weight: 600;
-		color: var(--release-latest);
-	}
-
-	[data-state='draft'] .numeral b {
-		color: var(--release-dev);
-	}
-
-	.num :is(time, small) {
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		font-size: 0.75rem;
-		color: var(--color-text-muted);
-		font-variant-numeric: tabular-nums;
-	}
-
-	[data-state='latest'] .version {
-		color: var(--release-latest);
-	}
-
-	/* The version in development: a slow light sweeping through its numeral, in the dev channel's colour. */
-	[data-state='draft'] .version {
-		color: transparent;
-		background: linear-gradient(100deg, var(--release-dev) 35%, color-mix(in srgb, var(--release-dev) 30%, transparent) 50%, var(--release-dev) 65%) 100% 0 / 300% 100%;
-		-webkit-background-clip: text;
-		background-clip: text;
-		animation: sweep 5s linear infinite;
 	}
 
 	[data-state='draft'] .body {
@@ -210,22 +147,8 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 	}
 
 	/* A release beyond the next: still, muted, nothing promised about when. */
-	[data-state='planned'] :is(.version, .body) {
+	[data-state='planned'] .body {
 		color: var(--color-text-muted);
-	}
-
-	@keyframes sweep {
-		to {
-			background-position: -100% 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		[data-state='draft'] .version {
-			animation: none;
-			background: none;
-			color: var(--release-dev);
-		}
 	}
 
 	.body {
@@ -272,7 +195,7 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 	.highlights a {
 		display: inline-block;
 		padding: 0.3rem 0.7rem;
-		border: 1px solid var(--mitra-hairline-strong);
+		border: 1px solid var(--mitra-border-strong);
 		border-radius: 999px;
 		font-size: 0.875rem;
 		color: var(--color-text);
@@ -314,13 +237,6 @@ const rows = await Promise.all(Release.all(language).map(async release => ({
 		.release {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 0.75rem;
-		}
-
-		.num {
-			grid-auto-flow: column;
-			justify-content: start;
-			align-items: baseline;
-			gap: 1rem;
 		}
 	}
 </style>

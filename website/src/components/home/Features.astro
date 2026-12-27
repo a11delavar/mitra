@@ -1,0 +1,79 @@
+---
+import { localize } from '../../i18n'
+import AgentsCard from './AgentsCard.astro'
+import DependenciesCard from './DependenciesCard.astro'
+import PaletteCard from './PaletteCard.astro'
+import PlanningCard from './PlanningCard.astro'
+import RoutinesCard from './RoutinesCard.astro'
+import TimeZonesCard from './TimeZonesCard.astro'
+import ViewsCard from './ViewsCard.astro'
+
+// What Mitra does beyond showing a week. The views are captures of the app; the smaller cards are drawn, since a capture
+// is too dense at their size.
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+---
+
+<section id="features" class="column">
+	<header class="lead">
+		<h2>{t('Features')}</h2>
+		<p>{t('Mitra shows what you have to get done, and helps you find the time for it.')}</p>
+	</header>
+	<div class="bento">
+		<ViewsCard language={language} />
+		<PlanningCard language={language} />
+		<DependenciesCard language={language} />
+		<RoutinesCard language={language} />
+		<PaletteCard language={language} />
+		<TimeZonesCard language={language} />
+		<AgentsCard language={language} />
+	</div>
+</section>
+
+<script>
+	// A card's light follows the mouse.
+	for (const card of document.querySelectorAll<HTMLElement>('.bento > .card')) {
+		card.addEventListener('pointermove', event => {
+			if (event.pointerType === 'mouse') {
+				const { left, top } = card.getBoundingClientRect()
+				card.style.setProperty('--light-x', `${event.clientX - left}px`)
+				card.style.setProperty('--light-y', `${event.clientY - top}px`)
+			}
+		})
+		card.addEventListener('pointerleave', () => {
+			card.style.removeProperty('--light-x')
+			card.style.removeProperty('--light-y')
+		})
+	}
+</script>
+
+<style>
+	.bento {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 0.875rem;
+
+		> :global(.card) {
+			grid-column: span 4;
+		}
+
+		> :global(:is([data-feature='views'], [data-feature='agents'])) {
+			grid-column: span 7;
+		}
+
+		> :global(:is([data-feature='planning'], [data-feature='time-zones'])) {
+			grid-column: span 5;
+		}
+	}
+
+	@media (width < 62rem) {
+		.bento > :global(.card) {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

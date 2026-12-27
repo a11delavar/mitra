@@ -76,3 +76,4 @@ TickTick 계정을 연결하면 받은 편지함과 목록이 일정과 같은 �
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
 - [@d8monx](https://github.com/d8monx)
+- [@jkngale](https://github.com/jkngale)

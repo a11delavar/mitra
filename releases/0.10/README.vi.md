@@ -14,3 +14,8 @@ Mỗi mốc thời gian có thể có múi giờ riêng: chuyến bay cất cán
 
 ## Sinh nhật từ sổ địa chỉ
 Kết nối tài khoản CalDAV của bạn một lần, và ngày sinh nhật cùng ngày kỷ niệm trong các sổ địa chỉ của tài khoản đó cũng hiện lên trong lịch của bạn.
+
+## Diện mạo mới mẻ
+Các sắc xám của Mitra giờ thuộc cùng một họ. Giao diện tối nằm trên một nền sâu hơn, còn thanh bên, thẻ, hộp thoại và trình đơn mỗi thứ nằm cao hơn một bậc rõ ràng, nên bạn phân biệt được chúng trên mọi màn hình. Đường viền và trạng thái khi di chuột trông giống nhau ở mọi nơi. Nếu bạn đặt màu nhấn trong bảng định kiểu của riêng mình, mọi sắc xám sẽ mang một chút màu đó.
+
+Tài liệu: [CSS tùy chỉnh](../../docs/custom-css.md)

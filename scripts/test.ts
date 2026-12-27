@@ -1,4 +1,5 @@
 import esbuild from 'esbuild'
+import { spawnSync } from 'node:child_process'
 import { glob, rm } from 'node:fs/promises'
 import { backendOptions, define, inject, tsconfig } from './esbuild.ts'
 
@@ -29,3 +30,11 @@ await esbuild.build({
 	define,
 	tsconfig,
 })
+
+// The tests expect American English ("Jun 25", a comma before "and"), whatever the machine speaks: Node takes its locale
+// from the environment as it starts, so it is set for the run. What follows `npm test --` goes to the runner.
+const run = spawnSync(process.execPath, ['--test', ...process.argv.slice(2), 'out_test/**/*.test.js'], {
+	stdio: 'inherit',
+	env: { ...process.env, LC_ALL: 'en_US.UTF-8' },
+})
+process.exit(run.status ?? 1)

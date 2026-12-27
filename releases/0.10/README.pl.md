@@ -14,3 +14,8 @@ Każda data może mieć własną strefę czasową: samolot startuje o godzinie z
 
 ## Urodziny z książki adresowej
 Połącz raz swoje konto CalDAV, a urodziny i rocznice z jego książek adresowych pojawią się także w twoim kalendarzu.
+
+## Odświeżony wygląd
+Szarości Mitry tworzą teraz jedną rodzinę. Ciemny motyw spoczywa na głębszym tle, a pasek boczny, karty, okna dialogowe i menu leżą każde o wyraźny stopień wyżej, więc odróżniają się na każdym ekranie. Obramowania i stany po najechaniu kursorem wyglądają wszędzie tak samo. Jeśli ustawisz kolor akcentu we własnym arkuszu stylów, każda szarość przejmie jego odcień.
+
+Dokumentacja: [Własny CSS](../../docs/custom-css.md)

@@ -10,9 +10,6 @@ Wygląd aplikacji Mitra to zwykły CSS, a ty możesz dodać na nim własny. Ukry
   <img src="../assets/screenshots/custom-css-light.webp" alt="Mitra w złocie swojego logo, z otwartą w ustawieniach regułą Własny CSS, która to robi" />
 </picture>
 
-> [!WARNING]
-> Do wersji Mitra 1.0 każda aktualizacja może zmienić elementy, atrybuty i zmienne, w które celują twoje reguły. Reguła, która działa dziś, po aktualizacji może przestać działać albo zacząć coś ukrywać. Trzymaj arkusz stylów krótki i przyjrzyj się aplikacji Mitra po każdej aktualizacji.
-
 ## Twój własny arkusz stylów
 
 Otwórz **Ustawienia → Ogólne** i wpisz CSS w pole pod **Własny CSS**. Mitra stosuje go w trakcie pisania, zapisuje chwilę po tym, jak przestaniesz, a on podąża za twoim kontem na każde urządzenie i do każdej przeglądarki, w której się logujesz.
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` przyjmuje kolor dla jasnego motywu, a potem kolor dla ciemnego. Wszystko, co Mitra koloruje tymi zmiennymi, idzie za nimi, łącznie z paskiem tytułu [zainstalowanej aplikacji](install-app.md):
+`light-dark()` przyjmuje kolor dla jasnego motywu, a potem kolor dla ciemnego. Wszystko, co Mitra koloruje tymi zmiennymi, idzie za nimi, łącznie z paskiem tytułu [zainstalowanej aplikacji](install-app.md). [Kolory](#colours) wymieniają je wszystkie.
+
+## Kolory
+
+Szarości aplikacji Mitra biorą się z jej koloru akcentu: podłoże, karty, linie i tekst przejmują odrobinę jego odcienia. Domyślny akcent jest czarny lub biały, czyli bez odcienia, więc szarości są czyste. Dwie liczby sterują tym w całej aplikacji:
+
+| Zmienna | Co robi |
+| --- | --- |
+| `--color-tint` | Ile akcentu przejmują szarości. Domyślnie `1`; przy `0` pozostają szare przy każdym akcencie |
+| `--color-depth` | Jak jasne jest podłoże w ciemnym motywie, od `0`, czyli czerni. Domyślnie `0.155`; jasny motyw jej nie używa |
+
+Oto same kolory, a na końcu rogi i krój pisma:
 
 | Zmienna | Co koloruje |
 | --- | --- |
 | `--color-accent` | Dzisiejszy dzień, zaznaczenie, obwódki fokusu i główne przyciski |
-| `--color-background-seed` | Podłoże za wszystkim; okna dialogowe biorą z niego swoje |
-| `--color-surface` | Dni w widokach i to, co leży na podłożu, na przykład paletę poleceń |
+| `--color-background` | Podłoże za wszystkim |
+| `--color-surface` | Dni w widokach |
+| `--color-surface-raised` | To, co unosi się nad stroną, na przykład menu, edytor wpisu i paletę poleceń |
+| `--color-page` | Podłoże okna dialogowego |
+| `--color-rail` | Bok okna dialogowego z listą jego stron, jak w **Ustawieniach** |
+| `--color-card` | Karty w **Ustawieniach** |
+| `--color-border` | Linie i obramowania |
+| `--color-border-strong` | Mocniejsze linie i obramowanie tego, co się unosi |
+| `--color-fill` | Pola i przyciski oraz wiersz pod wskaźnikiem |
+| `--color-fill-strong` | Pola i przyciski pod wskaźnikiem |
 | `--color-text` | Tekst |
 | `--color-text-muted` | Tekst drugorzędny, na przykład podpowiedzi i godziny |
 | `--color-error` | Błędy i ostrzeżenia |
+| `--color-success` | To, co dozwolone, na przykład powiadomienia |
 | `--border-radius` | Rogi przycisków, wpisów i większości kontrolek |
 | `--font-family` | Krój pisma tekstu |
+
+### Przepisy
+
+Ciemny motyw, niemal czarny:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+Cała aplikacja zabarwiona akcentem:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+Akcent i szarości, które pozostają szare:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### Starszy arkusz stylów
+
+Arkusz stylów napisany dla wersji Mitra 0.9 lub wcześniejszej może wymagać zmiany:
+
+- `--color-background-seed` już nie istnieje. Aby przyciemnić lub rozjaśnić ciemny motyw, ustaw `--color-depth`, a dla zabarwionych szarości `--color-accent` i `--color-tint`.
+- `--color-surface` koloruje teraz tylko dni. To, co unosi się nad stroną, bierze `--color-surface-raised`.
+- Szarość ustawiona samodzielnie, na przykład `--color-text`, nie dociera już do edytora wpisu, który tworzy swoje szarości z koloru samego wpisu. `--color-tint` i `--color-depth` do niego docierają.
 
 ## Znajdź, w co celować
 

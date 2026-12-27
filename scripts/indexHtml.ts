@@ -4,7 +4,8 @@ import favicons from 'favicons'
 import sharp from 'sharp'
 import { distDir } from './esbuild.ts'
 
-const themeColor = '#121314'
+/** `--color-background` in the dark, with the default accent. */
+const themeColor = '#0c0c0c'
 const safeZoneScale = 0.5
 const adaptiveSizes = [192, 512]
 

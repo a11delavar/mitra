@@ -37,7 +37,7 @@ Der Tag entscheidet, wie eifrig du zu neuen Versionen wechselst.
 | `0.6.0` | Genau diese Version. |
 | `dev` | Der neueste Commit auf `main`, um Dinge vor ihrer Veröffentlichung auszuprobieren. |
 
-Bis 1.0 kann eine neue Minor-Version (0.6 auf 0.7) Dinge ändern, auf die du dich verlässt. Wenn du lieber selbst bestimmst, wann das passiert, nimm `0.6` und zieh weiter, wenn du bereit bist. Alle Tags stehen auf [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
+Eine neue Minor-Version (0.6 auf 0.7) kann Dinge ändern, auf die du dich verlässt. Wenn du lieber selbst bestimmst, wann das passiert, nimm `0.6` und zieh weiter, wenn du bereit bist. Alle Tags stehen auf [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
 
 ## Mitra aktualisieren
 

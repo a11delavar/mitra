@@ -10,8 +10,8 @@ export const kbdStyles = css`
 		font-size: 0.6rem;
 		font-weight: 600;
 		color: color-mix(in srgb, var(--color-text) 45%, transparent);
-		background: color-mix(in srgb, var(--color-text) 4%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+		background: var(--color-fill);
+		border: 1px solid var(--color-border);
 		border-radius: var(--border-radius);
 		padding: 0.125rem 0.25rem;
 		pointer-events: none;

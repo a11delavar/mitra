@@ -10,9 +10,6 @@ L'aspetto di Mitra è normale CSS, e puoi aggiungere il tuo sopra. Nascondi quel
   <img src="../assets/screenshots/custom-css-light.webp" alt="Mitra nell'oro del suo logo, con la regola di CSS personalizzato che lo fa aperta nelle impostazioni" />
 </picture>
 
-> [!WARNING]
-> Fino a Mitra 1.0, qualsiasi aggiornamento può cambiare gli elementi, gli attributi e le variabili a cui puntano le tue regole. Una regola che funziona oggi può smettere di funzionare dopo un aggiornamento, o iniziare a nascondere qualcosa. Tieni il tuo foglio di stile breve e dai un'occhiata a Mitra dopo ogni aggiornamento.
-
 ## Il tuo foglio di stile
 
 Apri **Impostazioni → Generale** e scrivi CSS nel campo sotto **CSS personalizzato**. Mitra lo applica mentre scrivi, lo salva un attimo dopo che ti fermi, e segue il tuo account su ogni dispositivo e browser da cui accedi.
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` prende il colore del tema chiaro, poi quello del tema scuro. Tutto ciò che Mitra colora con queste variabili segue, compresa la barra del titolo dell'[app installata](install-app.md):
+`light-dark()` prende il colore del tema chiaro, poi quello del tema scuro. Tutto ciò che Mitra colora con queste variabili segue, compresa la barra del titolo dell'[app installata](install-app.md). [Colori](#colours) le elenca tutte.
+
+## Colori
+
+I grigi di Mitra vengono dal suo colore d'accento: lo sfondo, le schede, le linee e il testo prendono ciascuno un po' della sua tinta. L'accento con cui arriva Mitra è nero o bianco, che non ha tinta, quindi i suoi grigi sono puri. Due numeri regolano tutto questo per l'intera app:
+
+| Variabile | Cosa fa |
+| --- | --- |
+| `--color-tint` | Quanto dell'accento prendono i grigi. `1` per impostazione predefinita; con `0` restano grigi con qualsiasi accento |
+| `--color-depth` | Quanto è chiaro lo sfondo nel tema scuro, a partire da `0` per il nero. `0.155` per impostazione predefinita; il tema chiaro non la usa |
+
+Questi sono i colori veri e propri, con gli angoli e il carattere alla fine:
 
 | Variabile | Cosa colora |
 | --- | --- |
 | `--color-accent` | Oggi, ciò che è selezionato, gli anelli di focus e i pulsanti principali |
-| `--color-background-seed` | Lo sfondo dietro a tutto; i dialoghi ne ricavano il loro |
-| `--color-surface` | I giorni nelle viste, e ciò che poggia sullo sfondo, come la tavolozza dei comandi |
+| `--color-background` | Lo sfondo dietro a tutto |
+| `--color-surface` | I giorni nelle viste |
+| `--color-surface-raised` | Ciò che fluttua sopra la pagina, come i menu, l'editor di una voce e la tavolozza dei comandi |
+| `--color-page` | Lo sfondo di una finestra di dialogo |
+| `--color-rail` | Il lato di una finestra di dialogo che elenca le sue pagine, come in **Impostazioni** |
+| `--color-card` | Le schede in **Impostazioni** |
+| `--color-border` | Linee e bordi |
+| `--color-border-strong` | Le linee più marcate e il bordo di ciò che fluttua |
+| `--color-fill` | I campi e i pulsanti, e una riga sotto il puntatore |
+| `--color-fill-strong` | I campi e i pulsanti sotto il puntatore |
 | `--color-text` | Il testo |
 | `--color-text-muted` | Il testo secondario, come i suggerimenti e gli orari |
 | `--color-error` | Errori e avvisi |
+| `--color-success` | Ciò che è consentito, come le notifiche |
 | `--border-radius` | Gli angoli di pulsanti, voci e della maggior parte dei controlli |
 | `--font-family` | Il carattere del testo |
+
+### Ricette
+
+Un tema scuro quasi nero:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+Tutta l'app in una tinta del suo accento:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+Un accento, con grigi che restano grigi:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### Un foglio di stile precedente
+
+Un foglio di stile scritto per Mitra 0.9 o precedente può richiedere una modifica:
+
+- `--color-background-seed` non esiste più. Per un tema scuro più scuro o più chiaro, imposta `--color-depth`; per grigi tinti, `--color-accent` e `--color-tint`.
+- `--color-surface` ora colora solo i giorni. Ciò che fluttua sopra la pagina prende `--color-surface-raised`.
+- Un grigio che imposti tu, come `--color-text`, non raggiunge più l'editor di una voce, che ricava i suoi grigi dal colore della voce stessa. `--color-tint` e `--color-depth` lo raggiungono.
 
 ## Trovare a cosa puntare
 

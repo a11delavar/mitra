@@ -136,7 +136,7 @@ export class DialogIntegration extends DialogComponent<{ readonly id?: string, r
 						${pressable};
 						display: flex;
 						flex-direction: column;
-						border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+						border: 1px solid var(--color-border);
 						border-radius: var(--border-radius);
 						transition: border-color 0.15s ease;
 						align-items: flex-start;

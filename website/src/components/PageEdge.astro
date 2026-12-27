@@ -1,0 +1,80 @@
+---
+import type { PagePart } from '../releases'
+
+// The header's lower edge as the page itself: its hairline cut into a segment for each part, and the stretch of the page
+// on screen lit. A pointer's shortcut, as a scrollbar is: the parts have headings and links of their own to tab to.
+
+interface Props {
+	parts: Array<PagePart>
+}
+
+const { parts } = Astro.props
+---
+
+<div class="edge" style={`--parts: ${parts.length}`} aria-hidden="true">
+	{parts.map(part => <a href={`#${part.anchor}`} title={part.name} tabindex="-1" />)}
+	<span class="lit" hidden></span>
+</div>
+
+<script>
+	import { PageParts } from '../pageParts'
+
+	const edge = document.querySelector<HTMLElement>('.edge')
+	if (edge) {
+		const lit = edge.querySelector<HTMLElement>('.lit')!
+		const parts = new PageParts(edge.querySelectorAll('a'))
+		parts.follow(() => {
+			lit.style.setProperty('--from', `${parts.positionOf(edge.getBoundingClientRect().bottom)}`)
+			lit.style.setProperty('--to', `${parts.positionOf(innerHeight)}`)
+			lit.hidden = false
+		})
+	}
+</script>
+
+<style>
+	:global(.header):has(> .edge) {
+		border-block-end-color: transparent;
+	}
+
+	.edge {
+		--_gap: 3px;
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: -1px;
+		display: flex;
+		gap: var(--_gap);
+	}
+
+	a {
+		position: relative;
+		flex: 1;
+		block-size: 0.5rem;
+
+		&::after {
+			content: '';
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: 0;
+			block-size: 1px;
+			background: var(--mitra-border-strong);
+			transition: background 0.15s ease;
+		}
+
+		&:hover::after {
+			background: var(--color-text-muted);
+		}
+	}
+
+	.lit {
+		--_part: calc((100% + var(--_gap)) / var(--parts));
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-start: calc(var(--from) * var(--_part));
+		inline-size: calc(min(100%, var(--to) * var(--_part)) - var(--from) * var(--_part));
+		block-size: 2px;
+		border-radius: 1px;
+		background: var(--mitra-range);
+		box-shadow: var(--mitra-range-glow);
+		pointer-events: none;
+	}
+</style>

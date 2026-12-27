@@ -1,0 +1,57 @@
+---
+interface Props {
+	href: string
+	/** The one the page wants taken; the others stand beside it. */
+	primary?: boolean
+	/** The header's size. */
+	small?: boolean
+}
+
+const { href, primary, small } = Astro.props
+---
+
+<a class="action" href={href} data-primary={primary} data-small={small}><slot /></a>
+
+<style>
+	.action {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		block-size: 2.75rem;
+		padding-inline: 1.15rem;
+		border: 1px solid var(--mitra-border-strong);
+		border-radius: calc(var(--border-radius) * 2);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		white-space: nowrap;
+		color: var(--color-text);
+		text-decoration: none;
+		transition: background 0.2s ease, translate 0.3s var(--mitra-ease), box-shadow 0.3s var(--mitra-ease);
+
+		&:hover {
+			background: var(--color-fill-strong);
+		}
+
+		&[data-primary] {
+			border-color: transparent;
+			background: var(--color-accent);
+			color: var(--color-accent-text);
+
+			&:hover {
+				translate: 0 -1px;
+				box-shadow: 0 8px 30px -6px color-mix(in oklab, var(--mitra-sun) 55%, transparent);
+			}
+		}
+
+		&[data-small] {
+			block-size: 2.125rem;
+			padding-inline: 0.8rem;
+			font-size: 0.84375rem;
+		}
+	}
+
+	/* The arrow points on, whichever way the language runs. */
+	:global([dir='rtl']) .action :global(.icon) {
+		scale: -1 1;
+	}
+</style>

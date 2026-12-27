@@ -7,7 +7,7 @@ import '#features/calendar/client/DateTime.calendar.js'
 import { EntryStatus, EntryType } from '#features/entries'
 import { reportSaveError } from '#features/entries/client/EntryStore.js'
 import { EntryEditorIntent } from '#features/entries/client/EntryEditorIntent.js'
-import { entryColors } from '#features/entries/client/entryColors.css.js'
+import { entryColors, entrySurfaces } from '#features/entries/client/entryColors.css.js'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { TimeZone } from '#features/time/TimeZone.js'
 import { type Routine } from '../Routine.js'
@@ -161,9 +161,10 @@ export class RoutineDetails extends Component {
 		return css`
 			${centered}
 
-			/* Tinted by its calendar's colour, its selection too, as an entry's editor is (entryColors). */
+			/* In its calendar's colour, its selection too, as an entry's editor is. */
 			mitra-routine-details {
 				${entryColors};
+				${entrySurfaces};
 				display: contents;
 				cursor: default;
 
@@ -310,7 +311,7 @@ export class RoutineDetails extends Component {
 						flex-direction: column;
 						padding: 0.5rem 0.6rem;
 						border-radius: var(--border-radius);
-						background: color-mix(in srgb, var(--color-text) 5%, transparent);
+						background: var(--color-fill);
 
 						/* The text's own colour, see-through, so a tinted tile shows through it as a grey would not. */
 						> .label, > .sub {
@@ -345,7 +346,7 @@ export class RoutineDetails extends Component {
 						}
 
 						&[data-out] {
-							background: color-mix(in srgb, var(--color-text) 5%, transparent);
+							background: var(--color-fill);
 
 							> mitra-icon {
 								color: color-mix(in srgb, var(--color-text-muted) 45%, transparent);

@@ -14,3 +14,8 @@ Each date can have a time zone of its own: a flight leaves at the time on the ti
 
 ## Birthdays from your address book
 Connect your CalDAV account once, and the birthdays and anniversaries in its address books show up in your calendar too.
+
+## A refreshed look
+Mitra's greys are one family now. The dark theme rests on a deeper ground, and the sidebar, cards, dialogs and menus each sit a clear step above it, so they stay apart on any screen. Borders and hover states look the same everywhere. If you set an accent color in your own stylesheet, every grey takes a trace of it.
+
+Docs: [Custom CSS](../../docs/custom-css.md)

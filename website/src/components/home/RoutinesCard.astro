@@ -1,0 +1,115 @@
+---
+import { localize } from '../../i18n'
+import { SampleWeek } from '../../sampleWeek'
+import Icon from '../Icon.astro'
+import FeatureCard from './FeatureCard.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+const week = new SampleWeek(language)
+
+// Twelve weeks up to today's, on Mondays, Wednesdays and Fridays, two of the dates missed. The streak is counted from them.
+const weeks = 12
+const missed = [16, 51]
+const today = (weeks - 1) * 7 + SampleWeek.today
+const states = Array.from({ length: weeks * 7 }, (_, day) =>
+	![0, 2, 4].includes(day % 7) || day > today ? undefined : missed.includes(day) ? 'missed' : 'kept')
+const streak = states.slice(missed.at(-1)! + 1).filter(state => state === 'kept').length
+const since = states.indexOf('kept', missed.at(-1)! + 1) - (weeks - 1) * 7
+const value = (text: string) => `<b>${text}</b>`
+---
+
+<FeatureCard name="routines" title={t('Routines')} text={t('Mitra recognizes what you repeat and keeps a streak for each routine.')}>
+	<div class="drawing" aria-hidden="true">
+		<div class="name">{t('Gym')} <span class="streak"><Icon name="flame" /> {streak.toLocaleString(language)}</span></div>
+		<div class="days">{states.map(state => <i data-state={state}></i>)}</div>
+		<div class="tiles">
+			<span set:html={t('${count:number} in a row', { count: value(streak.toLocaleString(language)) })} />
+			<span set:html={t('since ${date}', { date: value(week.format(since, 12, { day: 'numeric', month: 'short' })) })} />
+			<span set:html={t('best ${count:number}', { count: value((19).toLocaleString(language)) })} />
+		</div>
+	</div>
+</FeatureCard>
+
+<style>
+	.drawing {
+		--color: var(--mitra-color-purple);
+		flex: 1;
+		display: grid;
+		align-content: center;
+		gap: 0.9rem;
+		padding: 1.4rem 1.5rem 1.5rem;
+	}
+
+	.name {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.streak {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		font-variant-numeric: tabular-nums;
+		color: color-mix(in oklab, var(--color) 85%, var(--color-text));
+	}
+
+	.days {
+		display: grid;
+		grid-template-rows: repeat(7, auto);
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(0, 1fr);
+		gap: 3px;
+
+		i {
+			aspect-ratio: 1;
+			border-radius: 3px;
+			background: var(--color-fill-strong);
+
+			&[data-state='kept'] {
+				background: var(--color);
+			}
+
+			&[data-state='missed'] {
+				background: color-mix(in oklab, var(--color) 22%, transparent);
+			}
+		}
+	}
+
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.5rem;
+		font-size: 0.6875rem;
+		color: var(--color-text-muted);
+
+		/* The figure above its words, wherever the language puts it among them. */
+		span {
+			display: flex;
+			flex-direction: column;
+		}
+
+		:global(b) {
+			order: -1;
+			font-size: 0.9375rem;
+			font-weight: 650;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+			color: var(--color-text);
+		}
+	}
+
+	/* Across a whole window its squares would be the size of a hand. */
+	@media (width < 62rem) {
+		.drawing {
+			inline-size: min(100%, 28rem);
+		}
+	}
+</style>

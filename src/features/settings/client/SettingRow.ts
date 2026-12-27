@@ -29,10 +29,9 @@ export class SettingRow extends Component {
 				gap: 0.875rem;
 				padding-block: 0.625rem;
 				padding-inline: 0.875rem;
-				/* A field's tint and hairline, which every control on the card already wears. */
-				border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+				border: 1px solid var(--color-border);
 				border-radius: calc(var(--border-radius) * 2);
-				background: color-mix(in srgb, var(--color-text) 3%, transparent);
+				background: var(--color-card);
 
 				> mitra-icon, .details li > mitra-icon {
 					font-size: 1.0625rem;
@@ -126,7 +125,7 @@ export class SettingRow extends Component {
 					/* Its rows and notes pad themselves, so the card's own padding below them would double. */
 					margin-block-end: -0.625rem;
 					padding-inline: 0.875rem;
-					border-block-start: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+					border-block-start: 1px solid var(--color-border);
 					font-size: 0.8125rem;
 
 					.note {
@@ -164,7 +163,7 @@ export class SettingRow extends Component {
 							margin-inline: -0.875rem;
 
 							& + li {
-								border-block-start: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+								border-block-start: 1px solid var(--color-border);
 							}
 
 							> .end {
@@ -186,7 +185,7 @@ export class SettingRow extends Component {
 						padding: 0.0625rem 0.375rem;
 						border-radius: var(--border-radius);
 						color: var(--color-text-muted);
-						background: color-mix(in srgb, var(--color-text) 8%, transparent);
+						background: var(--color-fill-strong);
 					}
 
 					code {

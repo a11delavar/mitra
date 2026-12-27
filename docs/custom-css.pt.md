@@ -10,9 +10,6 @@ A aparência do Mitra é CSS comum, e você pode acrescentar o seu por cima. Esc
   <img src="../assets/screenshots/custom-css-light.webp" alt="O Mitra no dourado do seu logotipo, com a regra de CSS personalizado que faz isso aberta nas configurações" />
 </picture>
 
-> [!WARNING]
-> Até o Mitra 1.0, qualquer atualização pode mudar os elementos, atributos e variáveis que suas regras atingem. Uma regra que funciona hoje pode parar de funcionar depois de uma atualização, ou começar a esconder alguma coisa. Mantenha sua folha de estilo curta e olhe o Mitra depois de cada atualização.
-
 ## Sua própria folha de estilo
 
 Abra **Configurações → Geral** e digite CSS no campo abaixo de **CSS personalizado**. O Mitra aplica enquanto você digita, salva um instante depois que você para, e ela acompanha sua conta em todos os dispositivos e navegadores em que você entra.
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` recebe a cor do tema claro e depois a do tema escuro. Tudo o que o Mitra colore com estas variáveis acompanha, inclusive a barra de título do [app instalado](install-app.md):
+`light-dark()` recebe a cor do tema claro e depois a do tema escuro. Tudo o que o Mitra colore com estas variáveis acompanha, inclusive a barra de título do [app instalado](install-app.md). [Cores](#colours) lista todas elas.
+
+## Cores
+
+Os cinzas do Mitra vêm da sua cor de destaque: o fundo, os cartões, as linhas e o texto pegam cada um um pouco do seu matiz. O destaque que vem com o Mitra é preto ou branco, que não tem matiz, então os cinzas são puros. Dois números controlam isso no app inteiro:
+
+| Variável | O que ela faz |
+| --- | --- |
+| `--color-tint` | Quanto do destaque os cinzas pegam. `1` por padrão; com `0`, continuam cinza com qualquer destaque |
+| `--color-depth` | O quanto o fundo é claro no tema escuro, a partir de `0` para o preto. `0.155` por padrão; o tema claro não a usa |
+
+Estas são as cores em si, com os cantos e a fonte no fim:
 
 | Variável | O que ela colore |
 | --- | --- |
 | `--color-accent` | Hoje, o que está selecionado, os anéis de foco e os botões principais |
-| `--color-background-seed` | O fundo atrás de tudo; os diálogos tiram o deles dele |
-| `--color-surface` | Os dias nas vistas, e o que fica sobre o fundo, como a paleta de comandos |
+| `--color-background` | O fundo atrás de tudo |
+| `--color-surface` | Os dias nas vistas |
+| `--color-surface-raised` | O que flutua acima da página, como os menus, o editor de uma entrada e a paleta de comandos |
+| `--color-page` | O fundo de uma caixa de diálogo |
+| `--color-rail` | O lado de uma caixa de diálogo que lista suas páginas, como em **Configurações** |
+| `--color-card` | Os cartões em **Configurações** |
+| `--color-border` | Linhas e bordas |
+| `--color-border-strong` | As linhas mais fortes e a borda do que flutua |
+| `--color-fill` | Os campos e botões, e uma linha sob o ponteiro |
+| `--color-fill-strong` | Os campos e botões sob o ponteiro |
 | `--color-text` | O texto |
 | `--color-text-muted` | O texto secundário, como dicas e horários |
 | `--color-error` | Erros e avisos |
+| `--color-success` | O que está permitido, como as notificações |
 | `--border-radius` | Os cantos de botões, entradas e da maioria dos controles |
 | `--font-family` | A fonte do texto |
+
+### Receitas
+
+Um tema escuro quase preto:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+O app inteiro num tom do seu destaque:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+Um destaque, com cinzas que continuam cinza:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### Uma folha de estilo mais antiga
+
+Uma folha de estilo escrita para o Mitra 0.9 ou anterior pode precisar de uma mudança:
+
+- `--color-background-seed` não existe mais. Para um tema escuro mais escuro ou mais claro, defina `--color-depth`; para cinzas tingidos, `--color-accent` e `--color-tint`.
+- `--color-surface` agora colore só os dias. O que flutua acima da página usa `--color-surface-raised`.
+- Um cinza que você mesmo define, como `--color-text`, não chega mais ao editor de uma entrada, que forma seus cinzas a partir da cor da própria entrada. `--color-tint` e `--color-depth` chegam.
 
 ## Descobrir o que atingir
 

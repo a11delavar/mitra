@@ -1,14 +1,26 @@
 ---
+import { languages } from '../../site.mjs'
+import { localize } from '../i18n'
 import Icon from './Icon.astro'
 
 // Stored under Starlight's key so the homepage and the docs share one choice.
+
+interface Props {
+	language?: string
+	/** Says what it is beside the glyph, where there is room. */
+	labelled?: boolean
+}
+
+const { language = languages[0]!, labelled } = Astro.props
+const label = localize(language)('Theme')
 ---
 
 <mitra-theme-toggle>
-	<button type="button" title="Theme" aria-label="Theme">
+	<button type="button" title={label} aria-label={label} data-labelled={labelled}>
 		<span class="system"><Icon name="sun-moon" /></span>
 		<span class="light"><Icon name="sun" /></span>
 		<span class="dark"><Icon name="moon" /></span>
+		{labelled && label}
 	</button>
 </mitra-theme-toggle>
 
@@ -22,9 +34,9 @@ import Icon from './Icon.astro'
 		inline-size: 2rem;
 		block-size: 2rem;
 		padding: 0;
-		border: 1px solid var(--mitra-hairline);
+		border: 1px solid var(--mitra-border);
 		border-radius: var(--border-radius);
-		background: var(--mitra-wash);
+		background: var(--mitra-fill);
 		font: inherit;
 		font-size: 1rem;
 		color: var(--color-text-muted);
@@ -32,8 +44,16 @@ import Icon from './Icon.astro'
 		transition: color 0.15s ease, background 0.3s var(--mitra-ease), border-color 0.15s ease;
 	}
 
+	mitra-theme-toggle button[data-labelled] {
+		inline-size: auto;
+		gap: 0.4rem;
+		padding-inline: 0.65rem;
+		background: transparent;
+		font-size: 0.8125rem;
+	}
+
 	mitra-theme-toggle button:hover {
-		border-color: var(--mitra-hairline-strong);
+		border-color: var(--mitra-border-strong);
 		color: var(--color-text);
 	}
 

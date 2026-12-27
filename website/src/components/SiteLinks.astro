@@ -1,0 +1,20 @@
+---
+import { docsBase, languages, localized, withBase } from '../../site.mjs'
+import { localize } from '../i18n'
+
+// Where the site leads, one list for its bar and for the docs' menu on a phone.
+
+interface Props {
+	current?: 'home' | 'docs' | 'releases'
+	language?: string
+}
+
+const { current, language = languages[0]! } = Astro.props
+const t = localize(language)
+const to = (path: string) => withBase(localized(path, language))
+---
+
+<a href={to('/#features')}>{t('Features')}</a>
+<a href={to('/#integrations')}>{t('Integrations')}</a>
+<a href={to(`/${docsBase}/`)} aria-current={current === 'docs' ? 'page' : undefined}>{t('Docs')}</a>
+<a href={to('/releases/')} aria-current={current === 'releases' ? 'page' : undefined}>{t('Releases')}</a>

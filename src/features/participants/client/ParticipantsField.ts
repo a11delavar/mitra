@@ -208,7 +208,7 @@ export class ParticipantsField extends Component {
 							justify-content: center;
 							border-radius: 50%;
 							font-size: 0.8rem;
-							background: color-mix(in srgb, var(--color-text) 8%, transparent);
+							background: var(--color-fill-strong);
 						}
 
 						> .label {
@@ -252,7 +252,7 @@ export class ParticipantsField extends Component {
 						border-radius: 50%;
 						font-size: 0.8rem;
 						color: var(--color-text-muted);
-						border: 1px dashed color-mix(in srgb, var(--color-text) 25%, transparent);
+						border: 1px dashed var(--color-border-strong);
 					}
 
 					> input {

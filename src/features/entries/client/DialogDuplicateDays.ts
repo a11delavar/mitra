@@ -4,7 +4,7 @@ import { DateTime, DateTimeRange } from '@3mo/date-time'
 import { TimeZones } from '#features/time/client/TimeZones.js'
 import { type Entry } from '../Entry.js'
 import type { EntrySpan } from '../EntrySpan.js'
-import { entryColors } from './entryColors.css.js'
+import { entryColors, entryGround, entryInk, entrySurfaces } from './entryColors.css.js'
 
 /** Asks which days an entry is copied to, answering the span of each copy: the same times on every day chosen. */
 @component('mitra-dialog-duplicate-days')
@@ -50,6 +50,7 @@ export class DialogDuplicateDays extends DialogComponent<{ readonly entry: Entry
 				/* Opened over the editor but outside its chip, it takes the entry's accent as the dialogs inside the editor inherit it. */
 				> mitra-dialog {
 					${entryColors};
+					${entrySurfaces};
 				}
 
 				/* One column as wide as the months, which the chip above them spans. */
@@ -76,10 +77,10 @@ export class DialogDuplicateDays extends DialogComponent<{ readonly entry: Entry
 					/* As far from the months as the heading is from it: it names the copy, the months are where it goes. */
 					margin: 0 0 0.75rem;
 					padding: 0.375rem 0.625rem;
-					background-color: color-mix(in srgb, var(--mitra-entry-segment-color) 25%, var(--color-background));
+					background-color: ${entryGround};
 					border-inline-start: 3px solid var(--mitra-entry-segment-color);
 					border-radius: var(--border-radius);
-					color: color-mix(in srgb, var(--mitra-entry-segment-color) 60%, var(--color-text));
+					color: ${entryInk};
 					font-size: 0.8125rem;
 
 					> .heading {

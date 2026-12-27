@@ -1,4 +1,5 @@
 import { Component, component, css, html, property } from '@a11d/lit'
+import { entryInk } from '#features/entries/client/entryColors.css.js'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { type Routine } from '../Routine.js'
 import { RoutineStore } from './RoutineStore.js'
@@ -30,7 +31,7 @@ export class RoutineFlame extends Component {
 				font-variant-numeric: tabular-nums;
 				line-height: 1;
 				white-space: nowrap;
-				color: color-mix(in srgb, var(--mitra-entry-segment-color) 60%, var(--color-text));
+				color: ${entryInk};
 
 				> mitra-icon {
 					font-size: 0.9rem;

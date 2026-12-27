@@ -1,0 +1,229 @@
+---
+import { demoIn, languages, repository } from '../../site.mjs'
+import { stars } from '../generated/meta.json'
+import { localize } from '../i18n'
+import ActionLink from './ActionLink.astro'
+import Brand from './Brand.astro'
+import Icon from './Icon.astro'
+import SiteLinks from './SiteLinks.astro'
+
+// The one bar of the whole site: the brand, where the site leads, the star count and the demo. The docs add their search.
+
+interface Props {
+	current?: 'home' | 'docs' | 'releases'
+	language?: string
+	/** In the docs, whose frame lays the bar out and whose own menu takes the links on a phone. */
+	docs?: boolean
+}
+
+const { current, language = languages[0]!, docs } = Astro.props
+const t = localize(language)
+---
+
+<div class="bar" data-docs={docs}>
+	<Brand language={language} />
+	<nav id="site-menu" class="menu" popover={!docs} aria-label={t('Menu')}>
+		<SiteLinks current={current} language={language} />
+		{/* Where the reader is beneath that link, on the pages that have more to say than its name. */}
+		<slot name="path" />
+	</nav>
+	<slot name="search" />
+	<a class="stars" href={repository} rel="noreferrer" title="GitHub">
+		<Icon name="github" />
+		<span class="label">GitHub</span>
+		{stars && <b>{stars.toLocaleString(language)}</b>}
+	</a>
+	<ActionLink href={demoIn(language)} primary small>{t('Try the demo')}</ActionLink>
+	{!docs && (
+		<button class="toggle" type="button" popovertarget="site-menu" aria-label={t('Menu')} title={t('Menu')}>
+			<Icon name="menu" />
+		</button>
+	)}
+</div>
+
+<style>
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		max-inline-size: var(--mitra-page);
+		margin-inline: auto;
+		padding: 0.7rem var(--mitra-gutter);
+		anchor-scope: --site-menu;
+	}
+
+	/* One set of links: inline where the bar has room, a menu below its button where it has not. */
+	.menu {
+		position: static;
+		display: flex;
+		gap: 0.25rem;
+		inline-size: auto;
+		margin: 0;
+		margin-inline: 0.9rem auto;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		overflow: visible;
+
+		> :global(a) {
+			display: inline-flex;
+			align-items: center;
+			box-sizing: border-box;
+			block-size: 2.125rem;
+			padding-inline: 0.7rem;
+			border-radius: calc(var(--border-radius) * 1.5);
+			font-size: 0.875rem;
+			font-weight: 500;
+			color: var(--color-text-muted);
+			text-decoration: none;
+			white-space: nowrap;
+			transition: color 0.15s ease, background 0.15s ease;
+
+			&:hover {
+				background: var(--mitra-fill);
+				color: var(--color-text);
+			}
+
+			&[aria-current='page'] {
+				color: var(--color-text);
+			}
+		}
+	}
+
+	.stars {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		block-size: 2.125rem;
+		padding-inline: 0.7rem;
+		border-radius: calc(var(--border-radius) * 2);
+		font-size: 0.84375rem;
+		font-weight: 500;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		transition: color 0.15s ease, background 0.15s ease;
+
+		b {
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+			color: var(--color-text);
+		}
+
+		&:hover {
+			background: var(--mitra-fill);
+			color: var(--color-text);
+		}
+	}
+
+	.toggle {
+		anchor-name: --site-menu;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		inline-size: 2.125rem;
+		block-size: 2.125rem;
+		padding: 0;
+		border: 1px solid var(--mitra-border);
+		border-radius: calc(var(--border-radius) * 2);
+		background: var(--mitra-fill);
+		font: inherit;
+		color: var(--color-text-muted);
+		cursor: pointer;
+	}
+
+	@media (width < 56rem) {
+		.bar:not([data-docs]) {
+			.toggle {
+				display: inline-flex;
+			}
+
+			.stars {
+				margin-inline-start: auto;
+
+				.label {
+					display: none;
+				}
+			}
+
+			.menu {
+				display: none;
+				position: fixed;
+				inset: auto;
+				inset-block-start: 3.5rem;
+				inset-inline-end: 1rem;
+				margin: 0;
+				min-inline-size: 12rem;
+				padding: 0.25rem;
+				border: 1px solid var(--mitra-border-strong);
+				border-radius: calc(var(--border-radius) * 2);
+				background: var(--color-surface-raised);
+				box-shadow: var(--mitra-shadow-soft);
+
+				&:popover-open {
+					display: grid;
+				}
+			}
+
+			@supports (anchor-name: --site-menu) {
+				.menu {
+					position-anchor: --site-menu;
+					inset-block-start: calc(anchor(end) + 0.375rem);
+					inset-inline-end: anchor(end);
+				}
+			}
+		}
+	}
+
+	/* Beside a long word for the demo a phone has no room for the count. */
+	@media (width < 26rem) {
+		.stars {
+			padding-inline: 0.35rem;
+		}
+	}
+
+	/* In the docs, Starlight's frame is the bar's box, and below its sidebar's width its own menu holds the links. Where a
+	   long language leaves no room, the search folds to its glyph (docs.css), then the count goes, then the last links. */
+	.bar[data-docs] {
+		max-inline-size: none;
+		block-size: 100%;
+		padding: 0;
+
+		.menu {
+			flex-wrap: wrap;
+			min-inline-size: 0;
+			block-size: 2.125rem;
+			overflow: clip;
+			overflow-clip-margin: 0.25rem;
+		}
+
+		@media (width < 72rem) {
+			.stars .label {
+				display: none;
+			}
+		}
+
+		@media (width < 60rem) {
+			.stars {
+				display: none;
+			}
+		}
+
+		@media (width < 50rem) {
+			.menu,
+			:global(.action) {
+				display: none;
+			}
+		}
+	}
+</style>
+
+<script>
+	// A link into the page it is on leaves the menu open over where it leads.
+	const menu = document.getElementById('site-menu')
+	menu?.addEventListener('click', event => {
+		if ((event.target as Element).closest('a') && menu.matches(':popover-open')) {
+			menu.hidePopover()
+		}
+	})
+</script>

@@ -121,7 +121,7 @@ export class DialogIcsImport extends DialogComponent<{ readonly fileName: string
 					padding: 0.875rem 1rem;
 					border: var(--border);
 					border-radius: var(--border-radius);
-					background: color-mix(in srgb, var(--color-text) 3%, transparent);
+					background: var(--color-card);
 
 					.end {
 						display: flex;

@@ -18,7 +18,7 @@ export const releaseNotes = css`
 		--release-section: 1rem;
 		--release-text: 0.875rem;
 		--release-shot-height: min(30rem, 60vh);
-		--release-hairline: color-mix(in srgb, var(--color-text) 8%, transparent);
+		--release-border: var(--color-border);
 		container: release-notes / inline-size;
 
 		&[data-state=latest] :is(.version, .mark) {
@@ -159,7 +159,7 @@ export const releaseNotes = css`
 			inline-size: fit-content;
 			max-inline-size: 100%;
 			justify-self: center;
-			border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+			border: 1px solid var(--color-border-strong);
 			border-radius: calc(var(--border-radius) * 2.5);
 			overflow: hidden;
 			background: var(--color-background);
@@ -209,7 +209,7 @@ export const releaseNotes = css`
 			flex-direction: column;
 			gap: 1.25rem;
 			padding-block-start: 2.5rem;
-			border-block-start: 1px solid var(--release-hairline);
+			border-block-start: 1px solid var(--release-border);
 
 			> .title {
 				margin: 0;
@@ -375,7 +375,7 @@ export const releaseNotes = css`
 				align-items: baseline;
 				gap: 1rem;
 				padding-block: 0.35rem;
-				border-block-end: 1px solid var(--release-hairline);
+				border-block-end: 1px solid var(--release-border);
 				font-size: var(--release-text);
 
 				&:last-child {
@@ -428,7 +428,7 @@ export const releaseNotes = css`
 				inline-size: 2.5rem;
 				block-size: 2.5rem;
 				border-radius: 50%;
-				border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+				border: 1px solid var(--color-border-strong);
 			}
 
 			.initial {

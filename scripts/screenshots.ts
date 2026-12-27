@@ -2,14 +2,13 @@
 import { consola } from 'consola'
 import {
 	appText, around, aroundEditorWith, aroundHomeOffice, aroundOpenDialog, attachToSample, capture, chipOf, click, detail, details, editorOpened, hideTableLocation,
-	homeOfficeIn, keys, layers, measureAxis, open, openChip, openEditor, openFound, outDirOf, pickZone, press, sampleText, scrollToMorning,
-	rewriteAnswers, sampleAttachments, setLayer, settle, show, sidebarTab, stage, waitFor, capturedAt, type Clip, type Theme, type View,
+	homeOfficeIn, keys, open, openChip, openEditor, openFound, outDirOf, pickZone, press, sampleText, scrollToMorning,
+	rewriteAnswers, sampleAttachments, settle, show, sidebarTab, stage, waitFor, capturedAt, type Clip, type Theme, type View,
 } from './capture.ts'
 import fs from 'node:fs'
 import path from 'node:path'
 
-// Captures the imagery the website and docs use: every view in both themes, and the week view split
-// into layers. Layers share ONE page session and scroll offset, or they stop registering.
+// Captures the imagery the website and docs use: every view in both themes, and what the guides show.
 //
 // Usage: npm run screenshots [-- --language de] (it builds first, stamped with package.json's version: the sidebar
 // prints it, and a version from `git describe` would write `-dirty` into every image; `--no-build` reuses the last
@@ -60,15 +59,6 @@ await stage(async (browser, origin) => {
 		await shot(`settings-${theme}`, false)
 		await shot(`settings-detail-${theme}`, false, await aroundOpenDialog(browser, 28))
 		await press(browser, ...keys.escape())
-
-		// One clip for every layer, so the panes stack on identical pixels.
-		await measureAxis(browser)
-		const clip = await detail(browser, details.week)
-		for (const layer of layers) {
-			await setLayer(browser, layer)
-			await shot(`week-${layer}-${theme}`, layer !== 'frame', clip)
-		}
-		await setLayer(browser, null)
 
 		await press(browser, ...keys.question())
 		await shot(`shortcuts-detail-${theme}`, false, await aroundOpenDialog(browser, 28))

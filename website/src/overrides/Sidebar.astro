@@ -1,0 +1,43 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro'
+import { base, languageOf, languages, localized } from '../../site.mjs'
+import LanguageSelect from '../components/LanguageSelect.astro'
+import ThemeToggle from '../components/ThemeToggle.astro'
+
+// Starlight's sidebar with the language and the theme at its foot, as the site keeps them in its footer.
+// Every docs page exists in every language, untranslated ones showing English.
+
+const { lang } = Astro.locals.starlightRoute
+const { path } = languageOf(Astro.url.pathname.slice(base.length))
+const alternates = languages.map(language => ({ language, href: `${base}${localized(path, language)}` }))
+---
+
+<Default />
+<div class="foot">
+	<LanguageSelect language={lang} alternates={alternates} named />
+	<ThemeToggle language={lang} labelled />
+</div>
+
+<style>
+	/* Stays in sight under a list longer than the window, which fades out behind it. */
+	.foot {
+		position: sticky;
+		inset-block-end: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-block-start: auto;
+		padding-block: 0.75rem;
+		background: var(--color-background);
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: 100%;
+			block-size: 2rem;
+			background: linear-gradient(to top in oklab, var(--color-background), transparent);
+			pointer-events: none;
+		}
+	}
+</style>

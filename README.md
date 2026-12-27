@@ -22,10 +22,6 @@
 
 </div>
 
-> [!WARNING]
->
-> Mitra is early and moving fast. Expect rough edges and breaking changes before `1.0`.
-
 ## Why Mitra
 
 Most tools make you choose between a calendar for your time and a to-do app for your tasks. Mitra puts both on one timeline, so you can see when there's actually room to get things done. It runs on your own server, keeps calendars itself if you like, and connects to the ones you already have.

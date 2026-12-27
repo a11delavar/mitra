@@ -14,3 +14,8 @@ Elke datum kan een eigen tijdzone hebben: een vlucht vertrekt op de tijd op het 
 
 ## Verjaardagen uit je adresboek
 Verbind je CalDAV-account één keer, en de verjaardagen en jubilea in de adresboeken ervan verschijnen ook in je agenda.
+
+## Een opgefrist uiterlijk
+De grijstinten van Mitra zijn nu één familie. Het donkere thema rust op een diepere ondergrond, en de zijbalk, kaarten, dialoogvensters en menu's liggen er elk een duidelijke stap boven, zodat ze op elk scherm van elkaar te onderscheiden zijn. Randen en hover-toestanden zien er overal hetzelfde uit. Stel je in je eigen stylesheet een accentkleur in, dan krijgt elke grijstint er een vleugje van.
+
+Documentatie: [Eigen CSS](../../docs/custom-css.md)

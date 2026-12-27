@@ -22,7 +22,7 @@ export async function emitTokens() {
 		bundle: true,
 		format: 'esm',
 		write: false,
-		alias: { '@a11d/lit': path.join(here, 'css-shim.mjs') },
+		alias: { '@a11d/lit': path.join(here, 'css-shim.mjs'), '#design': path.join(here, 'design-shim.mjs') },
 		logLevel: 'silent',
 	})
 

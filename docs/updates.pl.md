@@ -37,7 +37,7 @@ Tag decyduje o tym, jak szybko przechodzisz na nowe wersje.
 | `0.6.0` | Dokładnie tę wersję. |
 | `dev` | Najnowszy commit w gałęzi `main`, aby wypróbować zmiany przed wydaniem. |
 
-Do wersji 1.0 nowa wersja minor (np. z 0.6 na 0.7) może zmienić rzeczy, na których polegasz. Jeśli wolisz samodzielnie decydować, kiedy to nastąpi, używaj tagu `0.6` i przejdź na nowszy, kiedy zechcesz. Wszystkie tagi znajdziesz na [GitHubie](https://github.com/a11delavar/mitra/pkgs/container/mitra).
+Nowa wersja minor (np. z 0.6 na 0.7) może zmienić rzeczy, na których polegasz. Jeśli wolisz samodzielnie decydować, kiedy to nastąpi, używaj tagu `0.6` i przejdź na nowszy, kiedy zechcesz. Wszystkie tagi znajdziesz na [GitHubie](https://github.com/a11delavar/mitra/pkgs/container/mitra).
 
 ## Aktualizacja aplikacji Mitra
 

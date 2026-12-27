@@ -1,6 +1,6 @@
 import { component, css, html, ifDefined, property, query, type HTMLTemplateResult } from '@a11d/lit'
 import { focusRing } from './focusRing.css.js'
-import { activated } from './activated.css.js'
+import { activated, pressed } from './activated.css.js'
 import { controlHeight } from './controlHeight.css.js'
 import { Control } from './Control.js'
 import { disabled } from './disabled.css.js'
@@ -77,9 +77,9 @@ export class Button extends Control {
 				min-block-size: var(--control-height);
 				padding-block: 0;
 				padding-inline: 0.75rem;
-				border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+				border: 1px solid var(--color-border);
 				border-radius: var(--border-radius);
-				background: color-mix(in srgb, var(--color-text) 5%, transparent);
+				background: var(--color-fill);
 				color: inherit;
 				font: inherit;
 				white-space: nowrap;
@@ -87,11 +87,11 @@ export class Button extends Control {
 				transition: background 0.3s cubic-bezier(0.1, 0.9, 0.2, 1), border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 
 				&:hover {
-					background: color-mix(in srgb, var(--color-text) 9%, transparent);
+					background: var(--color-fill-strong);
 				}
 
 				&:active {
-					background: color-mix(in srgb, var(--color-text) 14%, transparent);
+					${pressed};
 					transition-duration: 0.05s;
 				}
 
@@ -99,7 +99,7 @@ export class Button extends Control {
 
 				&:disabled {
 					${disabled};
-					background: color-mix(in srgb, var(--color-text) 5%, transparent);
+					background: var(--color-fill);
 				}
 			}
 
@@ -135,7 +135,7 @@ export class Button extends Control {
 				}
 
 				&:active {
-					background: color-mix(in srgb, var(--color-text) 10%, transparent);
+					background: var(--color-fill-strong);
 				}
 
 				&:disabled {

@@ -37,7 +37,7 @@ Il tag decide con quanta prontezza passi alle nuove versioni.
 | `0.6.0` | Esattamente quella versione. |
 | `dev` | L'ultimo commit su `main`, per provare le novità prima che vengano rilasciate. |
 
-Fino alla 1.0, una nuova versione minore (da 0.6 a 0.7) può cambiare cose su cui fai affidamento. Se preferisci scegliere tu quando succede, usa `0.6` e passa oltre quando sei pronto. Tutti i tag sono elencati su [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
+Una nuova versione minore (da 0.6 a 0.7) può cambiare cose su cui fai affidamento. Se preferisci scegliere tu quando succede, usa `0.6` e passa oltre quando sei pronto. Tutti i tag sono elencati su [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
 
 ## Aggiorna Mitra
 

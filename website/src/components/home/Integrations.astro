@@ -1,0 +1,272 @@
+---
+import { docsBase, localized, withBase } from '../../../site.mjs'
+import logo from '../../assets/mitra.svg'
+import { localize } from '../../i18n'
+
+// The providers around the mark, a line from each. Their logos are inlined, not <img>: most are drawn in `currentColor`
+// and must take the page's ink.
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+const docs = (page = '') => withBase(localized(`/${docsBase}/integrations/${page}`, language))
+
+const sides = [
+	[
+		{ id: 'caldav', name: 'CalDAV', page: 'caldav/' },
+		{ id: 'google', name: 'Google Calendar', page: 'google/' },
+		{ id: 'apple', name: 'Apple Calendar', page: 'apple/' },
+		{ id: 'ics', name: t('Subscriptions'), page: 'subscriptions/' },
+	],
+	[
+		{ id: 'notion', name: 'Notion', page: 'notion/' },
+		{ id: 'todoist', name: 'Todoist', page: 'todoist/' },
+		{ id: 'ticktick', name: 'TickTick', page: 'ticktick/' },
+		{ id: 'tempo', name: 'Tempo', page: 'tempo/' },
+	],
+]
+
+const files = import.meta.glob<string>('../../logos/*.svg', { eager: true, query: '?raw', import: 'default' })
+const logoOf = (id: string) => {
+	const svg = files[`../../logos/${id}.svg`]
+	if (!svg) {
+		throw new Error(`Missing provider logo ${id}.svg. Did prepare.mjs run?`)
+	}
+	return svg
+}
+
+// Each line runs from its provider into the mark. Light travels along it, out as well as in, as what syncs does; a
+// subscription is only read.
+const lines = sides.flatMap((side, end) => side.map(({ id }, index) => {
+	const y = (index + 0.5) / side.length * 100
+	return {
+		path: end ? `M97,${y} C70,${y} 72,50 50,50` : `M3,${y} C30,${y} 28,50 50,50`,
+		out: id !== 'ics' && (index + end) % 2 === 1,
+		delay: -(index * 0.8 + end * 1.3),
+	}
+}))
+---
+
+<section id="integrations" class="column">
+	<header class="lead">
+		<h2>{t('Integrations')}</h2>
+		<p>{t('Keep calendars in Mitra itself, or sync the ones you already use, both ways.')}</p>
+	</header>
+	<div class="hub">
+		<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+			{lines.map(({ path, out, delay }) => (
+				<Fragment>
+					<path d={path} />
+					<path class="light" data-out={out || undefined} d={path} style={`animation-delay: ${delay}s`} />
+				</Fragment>
+			))}
+		</svg>
+		<div class="mark"><img src={logo.src} alt={t('Mitra')} width="72" height="72" /></div>
+		{sides.map(side => (
+			<ul>
+				{side.map(({ id, name, page }) => (
+					<li><a href={docs(page)}><i set:html={logoOf(id)} /> {name}</a></li>
+				))}
+			</ul>
+		))}
+	</div>
+	<p class="note">{t('Mitra calendars are built in and need no other service.')} <a class="link" href={docs()}>{t('See what each integration supports.')}</a></p>
+</section>
+
+<style>
+	.lead {
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.hub {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 8rem minmax(0, 1fr);
+		block-size: 21rem;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	path {
+		fill: none;
+		stroke: var(--mitra-border-strong);
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.light {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.light {
+			display: inline;
+			stroke: color-mix(in oklab, var(--mitra-sun) 85%, white);
+			stroke-dasharray: 26 1000;
+			stroke-linecap: round;
+			opacity: 0.9;
+			animation: travel 4s linear infinite;
+
+			&[data-out] {
+				animation-direction: reverse;
+			}
+		}
+	}
+
+	/* Past the longest line at any width, as a dash is measured in the window's pixels, whatever the drawing's own. */
+	@keyframes travel {
+		from {
+			stroke-dashoffset: 26;
+		}
+
+		to {
+			stroke-dashoffset: -600;
+		}
+	}
+
+	.mark {
+		position: relative;
+		z-index: 1;
+		grid-area: 1 / 2;
+		place-self: center;
+		display: grid;
+		place-items: center;
+		inline-size: 8rem;
+		aspect-ratio: 1;
+		border: 1px solid var(--mitra-border-strong);
+		border-radius: calc(var(--border-radius) * 8);
+		background: var(--color-surface-raised);
+		box-shadow:
+			inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.08)),
+			0 30px 80px -20px light-dark(rgb(70 50 10 / 0.2), rgb(0 0 0 / 0.7)),
+			0 0 60px -10px color-mix(in oklab, var(--mitra-sun) 40%, transparent);
+
+		img {
+			inline-size: 56%;
+		}
+	}
+
+	/* The mark's light, beneath the lines and everything on them. */
+	.hub::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: -2.5rem;
+		inset-inline: calc(50% - min(17rem, 50%));
+		background: radial-gradient(closest-side in oklab, color-mix(in oklab, var(--mitra-sun) calc(26% * var(--mitra-glow)), transparent), color-mix(in oklab, var(--mitra-rose) calc(7% * var(--mitra-glow)), transparent) 55%, transparent);
+		pointer-events: none;
+	}
+
+	ul {
+		position: relative;
+		z-index: 1;
+		grid-area: 1 / 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-around;
+		align-items: start;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		&:last-child {
+			grid-column: 3;
+			align-items: end;
+		}
+	}
+
+	li a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		block-size: 2.6rem;
+		padding-inline: 0.8rem 1.1rem;
+		border: 1px solid var(--mitra-border-strong);
+		border-radius: calc(var(--border-radius) * 2.75);
+		background: var(--color-surface);
+		box-shadow: inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.05));
+		font-size: 0.9rem;
+		font-weight: 600;
+		white-space: nowrap;
+		text-decoration: none;
+		transition: background 0.2s ease;
+
+		&:hover {
+			background: var(--color-surface-raised);
+		}
+
+		i {
+			display: inline-flex;
+			inline-size: 1.25rem;
+			block-size: 1.25rem;
+
+			:global(svg) {
+				inline-size: 100%;
+				block-size: 100%;
+			}
+		}
+	}
+
+	.note {
+		margin: 2rem 0 0;
+		font-size: 0.9375rem;
+		text-align: center;
+		color: var(--color-text-muted);
+
+		a {
+			color: var(--color-text);
+		}
+	}
+
+	@media (width < 52rem) {
+		.hub {
+			grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr);
+			gap: 0.5rem;
+		}
+
+		.mark {
+			inline-size: 5rem;
+			border-radius: calc(var(--border-radius) * 5);
+		}
+
+		li a {
+			padding-inline: 0.6rem;
+			font-size: 0.75rem;
+
+			i {
+				inline-size: 1rem;
+				block-size: 1rem;
+			}
+		}
+	}
+
+	/* The names alone fit beside the mark. */
+	@media (width < 32rem) {
+		.hub {
+			grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+			gap: 0.375rem;
+		}
+
+		.mark {
+			inline-size: 4rem;
+		}
+
+		li a {
+			padding-inline: 0.5rem;
+
+			i {
+				display: none;
+			}
+		}
+	}
+</style>

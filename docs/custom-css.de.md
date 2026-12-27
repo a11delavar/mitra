@@ -10,9 +10,6 @@ Mitras Aussehen ist schlichtes CSS, und du kannst dein eigenes darüberlegen. Bl
   <img src="../assets/screenshots/custom-css-light.webp" alt="Mitra im Gold seines Logos, mit der Regel unter Eigenes CSS, die das macht, offen in den Einstellungen" />
 </picture>
 
-> [!WARNING]
-> Bis Mitra 1.0 kann jedes Update die Elemente, Attribute und Variablen ändern, auf die deine Regeln zielen. Eine Regel, die heute funktioniert, kann nach einem Update nicht mehr greifen oder plötzlich etwas verstecken. Halte dein Stylesheet kurz und sieh dir Mitra nach jedem Update an.
-
 ## Dein eigenes Stylesheet
 
 Öffne **Einstellungen → Allgemein** und tipp CSS in das Feld unter **Eigenes CSS**. Mitra wendet es an, während du tippst, speichert es einen Moment nachdem du aufhörst, und es folgt deinem Konto auf jedes Gerät und in jeden Browser, in dem du dich anmeldest.
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` nimmt die Farbe für das helle Erscheinungsbild, dann die für das dunkle. Alles, was Mitra mit diesen Variablen einfärbt, zieht mit, auch die Titelleiste der [installierten App](install-app.md):
+`light-dark()` nimmt die Farbe für das helle Erscheinungsbild, dann die für das dunkle. Alles, was Mitra mit diesen Variablen einfärbt, zieht mit, auch die Titelleiste der [installierten App](install-app.md). [Farben](#colours) führt sie alle auf.
+
+## Farben
+
+Mitras Grautöne kommen von seiner Akzentfarbe: Der Grund, die Karten, die Linien und der Text nehmen jeweils ein wenig von ihrem Farbton an. Die Akzentfarbe, die Mitra mitbringt, ist Schwarz oder Weiß und hat keinen Farbton, also sind seine Grautöne rein. Zwei Zahlen steuern das für die ganze App:
+
+| Variable | Was sie bewirkt |
+| --- | --- |
+| `--color-tint` | Wie viel von der Akzentfarbe die Grautöne annehmen. Standard ist `1`; mit `0` bleiben sie bei jeder Akzentfarbe grau |
+| `--color-depth` | Wie hell der Grund im dunklen Erscheinungsbild ist, ab `0` für Schwarz. Standard ist `0.155`; das helle Erscheinungsbild verwendet sie nicht |
+
+Das sind die Farben selbst, am Ende dazu die Ecken und die Schrift:
 
 | Variable | Was sie einfärbt |
 | --- | --- |
 | `--color-accent` | Heute, Ausgewähltes, Fokusrahmen und die Hauptschaltflächen |
-| `--color-background-seed` | Den Grund hinter allem; Dialoge leiten ihren davon ab |
-| `--color-surface` | Die Tage in den Ansichten und was auf dem Grund liegt, etwa die Befehlspalette |
+| `--color-background` | Den Grund hinter allem |
+| `--color-surface` | Die Tage in den Ansichten |
+| `--color-surface-raised` | Was über der Seite schwebt, etwa Menüs, den Editor eines Eintrags und die Befehlspalette |
+| `--color-page` | Den Grund eines Dialogs |
+| `--color-rail` | Die Seite eines Dialogs, die seine Bereiche auflistet, wie in **Einstellungen** |
+| `--color-card` | Die Karten in **Einstellungen** |
+| `--color-border` | Linien und Rahmen |
+| `--color-border-strong` | Kräftigere Linien und den Rahmen um das, was schwebt |
+| `--color-fill` | Felder und Schaltflächen sowie eine Zeile unter dem Mauszeiger |
+| `--color-fill-strong` | Felder und Schaltflächen unter dem Mauszeiger |
 | `--color-text` | Text |
 | `--color-text-muted` | Nebensächlichen Text, etwa Hinweise und Uhrzeiten |
 | `--color-error` | Fehler und Warnungen |
+| `--color-success` | Was erlaubt ist, etwa Benachrichtigungen |
 | `--border-radius` | Die Ecken von Schaltflächen, Einträgen und den meisten Bedienelementen |
 | `--font-family` | Die Schrift des Textes |
+
+### Rezepte
+
+Ein fast schwarzes dunkles Erscheinungsbild:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+Die ganze App in einer Tönung ihrer Akzentfarbe:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+Eine Akzentfarbe mit Grautönen, die grau bleiben:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### Ein älteres Stylesheet
+
+Ein Stylesheet, das für Mitra 0.9 oder früher geschrieben wurde, braucht vielleicht eine Änderung:
+
+- `--color-background-seed` gibt es nicht mehr. Für ein dunkleres oder helleres dunkles Erscheinungsbild setz `--color-depth`, für getönte Grautöne `--color-accent` und `--color-tint`.
+- `--color-surface` färbt jetzt nur noch die Tage ein. Was über der Seite schwebt, nimmt `--color-surface-raised`.
+- Ein Grauton, den du selbst setzt, etwa `--color-text`, erreicht den Editor eines Eintrags nicht mehr, denn der bildet seine Grautöne aus der Farbe des Eintrags. `--color-tint` und `--color-depth` erreichen ihn.
 
 ## Herausfinden, worauf du zielst
 

@@ -117,10 +117,10 @@ export class CommandPalette extends Component {
 					width: min(37.5rem, 92vw);
 					padding: 0;
 					outline: none;
-					background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+					background: color-mix(in srgb, var(--color-surface-raised) 88%, transparent);
 					backdrop-filter: blur(16px);
 					color: var(--color-text);
-					border: var(--border);
+					border: 1px solid var(--color-border-strong);
 					border-radius: calc(var(--border-radius) * 3.5);
 					box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
 					font-family: var(--font-family);

@@ -2,7 +2,7 @@ import { Component, component, css, html, property, state, bind, eventListener }
 import { type EntrySegment } from '#features/entries/client/EntrySegment.js'
 import { EntryEditorAnchor } from '#features/entries/client/EntryEditorAnchor.js'
 import { EntryStore } from '#features/entries/client/EntryStore.js'
-import { entryColors } from '#features/entries/client/entryColors.css.js'
+import { entryColors, entryInk } from '#features/entries/client/entryColors.css.js'
 import { Availability } from './Availability.js'
 
 /**
@@ -80,7 +80,7 @@ export class AvailabilitySegment extends Component {
 						font-size: 0.6rem;
 						font-weight: 700;
 						letter-spacing: 0.02em;
-						color: color-mix(in srgb, var(--mitra-entry-segment-color) 55%, var(--color-text));
+						color: ${entryInk};
 						white-space: nowrap;
 						overflow: hidden;
 						text-overflow: ellipsis;

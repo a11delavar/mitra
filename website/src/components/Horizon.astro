@@ -1,0 +1,75 @@
+---
+// The top of a very large circle, lit from behind: the last thing on a page, its far side the ground the footer lies on.
+// The sky is gradients, since a blur this wide on a circle this large is drawn in bands. Only the light fades to the
+// window's edges, never the circle's opaque body: masking that left faint vertical streaks on paper.
+---
+
+<div class="horizon" aria-hidden="true">
+	<div class="light">
+		<i class="sky"></i>
+		<i class="circle edge"></i>
+	</div>
+	<i class="circle far"></i>
+	<div class="light"><i class="circle afterglow"></i></div>
+</div>
+
+<style>
+	.horizon {
+		--apex: 38.5rem; /* where the circle's top is, below this box's own */
+		position: absolute;
+		z-index: -1;
+		inset-block: -30rem 0;
+		inset-inline: 0;
+		overflow: clip;
+		pointer-events: none;
+	}
+
+	.light {
+		position: absolute;
+		inset: 0;
+		mask-image: linear-gradient(90deg, transparent 2%, black 28% 72%, transparent 98%);
+	}
+
+	/* Its light is still strong where the circle's top lies, so it fades out below that line: past the circle's sides,
+	   where a wide window shows the sky beside it, a box ending there drew a straight edge across the glow. */
+	.sky {
+		--below: 14rem;
+		position: absolute;
+		left: 50%;
+		top: calc(var(--apex) - 30rem);
+		inline-size: clamp(44rem, 145vw, 130rem);
+		block-size: calc(30rem + var(--below));
+		translate: -50% 0;
+		background:
+			radial-gradient(ellipse 30% 16.5rem at 50% 31rem in oklab, color-mix(in oklab, var(--mitra-sun) calc(40% * var(--mitra-glow)), transparent), transparent),
+			radial-gradient(ellipse 34% 25rem at 34% 34.5rem in oklab, color-mix(in oklab, var(--mitra-rose) calc(18% * var(--mitra-glow) * var(--mitra-hues)), transparent), transparent),
+			radial-gradient(ellipse 34% 25rem at 66% 34.5rem in oklab, color-mix(in oklab, var(--mitra-violet) calc(22% * var(--mitra-glow) * var(--mitra-hues)), transparent), transparent);
+		mask-image: linear-gradient(black 30rem, transparent);
+	}
+
+	.circle {
+		position: absolute;
+		left: 50%;
+		top: var(--apex);
+		inline-size: clamp(80rem, 255vw, 230rem);
+		aspect-ratio: 1;
+		translate: -50% 0;
+		border-radius: 50%;
+	}
+
+	.edge {
+		box-shadow:
+			0 -1px 1px 0 light-dark(color-mix(in oklab, var(--mitra-sun) 50%, transparent), color-mix(in oklab, var(--mitra-sun) 35%, white)),
+			0 -4px 18px 0 light-dark(color-mix(in oklab, var(--mitra-sun) 20%, transparent), color-mix(in oklab, var(--mitra-sun) 80%, transparent)),
+			0 -14px 48px 0 color-mix(in oklab, var(--mitra-sun) calc(40% * var(--mitra-glow)), transparent);
+	}
+
+	.far {
+		background: var(--color-background);
+	}
+
+	/* What the far side catches of the light. On paper it is plain: a gradient this wide shows as streaks there. */
+	.afterglow {
+		background: radial-gradient(ellipse 34% 9% at 50% 0% in oklab, light-dark(transparent, color-mix(in oklab, var(--mitra-sun) 20%, transparent)), transparent);
+	}
+</style>

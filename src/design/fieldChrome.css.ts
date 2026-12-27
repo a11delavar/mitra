@@ -8,19 +8,20 @@ import { unsafeCSS } from '@a11d/lit'
 export const fieldChrome = unsafeCSS(`
 	box-sizing: border-box;
 	min-block-size: var(--control-height);
-	border: 1px solid var(--mitra-field-border, color-mix(in srgb, var(--color-text) 8%, transparent));
+	border: 1px solid var(--mitra-field-border, var(--color-border));
 	border-radius: calc(var(--border-radius) * 1.5);
-	background: var(--mitra-field-background, color-mix(in srgb, var(--color-text) 5%, transparent));
+	background: var(--mitra-field-background, var(--color-fill));
 	outline: none;
 	transition: background 0.3s cubic-bezier(0.1, 0.9, 0.2, 1), border-color 0.15s ease, box-shadow 0.15s ease;
 
 	&:hover {
-		background: var(--mitra-field-background, color-mix(in srgb, var(--color-text) 8%, transparent));
+		background: var(--mitra-field-background, var(--color-fill-strong));
 	}
 
 	&:is(:focus-visible, :has(:focus-visible)) {
 		outline: none;
-		border-color: var(--mitra-field-ring, var(--focus-ring-color, transparent));
+		/* Off the keyboard there is no ring, and the box keeps its own border. */
+		border-color: var(--mitra-field-ring, var(--focus-ring-color, var(--mitra-field-border, var(--color-border))));
 		box-shadow: 0 0 0 2px color-mix(in srgb, var(--mitra-field-ring, var(--focus-ring-color, transparent)) 45%, transparent);
 	}
 `)

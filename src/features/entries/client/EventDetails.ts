@@ -1,6 +1,6 @@
 import { component, html, join, property, Component, css, eventListener, event, Binder, query } from '@a11d/lit'
 import { fileDrop } from '@3mo/file-upload'
-import { centered, type Popover, startedInField, scrollbar } from '#design'
+import { centered, type Popover, startedInField, scrollbar, surfaceColor } from '#design'
 import { type Source, Color } from '#features/sources'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import { hierarchy } from '#features/relations/client/Hierarchy.js'
@@ -12,6 +12,7 @@ import { EntryStore, reportSaveError } from './EntryStore.js'
 import { EntryEditorIntent } from './EntryEditorIntent.js'
 import { DialogDuplicateDays } from './DialogDuplicateDays.js'
 import { EntryDetailsSharing } from './EntryDetailsSharing.js'
+import { entrySurfaces } from './entryColors.css.js'
 import { editorFieldStyles } from './editorFields.css.js'
 import { AttachmentsField } from './AttachmentsField.js'
 
@@ -175,6 +176,7 @@ export class EntryDetailsComponent extends Component {
 			}
 
 			mitra-entry-details {
+				${entrySurfaces};
 				display: contents;
 				cursor: default;
 				color: var(--color-text);
@@ -216,9 +218,9 @@ export class EntryDetailsComponent extends Component {
 					min-block-size: 0;
 					display: flex;
 					flex-direction: column;
-					background: var(--mitra-entry-surface);
+					background: ${surfaceColor};
 					backdrop-filter: blur(10px);
-					border: var(--border);
+					border: 1px solid var(--color-border-strong);
 					border-radius: calc(var(--border-radius) * 2);
 					overflow: clip;
 
@@ -260,7 +262,7 @@ export class EntryDetailsComponent extends Component {
 						/* The close button's box keeps the same distance from the top and the end edge. */
 						padding-block: 0.5rem 0.375rem;
 						padding-inline: var(--inset) 0.5rem;
-						border-block-end: 1px solid color-mix(in srgb, var(--color-text) 6%, transparent);
+						border-block-end: 1px solid var(--color-border);
 						font-size: 0.75rem;
 
 						> .toolbar {
@@ -370,7 +372,7 @@ export class EntryDetailsComponent extends Component {
 
 						> hr {
 							margin: 0.5rem 0;
-							background: color-mix(in srgb, var(--color-text) 6%, transparent);
+							background: var(--color-border);
 							width: 100%;
 							height: 1px;
 							outline: none;

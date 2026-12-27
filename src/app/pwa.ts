@@ -49,9 +49,17 @@ export function syncThemeColor(): void {
 		const probe = document.createElement('div')
 		probe.style.cssText = 'display: none; background-color: var(--color-background)'
 		document.documentElement.appendChild(probe)
-		meta.setAttribute('content', getComputedStyle(probe).backgroundColor)
+		meta.setAttribute('content', hexOf(getComputedStyle(probe).backgroundColor))
 		probe.remove()
 	}
 	apply()
 	matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply)
+}
+
+/** A colour as the plain hex a window frame reads, painted, since the ladder computes to `oklch()`. */
+function hexOf(color: string) {
+	const context = new OffscreenCanvas(1, 1).getContext('2d')!
+	context.fillStyle = color
+	context.fillRect(0, 0, 1, 1)
+	return `#${[...context.getImageData(0, 0, 1, 1).data.slice(0, 3)].map(channel => channel.toString(16).padStart(2, '0')).join('')}`
 }

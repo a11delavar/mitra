@@ -3,6 +3,7 @@ import { contrastColorOf } from '#design'
 import { Calendars } from '#features/sources/client/Calendars.js'
 import type { Entry } from '#features/entries'
 import { EntryStore, reportSaveError } from '#features/entries/client/EntryStore.js'
+import { entryGround, entryInk } from '#features/entries/client/entryColors.css.js'
 import { type Routine } from '../Routine.js'
 import { RoutineStore } from './RoutineStore.js'
 import './RoutineFlame.js'
@@ -67,8 +68,8 @@ export class RoutineRow extends Component {
 				padding: 0.4rem 0.5rem 0.45rem 0.6rem;
 				border-radius: var(--border-radius);
 				border-inline-start: 3px solid var(--mitra-entry-segment-color);
-				background: color-mix(in srgb, var(--mitra-entry-segment-color) 18%, var(--color-background));
-				color: color-mix(in srgb, var(--mitra-entry-segment-color) 45%, var(--color-text));
+				background: color-mix(in oklab, ${entryGround} 70%, var(--color-background));
+				color: ${entryInk};
 				font-size: 0.75rem;
 				cursor: pointer;
 				user-select: none;
@@ -81,7 +82,7 @@ export class RoutineRow extends Component {
 				}
 
 				&:hover {
-					background: color-mix(in srgb, var(--mitra-entry-segment-color) 25%, var(--color-background));
+					background: ${entryGround};
 				}
 
 				/* Open, it is filled in its calendar's colour with ink that reads on it, as an entry is while its editor is open. */
@@ -116,7 +117,7 @@ export class RoutineRow extends Component {
 				> .when {
 					grid-area: when;
 					min-inline-size: 0;
-					color: color-mix(in srgb, var(--mitra-entry-segment-color) 30%, var(--color-text-muted));
+					color: color-mix(in oklab, ${entryInk} 75%, transparent);
 					text-wrap: pretty;
 				}
 

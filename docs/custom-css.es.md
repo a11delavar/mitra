@@ -10,9 +10,6 @@ El aspecto de Mitra es CSS normal, y puedes añadir el tuyo encima. Oculta lo qu
   <img src="../assets/screenshots/custom-css-light.webp" alt="Mitra en el dorado de su logotipo, con la regla de CSS personalizado que lo hace abierta en los ajustes" />
 </picture>
 
-> [!WARNING]
-> Hasta Mitra 1.0, cualquier actualización puede cambiar los elementos, atributos y variables a los que apuntan tus reglas. Una regla que funciona hoy puede dejar de funcionar tras una actualización, o empezar a ocultar algo. Mantén tu hoja de estilos corta y revisa Mitra después de cada actualización.
-
 ## Tu propia hoja de estilos
 
 Abre **Ajustes → General** y escribe CSS en el campo bajo **CSS personalizado**. Mitra lo aplica mientras escribes, lo guarda un momento después de que pares, y sigue a tu cuenta a todos los dispositivos y navegadores desde los que inicias sesión.
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` toma el color del tema claro y luego el del oscuro. Todo lo que Mitra colorea con estas variables lo sigue, incluida la barra de título de la [aplicación instalada](install-app.md):
+`light-dark()` toma el color del tema claro y luego el del oscuro. Todo lo que Mitra colorea con estas variables lo sigue, incluida la barra de título de la [aplicación instalada](install-app.md). [Colores](#colours) los enumera todos.
+
+## Colores
+
+Los grises de Mitra salen de su color de acento: el fondo, las tarjetas, las líneas y el texto toman cada uno un poco de su tono. El acento que trae Mitra es negro o blanco, que no tiene tono, así que sus grises son puros. Dos números controlan esto en toda la aplicación:
+
+| Variable | Qué hace |
+| --- | --- |
+| `--color-tint` | Cuánto del acento toman los grises. `1` por defecto; con `0` siguen siendo grises con cualquier acento |
+| `--color-depth` | Lo claro que es el fondo en el tema oscuro, desde `0` para el negro. `0.155` por defecto; el tema claro no la usa |
+
+Estos son los colores en sí, con las esquinas y la tipografía al final:
 
 | Variable | Qué colorea |
 | --- | --- |
 | `--color-accent` | Hoy, lo seleccionado, los anillos de foco y los botones principales |
-| `--color-background-seed` | El fondo detrás de todo; los diálogos toman el suyo de él |
-| `--color-surface` | Los días en las vistas, y lo que se apoya sobre el fondo, como la paleta de comandos |
+| `--color-background` | El fondo detrás de todo |
+| `--color-surface` | Los días en las vistas |
+| `--color-surface-raised` | Lo que flota sobre la página, como los menús, el editor de una entrada y la paleta de comandos |
+| `--color-page` | El fondo de un diálogo |
+| `--color-rail` | El lateral de un diálogo que enumera sus páginas, como en **Ajustes** |
+| `--color-card` | Las tarjetas de **Ajustes** |
+| `--color-border` | Líneas y bordes |
+| `--color-border-strong` | Las líneas más marcadas y el borde de lo que flota |
+| `--color-fill` | Los campos y botones, y una fila bajo el puntero |
+| `--color-fill-strong` | Los campos y botones bajo el puntero |
 | `--color-text` | El texto |
 | `--color-text-muted` | El texto secundario, como las indicaciones y las horas |
 | `--color-error` | Errores y advertencias |
+| `--color-success` | Lo que está permitido, como las notificaciones |
 | `--border-radius` | Las esquinas de botones, entradas y la mayoría de los controles |
 | `--font-family` | La tipografía del texto |
+
+### Recetas
+
+Un tema oscuro casi negro:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+Toda la aplicación teñida de su acento:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+Un acento, con grises que siguen siendo grises:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### Una hoja de estilos anterior
+
+Una hoja de estilos escrita para Mitra 0.9 o anterior puede necesitar un cambio:
+
+- `--color-background-seed` ya no existe. Para un tema oscuro más oscuro o más claro, define `--color-depth`; para grises teñidos, `--color-accent` y `--color-tint`.
+- `--color-surface` colorea ahora solo los días. Lo que flota sobre la página toma `--color-surface-raised`.
+- Un gris que defines tú, como `--color-text`, ya no llega al editor de una entrada, que forma sus grises a partir del color de la propia entrada. `--color-tint` y `--color-depth` sí llegan.
 
 ## Encontrar a qué apuntar
 

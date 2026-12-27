@@ -207,7 +207,7 @@ export class EntryStatusComponent extends Component {
 					.progress-section {
 						margin-block-start: 0.375rem;
 						padding-block-start: 0.375rem;
-						border-block-start: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+						border-block-start: 1px solid var(--color-border);
 						display: flex;
 						flex-direction: column;
 						gap: 0.375rem;
@@ -281,7 +281,7 @@ export class EntryStatusComponent extends Component {
 
 									&:hover, &:focus-visible {
 										color: var(--color-text);
-										background: color-mix(in srgb, var(--color-text) 10%, transparent);
+										background: var(--color-fill-strong);
 									}
 
 									> .go {

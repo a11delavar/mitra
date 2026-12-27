@@ -87,7 +87,7 @@ export class DialogWelcome extends DialogComponent<void, boolean | undefined> {
 							height: 2.25rem;
 							padding: 0.5625rem;
 							border-radius: calc(var(--border-radius) * 2.5);
-							background: color-mix(in srgb, var(--color-text) 5%, transparent);
+							background: var(--color-fill);
 							color: var(--color-text-muted);
 						}
 

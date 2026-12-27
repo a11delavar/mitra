@@ -184,6 +184,7 @@ const sections = [
 			{ slug: 'integrations/apple' },
 			{ slug: 'integrations/subscriptions' },
 			{ slug: 'integrations/notion' },
+			{ slug: 'integrations/todoist' },
 			{ slug: 'integrations/ticktick' },
 			{ slug: 'integrations/tempo' },
 		],
@@ -225,7 +226,7 @@ const sidebar = sections.map(section => 'items' in section
 const llmsTxt = starlightLlmsTxt({
 	description: 'Mitra is a free, open source, self-hosted calendar that puts tasks on the same timeline as events. '
 		+ 'It keeps calendars itself, with no account behind them, and syncs with the calendars people already use '
-		+ '(CalDAV, Google Calendar, iCloud, calendar subscriptions, Notion and Tempo). It runs as a single Docker container.',
+		+ '(CalDAV, Google Calendar, iCloud, calendar subscriptions, Notion, Todoist, TickTick and Tempo). It runs as a single Docker container.',
 	customSets: sections.map(section => ({ label: section.label, paths: pagesOf(section).map(item => docId(item.slug)) })),
 	promote: sections.flatMap(section => pagesOf(section).map(item => docId(item.slug))),
 	optionalLinks: [
@@ -395,7 +396,9 @@ export default defineConfig({
 			components: {
 				Header: './src/overrides/Header.astro',
 				PageTitle: './src/overrides/PageTitle.astro',
-				ThemeSelect: './src/overrides/ThemeSelect.astro',
+				Sidebar: './src/overrides/Sidebar.astro',
+				MobileMenuFooter: './src/overrides/MobileMenuFooter.astro',
+				TableOfContents: './src/overrides/TableOfContents.astro',
 				Footer: './src/overrides/Footer.astro',
 			},
 			expressiveCode: {
@@ -404,7 +407,7 @@ export default defineConfig({
 				shiki: { langAlias: { caddy: 'txt' } },
 				styleOverrides: {
 					borderRadius: '8px',
-					borderColor: 'var(--mitra-hairline)',
+					borderColor: 'var(--mitra-border)',
 					codeBackground: 'var(--color-surface)',
 					frames: {
 						editorActiveTabBackground: 'var(--color-surface)',
@@ -412,6 +415,11 @@ export default defineConfig({
 						terminalBackground: 'var(--color-surface)',
 						terminalTitlebarBackground: 'transparent',
 						shadowColor: 'transparent',
+						inlineButtonForeground: 'var(--color-text-muted)',
+						inlineButtonBackground: 'var(--color-text)',
+						inlineButtonBackgroundHoverOrFocusOpacity: '0.08',
+						inlineButtonBackgroundActiveOpacity: '0.12',
+						inlineButtonBorderOpacity: '0',
 					},
 				},
 			},

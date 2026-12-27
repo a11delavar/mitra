@@ -9,7 +9,7 @@ import { EntrySegments } from './EntrySegments.js'
 import { EntryStore, reportSaveError } from './EntryStore.js'
 import { EntryStatusComponent } from './EntryStatus.js'
 import { EntryEditorAnchor } from './EntryEditorAnchor.js'
-import { entryColors } from './entryColors.css.js'
+import { entryColors, entryGround, entryInk, entrySurfaces } from './entryColors.css.js'
 
 @component('mitra-entry-segment')
 export class EntrySegmentComponent extends Component {
@@ -130,11 +130,11 @@ export class EntrySegmentComponent extends Component {
 				gap: 0.125rem;
 				padding: 0.125rem;
 				${entryColors};
-				--segment-bg: color-mix(in srgb, var(--mitra-entry-segment-color) 25%, var(--color-background));
+				--segment-bg: ${entryGround};
 				background-color: var(--segment-bg);
 				border-inline-start: 3px solid var(--mitra-entry-segment-color);
 				border-radius: var(--border-radius);
-				color: color-mix(in srgb, var(--mitra-entry-segment-color) 60%, var(--color-text));
+				color: ${entryInk};
 				font-size: 0.7rem;
 				margin-top: 1px;
 				min-height: 0;
@@ -155,8 +155,12 @@ export class EntrySegmentComponent extends Component {
 				overflow-clip-margin: border-box;
 				transition: background-color 0.15s ease, color 0.15s ease;
 
+				> .heading mitra-entry-status > mitra-menu {
+					${entrySurfaces};
+				}
+
 				&[data-covers] {
-					--segment-bg: color-mix(in srgb, var(--mitra-entry-segment-color) 38%, color-mix(in srgb, var(--color-background) 55%, transparent));
+					--segment-bg: color-mix(in oklab, ${entryGround} 80%, transparent);
 					background-color: var(--segment-bg);
 					backdrop-filter: blur(6px) saturate(130%);
 					box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
@@ -233,7 +237,6 @@ export class EntrySegmentComponent extends Component {
 				&[data-draft] {
 					border: 2px dashed var(--mitra-entry-segment-color);
 					background-color: color-mix(in srgb, var(--mitra-entry-segment-color) 15%, transparent);
-					color: var(--mitra-entry-segment-color);
 				}
 
 				&[has-next] {
@@ -331,7 +334,7 @@ export class EntrySegmentComponent extends Component {
 						> :is(.due, .recurring, .attachments) {
 							flex-shrink: 0;
 							font-size: 0.65rem;
-							opacity: 0.75;
+							opacity: 0.85;
 							margin-inline-end: 0.25rem;
 
 							@container (max-height: 2rem) and (max-width: 7rem) {
@@ -357,7 +360,7 @@ export class EntrySegmentComponent extends Component {
 						}
 
 						> .when {
-							opacity: 0.75;
+							opacity: 0.85;
 							font-size: 0.65rem;
 							white-space: nowrap;
 							margin-inline-end: 0.25rem;
@@ -391,12 +394,12 @@ export class EntrySegmentComponent extends Component {
 				}
 
 				&[data-status=${unsafeCSS(EntryStatus.Tentative)}] > .heading > .label {
-					opacity: 0.6;
+					opacity: 0.7;
 				}
 
 				&[data-status=${unsafeCSS(EntryStatus.Done)}], &[data-status=${unsafeCSS(EntryStatus.Cancelled)}] {
 					& > .heading > .label {
-						opacity: 0.6;
+						opacity: 0.7;
 						text-decoration: line-through;
 					}
 				}
@@ -405,7 +408,7 @@ export class EntrySegmentComponent extends Component {
 					display: flex;
 					align-items: center;
 					gap: 0.2rem;
-					opacity: 0.75;
+					opacity: 0.85;
 					font-size: 0.65rem;
 					line-height: 1.1;
 					min-width: 0;

@@ -1,127 +1,172 @@
 ---
-import { demoIn, docsBase, languages, localized, withBase } from '../../site.mjs'
+import { demoIn, docsBase, languages, localized, repository, withBase } from '../../site.mjs'
 import { version } from '../generated/meta.json'
 import { localize } from '../i18n'
+import { Release } from '../releases'
 import Brand from './Brand.astro'
+import Horizon from './Horizon.astro'
+import LanguageSelect from './LanguageSelect.astro'
+import ThemeToggle from './ThemeToggle.astro'
 
 interface Props {
 	language?: string
+	/** The page in each language it exists in, for the language switch. */
+	alternates?: Array<{ language: string, href: string }>
+	/** Lies beyond a horizon that ends the page, for a page whose last section leaves the sky room. */
+	sunrise?: boolean
 }
 
-const { language = languages[0]! } = Astro.props
+const { language = languages[0]!, alternates = [], sunrise } = Astro.props
 const t = localize(language)
-const docs = (page = '') => withBase(localized(`/${docsBase}/${page}`, language))
+const to = (path: string) => withBase(localized(path, language))
+const releases = [Release.current(language), Release.upcoming(language)].filter(release => release?.notes?.title).map(release => release!)
 ---
 
-<footer class="footer">
-	<div class="inner">
-		<div class="identity">
-			<Brand language={language} />
-			<p>{t('One calendar to plan your events and tasks.')}</p>
-			<p class="license">
-				{t('Open source under the AGPL-3.0')} · <span class="version">v{version}</span>
-			</p>
-		</div>
-		<nav class="columns">
-			<div>
-				<h2>{t('Docs')}</h2>
-				<a href={docs()}>{t('Getting started')}</a>
-				<a href={docs('configuration/')}>{t('Configuration')}</a>
+<footer class="footer" data-sunrise={sunrise}>
+	{sunrise && <Horizon />}
+	<div class="column">
+		<div class="columns">
+			<div class="about">
+				<Brand language={language} />
+				<p>{t('One calendar to plan your events and tasks.')}</p>
 			</div>
-			<div>
-				<h2>{t('Integrations')}</h2>
-				<a href={docs('integrations/mitra/')}>{t('Mitra calendars')}</a>
-				<a href={docs('integrations/caldav/')}>CalDAV</a>
-				<a href={docs('integrations/google/')}>Google Calendar</a>
-				<a href={docs('integrations/apple/')}>Apple Calendar</a>
-				<a href={docs('integrations/notion/')}>Notion</a>
-				<a href={docs('integrations/todoist/')}>Todoist</a>
-				<a href={docs('integrations/ticktick/')}>TickTick</a>
-				<a href={docs('integrations/tempo/')}>Tempo</a>
-				<a href={docs('integrations/subscriptions/')}>{t('Subscriptions')}</a>
-			</div>
-			<div>
-				<h2>{t('Project')}</h2>
+			<nav aria-labelledby="footer-product">
+				<h2 id="footer-product">{t('Product')}</h2>
 				<a href={demoIn(language)}>{t('Demo')}</a>
-				<a href="https://github.com/a11delavar/mitra">{t('Source')}</a>
-				<a href={withBase(localized('/releases/', language))}>{t('Releases')}</a>
-				<a href="https://github.com/a11delavar/mitra/issues">{t('Issues')}</a>
-				<a href="https://github.com/a11delavar/mitra/pkgs/container/mitra">{t('Container image')}</a>
+				<a href={to(`/${docsBase}/`)}>{t('Docs')}</a>
+				<a href={to(`/${docsBase}/integrations/`)}>{t('Integrations')}</a>
+				<a href={to('/releases/')}>{t('Releases')}</a>
+			</nav>
+			<nav aria-labelledby="footer-project">
+				<h2 id="footer-project">{t('Project')}</h2>
+				<a href={repository}>{t('Source')}</a>
+				<a href={`${repository}/issues`}>{t('Issues')}</a>
+				<a href={`${repository}/discussions`}>{t('Discussions')}</a>
+				<a href={`${repository}/pkgs/container/mitra`}>{t('Container image')}</a>
+			</nav>
+			<nav class="news" aria-labelledby="footer-news">
+				<h2 id="footer-news">{t('What is new')}</h2>
+				{releases.map(release => (
+					<a href={release.url} data-state={release.state}>
+						<b>{release.version}</b>
+						<span>{release.state === 'draft' && `${t('Next')}: `}<span lang={release.translated ? undefined : languages[0]}>{release.notes!.title}</span></span>
+					</a>
+				))}
+			</nav>
+		</div>
+		<div class="legal">
+			<span>{t('Open source under the AGPL-3.0')}</span>
+			<span class="version">v{version}</span>
+			<div class="controls">
+				<LanguageSelect language={language} alternates={alternates} named />
+				<ThemeToggle language={language} labelled />
 			</div>
-		</nav>
+		</div>
 	</div>
 </footer>
 
 <style>
 	.footer {
-		border-block-start: 1px solid var(--mitra-hairline);
+		position: relative;
+		isolation: isolate;
 		margin-block-start: 6rem;
-	}
-
-	.inner {
-		max-inline-size: var(--mitra-page);
-		margin-inline: auto;
-		padding: 3.5rem var(--mitra-gutter) 4rem;
-		display: grid;
-		gap: 3rem;
-		grid-template-columns: minmax(14rem, 1fr) auto;
-		align-items: start;
-	}
-
-	.identity p {
-		margin: 0.75rem 0 0;
+		border-block-start: 1px solid var(--mitra-border);
 		font-size: 0.875rem;
-		color: var(--color-text-muted);
-		max-inline-size: 22rem;
-	}
 
-	.license {
-		font-size: 0.8125rem;
-	}
-
-	.version {
-		font-family: var(--mitra-font-mono);
+		&[data-sunrise] {
+			margin-block-start: 0;
+			padding-block-start: 11.5rem;
+			border: 0;
+		}
 	}
 
 	.columns {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, auto));
-		gap: 2.5rem;
+		grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 0.7fr)) minmax(0, 1.5fr);
+		gap: 2rem;
+		padding-block: 2.5rem 2rem;
 	}
 
-	.columns div {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+	nav a {
+		display: block;
+		padding-block: 0.2rem;
+		color: color-mix(in oklab, var(--color-text) 82%, transparent);
+		text-decoration: none;
+		transition: color 0.15s ease;
+
+		&:hover {
+			color: var(--color-text);
+		}
 	}
 
 	h2 {
-		margin: 0 0 0.25rem;
+		margin: 0 0 0.6rem;
 		font-size: 0.75rem;
 		font-weight: 600;
 		letter-spacing: 0;
 		color: var(--color-text-muted);
 	}
 
-	a {
-		font-size: 0.875rem;
-		color: color-mix(in srgb, var(--color-text) 80%, var(--color-background));
-		text-decoration: none;
-		transition: color 0.15s ease;
+	.about p {
+		margin: 0.7rem 0 0;
+		max-inline-size: 20rem;
+		color: var(--color-text-muted);
 	}
 
-	a:hover {
-		color: var(--color-text);
+	.news a {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.6rem;
+		padding-block: 0.3rem;
+
+		b {
+			font-weight: 650;
+			font-variant-numeric: tabular-nums;
+			color: var(--release-latest);
+		}
+
+		&[data-state='draft'] b {
+			color: var(--release-dev);
+		}
+
+		> span {
+			overflow: hidden;
+			color: var(--color-text-muted);
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			transition: color 0.15s ease;
+		}
+
+		&:hover > span {
+			color: var(--color-text);
+		}
+	}
+
+	.legal {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.25rem;
+		padding-block: 1rem 1.25rem;
+		font-size: 0.8125rem;
+		color: var(--color-text-muted);
+	}
+
+	.controls {
+		display: flex;
+		gap: 0.4rem;
+		margin-inline-start: auto;
 	}
 
 	@media (width < 52rem) {
-		.inner {
-			grid-template-columns: 1fr;
-			gap: 2.5rem;
+		.columns {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.columns {
-			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		.about,
+		.news {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

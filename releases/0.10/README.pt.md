@@ -14,3 +14,8 @@ Cada data pode ter o seu próprio fuso horário: um voo sai no horário da passa
 
 ## Aniversários da sua agenda de contatos
 Conecte a sua conta CalDAV uma vez, e os aniversários de nascimento e de casamento das suas agendas de contatos também aparecem no seu calendário.
+
+## Um visual renovado
+Os cinzas do Mitra agora são uma só família. O tema escuro repousa sobre um fundo mais profundo, e a barra lateral, os cartões, os diálogos e os menus ficam cada um um degrau nítido acima dele, de modo que se distinguem em qualquer tela. As bordas e os estados ao passar o cursor têm a mesma aparência em todo lugar. Se você definir uma cor de destaque na sua própria folha de estilo, cada cinza ganha um traço dela.
+
+Documentação: [CSS personalizado](../../docs/custom-css.md)

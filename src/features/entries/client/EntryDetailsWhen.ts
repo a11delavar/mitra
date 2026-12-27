@@ -308,7 +308,7 @@ export class EntryDetailsWhen extends Component {
 						cursor: pointer;
 
 						> .text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-						> .chevron { margin-inline-start: auto; font-size: 1.125rem; color: color-mix(in srgb, var(--color-text) 60%, transparent); opacity: 0; transition: opacity 0.15s ease; }
+						> .chevron { margin-inline-start: auto; font-size: 1.125rem; color: var(--color-text-muted); opacity: 0; transition: opacity 0.15s ease; }
 
 						&:disabled {
 							cursor: default;

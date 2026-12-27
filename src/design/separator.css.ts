@@ -7,5 +7,5 @@ export const separator = unsafeCSS(`
 	inline-size: 100%;
 	margin: 0.25rem 0;
 	border: none;
-	border-block-start: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+	border-block-start: 1px solid var(--color-border);
 `)

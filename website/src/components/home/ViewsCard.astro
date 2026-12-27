@@ -1,0 +1,129 @@
+---
+import { localize } from '../../i18n'
+import Shot from '../Shot.astro'
+import FeatureCard from './FeatureCard.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+
+const views = [
+	{ name: 'week', title: t('Week'), alt: t('Mitra\'s week view') },
+	{ name: 'month', title: t('Month'), alt: t('Mitra\'s month view') },
+	{ name: 'year', title: t('Year'), alt: t('Mitra\'s year view') },
+	{ name: 'timeline', title: t('Timeline'), alt: t('Mitra\'s timeline view') },
+	{ name: 'table', title: t('Table'), alt: t('Mitra\'s table view') },
+]
+
+// A capture is fetched only once it is shown. The chosen one follows from the tabs, so they work without a script.
+const shown = `${views.map(({ name }) => `[data-feature='views']:has([value='${name}']:checked) [data-view='${name}']`).join(',\n')} { display: block; }`
+---
+
+<FeatureCard name="views" title={t('Views')} text={t('Mitra shows the same entries as a week, a month, a year, a timeline or a table.')}>
+	<div class="tabs" role="radiogroup" aria-label={t('View')}>
+		{views.map(({ name, title }) => (
+			<label><input type="radio" name="view" value={name} checked={name === 'month'} />{title}</label>
+		))}
+	</div>
+	<div class="sheet">
+		{views.map(({ name, alt }) => (
+			<div class="view" data-view={name}>
+				<Shot name={`${name}-detail`} aspect="860 / 900" width={1720} alt={alt} language={language} />
+			</div>
+		))}
+	</div>
+	<Fragment set:html={`<style>${shown}</style>`} />
+</FeatureCard>
+
+<style>
+	.tabs {
+		align-self: start;
+		display: flex;
+		gap: 0.2rem;
+		max-inline-size: calc(100% - 3rem);
+		margin: 1.1rem 1.5rem 0;
+		padding: 0.2rem;
+		overflow-x: auto;
+		border: 1px solid var(--mitra-border);
+		border-radius: calc(var(--border-radius) * 2);
+		scrollbar-width: none;
+	}
+
+	label {
+		position: relative;
+		padding: 0.3rem 0.8rem;
+		border-radius: calc(var(--border-radius) * 1.5);
+		font-size: 0.84375rem;
+		font-weight: 600;
+		white-space: nowrap;
+		color: var(--color-text-muted);
+		cursor: pointer;
+		transition: color 0.15s ease, background 0.15s ease;
+
+		/* Over its label, unseen, so what activates it by its place finds it there. */
+		input {
+			position: absolute;
+			inset: 0;
+			inline-size: 100%;
+			block-size: 100%;
+			margin: 0;
+			opacity: 0;
+			cursor: inherit;
+		}
+
+		&:hover {
+			color: var(--color-text);
+		}
+
+		&:has(:checked) {
+			background: var(--mitra-selected);
+			color: var(--color-text);
+		}
+
+		&:has(:focus-visible) {
+			outline: 2px solid var(--focus-ring-color);
+			outline-offset: -2px;
+		}
+	}
+
+	/* The capture runs past the card's end and foot, at a size its words can be read in. */
+	.sheet {
+		position: relative;
+		flex: 1;
+		min-block-size: 17rem;
+		margin-block-start: 1.1rem;
+		margin-inline-start: 1.5rem;
+		overflow: hidden;
+		border: solid var(--mitra-border);
+		border-width: 1px 0 0;
+		border-inline-start-width: 1px;
+		border-start-start-radius: calc(var(--border-radius) * 2.5);
+		background: var(--color-background);
+	}
+
+	.view {
+		display: none;
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		inline-size: max(100%, 43rem);
+		animation: appear 0.4s var(--mitra-ease);
+	}
+
+	@keyframes appear {
+		from {
+			opacity: 0;
+			translate: 0 0.4rem;
+		}
+	}
+
+	@media (width < 30rem) {
+		label {
+			padding-inline: 0.45rem;
+			font-size: 0.8125rem;
+		}
+	}
+</style>

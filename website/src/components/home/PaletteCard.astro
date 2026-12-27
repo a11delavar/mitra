@@ -1,0 +1,99 @@
+---
+import { localize } from '../../i18n'
+import { SampleWeek } from '../../sampleWeek'
+import Icon from '../Icon.astro'
+import FeatureCard from './FeatureCard.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+const week = new SampleWeek(language)
+
+// What has been typed is the start of the word it finds, in every language.
+const letters = [...new Intl.Segmenter(language, { granularity: 'grapheme' }).segment(t('Dentist'))].map(({ segment }) => segment)
+const typed = letters.slice(0, Math.ceil(letters.length / 2)).join('').toLocaleLowerCase(language)
+const found = [
+	{ heading: t('Dentist'), when: week.format(0, 14, { weekday: 'short', hour: 'numeric', minute: '2-digit' }) },
+	{ heading: t('Dentist, check-up'), when: week.format(-200, 12, { day: 'numeric', month: 'short' }) },
+	{ heading: t('Dentist, check-up'), when: week.format(-382, 12, { day: 'numeric', month: 'short' }) },
+]
+---
+
+<FeatureCard name="palette" title={t('Command palette')}>
+	<Fragment slot="text" set:html={t('Press ${key} to find an entry, jump to a date or run a command.', { key: '<kbd>/</kbd>' })} />
+	<div class="palette" aria-hidden="true">
+		<div class="search"><Icon name="search" /> <span>{typed}<i class="caret"></i></span></div>
+		{found.map(({ heading, when }, index) => (
+			<div class="option" data-active={index === 0 || undefined}><Icon name="calendar" /> {heading} <small>{when}</small></div>
+		))}
+	</div>
+</FeatureCard>
+
+<style>
+	.palette {
+		margin: auto 1.5rem 0;
+		overflow: hidden;
+		border: 1px solid var(--mitra-border-strong);
+		border-block-end: 0;
+		border-start-start-radius: calc(var(--border-radius) * 3);
+		border-start-end-radius: calc(var(--border-radius) * 3);
+		background: var(--color-surface-raised);
+		box-shadow: 0 -10px 40px -10px light-dark(rgb(70 50 10 / 0.14), rgb(0 0 0 / 0.5));
+
+		:global(.icon) {
+			color: var(--color-text-muted);
+		}
+	}
+
+	.search {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.7rem 0.9rem;
+		border-block-end: 1px solid var(--mitra-border);
+		font-size: 0.875rem;
+	}
+
+	.caret {
+		display: inline-block;
+		inline-size: 1px;
+		block-size: 1rem;
+		margin-inline-start: 1px;
+		vertical-align: -0.15rem;
+		background: var(--color-accent);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.caret {
+			animation: blink 1.1s steps(1) infinite;
+		}
+	}
+
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	.option {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.5rem 0.9rem;
+		font-size: 0.8125rem;
+
+		small {
+			margin-inline-start: auto;
+			font-size: 0.6875rem;
+			white-space: nowrap;
+			color: var(--color-text-muted);
+		}
+
+		&[data-active] {
+			background: var(--mitra-selected);
+		}
+	}
+</style>

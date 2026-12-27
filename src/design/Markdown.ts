@@ -216,7 +216,7 @@ export class Markdown extends Component {
 				code {
 					font-family: ui-monospace, 'Cascadia Code', monospace;
 					font-size: 0.9em;
-					background: color-mix(in srgb, var(--color-text) 8%, transparent);
+					background: var(--color-fill-strong);
 					padding: 0.1em 0.35em;
 					border-radius: var(--border-radius);
 				}
@@ -225,7 +225,7 @@ export class Markdown extends Component {
 					margin: 1.4em 0;
 					border: 0;
 					height: 1px;
-					background: color-mix(in srgb, var(--color-text) 12%, transparent);
+					background: var(--color-border-strong);
 				}
 
 				img {

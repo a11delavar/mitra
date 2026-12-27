@@ -2,7 +2,7 @@ import { Component, component, html, css, property, state, event, eventListener,
 import { DateTime } from '@3mo/date-time'
 import { observeResize } from '@3mo/resize-observer'
 import { DataGridController, type DataGridColumn, DataGridSelectability, DataGridSelectionBehaviorOnDataChange, DataGridSortingStrategy } from '@3mo/data-grid/controller'
-import { startedInField } from '#design'
+import { startedInField, surfaceColor } from '#design'
 import type { EntryOccurrence } from '#features/recurrence'
 import { Availability } from '#features/availability/client/Availability.js'
 import { TableWindow } from './TableWindow.js'
@@ -119,7 +119,7 @@ export class Table extends Component {
 				flex-direction: column;
 				min-block-size: 0;
 				min-inline-size: 0;
-				--_rule: color-mix(in srgb, var(--color-text-muted) 12%, transparent);
+				--_rule: var(--color-border);
 				--_row-height: 2rem;
 
 				/* The selection bar is a row of its own below, never a flex item: flex layout would pin its height transition at the start value. */
@@ -209,7 +209,7 @@ export class Table extends Component {
 
 						> mitra-table-row {
 							&:hover {
-								--_row-bg: color-mix(in srgb, var(--color-text-muted) 8%, var(--color-background));
+								--_row-bg: var(--color-surface);
 							}
 
 							&[aria-selected=true] {
@@ -334,7 +334,7 @@ export class Table extends Component {
 
 							/* The heading's own place stays behind as a hollow while its preview follows the pointer. */
 							&[data-reorderability=dragging] {
-								background: color-mix(in srgb, var(--color-text) 6%, var(--color-background));
+								background: var(--color-surface);
 
 								> * {
 									opacity: 0.25;
@@ -406,9 +406,9 @@ export class Table extends Component {
 				align-items: center;
 				block-size: 2rem;
 				padding-inline: 0.75rem;
-				border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+				border: 1px solid var(--color-border-strong);
 				border-radius: var(--border-radius);
-				background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+				background: ${surfaceColor};
 				backdrop-filter: blur(10px);
 				box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 				color: var(--color-text);

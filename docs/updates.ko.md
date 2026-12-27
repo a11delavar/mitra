@@ -37,7 +37,7 @@ environment:
 | `0.6.0` | 정확히 그 버전입니다. |
 | `dev` | `main`의 최신 커밋으로, 릴리스되기 전에 새 기능을 써 보기 위한 것입니다. |
 
-1.0 전까지는 새 마이너 버전(0.6에서 0.7로)이 사용 중인 기능을 바꿀 수 있습니다. 그 시점을 직접 고르고 싶다면 `0.6`을 쓰다가 준비가 되었을 때 옮겨 가세요. 모든 태그는 [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra)에 나와 있습니다.
+새 마이너 버전(0.6에서 0.7로)이 사용 중인 기능을 바꿀 수 있습니다. 그 시점을 직접 고르고 싶다면 `0.6`을 쓰다가 준비가 되었을 때 옮겨 가세요. 모든 태그는 [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra)에 나와 있습니다.
 
 ## Mitra 업데이트하기
 

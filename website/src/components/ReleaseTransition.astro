@@ -1,0 +1,10 @@
+---
+// Opts a page into the transitions of styles/releases.css, inline in its head (`slot="head"`): from a linked stylesheet
+// the rule often comes too late for Chrome, which then navigates without one.
+---
+
+<style is:inline>
+	@view-transition {
+		navigation: auto;
+	}
+</style>

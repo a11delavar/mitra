@@ -77,5 +77,4 @@ Mitra now speaks Japanese, Korean and Vietnamese, each fully translated, includi
 - [@a11delavar](https://github.com/a11delavar)
 - [@d8monx](https://github.com/d8monx)
 - [@Mugwort150](https://github.com/Mugwort150)
-- Joaquín Galé
-- [@Mugwort](https://github.com/Mugwort)
+- [@jkngale](https://github.com/jkngale)

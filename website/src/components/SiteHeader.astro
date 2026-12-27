@@ -1,0 +1,30 @@
+---
+import SiteBar from './SiteBar.astro'
+
+// The header of every page but the docs, where Starlight's own frame holds the same bar (overrides/Header.astro).
+
+interface Props {
+	current?: 'home' | 'releases'
+	language?: string
+}
+
+const { current, language } = Astro.props
+---
+
+<header class="header">
+	<SiteBar current={current} language={language}>
+		<slot name="path" slot="path" />
+	</SiteBar>
+	<slot name="edge" />
+</header>
+
+<style>
+	.header {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 5;
+		background: var(--mitra-glass);
+		backdrop-filter: blur(16px) saturate(1.4);
+		border-block-end: 1px solid var(--mitra-border);
+	}
+</style>

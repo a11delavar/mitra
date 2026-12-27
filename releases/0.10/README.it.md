@@ -14,3 +14,8 @@ Ogni data può avere un fuso orario tutto suo: un volo parte all'ora scritta sul
 
 ## Compleanni dalla tua rubrica
 Collega una volta il tuo account CalDAV, e i compleanni e gli anniversari delle sue rubriche compaiono anche nel tuo calendario.
+
+## Un aspetto rinnovato
+I grigi di Mitra ora sono un'unica famiglia. Il tema scuro poggia su un fondo più profondo, e la barra laterale, le schede, le finestre di dialogo e i menu stanno ciascuno un gradino netto più in alto, così restano distinti su qualsiasi schermo. I bordi e gli stati al passaggio del puntatore hanno lo stesso aspetto ovunque. Se imposti un colore d'accento nel tuo foglio di stile, ogni grigio ne prende una traccia.
+
+Documentazione: [CSS personalizzato](../../docs/custom-css.md)

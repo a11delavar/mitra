@@ -122,7 +122,7 @@ export class LocalePreview extends Component {
 				}
 
 				> .choices[data-open] + dl {
-					border-block-start-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+					border-block-start-color: var(--color-border);
 
 					> [data-folds] {
 						display: none;

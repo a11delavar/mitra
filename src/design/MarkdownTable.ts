@@ -56,7 +56,7 @@ export class MarkdownTable extends HTMLElement {
 	static get styles() {
 		return css`
 			mitra-markdown-table {
-				--rule: color-mix(in srgb, var(--color-text) 10%, transparent);
+				--rule: var(--color-border);
 				display: block;
 				margin: 0.8em 0;
 				font-size: 0.95em;
@@ -77,7 +77,7 @@ export class MarkdownTable extends HTMLElement {
 
 				> .row:first-child {
 					font-weight: 600;
-					background: color-mix(in srgb, var(--color-text) 6%, transparent);
+					background: var(--color-fill);
 				}
 
 				> .row:last-child {

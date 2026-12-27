@@ -10,9 +10,6 @@ Mitra's look is plain CSS, and you can add your own on top of it. Hide what you 
   <img src="../assets/screenshots/custom-css-light.webp" alt="Mitra in the gold of its logo, with the Custom CSS rule that does it open in the settings" />
 </picture>
 
-> [!WARNING]
-> Until Mitra 1.0, any update can change the elements, attributes and variables your rules target. A rule that works today can stop working after an update, or start hiding something. Keep your stylesheet short, and look at Mitra after you update it.
-
 ## Your own stylesheet
 
 Open **Settings → General** and type CSS into the box under **Custom CSS**. Mitra wears it as you type, saves it a moment after you stop, and it follows your account to every device and browser you sign in from.
@@ -71,18 +68,74 @@ mitra-weeks mitra-day[today] {
 }
 ```
 
-`light-dark()` takes the colour for the light theme, then the one for the dark theme. Everything Mitra colours from these variables follows, the title bar of the [installed app](install-app.md) included:
+`light-dark()` takes the colour for the light theme, then the one for the dark theme. Everything Mitra colours from these variables follows, the title bar of the [installed app](install-app.md) included. [Colours](#colours) lists them all.
+
+## Colours
+
+Mitra's greys come from its accent: the ground, the cards, the lines and the text each take a little of its hue. The accent Mitra comes with is black or white, which has no hue, so its greys are plain. Two numbers steer this for the whole app:
+
+| Variable | What it does |
+| --- | --- |
+| `--color-tint` | How much of the accent the greys take. `1` by default; `0` leaves them grey under any accent |
+| `--color-depth` | How light the ground is in the dark theme, from `0` for black. `0.155` by default; the light theme doesn't use it |
+
+These are the colours themselves, with the corners and the typeface at the end:
 
 | Variable | What it colours |
 | --- | --- |
 | `--color-accent` | Today, what's selected, focus rings and the main buttons |
-| `--color-background-seed` | The ground behind everything; dialogs take theirs from it |
-| `--color-surface` | The days in the views, and what sits on the ground, such as the command palette |
+| `--color-background` | The ground behind everything |
+| `--color-surface` | The days in the views |
+| `--color-surface-raised` | What floats above the page, such as menus, an entry's editor and the command palette |
+| `--color-page` | The ground of a dialog |
+| `--color-rail` | The side of a dialog that lists its pages, as in **Settings** |
+| `--color-card` | The cards in **Settings** |
+| `--color-border` | Lines and borders |
+| `--color-border-strong` | Stronger lines, and the border around what floats |
+| `--color-fill` | Fields and buttons, and a row under the pointer |
+| `--color-fill-strong` | Fields and buttons under the pointer |
 | `--color-text` | Text |
 | `--color-text-muted` | Secondary text, such as hints and times |
 | `--color-error` | Errors and warnings |
+| `--color-success` | What is allowed, such as notifications |
 | `--border-radius` | The corners of buttons, entries and most controls |
 | `--font-family` | The text's typeface |
+
+### Recipes
+
+A dark theme that is almost black:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+The whole app in a tint of its accent:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+An accent, with greys that stay grey:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### An older stylesheet
+
+A stylesheet written for Mitra 0.9 or earlier may need a change:
+
+- `--color-background-seed` is gone. For a darker or lighter dark theme, set `--color-depth`; for tinted greys, `--color-accent` and `--color-tint`.
+- `--color-surface` colours only the days now. What floats above the page takes `--color-surface-raised`.
+- A grey you set yourself, such as `--color-text`, no longer reaches an entry's editor, which makes its greys from the entry's own colour. `--color-tint` and `--color-depth` do reach it.
 
 ## Find what to target
 

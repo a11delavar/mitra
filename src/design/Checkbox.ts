@@ -54,7 +54,7 @@ export class Checkbox extends Control {
 				padding: 0;
 				border: 1px solid transparent;
 				border-radius: var(--border-radius);
-				background: color-mix(in srgb, var(--color-text) 6%, transparent);
+				background: var(--color-fill-strong);
 				place-content: center;
 				cursor: pointer;
 				outline: none;

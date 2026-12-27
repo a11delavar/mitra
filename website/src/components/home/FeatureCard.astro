@@ -1,0 +1,61 @@
+---
+interface Props {
+	/** What it shows, which also says how wide it is in the bento (Features.astro). */
+	name: string
+	title: string
+	/** Its text; the `text` slot instead where it holds more than words. */
+	text?: string
+}
+
+const { name, title, text } = Astro.props
+---
+
+<article class="card" data-feature={name}>
+	<div class="words">
+		<h3>{title}</h3>
+		<p><slot name="text">{text}</slot></p>
+	</div>
+	<slot />
+</article>
+
+<style>
+	.card {
+		/* Where its light falls from: above it, or where the pointer is. */
+		--light-x: 50%;
+		--light-y: -40%;
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-inline-size: 0;
+		min-block-size: 19rem;
+		overflow: hidden;
+		border: 1px solid var(--mitra-border);
+		border-radius: calc(var(--border-radius) * 4);
+		background:
+			radial-gradient(32rem circle at var(--light-x) var(--light-y), color-mix(in oklab, var(--mitra-sun) calc(9% * var(--mitra-glow)), transparent), transparent 60%),
+			var(--color-surface);
+		box-shadow: inset 0 1px 0 light-dark(transparent, rgb(255 255 255 / 0.04));
+		transition: border-color 0.3s ease;
+
+		&:hover {
+			border-color: var(--mitra-border-strong);
+		}
+	}
+
+	.words {
+		padding: 1.4rem 1.5rem 0;
+	}
+
+	h3 {
+		font-size: 1.125rem;
+		letter-spacing: -0.015em;
+	}
+
+	p {
+		margin: 0.4rem 0 0;
+		max-inline-size: 30rem;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: var(--color-text-muted);
+	}
+</style>

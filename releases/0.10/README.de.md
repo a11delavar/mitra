@@ -14,3 +14,8 @@ Jedes Datum kann eine eigene Zeitzone haben: Ein Flug startet zur Zeit auf dem T
 
 ## Geburtstage aus deinem Adressbuch
 Verbinde dein CalDAV-Konto einmal, und die Geburtstage und Jahrestage aus seinen Adressbüchern erscheinen auch in deinem Kalender.
+
+## Ein aufgefrischtes Erscheinungsbild
+Mitras Grautöne sind jetzt eine Familie. Das dunkle Erscheinungsbild ruht auf einem tieferen Grund, und Seitenleiste, Karten, Dialoge und Menüs liegen jeweils eine klare Stufe darüber, sodass sie sich auf jedem Bildschirm voneinander abheben. Rahmen und Hover-Zustände sehen überall gleich aus. Wenn du in deinem eigenen Stylesheet eine Akzentfarbe setzt, nimmt jeder Grauton eine Spur davon an.
+
+Doku: [Eigenes CSS](../../docs/custom-css.md)

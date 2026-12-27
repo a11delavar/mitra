@@ -1,0 +1,77 @@
+---
+import { localize } from '../../i18n'
+import { SampleWeek } from '../../sampleWeek'
+import EntryChip from './EntryChip.astro'
+import FeatureCard from './FeatureCard.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+const week = new SampleWeek(language)
+const when = (day: number, hour: number) => week.format(day, hour, { weekday: 'short', hour: 'numeric', minute: '2-digit' })
+---
+
+<FeatureCard name="dependencies" title={t('Dependencies')} text={t('Subtasks and dependencies are drawn as lines between entries. When you move one, the entries that follow can move with it.')}>
+	<div class="drawing" aria-hidden="true">
+		<EntryChip color="blue" task="done" heading={t('Draft the new architecture')} when={when(0, 9)} />
+		<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+			<path d="M26,0 C26,85 74,15 74,100" />
+			<path class="lit" d="M26,0 C26,85 74,15 74,100" />
+		</svg>
+		<EntryChip color="blue" task="open" heading={t('Review it with the team')} when={when(2, 14)} />
+	</div>
+</FeatureCard>
+
+<style>
+	.drawing {
+		flex: 1;
+		display: grid;
+		grid-template-rows: auto 4.5rem auto;
+		align-content: center;
+		padding: 1.4rem 1.5rem 1.5rem;
+
+		:global(.chip) {
+			inline-size: 52%;
+
+			&:last-child {
+				justify-self: end;
+			}
+		}
+	}
+
+	svg {
+		inline-size: 100%;
+		block-size: 100%;
+	}
+
+	:global([dir='rtl']) svg {
+		scale: -1 1;
+	}
+
+	path {
+		fill: none;
+		stroke: var(--color-text-muted);
+		stroke-width: 1.25;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.lit {
+		stroke: color-mix(in oklab, var(--mitra-sun) 80%, var(--color-text));
+		stroke-dasharray: 5 7;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.lit {
+			animation: flow 1.4s linear infinite;
+		}
+	}
+
+	@keyframes flow {
+		to {
+			stroke-dashoffset: -24;
+		}
+	}
+</style>

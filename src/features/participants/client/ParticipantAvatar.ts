@@ -36,7 +36,7 @@ export class ParticipantAvatar extends Component {
 					align-items: center;
 					justify-content: center;
 					background: var(--reply-color);
-					outline: 2px solid var(--color-surface);
+					outline: 2px solid var(--color-surface-raised);
 					${contrastColorOf('color', 'var(--reply-color)')};
 
 					> mitra-icon {

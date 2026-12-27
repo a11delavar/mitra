@@ -14,3 +14,8 @@ Chaque date peut avoir son propre fuseau horaire : un vol part à l'heure indiqu
 
 ## Les anniversaires de votre carnet d'adresses
 Connectez votre compte CalDAV une fois, et les anniversaires de naissance et de mariage de ses carnets d'adresses apparaissent aussi dans votre calendrier.
+
+## Un aspect rafraîchi
+Les gris de Mitra forment désormais une seule famille. Le thème sombre repose sur un fond plus profond, et la barre latérale, les cartes, les boîtes de dialogue et les menus se placent chacun un cran net au-dessus, pour rester distincts sur n'importe quel écran. Les bordures et les états de survol sont les mêmes partout. Si vous définissez une couleur d'accent dans votre propre feuille de style, chaque gris en prend une trace.
+
+Documentation : [CSS personnalisé](../../docs/custom-css.md)

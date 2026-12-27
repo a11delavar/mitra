@@ -1,0 +1,192 @@
+---
+import { demoIn, languages } from '../../../site.mjs'
+import logo from '../../assets/mitra.svg'
+import { localize } from '../../i18n'
+import { Release } from '../../releases'
+import ActionLink from '../ActionLink.astro'
+import Icon from '../Icon.astro'
+import Shot from '../Shot.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+const release = Release.current(language)
+---
+
+<section class="hero">
+	<div class="light" aria-hidden="true"><i class="halo"></i></div>
+	<div class="column">
+		{release?.notes?.title && (
+			/* It travels into the release's page, as its row on the releases list does. */
+			<a class="release" href={release.url} data-state={release.state} lang={release.translated ? undefined : languages[0]}>
+				<b style={release.transition('version')}>{release.version}</b>
+				<span style={release.transition('title', 'text')}>{release.notes.title}</span>
+				<Icon name="arrow-right" />
+			</a>
+		)}
+		<img class="mark" src={logo.src} alt="" width="72" height="72" />
+		<h1>{t('One calendar to plan your events and tasks.')}</h1>
+		<div class="actions">
+			<ActionLink href={demoIn(language)} primary>{t('Try the demo')} <Icon name="arrow-right" /></ActionLink>
+			<ActionLink href="#self-host">{t('Get Mitra')}</ActionLink>
+		</div>
+
+		<div class="stage">
+			<i class="glow" aria-hidden="true"></i>
+			<div class="window rim">
+				<div class="week"><Shot name="week" aspect="1440 / 900" width={2336} alt={t('Mitra\'s week view, with events and tasks in the same columns')} language={language} /></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		padding-block-start: clamp(2.5rem, 6vh, 4.5rem);
+		text-align: center;
+	}
+
+	.light {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		overflow: clip;
+		pointer-events: none;
+	}
+
+	/* The mark's light. Mixed in OKLab, or two colours meet in grey. */
+	.halo {
+		position: absolute;
+		left: 50%;
+		top: -7rem;
+		inline-size: min(100rem, 150vw);
+		block-size: 48rem;
+		translate: -50% 0;
+		background:
+			radial-gradient(ellipse 11% 15% at 50% 29% in oklab, color-mix(in oklab, var(--mitra-sun) calc(52% * var(--mitra-glow)), transparent), transparent),
+			radial-gradient(ellipse 28% 36% at 50% 30% in oklab, color-mix(in oklab, var(--mitra-sun) calc(26% * var(--mitra-glow)), transparent), color-mix(in oklab, var(--mitra-sun) calc(9% * var(--mitra-glow)), transparent) 55%, transparent 85%),
+			radial-gradient(ellipse 28% 34% at 34% 46% in oklab, color-mix(in oklab, var(--mitra-rose) calc(16% * var(--mitra-glow) * var(--mitra-hues)), transparent), transparent 72%),
+			radial-gradient(ellipse 28% 34% at 66% 46% in oklab, color-mix(in oklab, var(--mitra-violet) calc(18% * var(--mitra-glow) * var(--mitra-hues)), transparent), transparent 72%);
+	}
+
+	/* One line, however long the release's title: it ends in an ellipsis rather than wrapping. */
+	.release {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		max-inline-size: min(100%, 48rem);
+		block-size: 2rem;
+		padding-inline: 0.3rem 0.8rem;
+		border: 1px solid var(--mitra-border-strong);
+		border-radius: 999px;
+		background: color-mix(in oklab, var(--color-surface) 60%, transparent);
+		backdrop-filter: blur(8px);
+		font-size: 0.8125rem;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		transition: color 0.15s ease, border-color 0.15s ease;
+
+		b {
+			padding: 0.1rem 0.55rem;
+			border-radius: 999px;
+			background: color-mix(in oklab, currentColor 16%, transparent);
+			font-weight: 650;
+			font-variant-numeric: tabular-nums;
+			color: var(--color-text);
+		}
+
+		&[data-state='latest'] b {
+			color: var(--release-latest);
+		}
+
+		&[data-state='draft'] b {
+			color: var(--release-dev);
+		}
+
+		span {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		&:hover {
+			border-color: color-mix(in oklab, var(--mitra-sun) 45%, transparent);
+			color: var(--color-text);
+		}
+	}
+
+	:global([dir='rtl']) .release :global(.icon) {
+		scale: -1 1;
+	}
+
+	.mark {
+		display: block;
+		inline-size: 4.5rem;
+		block-size: 4.5rem;
+		margin: 1.75rem auto 1.4rem;
+		filter:
+			drop-shadow(0 0 2.75rem color-mix(in oklab, var(--mitra-sun) calc(50% * var(--mitra-glow)), transparent))
+			drop-shadow(0 0.75rem 1.25rem light-dark(rgb(120 70 0 / 0.18), rgb(0 0 0 / 0.5)));
+	}
+
+	h1 {
+		max-inline-size: 18ch;
+		margin-inline: auto;
+		font-size: clamp(2.4rem, 5.4vw, 4rem);
+		letter-spacing: -0.035em;
+		line-height: 1.05;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-block-start: 2.25rem;
+	}
+
+	.stage {
+		position: relative;
+		margin-block-start: clamp(2.75rem, 6vh, 4rem);
+	}
+
+	.glow {
+		position: absolute;
+		z-index: -1;
+		inset: -8rem 6% auto;
+		block-size: 16rem;
+		background: radial-gradient(ellipse 50% 100% at 50% 100% in oklab, color-mix(in oklab, var(--mitra-sun) calc(62% * var(--mitra-glow)), transparent), color-mix(in oklab, var(--mitra-rose) calc(16% * var(--mitra-glow) * var(--mitra-hues)), transparent) 55%, transparent 78%);
+	}
+
+	/* Its edge lies outside it, so the capture within is exactly as wide as it is served and no pixel of it is scaled. */
+	.window {
+		border-radius: calc(var(--border-radius) * 3.5);
+		/* A wider blur is painted unevenly from tile to tile on a phone, with edges in the light above. */
+		box-shadow:
+			0 40px 100px -24px light-dark(rgb(60 40 0 / 0.3), rgb(0 0 0 / 0.9)),
+			0 0 0 1px var(--mitra-border-strong);
+	}
+
+	.week {
+		overflow: clip;
+		border-radius: inherit;
+	}
+
+	@media (width < 46rem) {
+		/* The first days at a size they can be read in, from where the sidebar ends (16rem of the window's 90). */
+		.week {
+			--shown: 48.5rem;
+			block-size: 28rem;
+
+			> :global(*) {
+				inline-size: var(--shown);
+				margin-inline-start: calc(var(--shown) * -16 / 90);
+			}
+		}
+	}
+</style>

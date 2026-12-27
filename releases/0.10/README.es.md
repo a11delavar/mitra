@@ -14,3 +14,8 @@ Cada fecha puede tener su propia zona horaria: un vuelo sale a la hora del bille
 
 ## Cumpleaños de tu libreta de direcciones
 Conecta tu cuenta de CalDAV una vez, y los cumpleaños y aniversarios de sus libretas de direcciones también aparecen en tu calendario.
+
+## Un aspecto renovado
+Los grises de Mitra son ahora una sola familia. El tema oscuro descansa sobre un fondo más profundo, y la barra lateral, las tarjetas, los diálogos y los menús quedan cada uno un paso claro por encima, de modo que se distinguen en cualquier pantalla. Los bordes y los estados al pasar el cursor se ven igual en todas partes. Si defines un color de acento en tu propia hoja de estilos, cada gris toma un matiz de él.
+
+Docs: [CSS personalizado](../../docs/custom-css.md)

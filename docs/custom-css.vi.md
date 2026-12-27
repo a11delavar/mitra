@@ -10,9 +10,6 @@ Giao diện của Mitra là CSS thuần, và bạn có thể thêm CSS của ri�
   <img src="../assets/screenshots/custom-css-light.webp" alt="Mitra trong màu vàng của logo, với quy tắc CSS tùy chỉnh tạo ra màu đó đang mở trong phần cài đặt" />
 </picture>
 
-> [!WARNING]
-> Cho đến Mitra 1.0, bất kỳ bản cập nhật nào cũng có thể thay đổi các phần tử, thuộc tính và biến mà quy tắc của bạn nhắm tới. Một quy tắc chạy tốt hôm nay có thể ngừng hoạt động sau một bản cập nhật, hoặc bắt đầu che mất thứ gì đó. Hãy giữ bảng định kiểu của bạn ngắn gọn, và xem lại Mitra sau khi cập nhật.
-
 ## Bảng định kiểu của riêng bạn
 
 Mở **Cài đặt → Chung** và gõ CSS vào ô dưới **CSS tùy chỉnh**. Mitra áp dụng nó ngay khi bạn gõ, lưu lại một lát sau khi bạn ngừng, và nó theo tài khoản của bạn đến mọi thiết bị và trình duyệt bạn đăng nhập.
@@ -71,18 +68,74 @@ Dùng `outline` thay vì `border`: viền sẽ làm ngày to ra và xô lệch l
 }
 ```
 
-`light-dark()` nhận màu cho giao diện sáng, rồi màu cho giao diện tối. Mọi thứ Mitra tô màu từ các biến này đều theo, kể cả thanh tiêu đề của [ứng dụng đã cài](install-app.md):
+`light-dark()` nhận màu cho giao diện sáng, rồi màu cho giao diện tối. Mọi thứ Mitra tô màu từ các biến này đều theo, kể cả thanh tiêu đề của [ứng dụng đã cài](install-app.md). [Màu sắc](#colours) liệt kê tất cả.
+
+## Màu sắc
+
+Các sắc xám của Mitra lấy từ màu nhấn: nền, thẻ, đường kẻ và chữ đều nhận một chút sắc của nó. Màu nhấn có sẵn của Mitra là đen hoặc trắng, vốn không có sắc, nên các sắc xám là xám thuần. Hai con số điều khiển việc này cho cả ứng dụng:
+
+| Biến | Tác dụng |
+| --- | --- |
+| `--color-tint` | Các sắc xám nhận bao nhiêu từ màu nhấn. Mặc định là `1`; với `0`, chúng vẫn xám dù màu nhấn là gì |
+| `--color-depth` | Nền sáng đến đâu trong giao diện tối, bắt đầu từ `0` là màu đen. Mặc định là `0.155`; giao diện sáng không dùng biến này |
+
+Đây là chính các màu, cuối bảng là góc và kiểu chữ:
 
 | Biến | Tô màu cho |
 | --- | --- |
 | `--color-accent` | Hôm nay, thứ đang được chọn, vòng tiêu điểm và các nút chính |
-| `--color-background-seed` | Nền phía sau mọi thứ; các hộp thoại lấy nền của chúng từ đây |
-| `--color-surface` | Các ngày trong chế độ xem, và những gì nằm trên nền, như bảng lệnh |
+| `--color-background` | Nền phía sau mọi thứ |
+| `--color-surface` | Các ngày trong chế độ xem |
+| `--color-surface-raised` | Những gì nổi phía trên trang, như menu, trình chỉnh sửa của một mục và bảng lệnh |
+| `--color-page` | Nền của hộp thoại |
+| `--color-rail` | Phía bên của hộp thoại, nơi liệt kê các trang của nó, như trong **Cài đặt** |
+| `--color-card` | Các thẻ trong **Cài đặt** |
+| `--color-border` | Đường kẻ và viền |
+| `--color-border-strong` | Đường kẻ đậm hơn, và viền quanh những gì nổi lên |
+| `--color-fill` | Các ô nhập và nút, và hàng nằm dưới con trỏ |
+| `--color-fill-strong` | Các ô nhập và nút khi nằm dưới con trỏ |
 | `--color-text` | Chữ |
 | `--color-text-muted` | Chữ phụ, như gợi ý và giờ |
 | `--color-error` | Lỗi và cảnh báo |
+| `--color-success` | Những gì được cho phép, như thông báo |
 | `--border-radius` | Góc của nút, mục và hầu hết các điều khiển |
 | `--font-family` | Kiểu chữ của văn bản |
+
+### Công thức
+
+Giao diện tối gần như đen:
+
+```css
+:root {
+	--color-depth: 0.1;
+}
+```
+
+Cả ứng dụng nhuốm sắc của màu nhấn:
+
+```css
+:root {
+	--color-accent: mediumpurple;
+	--color-tint: 2.5;
+}
+```
+
+Một màu nhấn, còn các sắc xám vẫn xám:
+
+```css
+:root {
+	--color-accent: teal;
+	--color-tint: 0;
+}
+```
+
+### Bảng định kiểu cũ hơn
+
+Bảng định kiểu viết cho Mitra 0.9 trở về trước có thể cần thay đổi:
+
+- `--color-background-seed` không còn nữa. Để giao diện tối đậm hơn hoặc sáng hơn, hãy đặt `--color-depth`; để các sắc xám có màu, hãy đặt `--color-accent` và `--color-tint`.
+- `--color-surface` giờ chỉ tô màu các ngày. Những gì nổi phía trên trang dùng `--color-surface-raised`.
+- Một sắc xám bạn tự đặt, như `--color-text`, không còn tới được trình chỉnh sửa của một mục, vì nó tạo các sắc xám từ màu của chính mục đó. `--color-tint` và `--color-depth` thì vẫn tới.
 
 ## Tìm thứ cần nhắm tới
 

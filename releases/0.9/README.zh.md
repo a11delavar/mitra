@@ -76,3 +76,4 @@ Mitra 现已支持日语、韩语和越南语，每种语言都完整翻译，�
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
 - [@d8monx](https://github.com/d8monx)
+- [@jkngale](https://github.com/jkngale)

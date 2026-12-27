@@ -1,0 +1,99 @@
+---
+import { localize } from '../i18n'
+
+// The page's headings with the stretch of the page on screen lit along them, as a release's header edge lights its parts,
+// in place of Starlight's one current heading. Its narrow-window menu stays Starlight's.
+
+interface Heading {
+	slug: string
+	text: string
+	children: Array<Heading>
+}
+
+const { toc, lang } = Astro.locals.starlightRoute
+const t = localize(lang)
+const flat = (headings: Array<Heading>, depth = 0): Array<Heading & { depth: number }> =>
+	headings.flatMap(heading => [{ ...heading, depth }, ...flat(heading.children, depth + 1)])
+---
+
+{toc && (
+	<nav class="contents" aria-labelledby="starlight__on-this-page">
+		<h2 id="starlight__on-this-page">{t('On this page')}</h2>
+		<div class="rail">
+			<ul>
+				{flat(toc.items).map(heading => (
+					<li style={`--depth: ${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>
+				))}
+			</ul>
+			<span class="lit" aria-hidden="true" hidden></span>
+		</div>
+	</nav>
+)}
+
+<script>
+	import { PageParts } from '../pageParts'
+
+	const contents = document.querySelector<HTMLElement>('.contents')
+	if (contents) {
+		const links = [...contents.querySelectorAll<HTMLAnchorElement>('li > a')]
+		const lit = contents.querySelector<HTMLElement>('.lit')!
+		const header = document.querySelector('.page > header')!
+		const parts = new PageParts(links)
+		// Where a position counted in parts lies down the rail, whose links differ in height.
+		const along = (position: number) => {
+			const index = Math.min(links.length - 1, Math.floor(position))
+			const link = links[index]!
+			return link.offsetTop + (position - index) * link.offsetHeight
+		}
+		parts.follow(() => {
+			const from = parts.positionOf(header.getBoundingClientRect().bottom)
+			const to = parts.positionOf(innerHeight)
+			lit.style.setProperty('--from', `${along(from)}px`)
+			lit.style.setProperty('--to', `${along(to)}px`)
+			lit.hidden = false
+			// A heading reads as on screen once a good part of its row is lit, not for the last line of its text.
+			links.forEach((link, index) => link.toggleAttribute('data-on-screen', Math.min(to, index + 1) - Math.max(from, index) > 0.2))
+		})
+	}
+</script>
+
+<style>
+	.rail {
+		position: relative;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		display: block;
+		padding-block: 0.25rem;
+		padding-inline: calc(0.5rem + 1rem * var(--depth)) 0.5rem;
+		border-inline-start: 1px solid var(--mitra-border);
+		font-size: 0.8125rem;
+		line-height: 1.25;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		transition: color 0.15s ease;
+
+		&:hover,
+		&[data-on-screen] {
+			color: var(--color-text);
+		}
+	}
+
+	.lit {
+		position: absolute;
+		inset-inline-start: -0.5px;
+		inset-block-start: var(--from);
+		inline-size: 2px;
+		block-size: calc(var(--to) - var(--from));
+		border-radius: 1px;
+		background: var(--mitra-range);
+		box-shadow: var(--mitra-range-glow);
+		pointer-events: none;
+	}
+</style>

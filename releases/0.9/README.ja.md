@@ -76,3 +76,4 @@ Mitraは日本語、韓国語、ベトナム語に対応しました。どの言
 - [@a11delavar](https://github.com/a11delavar)
 - [@Mugwort150](https://github.com/Mugwort150)
 - [@d8monx](https://github.com/d8monx)
+- [@jkngale](https://github.com/jkngale)

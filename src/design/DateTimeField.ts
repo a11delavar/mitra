@@ -102,7 +102,7 @@ export class DateTimeField extends DateField {
 				margin-inline-end: -0.5rem;
 				padding-block: 0.5rem;
 				padding-inline: 0.5rem 0.125rem;
-				border-inline-start: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+				border-inline-start: 1px solid var(--color-border);
 			}
 		`
 	}

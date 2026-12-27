@@ -48,7 +48,7 @@ export const editorFieldStyles = css`
 			}
 
 			&:where(:hover) {
-				border-color: color-mix(in srgb, var(--color-text) 15%, transparent);
+				border-color: var(--color-border-strong);
 			}
 
 			&:where(

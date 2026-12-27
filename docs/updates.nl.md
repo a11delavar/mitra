@@ -37,7 +37,7 @@ De tag bepaalt hoe snel je overstapt op nieuwe versies.
 | `0.6.0` | Precies die versie. |
 | `dev` | De laatste commit op `main`, om dingen uit te proberen voordat ze zijn uitgebracht. |
 
-Tot 1.0 kan een nieuwe minor-versie (van 0.6 naar 0.7) dingen veranderen waar je op vertrouwt. Wil je liever zelf bepalen wanneer dat gebeurt, gebruik dan `0.6` en stap over zodra je er klaar voor bent. Alle tags staan op [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
+Een nieuwe minor-versie (van 0.6 naar 0.7) kan dingen veranderen waar je op vertrouwt. Wil je liever zelf bepalen wanneer dat gebeurt, gebruik dan `0.6` en stap over zodra je er klaar voor bent. Alle tags staan op [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
 
 ## Mitra bijwerken
 

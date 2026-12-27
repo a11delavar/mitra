@@ -37,7 +37,7 @@ Tag quyết định bạn chuyển sang phiên bản mới nhanh đến mức n�
 | `0.6.0` | Chính xác phiên bản đó. |
 | `dev` | Commit mới nhất trên `main`, để thử nghiệm trước khi phát hành. |
 
-Cho đến 1.0, một phiên bản phụ mới (0.6 lên 0.7) có thể thay đổi những thứ bạn đang dựa vào. Nếu bạn muốn tự chọn lúc đó xảy ra, hãy dùng `0.6` và chuyển tiếp khi bạn sẵn sàng. Tất cả các tag được liệt kê trên [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
+Một phiên bản phụ mới (0.6 lên 0.7) có thể thay đổi những thứ bạn đang dựa vào. Nếu bạn muốn tự chọn lúc đó xảy ra, hãy dùng `0.6` và chuyển tiếp khi bạn sẵn sàng. Tất cả các tag được liệt kê trên [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
 
 ## Cập nhật Mitra
 

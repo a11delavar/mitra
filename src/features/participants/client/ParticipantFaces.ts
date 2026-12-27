@@ -12,7 +12,7 @@ export class ParticipantFaces extends Component {
 	static override get styles() {
 		return css`
 			mitra-participant-faces {
-				--participant-faces-ring: var(--color-surface);
+				--participant-faces-ring: var(--color-surface-raised);
 				--mitra-avatar-size: 0.95rem;
 				display: flex;
 				align-items: center;

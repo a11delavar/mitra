@@ -1,5 +1,5 @@
 import { Component, component, css, html, property, eventListener } from '@a11d/lit'
-import { activated } from './activated.css.js'
+import { activated, pressed } from './activated.css.js'
 import { focusRing } from './focusRing.css.js'
 
 /**
@@ -64,7 +64,7 @@ export class Choice extends Component {
 				justify-content: flex-start;
 				gap: 0.625rem;
 				padding: 1rem 0.75rem;
-				--choice-border: color-mix(in srgb, var(--color-text) 8%, transparent);
+				--choice-border: var(--color-border);
 				border: 1px solid var(--choice-border);
 				border-radius: var(--border-radius);
 				font-size: 0.8125rem;
@@ -92,7 +92,7 @@ export class Choice extends Component {
 				}
 
 				&:active {
-					background: color-mix(in srgb, var(--color-text) 14%, transparent);
+					${pressed};
 					transition-duration: 0.05s;
 				}
 

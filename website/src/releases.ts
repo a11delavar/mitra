@@ -9,13 +9,24 @@ import { translationOf, translationState } from '../tools/translations.mjs'
 import { Changelog } from '../../src/features/about/Changelog'
 import { Release as ReleaseModel } from '../../src/features/about/Release'
 import { ReleaseDocs, ReleaseNotes, type ReleaseCapture, type ReleaseSection } from '../../src/features/about/ReleaseNotes'
-import { localize } from './i18n'
+import { version } from './generated/meta.json'
+import { localeOf, localize } from './i18n'
 
 export { Changelog }
 
 // From cwd, not `import.meta`: this module is bundled, so its own path would point into dist.
 const repoRoot = path.resolve(process.cwd(), '..')
 const releasesDir = path.join(repoRoot, 'releases')
+/** The minor of the version the site is built from: `0.9` of 0.9.1. */
+const minor = version.split('.').slice(0, 2).join('.')
+
+/** A part of a page the header leads to: a section of a release, or a release on the list. */
+export interface PagePart {
+	anchor: string
+	name: string
+	/** The name's language where it is not the page's. */
+	language?: string
+}
 
 /** A release as the site shows it, read from `CHANGELOG.md` and the `releases/` folders, in one of the site's languages. */
 export class Release extends ReleaseModel {
@@ -51,6 +62,16 @@ export class Release extends ReleaseModel {
 		return Release.all(language).find(release => release.version === version)
 	}
 
+	/** The release this site describes. */
+	static current(language = languages[0]!) {
+		return Release.find(minor, language)
+	}
+
+	/** The release in development, once its notes have a title. */
+	static upcoming(language = languages[0]!) {
+		return Release.all(language).find(release => release.state === 'draft' && release.version !== minor && release.notes?.title)
+	}
+
 	/** The language of the page it is read on, set by `all()`. */
 	language = languages[0]!
 	/** Whether its notes read in that language rather than in English, set by `all()`. */
@@ -62,6 +83,41 @@ export class Release extends ReleaseModel {
 	anchorOf(section: ReleaseSection) {
 		const index = this.notes?.sections.indexOf(section) ?? -1
 		return anchorOf((this.english?.sections[index] ?? section).heading)
+	}
+
+	/** The parts its page is read in, its head first. */
+	get parts(): Array<PagePart> {
+		const language = this.translated ? undefined : languages[0]
+		const facts = this.facts
+		return [
+			{ anchor: 'top', name: this.version },
+			...[...this.highlights, ...this.notes?.rest ?? []].map(section => ({ anchor: this.anchorOf(section), name: section.heading, language })),
+			...facts ? [{ anchor: 'facts', name: facts }] : [],
+		]
+	}
+
+	/** What the end of its page holds, by name: who made it, and what the changelog says. */
+	private get facts() {
+		const contributors = !!this.notes?.contributors.length
+		const changes = !!this.everything || this.patches.length > 0
+		return contributors && changes ? this.t('Contributors and changes')
+			: contributors ? this.t('Contributors')
+				: changes ? this.t('Changes') : undefined
+	}
+
+	/** The release before it. */
+	get previous() {
+		return this.neighbour(1)
+	}
+
+	/** The release after it, the one in development included. */
+	get next() {
+		return this.neighbour(-1)
+	}
+
+	private neighbour(offset: number) {
+		const releases = Release.all(this.language)
+		return releases[releases.findIndex(release => release.version === this.version) + offset]
 	}
 
 	/** The languages its notes are written in, English first. */
@@ -115,6 +171,14 @@ export class Release extends ReleaseModel {
 		return total ? this.t('${count:pluralityNumber} changes', { count: total }) : ''
 	}
 
+	/** Every commit by category, the maintenance ones as one number: "18 features, 11 improvements and 4 maintenance changes". */
+	get tally() {
+		return new Intl.ListFormat(localeOf(this.language), { type: 'conjunction' }).format([
+			...this.counts.filter(count => !Release.maintenance.has(count.type)).map(count => this.countOf(count)),
+			...this.maintenanceCount ? [this.t('${count:pluralityNumber} maintenance changes', { count: this.maintenanceCount })] : [],
+		])
+	}
+
 	/** A changelog category's label in the release's language, without cliff's glyph. */
 	labelOf(category: { type: string, title: string }): string {
 		const labels: Record<string, () => string> = {
@@ -161,7 +225,7 @@ export class Release extends ReleaseModel {
 		return `${base}${localized(`/${docsBase}/`, this.language)}${page}`
 	}
 
-	/** The same on the list and on its page, so the part travels between them; the class says how. */
+	/** The same on the list, on its page and on its cards, so the part travels between them; the class says how. */
 	transition(part: string, kind?: 'text') {
 		return `view-transition-name: release-${this.version.replace(/\W/g, '-')}-${part};${kind ? ` view-transition-class: ${kind};` : ''}`
 	}

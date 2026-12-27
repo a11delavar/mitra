@@ -37,7 +37,7 @@ L'étiquette détermine avec quel empressement vous passez aux nouvelles version
 | `0.6.0` | Exactement cette version. |
 | `dev` | Le dernier commit de `main`, pour essayer les choses avant leur publication. |
 
-Jusqu'à la 1.0, une nouvelle version mineure (0.6 vers 0.7) peut changer des choses sur lesquelles vous comptez. Si vous préférez choisir le moment, utilisez `0.6` et passez à la suite quand vous êtes prêt. Toutes les étiquettes sont listées sur [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
+Une nouvelle version mineure (0.6 vers 0.7) peut changer des choses sur lesquelles vous comptez. Si vous préférez choisir le moment, utilisez `0.6` et passez à la suite quand vous êtes prêt. Toutes les étiquettes sont listées sur [GitHub](https://github.com/a11delavar/mitra/pkgs/container/mitra).
 
 ## Mettre à jour Mitra
 

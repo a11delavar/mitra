@@ -1,0 +1,82 @@
+---
+import { localize } from '../../i18n'
+import { SampleWeek } from '../../sampleWeek'
+import EntryChip from './EntryChip.astro'
+import FeatureCard from './FeatureCard.astro'
+
+interface Props {
+	language: string
+}
+
+const { language } = Astro.props
+const t = localize(language)
+const week = new SampleWeek(language)
+const friday = 4
+---
+
+<FeatureCard name="agents" title={t('AI connectors')} text={t('Mitra speaks MCP, so your AI assistant can read your week and plan it with you.')}>
+	<div class="drawing" aria-hidden="true">
+		<p class="request">{t('Move my dentist appointment to Friday afternoon.')}</p>
+		<p class="tool" dir="ltr"><i></i> mitra · update_entry</p>
+		<p class="answer" set:html={t('Done. ${entry} is now on Friday at ${time}, after your exam.', { entry: `<b>${t('Dentist')}</b>`, time: week.timeOf(14) })} />
+		<EntryChip color="green" heading={t('Dentist')} when={`${week.format(friday, 14, { weekday: 'short' })} ${week.timeOf(14)}–${week.timeOf(15)}`} />
+	</div>
+</FeatureCard>
+
+<style>
+	.drawing {
+		flex: 1;
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: 0.6rem;
+		padding: 1.4rem 1.5rem 1.5rem;
+		font-size: 0.875rem;
+
+		:global(.chip) {
+			min-inline-size: 13rem;
+		}
+	}
+
+	p {
+		margin: 0;
+	}
+
+	.request {
+		justify-self: end;
+		max-inline-size: 80%;
+		padding: 0.55rem 0.8rem;
+		border-radius: calc(var(--border-radius) * 3.5);
+		border-end-end-radius: var(--border-radius);
+		background: var(--color-fill-strong);
+	}
+
+	.tool {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.3rem 0.65rem;
+		border: 1px solid var(--mitra-border-strong);
+		border-radius: 999px;
+		font-family: var(--mitra-font-mono);
+		font-size: 0.75rem;
+		color: var(--color-text-muted);
+
+		i {
+			inline-size: 0.4rem;
+			block-size: 0.4rem;
+			border-radius: 50%;
+			background: var(--mitra-color-green);
+		}
+	}
+
+	.answer {
+		max-inline-size: 85%;
+		color: var(--color-text-muted);
+
+		:global(b) {
+			font-weight: 600;
+			color: var(--color-text);
+		}
+	}
+</style>

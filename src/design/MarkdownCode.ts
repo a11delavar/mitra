@@ -51,7 +51,7 @@ export class MarkdownCode extends HTMLElement {
 				font-family: ui-monospace, 'Cascadia Code', monospace;
 				font-size: 0.9em;
 				white-space: pre-wrap;
-				background: color-mix(in srgb, var(--color-text) 6%, transparent);
+				background: var(--color-fill);
 				border-radius: calc(var(--border-radius) * 2);
 
 				> pre {

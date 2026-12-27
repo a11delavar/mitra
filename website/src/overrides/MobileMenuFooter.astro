@@ -1,0 +1,30 @@
+---
+import { demoIn, repository } from '../../site.mjs'
+import SiteLinks from '../components/SiteLinks.astro'
+import { localize } from '../i18n'
+
+// Shown only in the phone's menu, which takes what the bar has no room for there.
+
+const { lang } = Astro.locals.starlightRoute
+const t = localize(lang)
+---
+
+<nav class="site" aria-label={t('Menu')}>
+	<SiteLinks language={lang} />
+	<a href={repository} rel="noreferrer">GitHub</a>
+	<a href={demoIn(lang)}>{t('Try the demo')}</a>
+</nav>
+
+<style>
+	.site {
+		display: grid;
+		padding-block: 0.75rem;
+		border-block-start: 1px solid var(--mitra-border);
+
+		> :global(a) {
+			padding-inline: 0.5rem;
+			color: var(--color-text-muted);
+			text-decoration: none;
+		}
+	}
+</style>
